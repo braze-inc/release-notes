@@ -1,6 +1,19 @@
 # Dispatch ID behavior
 
-> The `dispatch_id` is a unique ID for each message dispatch, or "transmission", sent from Braze. 
+> The `dispatch_id` is a unique ID for each message dispatch, or "transmission", sent from Braze.
+
+## Format
+
+Braze generates each `dispatch_id` as a 32-character hexadecimal string. Use this when you size database columns or validate values from the API, Currents, or Liquid.
+
+| Property | Value |
+|----------|-------|
+| Length | Exactly 32 characters |
+| Character set | Hexadecimal digits (`0`-`9`, `a`-`f`) |
+| Example | `67f3a1c0b4e29d8f1a0c3e57d6b9f012` |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Format" }
+
+Treat `dispatch_id` as an opaque identifier and store the full value. Don't parse substrings of the ID.
 
 ## Dispatch ID behavior in campaigns
 

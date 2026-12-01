@@ -1,8 +1,8 @@
 # Optimize A/B tests with BrazeAI
 
-> Turn on **Optimize with BrazeAI™** to automatically optimize a campaign with multiple variants. The optimization method depends on whether the campaign sends once or sends multiple times.
+> Turn on **Optimize with BrazeAI™** to automatically optimize a campaign with multiple variants. Optimize with BrazeAI finds one winner for your campaign audience. For single-send campaigns, this method is called Winning Variant. For multi-send campaigns, it was formerly known as Intelligent Selection.
 
-Optimize with BrazeAI finds one winner for your campaign audience. For Canvas path tests, see [Winning Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step/winning_path). To generate and mix content variants for the audience, see [Content Optimizer](https://www.braze.com/docs/user_guide/brazeai/content_optimizer). For per-recipient personalization, see [Decisioning Studio Go](https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go). For a full comparison of BrazeAI features, see [BrazeAI](https://www.braze.com/docs/user_guide/brazeai).
+For Canvas path tests, see [Winning Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step/winning_path). To generate and mix content variants for the audience, see [Content Optimizer](https://www.braze.com/docs/user_guide/brazeai/content_optimizer). For per-recipient personalization, see [Decisioning Studio Go](https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go). For a full comparison of BrazeAI features, see [BrazeAI](https://www.braze.com/docs/user_guide/brazeai).
 
 ## Prerequisites
 
@@ -20,6 +20,8 @@ In the **Target Audiences** step, go to **A/B Testing**, then turn on **Optimize
 ## Single-send campaigns
 
 For a single-send campaign, Braze sends an initial portion of the audience to each variant. After the experiment duration ends, BrazeAI™ selects the best-performing variant and sends it to the remaining audience.
+
+This method is called **Winning Variant**. On the campaign analytics page, the **A/B Test Result** section shows the results under the **Initial Test** and **Winning Variant** tabs. For how the winning variant is selected, see [A/B testing analytics](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#single-send-optimization).
 
 Braze applies recommended settings when you turn on optimization. To change these settings, open **Advanced controls**:
 
@@ -42,6 +44,8 @@ The default experiment duration is 4 hours. If you optimize for a primary conver
 ## Multi-send campaigns
 
 For recurring, action-based, and API-triggered campaigns that send multiple times, BrazeAI™ continuously optimizes the distribution of your audience. After the initial conversion deadline, Braze reviews performance every 12 hours and sends more users to better-performing variants.
+
+This method is Optimize with BrazeAI, formerly known as Intelligent Selection.
 
 The initial distribution may be even while BrazeAI™ gathers performance data. The distribution changes as the optimization identifies performance trends.
 

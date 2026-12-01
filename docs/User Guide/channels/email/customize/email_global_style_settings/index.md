@@ -46,12 +46,31 @@ The custom font provider may collect personal data from your recipients. You sho
 
 
 
+### Font URL format
+
+In the **Font URL** field, enter a stylesheet URL that loads a `font-family` matching the **Font name** field.
+
+For example, a Google Fonts CSS URL points to a CSS file. For the following URL, enter `Roboto` in the **Font name** field.
+
+```text
+https://fonts.googleapis.com/css2?family=Roboto
+```
+
+A CSS file can declare the font in an `@font-face` rule. For this file, enter `YourCustomFont` in the **Font name** field.
+
+```css
+@font-face {
+  font-family: 'YourCustomFont';
+  src: url('https://fonts.example.com/yourcustomfont.woff2') format('woff2');
+}
+```
+
 ### Adding a custom font
 
 To add a custom font, do the following:
 
 1. In the **Default Font Name** section of **Basic Styling**, select **Add a custom font**.
-2. For the **Font Name** field, enter the same font name that appears in your custom font source file. Make sure this name is capitalized and spaced correctly.
+2. For the **Font name** field, enter the same font name that appears in your custom font source file. Make sure this name is capitalized and spaced correctly.
 3. Enter the corresponding URL for the **Font URL** field.
 4. Check that the preview shows your custom font.
 5. Select **Save** to use the custom font as your default email font. 

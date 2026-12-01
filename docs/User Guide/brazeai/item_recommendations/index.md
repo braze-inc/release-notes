@@ -489,17 +489,10 @@ Events with the old item ID path are effectively ignored for the new model. Only
 
 ### What happens if the retraining job fails after changing the property name?
 
-**Important:**
+If the retraining job fails because of the new property name, Braze keeps serving the recommendations from the last successful training, and messages that use the recommendation keep sending. The recommendation page shows a banner that explains why training failed. See [Troubleshoot item recommendations](https://www.braze.com/docs/user_guide/brazeai/item_recommendations/troubleshooting).
 
+To test a new property name without changing an active recommendation:
 
-If the retraining job fails, the entire item recommendation enters a disabled (non-active) state. Because Braze does not currently fall back to the most recently successfully trained model in the event of a training failure, any Liquid referencing this recommendation will fail, and associated messages will not be sent.
-
-
-
-To reduce this risk, consider the following approach:
-
-1. Create a new item recommendation with the desired property name configuration.
+1. Create a new item recommendation with the new property name.
 2. Verify that the training completes successfully.
-3. Update your messaging to reference the new recommendation instead of modifying an active recommendation directly.
-
-This approach allows you to test the new configuration without risking disruption to messages that reference your existing recommendation.
+3. Update your messaging to reference the new recommendation.

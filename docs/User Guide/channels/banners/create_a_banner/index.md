@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-Before you can launch your Banner, your development team must [set up placements in your app or website](https://www.braze.com/docs/developer_guide/banners/placements). You can still draft your Banner campaign in the meantime, but you won't be able to launch the campaign until the placements are configured.
+Before you can launch your Banner, your development team must [set up placements in your app or website](https://www.braze.com/docs/developer_guide/banners/placements). You can still draft your Banner campaign in the meantime, but you are not able to launch the campaign until the placements are configured.
 
 **Note:**
 
@@ -54,9 +54,20 @@ If all of the messages in your campaign are going to be similar or have the same
 1. [Create your Canvas](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas) using the Canvas composer.
 2. After setting up your Canvas, add a Message step in the Canvas builder. Name your step something clear and meaningful.
 3. Select **Banner** as your messaging channel.
-4. Select a placement for the Banner.
+4. Select a placement for the Banner. Your app or website must already [request that placement](https://www.braze.com/docs/developer_guide/banners/placements) (or use [Web Targeting](https://www.braze.com/docs/user_guide/channels/banners/web_targeting) for web). Without a matching placement refresh, the Banner never appears.
 5. Set the priority. The [Banner priority](https://www.braze.com/docs/user_guide/channels/banners#priority) determines the order in which Banners are displayed if they share the same placement.
 6. Set an expiration for the Banner. This can be after a duration of time after the step is available or at a specific date and time. The maximum expiration duration is 31 days after the step becomes available to the user.
+
+When a user reaches the Banner Message step, Braze opens that user's availability window for the Banner. The Banner can show on the next Banner refresh for that placement while all of the following are true:
+
+- The Canvas is active and the Message step is enabled
+- The user's availability window has not expired
+- The user has not exited the Canvas because of [exit criteria](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/exit_criteria)
+- The user has not dismissed the Banner for that Canvas entry (unless they re-enter the Canvas and become eligible again)
+
+Users still advance through the Message step like other Canvas channels. The Banner itself stays available until the expiration you set, exit criteria remove the user, the step or Canvas stops, or the user dismisses it.
+
+For troubleshooting and lifecycle details, see [Banner FAQ](https://www.braze.com/docs/user_guide/channels/banners/faq#canvas-banner-steps).
 
 
 
@@ -241,6 +252,13 @@ For each property you'd like to add, fill out the following:
 When you're finished, select **Done**.
 
 ![The properties page with a string property with a key of color and value of #FF0000.](https://www.braze.com/docs/assets/img/banners/example_property.png?3d34210d84b04028eabc38d2099f6802)
+
+**Note:**
+
+
+The full custom properties payload has a maximum length of 10,000 characters. That limit applies to the combined JSON for all properties on the Banner (keys, types, and values), measured before Liquid is templated. If you exceed the limit, Braze blocks the save and shows that properties can't be longer than 10,000 characters total.
+
+
 
 #### Step 3.5: Personalize with Connected Content (optional)
 

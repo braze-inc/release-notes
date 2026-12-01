@@ -134,6 +134,8 @@ If you have a recurring campaign and any one of the variants is updated, you can
 
 #### For Canvas
 
-Seed groups in Canvas work similarly to any triggered campaign. Braze automatically detects all steps that contain an email message and sends to these when your user first reaches that particular email step.
+Seed Groups in Canvas work similarly to any triggered campaign. Braze automatically detects all steps that contain an email message and sends to these when your user first reaches that particular email step.
+
+Seed Groups don't receive copies from [Content Optimizer steps](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/content_optimizer_step#considerations).
 
 If an email step was updated after the Seed Group was mailed, Braze presents the option to only send to updated steps, all steps, or turn off seeds.
