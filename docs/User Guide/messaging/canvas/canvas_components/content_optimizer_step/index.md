@@ -301,6 +301,7 @@ For SMS, MMS, and RCS steps, the subscription group and message type also cannot
 - Multi-language settings aren't supported in Content Optimizer steps. Instead, use one Content Optimizer step per language and branch paths individually.
 - Liquid tags for Content Optimizer components aren't supported in Message steps, so the Liquid aborts in Message steps.
 - After a Content Optimizer step is launched, you can't change which components are being tested, the content of existing active variants, or the optimization event. For SMS, MMS, and RCS steps, the subscription group and message type also can't be changed.
+- [Seed Groups](https://www.braze.com/docs/user_guide/administer/global/user_management/internal_groups#seed-groups) don't receive copies from Content Optimizer steps. You can still select a Seed Group on **Send Settings**. The seed copy for that step aborts because Content Optimizer component values aren't included in the seed send. Other steps with email as the messaging channel in the Canvas can still send seed copies.
 
 ## Analytics
 

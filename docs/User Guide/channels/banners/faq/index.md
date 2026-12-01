@@ -6,6 +6,34 @@
 
 Banners are refreshed with their latest data whenever you call the refresh method&#8212;there's no need to resend or update your Banner campaign.
 
+## Does the Banner editor include Hide on for desktop or mobile?
+
+No. Unlike the email and landing page drag-and-drop editors, the Banner composer does not currently offer a **Hide on** control for rows or blocks. To show different layouts by viewport, use separate placements, [Web Targeting](https://www.braze.com/docs/user_guide/channels/banners/web_targeting), or custom HTML and CSS in the HTML editor or a **Custom code** block.
+
+## How do Banner steps work in Canvas? {#canvas-banner-steps}
+
+A Canvas [Message](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step) step that uses Banners opens an availability window when the user reaches that step. The Banner can appear on a later Banner refresh for the selected placement until that window ends.
+
+| Topic | Behavior |
+| --- | --- |
+| When the Banner can appear | After the user reaches the Banner Message step, on the next Banner refresh for that placement in your app or website. |
+| Placement requirement | The step must use a placement your integration already requests (or a web placement with Web Targeting). A missing placement refresh is a common reason a Canvas Banner never shows. |
+| Expiration | Set a duration after the step becomes available, or a specific end date and time. The maximum availability window is 31 days. |
+| Exit criteria | If the user exits the Canvas because of exit criteria, they are no longer eligible for that Canvas Banner, even if the availability window has not ended. |
+| Stopped or draft Canvas | If the Canvas is stopped or still a draft, or the Message step is disabled, the Banner is not eligible to show. |
+| Dismissal | If the user dismisses the Banner, Braze clears availability for that Canvas entry. Re-entry can make the user eligible again, subject to Canvas re-entry settings. |
+| Priority | When multiple Banner campaigns or Canvas steps share a placement, [Banner priority]() decides which eligible Banner wins. |
+| Testing | Preview as a user who has reached the step, then confirm your app or website refresh for that placement returns the Banner. Placement preview in the dashboard can explain why another Banner won or why none was eligible. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="How do Banner steps work in Canvas?" }
+
+Users advance past the Message step when Braze processes the step, the same as other Canvas messaging channels. The Banner content can keep showing on refresh until expiration, exit, stop, or dismissal&#8212;advancing to the next Canvas step does not by itself remove an unexpired Banner.
+
+For setup steps, see [Create a Banner](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner).
+
+## Can I build a Banner carousel in the drag-and-drop editor?
+
+No. The standard Banner composer does not include a carousel block. To rotate multiple offers, use separate Banner campaigns or Canvas steps with priority, multiple placements, or custom HTML in the HTML editor or a **Custom code** block.
+
 ## How many placements can I request in a session?
 
 In a single refresh request, you can request a maximum of 10 placements. For each one you request, Braze returns the highest-priority Banner a user is eligible for. Additional requests return an error.
@@ -57,7 +85,7 @@ When the user starts a new session or refreshes Banners after performing the act
 
 Yes. You can allow users to manually dismiss a Banner. See [Configure dismissal behavior](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#dismiss-behavior) for details on how to configure dismissal in both the builder and the HTML editor.
 
-Users can manually dismiss Banners only if dismissal behavior is enabled. If dismissal isn't enabled, you can control Banner visibility by managing user segment eligibility. When a user no longer meets the targeting criteria for a Banner campaign, they won't see it again on their next session.
+Users can manually dismiss Banners only if dismissal behavior is enabled. If dismissal isn't enabled, you can control Banner visibility by managing user segment eligibility. When a user no longer meets the targeting criteria for a Banner campaign, they do not see it again on their next session.
 
 When a user dismisses a Banner, they're ineligible for that campaign by default. To let dismissed users see the Banner again, [configure re-eligibility](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#re-eligibility) in the campaign's **Delivery Controls** step. Canvas Banner steps use Canvas re-entry settings to control re-eligibility instead.
 

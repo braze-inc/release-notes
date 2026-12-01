@@ -150,7 +150,7 @@ Some notes to keep in mind when configuring rate limits and what behavior you sh
 - SMS sends are subject to a rate limit of 50,000 per subscription group. Some SMS providers may enforce other limits.
 - The following messages will not be throttled by or counted towards the rate limit:
     - Test sends
-    - Seed groups
+    - Seed Groups
     - Content Cards configured to create "at first impression" (This will be controlled by the rate of app impressions. Refer to [Card creation](https://www.braze.com/docs/user_guide/channels/content_cards/create_a_content_card/card_creation#differences) for more information on the differences between Card Creation options.)
 - Delivery rate speed limits aren't supported for the following:
     - SMS autoresponses

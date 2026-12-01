@@ -305,7 +305,7 @@ When users tap email links on mobile devices, custom paths help you control whet
 
 To treat an Amazon SES click-tracking link as a universal link or App Link:
 
-1. Add `ses:custom-path` attributes to your anchor tags in email HTML, or add the attribute in the **Attributes** section of the drag-and-drop editor for email. The custom path is inserted into the wrapped click-tracking URL.
+1. Add `ses:custom-path` to your anchor tags in email HTML. The custom path is inserted into the wrapped click-tracking URL.
 
 For example:
 
@@ -319,6 +319,13 @@ For example:
 <!-- Stays in browser -->
 <a href="https://yourstore.com/unsubscribe" ses:no-track>Unsubscribe</a>
 ```
+
+**Note:**
+
+
+In the drag-and-drop editor, add the link in an HTML block. The **Custom Attributes** tab in the **Insert link** dialog (text links) and the **Attributes** section (buttons and images) change `:` to `-` in the attribute name. Amazon SES ignores the renamed attribute.
+
+
 
 Make sure your custom paths follow these requirements:
 

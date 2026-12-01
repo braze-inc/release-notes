@@ -10,9 +10,12 @@ Match the error message, warning, or outcome you see when building a prediction 
 
 | Symptom | Go to |
 | --- | --- |
-| "Not enough data to train" error | [Not enough data to train](#not-enough-data-to-train) |
+| "There were not enough users to train a Prediction" error | [Not enough users to train](#not-enough-users-to-train) |
+| "Model encountered parameter validation error" | [Not enough users to train](#not-enough-users-to-train) |
 | "Not enough past non-churners" warning | [Prediction audience too small](#problems-with-prediction-audience-size) |
 | Prediction audience exceeds size limit | [Prediction audience too large](#prediction-audience-size-is-too-big) |
+| "Model encountered filter validation error" | [Filter validation error](#filter-validation-error) |
+| "The Prediction was unable to build due to an unexpected error", "An error occurred during training", or "An issue occurred while writing data" | [Unexpected error](#unexpected-error) |
 | Prediction quality below 40% | [Prediction has poor quality](#prediction-has-poor-quality) |
 | Unsure whether your data fits the model | [Data considerations](#data-considerations) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Predictive Churn symptom" }
@@ -27,13 +30,13 @@ Use this workflow when building a prediction fails or you're blocked by data or 
 4. Confirm custom events (not custom attributes alone) capture the high-value actions that indicate churn risk.
 5. If errors persist after broadening definitions, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
 
-## Not enough data to train {#not-enough-data-to-train}
+## Not enough users to train {#not-enough-users-to-train}
 
-**Symptom:** You see a "Not enough data to train" error when building a prediction.
+**Symptom:** You see "There were not enough users to train a Prediction. Please revise your filters to increase your audience size and try again." or "Model encountered parameter validation error." when building a prediction.
 
-This error appears when your churn definition is too limiting and returns too few churned users.
+This error appears when there are too few users to train on: too few users in total, too few past churners, or too few past non-churners. A churn definition or prediction audience that is too limiting is the usual cause. The "parameter validation" message means Braze estimated the audience was too small before training started.
 
-To fix this, change either the number of days, actions that define churn to capture more users, or both. Make sure you are using `AND/OR` filters correctly so you don't create overly restrictive definitions.
+To fix this, change the number of days, the actions that define churn, or the prediction audience filters to capture more users. Make sure you are using `AND/OR` filters correctly so you don't create overly restrictive definitions.
 
 **Important:**
 
@@ -59,6 +62,18 @@ If your prediction audience continues to be a problem even after switching up yo
 **Symptom:** Your prediction audience definition exceeds the maximum allowed size.
 
 A prediction audience definition cannot exceed 100 million users. If you see a message saying your audience is too large, add more layers to your audience or change the window of time it's based on.
+
+## Filter validation error {#filter-validation-error}
+
+**Symptom:** You see "Model encountered filter validation error" when building a prediction.
+
+A filter in your churn definition or prediction audience is no longer valid. Open the prediction, fix or remove the filter, then build again.
+
+## Unexpected error {#unexpected-error}
+
+**Symptom:** You see "The Prediction was unable to build due to an unexpected error; please try again. If this error persists, contact your Success Manager.", "An error occurred during training. We are investigating the cause.", or "An issue occurred while writing data."
+
+Something went wrong inside Braze, not in your definitions. Build the prediction again. If the error repeats, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
 
 ## Prediction has poor quality {#prediction-has-poor-quality}
 

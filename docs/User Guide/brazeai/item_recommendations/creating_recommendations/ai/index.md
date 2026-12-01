@@ -341,6 +341,6 @@ This event has a property of `"sku": "ADI-RD-8"`, which maps to the second item 
 
 ### Step 6: Train the recommendation
 
-When you're ready, select **Create Recommendation**. This process can take anywhere from 10 minutes to 36 hours to complete. You will receive an email update when the recommendation is successfully trained or an explanation of why the creation may have failed.
+When you're ready, select **Create Recommendation**. This process can take anywhere from 10 minutes to 36 hours to complete. You receive an email update when the recommendation is successfully trained or an explanation of why the creation may have failed. To find out what a failure means and how to fix it, see [Troubleshoot item recommendations](https://www.braze.com/docs/user_guide/brazeai/item_recommendations/troubleshooting).
 
-You can find the recommendation on the **Predictions** page, where you can then edit or archive it as needed. Recommendations will automatically retrain once every week (paid) or month (free).
+You can find the recommendation on the **Predictions** page, where you can then edit or archive it as needed. Recommendations retrain automatically once every week (paid) or month (free).

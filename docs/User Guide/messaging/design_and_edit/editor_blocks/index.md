@@ -1295,6 +1295,8 @@ Inserts a reusable row you saved earlier as a drag-and-drop Content Block. Saved
 ## Things to know
 
 - **Video:** The standard composer does not include a dedicated video block. Use **Custom code** to embed a player if needed. For more information, see [Banners: Frequently Asked Questions](https://www.braze.com/docs/user_guide/channels/banners/faq/).
+- **Carousel:** The standard composer does not include a carousel block. For alternatives, see [Banners: Frequently Asked Questions](https://www.braze.com/docs/user_guide/channels/banners/faq/).
+- **Hide on:** Banner rows and blocks do not currently offer the **Hide on** desktop or mobile control used in the email and landing page editors. For alternatives, see [Banners: Frequently Asked Questions](https://www.braze.com/docs/user_guide/channels/banners/faq/).
 - **Liquid:** Most Liquid is supported; there are exceptions such as catalog rerender tags. For more information, see [Banners: Frequently Asked Questions](https://www.braze.com/docs/user_guide/channels/banners/faq/).
 
 
