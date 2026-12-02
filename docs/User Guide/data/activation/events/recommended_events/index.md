@@ -168,7 +168,14 @@ Use either incremental cart updates (`add` or `remove`) or full replacement (no 
 
 To trigger messaging from this event, use the **Perform Cart Updated Event** trigger in Canvas and campaigns. This trigger includes special handling to stop the cart from progressing through the shopping funnel.
 
-The cart creates a carts mapping object on the user profile that powers the `{% shopping_cart %}` Liquid tag. The cart expires after 30 days without an update, and is removed when the user's next eCommerce event is processed. If two user profiles merge, Braze preserves both carts.
+The cart creates a carts mapping object on the user profile that powers the `{% shopping_cart %}` Liquid tag. The cart expires after 30 days without an update, and is removed when the user's next eCommerce event is processed. Braze keeps the 1,000 most recently updated carts per user profile. When a profile has more than 1,000 carts, the least recently updated carts are removed. If two user profiles merge, both carts are preserved, subject to the same limit.
+
+**Important:**
+
+
+Assign each shopper their own external ID, or send guest shoppers without one. If you reuse the same placeholder external ID (such as `none` or `NA`) across guest shoppers, all of those carts are stored on one user profile, and Braze removes the oldest carts once that profile passes the 1,000-cart limit.
+
+
 
 #### Cart ID after checkout or order
 
@@ -657,7 +664,7 @@ The following table summarizes what Braze automatically does for each event when
 | `ecommerce.order_placed`     | Increments **Total Revenue** by `total_value` and **Total Orders** by 1 on the user profile.                     |
 | `ecommerce.order_cancelled`  | Decrements **Total Orders** by 1.                                                                                 |
 | `ecommerce.order_refunded`   | Decrements **Total Revenue** by `total_value` and increments **Total Refund Value**.                              |
-| `ecommerce.cart_updated`     | Creates or updates the carts mapping object on the user profile (full cart payloads, or incremental cart updates with optional `action`: `add`, `remove`, or `replace`). The cart expires after 30 days without an update.|
+| `ecommerce.cart_updated`     | Creates or updates the carts mapping object on the user profile (full cart payloads, or incremental cart updates with optional `action`: `add`, `remove`, or `replace`). The cart expires after 30 days without an update. Braze keeps the 1,000 most recently updated carts per user profile.|
 | `ecommerce.product_viewed`   | No user profile changes. Available for segmentation, triggering, and BrazeAI<sup>TM</sup> features (like item recommendations).|
 | `ecommerce.checkout_started` | No user profile changes. Available for segmentation and triggering (for example, abandoned checkout flows).        |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="eCommerce event post-processing" }

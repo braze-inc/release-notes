@@ -136,10 +136,12 @@ For example:
 
 Use the `{% data_object account %}` Liquid tag to load account data for the user into the `data_objects` array.
 
+The tag returns only the accounts that matched the user through the [calculated filter for your account criteria](#step-3-create-a-calculated-filter-for-account-criteria) in your campaign or Canvas audience, either directly or through a segment. If the audience doesn't include that filter, `data_objects` is empty and account Liquid renders nothing, even when the user is linked to accounts. For Canvas, add the filter in the **Target Audience** step. Braze captures matched accounts when the user enters the Canvas.
+
 **Note:**
 
 
-When using **Preview and Test**, use a segment that includes account data so personalization can resolve correctly.
+When using **Preview and Test**, select **Select existing user**, then select a user who matches your calculated filter.
 
 
 
@@ -161,6 +163,61 @@ To iterate over all matched accounts:
 {% endfor %}
 ```
 
+
+### Use relationship fields (like role)
+
+Fields stored on the relationship between a user and an account, such as `role`, are available under `_rel`. These are per-link values, such as `admin`, `booker`, or `traveller`. You can't read them through the account fields.
+
+Each account in `data_objects` carries its relationships grouped by direction, from the account's point of view:
+
+- `incoming` holds links that point at this account, like a user linked to it or its parent account.
+- `outgoing` holds links this account points to, like its subaccounts.
+
+A user-to-account link always runs from the user into the account, so the user's relationship fields are at `_rel.incoming.account_user`.
+
+`_rel` returns only the current user's own link to that account. A user can have one link per account, so `[0]` is always the user's link to that account.
+
+**Tip:**
+
+
+To see which relationship fields are available, print `{{ acct._rel }}` in **Preview and Test**. You see something like `{"outgoing"=>{}, "incoming"=>{"account_user"=>[{"role"=>"admin"}]}}`.
+
+
+
+#### Example: List every matched account with the user's role
+
+
+```liquid
+{% data_object account %}
+{% for acct in data_objects %}
+  {{ acct.name }}: {{ acct._rel.incoming.account_user[0].role | default: "member" }}
+{% endfor %}
+```
+
+
+#### Example: Show different content by role
+
+
+```liquid
+{% data_object account %}
+{% for acct in data_objects %}
+  {% assign role = acct._rel.incoming.account_user[0].role %}
+  {% if role == "admin" %}
+    You're the admin on {{ acct.name }}.
+  {% elsif role == "booker" %}
+    You manage bookings for {{ acct.name }}.
+  {% else %}
+    You travel with {{ acct.name }}.
+  {% endif %}
+{% endfor %}
+```
+
+
+#### Considerations
+
+- A typo in the path renders blank (or your `default` value) with no error. If values come back empty, print `{{ acct._rel }}` to check the path.
+- `_rel` gives you the fields on the link (like `role`), not the user or account on the other end.
+- `data_objects` only holds accounts matched by the calculated filter in the audience. **Preview and Test** needs that filter in the audience for these values to resolve. For details, see [Personalize with Liquid](#personalize-with-liquid).
 
 ## API basics
 

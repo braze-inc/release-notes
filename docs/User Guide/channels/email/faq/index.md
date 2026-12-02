@@ -50,7 +50,7 @@ Avoid [multivariate and A/B tests](https://www.braze.com/docs/user_guide/messagi
 
 #### Canvas and duplicate email addresses
 
-For Canvas journeys, whether duplicate email addresses receive one send or more than one can depend on entry batching, step timing, and other factors. Treat behavior as undefined until you validate it for your journey. Where possible, merge or consolidate duplicate profiles. 
+Canvas entry is per profile, so each profile that shares an email address can enter. The first Message step of a scheduled Canvas deduplicates that dispatch by email address. Later Message steps do not deduplicate by email address. Action-based and API-triggered Canvases can send to each profile that enters. Where possible, merge or consolidate duplicate profiles. 
 
 ### What happens to the subscription state when a user's email address changes to one shared by another user?
 
@@ -58,7 +58,7 @@ If you set or update the email address for user A to an address that user B alre
 
 ### Will updates to my outbound email settings apply retroactively?
 
-No. Updates made to the outbound email settings do not retroactively affect existing sends. For example, changing your default display name in the email settings will not automatically replace the existing default display name in your active campaigns or Canvases. 
+No. Updates made to the outbound email settings do not retroactively affect existing sends. For example, changing your default display name in the email settings does not automatically replace the existing default display name in your active campaigns or Canvases. 
 
 ### What is a "good" email delivery rate?
 
@@ -80,7 +80,7 @@ To view SNDS metrics and definitions, see [Set up Microsoft Smart Network Data S
 
 Email delivery metrics (deliveries, bounces, and spam rate) may not add up to 100% because of emails that are soft bounced and then not delivered after the retry period of up to 72 hours.
 
-Soft bounces are emails that bounce due to a temporary or transient issue, such as "mailbox full," "server temporarily not available," and more. If a soft-bounced email is still not delivered after 72 hours, this email will not be accounted for in the campaign delivery metrics.
+Soft bounces are emails that bounce due to a temporary or transient issue, such as "mailbox full," "server temporarily not available," and more. If a soft-bounced email is still not delivered after 72 hours, this email is not accounted for in the campaign delivery metrics.
 
 ### What is an email feedback loop?
 
@@ -96,7 +96,7 @@ No. Braze tracks email opens using an [open tracking pixel](https://www.braze.co
 
 Because plain text emails cannot contain images, the open tracking pixel is not included, so opens cannot be tracked for emails rendered in plain text. Clicks can still be tracked, as hyperlinks remain functional in plain text.
 
-This is expected behavior. For open-rate accuracy, design emails as HTML and be aware that opens won't be counted when recipients view the plain text version.
+This is expected behavior. For open-rate accuracy, design emails as HTML and be aware that opens aren't counted when recipients view the plain text version.
 
 ### How does email tracking work when recipients forward emails?
 
@@ -122,7 +122,7 @@ Users are prevented from entering the Canvas, and no further messages are sent o
 
 For email campaigns and Canvases, the stop button does not immediately stop the send. When the send requests are sent, they cannot be stopped from being delivered to the user, which may happen after some delay. 
 
-While Braze won't send further requests once the campaign or Canvas is stopped, analytics may still increase while the ESP finishes processing requests already in flight.
+While Braze doesn't send further requests once the campaign or Canvas is stopped, analytics may still increase while the ESP finishes processing requests already in flight.
 
 ### Why am I seeing more _Total Clicks_ than _Total Opens_ in my email analytics?
 
@@ -230,7 +230,7 @@ Some corporate email security tools (such as Barracuda, Proofpoint, and similar 
 To mitigate this:
 
 - **Recommend recipients allowlist your sending domain:** Work with the affected recipients' IT teams to add your sending domain and Braze tracking domains to their email security allow list.
-- **Use a preference center:** Instead of a direct unsubscribe link, use a [preference center](https://www.braze.com/docs/user_guide/channels/email/subscriptions) that requires user interaction to confirm the unsubscribe action. Security scanners typically won't complete multi-step forms.
+- **Use a preference center:** Instead of a direct unsubscribe link, use a [preference center](https://www.braze.com/docs/user_guide/channels/email/subscriptions) that requires user interaction to confirm the unsubscribe action. Security scanners typically don't complete multi-step forms.
 - **Review unsubscribe logs:** Check the `User-Agent` header and IP address in your Currents unsubscribe event data to identify patterns consistent with automated scanning (such as consistent `User-Agent` headers across multiple unsubscribes).
 
 For more details on how server-side scanning can affect email metrics, refer to [Handling increases in click rates](https://www.braze.com/docs/user_guide/channels/email/reporting).
@@ -247,13 +247,13 @@ Machine open percentages are not a reliable measure of actual engagement. For a 
 
 ### Why are my deep links not working in Gmail?
 
-Gmail strips all non-HTTP/HTTPS links from email messages. If your deep link uses a custom scheme (such as `myapp://path/to/content`), Gmail will remove it, and the link won't function for recipients reading the email in Gmail. This is a Gmail limitation, not a Braze limitation.
+Gmail strips all non-HTTP/HTTPS links from email messages. If your deep link uses a custom scheme (such as `myapp://path/to/content`), Gmail removes it, and the link doesn't function for recipients reading the email in Gmail. This is a Gmail limitation, not a Braze limitation.
 
 To work around this:
 
 - **Use Universal Links (iOS) or App Links (Android).** These use standard `https://` URLs that open your app when installed and fall back to a web page otherwise. Refer to [Universal Links and App Links](https://www.braze.com/docs/user_guide/channels/email/customize/universal_links_and_app_links) for setup instructions.
 - **Use a deep linking provider.** Services like [Branch](https://www.branch.io/) generate HTTP-formatted deep links that are compatible with email clients, including Gmail.
-- **Set up a redirect endpoint.** Host an `https://` endpoint on your server that redirects to your app's custom-scheme URL. Email clients will preserve the `https://` link, and the redirect handles opening the app.
+- **Set up a redirect endpoint.** Host an `https://` endpoint on your server that redirects to your app's custom-scheme URL. Email clients preserve the `https://` link, and the redirect handles opening the app.
 
 ### Does the *Unique Opens* metric include *Machine Opens*?
 

@@ -81,7 +81,7 @@ All WhatsApp Currents events (send, delivery, read, failure, inbound received, a
 
 ## How to prepare for the change
 
-For most customers, no action is required. Braze automatically handles BSUID routing, user creation, and event tracking. However, we recommend [enabling WhatsApp Contact Book](#enable-whatsapp-contact-book), and [linking business portfolios](#link-business-portfolios-if-you-use-multiple-wabas) if you use multiple WhatsApp Business Accounts (WABAs).
+For most customers, no action is required. Braze automatically handles BSUID routing, user creation, and event tracking. However, we recommend [enabling WhatsApp Contact Book](#enable-whatsapp-contact-book), and [linking business portfolios](#link-business-portfolios-if-you-use-multiple-wabas) if you use multiple Messaging accounts.
 
 If you expect inbound users who provide only a BSUID, you can also [request their contact information](https://www.braze.com/docs/user_guide/channels/whatsapp/use_cases/request_contact_info_bsuid) so you can store a phone number on the profile and merge duplicates when needed.
 
@@ -101,23 +101,23 @@ The Contact Book feature is on by default, but we recommend confirming this in y
 
 
 
-### Link business portfolios if you use multiple WABAs
+### Link business portfolios if you use multiple Messaging accounts {#link-business-portfolios-if-you-use-multiple-wabas}
 
-BSUIDs are scoped to a single business portfolio. If your organization manages WABAs from multiple business portfolios within the same Braze workspace, the same user has a different BSUID for each portfolio. This can result in duplicate Braze user profiles.
+BSUIDs are scoped to a single business portfolio. If your organization manages Messaging accounts from multiple business portfolios within the same Braze workspace, the same user has a different BSUID for each portfolio. This can result in duplicate Braze user profiles.
 
 To prevent this, contact your Meta point-of-contact to check if your business is eligible to link portfolios. See [Link business portfolios and parent BSUIDs](#link-business-portfolios-and-parent-bsuids) for details.
 
-If your WABAs are all within the same business portfolio, no action is needed.
+If your Messaging accounts are all within the same business portfolio, no action is needed.
 
 ## Link business portfolios and parent BSUIDs
 
-If your organization operates multiple WhatsApp Business Accounts (WABAs) across different business portfolios, you can ask your Meta point-of-contact to check whether your business is eligible to link those portfolios together. Eligibility is determined by Meta and is available to managed businesses.
+If your organization operates multiple Messaging accounts across different business portfolios, you can ask your Meta point-of-contact to check whether your business is eligible to link those portfolios together. Eligibility is determined by Meta and is available to managed businesses.
 
 ### Linked portfolio behavior
 
 When your business portfolios are linked, WhatsApp includes a parent BSUID in all message webhooks alongside the regular BSUID. The parent BSUID is assigned to a new `parent_user_id` property in the webhook payload.
 
-Parent BSUIDs have the same properties as regular BSUIDs, but are shared across all business phone numbers within your set of linked portfolios. This means the same user has a single consistent identifier regardless of the WABA they message, avoiding the risk of duplicate user profiles.
+Parent BSUIDs have the same properties as regular BSUIDs, but are shared across all business phone numbers within your set of linked portfolios. This means the same user has a single consistent identifier regardless of the Messaging account they message, avoiding the risk of duplicate user profiles.
 
 A parent BSUID includes `ENT` between the country code and the alphanumeric identifier. For example:
 
@@ -129,9 +129,9 @@ A regular BSUID does not include `ENT`.
 
 ### How Braze uses parent BSUIDs
 
-When a webhook contains both a regular BSUID and a parent BSUID, Braze uses the parent BSUID as the primary identifier. This allows a user who messages across multiple WABAs in your linked portfolios to be consistently matched to the same Braze user profile.
+When a webhook contains both a regular BSUID and a parent BSUID, Braze uses the parent BSUID as the primary identifier. This allows a user who messages across multiple Messaging accounts in your linked portfolios to be consistently matched to the same Braze user profile.
 
-If no parent BSUID is present (for example, because your portfolios are not linked or the user is messaging a non-linked WABA), Braze uses the regular BSUID. Regular BSUIDs continue to work normally in all cases.
+If no parent BSUID is present (for example, because your portfolios are not linked or the user is messaging a non-linked Messaging account), Braze uses the regular BSUID. Regular BSUIDs continue to work normally in all cases.
 
 **Note:**
 
@@ -192,11 +192,11 @@ This works with `users/track`, `users/identify`, CSV upload, and the User Update
 
 Currents events for WhatsApp include a `bsuid` field alongside the existing phone number field. For users with only a BSUID, the phone number field is empty. If your downstream pipelines have strict requirements on the phone number field, confirm they can handle a null or empty value.
 
-### I have multiple WABAs across different business portfolios. Does the same user appear as two different profiles in Braze?
+### I have multiple Messaging accounts across different business portfolios. Does the same user appear as two different profiles in Braze?
 
 Without linked portfolios, yes. The same WhatsApp user has a different BSUID per business portfolio, and Braze creates separate profiles for each. 
 
-To resolve this, contact your Meta point-of-contact to check eligibility for portfolio linking. When linked, Meta provides a parent BSUID shared across all portfolios, and Braze uses this to consistently identify the user across your WABAs. See [Link business portfolios and parent BSUIDs](#link-business-portfolios-and-parent-bsuids) for more detail.
+To resolve this, contact your Meta point-of-contact to check eligibility for portfolio linking. When linked, Meta provides a parent BSUID shared across all portfolios, and Braze uses this to consistently identify the user across your Messaging accounts. See [Link business portfolios and parent BSUIDs](#link-business-portfolios-and-parent-bsuids) for more detail.
 
 ### Can I disable the Contact Book?
 

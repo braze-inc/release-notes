@@ -216,6 +216,13 @@ For production apps, don't set this value lower than 10 seconds, so users aren't
 
 You can set this interval to `0` for testing. However, a `0`-second interval doesn't force multiple in-app messages to appear at the same time. If one in-app message is already visible, another triggered message isn't displayed until the current message is dismissed.
 
+**Tip:**
+
+
+Dashboard composer test sends for in-app messages use a test push path and have separate prerequisites (including a matching push token). For the full matrix and retesting tips, see [Send test messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages/#troubleshooting).
+
+
+
 
 
 ```javascript

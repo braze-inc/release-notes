@@ -25,21 +25,21 @@ This method is called **Winning Variant**. On the campaign analytics page, the *
 
 Braze applies recommended settings when you turn on optimization. To change these settings, open **Advanced controls**:
 
-- **Optimization Goal:** Select the metric that BrazeAI™ uses to compare variants. The available goals depend on the channel.
+- **Optimization Event:** Select the metric that BrazeAI™ uses to compare variants. The available events depend on the channel.
 - **Experiment duration:** Select 4 hours, 24 hours, 72 hours, or enter a custom duration.
 - **Variant distribution:** Change the percentage assigned to each variant or control group.
 
 The default experiment duration is 4 hours. If you optimize for a primary conversion event, the default is 24 hours.
 
-### Default optimization goals by channel
+### Optimization events by channel
 
-| Channel | Default goal |
-|---|---|
-| Push notifications | *Opens* |
-| Email | *Unique Clicks* |
-| SMS, MMS, RCS, and WhatsApp | *Clicks* |
-| Other supported channels | *Primary Conversion Event - A* |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Default optimization goals by channel" }
+| Channel | Default event | Available events |
+|---|---|---|
+| Push notifications | *Opens* | *Opens*<br>*Primary Conversion Event - A* |
+| Email | *Unique Clicks* | *Unique Clicks*<br>*Unique Opens*<br>*Primary Conversion Event - A* |
+| SMS, MMS, RCS, and WhatsApp | *Clicks* | *Clicks*<br>*Primary Conversion Event - A* |
+| Other supported channels | *Primary Conversion Event - A* | *Primary Conversion Event - A* |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Optimization events by channel" }
 
 ## Multi-send campaigns
 

@@ -1,35 +1,50 @@
 # Measure segment size
 
-> This page covers how you can monitor your segment’s membership and size.
+> This page covers how you can monitor your segment's membership and size, including what _Total_ and per-channel reachable user counts mean.
 
 ## Segment membership calculation
 
 Braze updates the user's segment membership as data is sent back to our servers and processed, typically instantaneously. A user's segment membership will not change until that session has been processed. For example, a user who falls into a lapsed user segment when the session first starts will be immediately moved out of the lapsed user segment when the session is processed.
 
-### Total reachable users calculation
+## Understanding reachable users
 
-Each segment displays the total number of users that are members of that segment. When filtering for **Users from all apps**, it also displays some of the most frequently used messaging channels (such as web push or email) and the number of reachable users for those specific channels. 
+Each segment shows **Reachable users** counts for the segment overall (_Total_) and for common messaging channels. Those numbers answer different questions, so they often don't match.
 
-It is possible that the number of total users is different than the number of users reachable by each channel. In addition, not all channels are listed in the reachable users table. For example, Content Cards, webhooks, and WhatsApp aren't shown in the breakdown. This means that the total reachable users count could be greater than the sum of the users for each displayed channel.
+| Count | What it measures |
+| --- | --- |
+| _Total_ | Unique users who match your segment filters (segment membership). It does not mean every user can receive a message on a specific channel. |
+| Channel rows (such as _Email_, _iOS_, _Android_, _Web_, _Kindle_, or _SMS_) | Unique users in the segment who also meet that channel's reachability rules. For more information, see [Reachable users by channel](#reachable-users-by-channel). |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="What Total and channel reachable user counts measure" }
 
 ![A table displaying total reachable users broken down by users reachable by email, iOS push, Android push, web push, and Kindle push.](https://www.braze.com/docs/assets/img_archive/segmenter_reachable_users.png?184fabdc62b12f0daf6347872f60cb66)
 
-For a user to be listed as reachable through a certain channel, the user must have both:
-* A valid email address or push token associated with their profile, and
-* Opted-in or subscribed to your app.
+### Why Total differs from channel counts
 
-A single user may belong to different reachable user groups. For example, a user might have both a valid email address and valid Android push token and be opted in to both, but have no associated iOS push token. The gap between the total reachable users and the sum of the different channels are the number of users who qualified for the segment but they are not reachable through those communication channels.
+_Total_ can be higher than any channel row for any of these reasons:
 
-**Note:**
+- **Channel eligibility:** Each channel row only includes users who meet that channel's reachability rules. For email, that means **Email Available** is true—so users who are unsubscribed, hard-bounced, marked as spam, or missing an email address can still be in _Total_ without counting toward _Email_. For more information, see [Email Available](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#email-available) and [Reachable users by channel](#reachable-users-by-channel).
+- **Reachable on a different channel:** A user can match the segment and qualify for one channel without qualifying for another. They're included in _Total_ and only in the channel rows they meet.
+- **Channels missing from the breakdown:** Content Cards, webhooks, WhatsApp, and some other channels aren't listed in the **Reachable users** table. Users who are only contactable on those channels still count toward _Total_.
+- **Users aren't unique across channel rows:** The same person can appear in more than one channel row (for example, email and Android push). _Total_ still counts them once. Because of that overlap, summing the channel rows is not a reliable way to reconstruct _Total_.
 
+To limit a segment to users who can receive a specific channel, add filters such as **Email Available** is true or **Foreground Push Enabled** is true, or an SMS **Subscription Group** filter.
 
-**Total reachable users** includes everyone who matches your segment filters, even if they are no longer subscribed to a channel. Channel rows such as **iOS** count users who are reachable only on that channel under the rules in [Reachable users by channel](#reachable-users-by-channel). To align segment totals with subscribed users, add filters like **Push enabled for iOS** is true (or the equivalent for your channel).
+### Profiles without email or phone
 
+Segment membership doesn't require an email address or phone number. A profile with no email, no phone, or neither can still appear in _Total_ when it matches your filters—for example, a user identified only by an `external_id` or push token.
 
+Those profiles:
+
+- Aren't counted in the _Email_ row (no email, or not email-available)
+- Aren't counted in the _SMS_ row when they have no valid phone number or aren't in an SMS subscription group
+- Can still appear in push or other channel rows when they meet that channel's rules
+- Can still receive in-app messages, Content Cards, or webhooks when your campaign or Canvas uses those channels and the profile is otherwise eligible
+
+If you expect every segment member to be emailable or SMS-reachable, add the matching channel filters when you build the segment, then use [Calculate exact statistics](#calculating-exact-statistics) to confirm the count.
 
 ## Statistics for segment size
 
-Estimated statistics are approximated by sampling only a portion of your segment, so you should expect to see estimated sizes that are larger or smaller than the actual value, with larger workspaces seeing potentially larger margins of error. To get an accurate count of users in your segment, select **Calculate Exact Statistics**. The exact segment membership will always be calculated before a segment is affected by a message sent in a campaign or Canvas. 
+Estimated statistics are approximated by sampling only a portion of your segment, so you should expect to see estimated sizes that are larger or smaller than the actual value, with larger workspaces seeing potentially larger margins of error. To get an accurate count of users in your segment, select **Calculate Exact Statistics**. The exact segment membership is always calculated before a segment is affected by a message sent in a campaign or Canvas. 
 
 Send counts for a campaign or Canvas can be lower than the segment estimate when:
 
@@ -72,30 +87,22 @@ Very small segments will have an estimated range that includes 0, meaning the pe
 
 ### Reachable users by channel
 
-To view the number of users that are reachable for each message channel, select **Show breakdown** in the **Reachable users** panel. This displays some of the most frequently used messaging channels (such as web push or email) and the number of reachable users for those specific channels. 
+To view the number of users that are reachable for each message channel, select **Show breakdown** in the **Reachable users** panel. This displays some of the most frequently used messaging channels and the number of reachable users for those channels.
 
-The _Total_ metric represents unique users. For example, if a user has both Android push and iOS push, they will get counted for both of those rows, but will only count as 1 user in the _Total_ row.
-
-However, it's possible that the number of total users is different than the sum of users reachable by each channel, as a single user may belong to different reachable user groups. For example, a user might have both a valid email address and valid Android push token and be opted in to both, but have no associated iOS push token. 
-
-Keep in mind, not all channels are listed in the **Reachable users** table (such as Content Cards, webhooks, and WhatsApp). For example, if you have users only reachable through Whatsapp, they will be reflected in the _Total_ but not in any of the channel-specific rows. This means that the total reachable users count can be different from the sum of the users for each displayed channel.
-
-In cases where the _Total_ is higher than the sum of the channels, the gap represents the number of users who qualified for the segment but aren't reachable through those communication channels.
-
-For a user to be listed as reachable through a certain channel, the user must have:
-- A valid email address or push token associated with their profile, and
-- Opted-in or subscribed to your app.
+_Total_ counts unique segment members. A user with both Android push and iOS push is counted in both channel rows, but only once in _Total_. For why _Total_ can differ from the channel rows, see [Why Total differs from channel counts](#why-total-differs-from-channel-counts).
 
 #### Applied filters for channel-specific reachable users
 
-The following filters are applied for each channel when determining reachable users.
+Braze applies the following filters when counting reachable users for each displayed channel.
 
-| Channel | Filter |
+| Channel | Filters used for the channel count |
 | --- | --- |
-| Email | **Email Available** is true. |
-| Push | **Foreground Push Enabled** is true. |
-| SMS | **Subscription Group** is any SMS subscription group. **Invalid Phone Number** is false. |
+| Email | **Email Available** is true. That requires a valid email address and that the user isn't unsubscribed, hard-bounced, or marked as spam. For more information, see [Email Available](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#email-available). |
+| Push | **Foreground Push Enabled** is true for that push platform. |
+| SMS | The user is in an SMS **Subscription Group**, and **Invalid Phone Number** is false. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Applied filters for channel-specific reachable users" }
+
+These channel counts are about segment membership and reachability in the segmenter. Campaign and Canvas target population counts can differ when Global Control Groups, send-time subscription settings, or channel-specific exclusions apply. For more information, see [Why the target audience count could differ from the reachable users count](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/target_users#why-the-target-audience-count-could-differ-from-the-reachable-users-count).
 
 ## Calculating exact statistics 
 

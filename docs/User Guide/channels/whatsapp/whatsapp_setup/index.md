@@ -16,7 +16,7 @@ Acknowledge the following before proceeding with integration:
 | Requirement| Description|
 | ---| --- |
 | Meta Business Manager account | A Meta Business account is required to leverage this messaging channel. |
-| WhatsApp Business account | A WhatsApp Business account is required to leverage this messaging channel. |
+| WhatsApp account | A WhatsApp account (and Messaging account connection) is required to use this messaging channel. See [WhatsApp accounts and Messaging accounts](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/whatsapp_accounts_and_messaging_accounts). |
 | WhatsApp phone number | You must acquire a phone number that meets WhatsApp's requirements for [Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/phone-numbers) or [On-Premises API](https://developers.facebook.com/docs/whatsapp/on-premises/phone-numbers) for use of the messaging channel.  | 
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Prerequisites" }
 
@@ -39,9 +39,9 @@ In the open window, select **Next** until the **Begin Integration** button appea
 Next, you will be prompted by the Braze setup workflow. For a step-by-step walkthrough, refer to [WhatsApp embedded signup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/embedded_signup). 
 
 Within this flow, you will:
-1. Create or select your Meta and WhatsApp Business accounts. Make sure to review the [WhatsApp display name guidelines](https://www.facebook.com/business/help/757569725593362). <br><br>It is likely that you already have at least one existing Meta Business account at your company. If that is the case, select the one you would like your WhatsApp Business account to live within. User permissions and business verification for WhatsApp will be controlled centrally in your Meta Business account.<br><br>
-2. Create your WhatsApp Business profile.
-3. Verify your WhatsApp Business number.<br><br>
+1. Create or select your Meta Business Manager and WhatsApp account. Make sure to review the [WhatsApp display name guidelines](https://www.facebook.com/business/help/757569725593362). <br><br>It is likely that you already have at least one existing Meta Business Manager at your company. If that is the case, select the one you would like your WhatsApp account to live within. User permissions and business verification for WhatsApp are controlled centrally in your Meta Business Manager.<br><br>
+2. Create your WhatsApp business profile.
+3. Verify your WhatsApp phone number.<br><br>
 
 After the setup is complete, a dedicated [WhatsApp subscription group](https://www.braze.com/docs/user_guide/audience/subscription_preferences/subscription_groups#whatsapp-subscription-groups) is created for your users.
 
@@ -82,7 +82,7 @@ Once WhatsApp templates have been approved, you can move over to the dashboard t
 **Note:**
 
 
-After your WhatsApp Business Account is created, Meta determines your starting messaging limit. To learn more, check out [throughput](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/quality_rating_and_messaging_limits#throughput).
+After your WhatsApp account is connected, Meta determines your starting messaging limit. To learn more, check out [throughput](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/quality_rating_and_messaging_limits#throughput).
 
 
 

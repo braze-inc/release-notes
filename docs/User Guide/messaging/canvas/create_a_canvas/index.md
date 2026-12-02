@@ -108,6 +108,8 @@ If a user re-enters the Canvas, reaches the same component as their previous ent
 
 Only the users who match your defined criteria can enter the journey in the **Target Audience** step, meaning Braze evaluates the target audience for eligibility first **before** users enter the Canvas journey. For example, if you want to target new users, you can select a segment of users who first used your app less than a week ago.
 
+Profiles that share an email address are separate entrants. For more information, see [What happens when an email is sent out, and multiple profiles have the same email address?](https://www.braze.com/docs/user_guide/channels/email/faq#what-happens-when-an-email-is-sent-out-and-multiple-profiles-have-the-same-email-address).
+
 **Important:**
 
 

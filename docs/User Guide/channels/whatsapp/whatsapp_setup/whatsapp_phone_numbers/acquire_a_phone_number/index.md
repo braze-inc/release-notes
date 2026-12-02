@@ -40,7 +40,7 @@ Configure your Twilio phone number to receive verification codes through email. 
 **Warning:**
 
 
-Do not link your phone number to WhatsApp in the Twilio console. If you do, the number will be registered to Twilio's WhatsApp Business Account, which will prevent you from connecting it to Braze through the embedded sign up workflow.
+Do not link your phone number to WhatsApp in the Twilio console. If you do, the number will be registered to Twilio's WhatsApp Messaging account, which will prevent you from connecting it to Braze through the embedded sign up workflow.
 
 
 

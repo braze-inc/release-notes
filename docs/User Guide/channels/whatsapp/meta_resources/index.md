@@ -82,7 +82,7 @@ Starting October 1, 2026, Meta charges per delivered message for service message
 *Last Updated April 2026*
 
 - Meta automatically archives templates that have been inactive for 12 months or more.
-- Auto-archival is enabled for all WhatsApp Business Accounts and cannot be disabled.
+- Auto-archival is enabled for all Messaging accounts and cannot be disabled.
 - Template activity includes creating, editing, sending, appealing, or unarchiving a template.
 - Archived templates cannot be sent and are scheduled for permanent deletion after 28 days.
 - You can unarchive templates within the 28-day window to restore them and cancel the scheduled deletion.

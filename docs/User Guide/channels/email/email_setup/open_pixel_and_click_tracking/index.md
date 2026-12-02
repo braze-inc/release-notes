@@ -17,7 +17,7 @@ For Braze-managed email sending, the ESP is a [Braze sub-processor](https://www.
 
 For emails sent through Amazon Simple Email Service (SES), Amazon stops collecting open and click events 60 days after the send. Braze doesn't report those opens and clicks.
 
-Emails sent through SparkPost also have a 60-day limit. SparkPost stops attaching the original send details to engagement events after 60 days. Braze can't attribute those events to a campaign or Canvas.
+For emails sent through SparkPost, SparkPost stops attaching the original send details to engagement events 90 days after the send. Braze can't attribute those events to a campaign or Canvas.
 
 ## Click tracking link requirements
 

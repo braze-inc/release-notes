@@ -3,8 +3,8 @@
 > On this page, we attempt to answer your most pressing questions about WhatsApp.<br><br>This FAQ is not intended to provide, nor may it be relied upon as providing legal advice. The use of the WhatsApp channel is subject to specific Meta Platforms, Inc. requirements. To ensure that you are using the WhatsApp channel in compliance with all applicable requirements and any laws to which you may specifically be subject, you should seek the advice of your legal counsel.
 
 ## FAQ topics
-- [WhatsApp business accounts](#whatsapp-business-accounts)
-- [WhatsApp business account phone number](#whatsapp-business-account-phone-numbers)
+- [WhatsApp accounts](#whatsapp-business-accounts)
+- [WhatsApp account phone numbers](#whatsapp-business-account-phone-numbers)
 - [Opt-in and subscription management](#opt-in-and-subscription-management) 
 - [Messaging limits and quality rating](#messaging-limits-and-quality-rating) 
 - [WhatsApp templates and composer](#whatsapp-templates-and-composer)
@@ -12,24 +12,24 @@
 - [Integrations, data, and reporting](#integrations-data-and-reporting)
 - [Media and images](#media-and-images)
 
-### WhatsApp business accounts 
+### WhatsApp accounts {#whatsapp-business-accounts}
 
-#### How do I create a WhatsApp business account? 
-We recommend creating your WhatsApp business account (WABA) through the embedded sign-up flow in the Braze dashboard. 
+#### How do I create a WhatsApp account? 
+We recommend creating your WhatsApp account (and Messaging account connection) through the embedded sign-up flow in the Braze dashboard. See [WhatsApp accounts and Messaging accounts](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/whatsapp_accounts_and_messaging_accounts). 
 
-#### I already have a Meta business account. Do I still need a WhatsApp business account? 
-Yes, you still need to create a WhatsApp business account. We recommend you [nest your WABA underneath your main Meta business account](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup). 
+#### I already have a Meta business account. Do I still need a WhatsApp account? 
+Yes, you still need a WhatsApp account (and a Messaging account for Braze). We recommend you [nest your WhatsApp account underneath your main Meta business account](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup). 
 
-#### How do I access my WhatsApp business account? 
+#### How do I access my WhatsApp account? 
 After completing the embedded sign-up flow, you can access your account at business.facebook.com by navigating to the [WhatsApp section](https://business.facebook.com/wa/manage/home). 
 
-#### Can I connect multiple WABAs to Braze? 
-Yes, you can add up to 10 WhatsApp Business accounts per workspace, and each business account can be nested under a different Meta Business Manager.
+#### Can I connect multiple WhatsApp accounts to Braze? 
+Yes, you can add up to 10 Messaging account connections per workspace, and each connection can be nested under a different Meta Business Manager.
 
-![Diagram of the Braze and WhatsApp ecosystem, showing how workspaces and WhatsApp Business accounts connect to each other: you can connect one subscription group to one phone number, multiple WhatsApp Business accounts to one workspace, and one workspace to multiple Meta Business Portfolios.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_braze_ecosystem.png?c48a73269371621db9598eb8dd726651) 
+![Diagram of the Braze and WhatsApp ecosystem, showing how workspaces and WhatsApp Messaging account connections relate to each other: you can connect one subscription group to one phone number, multiple Messaging account connections to one workspace, and one workspace to multiple Meta Business Portfolios.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_braze_ecosystem.png?c48a73269371621db9598eb8dd726651) 
 
-#### Can I change my WhatsApp Business Account currency?
-No. Meta controls the currency for your WhatsApp Business Account, and Braze can't change or convert it. To use a different currency, [create a separate WhatsApp Business Account](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup) with that currency, or contact Meta support to ask whether they can update the currency on your existing account.
+#### Can I change my Messaging account currency?
+No. Meta controls the currency for your Messaging account, and Braze can't change or convert it. To use a different currency, [create a separate Messaging account connection](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup) with that currency, or contact Meta support to ask whether they can update the currency on your existing account.
 
 #### What is business verification? 
 Business verification is a WhatsApp concept used to ensure that the brand is a legitimate business. It can be completed in the WhatsApp Manager. Business verification is also required to scale messaging. Without business verification, customers can only send up to 250 unique end-users in a rolling 24-hour period. 
@@ -44,15 +44,15 @@ If your display name meets the guidelines and is still being rejected, Braze can
 
 For further guidance on display name rejections, refer to [Meta resources](https://www.braze.com/docs/user_guide/channels/whatsapp/meta_resources).
 
-### WhatsApp business account phone numbers 
+### WhatsApp account phone numbers {#whatsapp-business-account-phone-numbers}
 
-#### Do I need a phone number for my WhatsApp business account? 
+#### Do I need a phone number for my WhatsApp account? 
 Yes, you need a number that you have access to. Meta asks you to verify the number during Embedded Signup. The number can't be registered to a personal WhatsApp account. Under Meta's newer account model, the same business number can be shared with more than one provider through one WhatsApp account. See [Use an existing WhatsApp phone number](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/whatsapp_phone_numbers/migrate_a_phone_number).
 
 #### What types of phone numbers are supported with WhatsApp? 
 Refer to Meta's requirements for [phone numbers](https://developers.facebook.com/docs/whatsapp/phone-numbers) for more information. 
 
-#### Can I use one phone number across multiple WABAs? 
+#### Can I use one phone number across multiple Messaging accounts? 
 A phone number belongs to one WhatsApp account. Under Meta's account model, you can share that WhatsApp account (and its number) with more than one provider, and each provider gets its own Messaging account. In Braze, each Messaging account connection still maps to one workspace connection. For details, see [WhatsApp accounts and Messaging accounts](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/whatsapp_accounts_and_messaging_accounts). 
 
 #### Do I need a specific type of phone number to send messages to specific countries? 
@@ -128,7 +128,7 @@ Factors that affect phone number quality rating include an end-user blocking a b
 When a quality rating is low, the phone number status changes from **Connected** to **Flagged**. If the quality doesn't improve over seven days, the status returns to **Connected**. However, the messaging limit will decrease to the next level. For example, a phone number that used to have a 100,000 messaging limit now has a 10,000 messaging limit.
 
 #### What is the Meta throughput limit?
-Meta has their own throughput limit separate from the WABA messaging limit. The default limit the cloud API supports is 80 messages per second. If you think your campaigns will exceed this limit, you can [request](https://developers.facebook.com/docs/whatsapp/cloud-api/overview/#throughput) for your limit to be increased. Meta recommends that you submit this request at least three days in advance of campaign sends.
+Meta has their own throughput limit separate from the messaging limit. The default limit the cloud API supports is 80 messages per second. If you think your campaigns will exceed this limit, you can [request](https://developers.facebook.com/docs/whatsapp/cloud-api/overview/#throughput) for your limit to be increased. Meta recommends that you submit this request at least three days in advance of campaign sends.
 
 ### WhatsApp templates and composer
 

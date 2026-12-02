@@ -11,6 +11,23 @@ API rate limits are subject to change depending on the proper usage of our syste
 
 
 
+## Current and legacy rate limits {#current-and-legacy-rate-limits}
+
+Braze applies one of two rate limit models to the `/users/track` endpoint, depending on your contract:
+
+- **New pricing:** Customers on the Monthly Active Users CY 24-25, Universal MAU, Web MAU, or Mobile MAU plans.
+- **Legacy rate limits:** All other customers, such as customers with data points in their pricing.
+
+| | New pricing | Legacy rate limits |
+|---|---|---|
+| How limits apply | Company-level hourly limit, plus a burst limit on requests sent every three seconds. Customers can set workspace rate limits for the hourly limit. Workspaces share the burst limit. | Limits are set for each workspace according to your contract terms. |
+| Objects per `/users/track` request | Up to 75 total, combined across `attributes`, `events`, and `purchases`. | Up to 75 in each of `attributes`, `events`, and `purchases`, for a combined maximum of 225. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Current and legacy rate limits for the users track endpoint" }
+
+For the limits that apply to your account, go to **Settings** > **APIs and Identifiers** > **API Usage Dashboard**. To confirm which model your account uses, contact your customer success manager or [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support). For details about the new pricing limits, see [Monthly Active Users CY 24-25 limits](https://www.braze.com/docs/api/endpoints/user_data/post_user_track#monthly-active-users-cy-24-25-universal-mau-web-mau-and-mobile-mau).
+
+This section applies to `/users/track`. Other endpoints use the defaults listed in [Rate limits by request type](#rate-limits-by-request-type).
+
 ## Rate limits by request type
 
 Refer to the following for the default API rate limits of different request types. These default limits can be increased upon request. Contact your customer success manager for more information.
@@ -19,7 +36,7 @@ Refer to the following for the default API rate limits of different request type
 
 | Request Type                                                                                                                                                                                                                                           | Default API Rate Limit                                                                                                                                                                                                                                                                                                                                                                    |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`/users/track`](https://www.braze.com/docs/api/endpoints/user_data/post_user_track)                                                                                                                                                                                                                                   | **Requests:** Rate limits vary depending on your contract. For customers with data points in their pricing, Braze applies a burst limit of 3,000 requests per three seconds. For all other customers, limits are configured according to your contract terms. Contact Braze Support or your customer success manager for questions about your limits.<br><br>**Batching:** Up to 75 total objects combined across `attributes`, `events`, and `purchases` per API request. Customers on legacy rate limits can include up to 75 objects per array independently. For more information, see [Batching User Track requests](#batch-user-track).<br><br>**Limits for Monthly Active Users CY 24-25, Universal MAU, Web MAU, and Mobile MAU:** See [Monthly Active Users CY 24-25 limits](https://www.braze.com/docs/api/endpoints/user_data/post_user_track#endpoint-reference). |
+| [`/users/track`](https://www.braze.com/docs/api/endpoints/user_data/post_user_track)                                                                                                                                                                                                                                   | **Requests:** Rate limits vary depending on your contract. For customers with data points in their pricing, Braze applies a burst limit of 3,000 requests per three seconds. For all other customers, limits are configured according to your contract terms. Contact Braze Support or your customer success manager for questions about your limits.<br><br>**Batching:** Customers on new pricing can send up to 75 total objects combined across `attributes`, `events`, and `purchases` per API request. Customers on legacy rate limits can send up to 75 objects in each array, for a combined maximum of 225. For more information, see [Current and legacy rate limits](#current-and-legacy-rate-limits) and [Batching User Track requests](#batch-user-track).<br><br>**Limits for Monthly Active Users CY 24-25, Universal MAU, Web MAU, and Mobile MAU:** See [Monthly Active Users CY 24-25 limits](https://www.braze.com/docs/api/endpoints/user_data/post_user_track#endpoint-reference). |
 | [`/users/track/status`](https://www.braze.com/docs/api/endpoints/user_data/get_users_track_status) | 1,500 requests per minute. |
 | [`/users/export/ids`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_identifier)                                                                                                                                                                                                                              | **If you onboarded on or after August 22, 2024:** 250 requests per minute. <br><br> **If you onboarded before August 22, 2024:** 2,500 requests per minute.                                                                                                                                                                                                                               |
 | [`/users/delete`](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete)<br>[`/users/alias/new`](https://www.braze.com/docs/api/endpoints/user_data/post_user_alias)<br>[`/users/alias/update`](https://www.braze.com/docs/api/endpoints/user_data/post_users_alias_update)<br>[`/users/identify`](https://www.braze.com/docs/api/endpoints/user_data/post_user_identify)<br>[`/users/merge`](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge)                                                                                                                    | 20,000 requests per minute, shared between the endpoints.                                                                                                                                                                                                                                                                                                                                 |
@@ -131,14 +148,12 @@ REST API rate limit increases are considered based on need for customers who are
 
 ### Batching requests for the Create and update users endpoint {#batch-user-track}
 
-Each `/users/track` request can contain up to 75 total objects combined across `attributes`, `events`, and `purchases`. Each object can update one user. A single user profile can be updated by multiple objects.
+The number of objects in each `/users/track` request depends on your [rate limit model](#current-and-legacy-rate-limits):
 
-**Legacy rate limits**
+- **New pricing:** Each request can contain up to 75 total objects combined across `attributes`, `events`, and `purchases`.
+- **Legacy rate limits:** Each array (`attributes`, `events`, and `purchases`) can contain up to 75 objects independently, for a combined maximum of 225 objects per request.
 
-
-For customers on legacy rate limits, each array (`attributes`, `events`, and `purchases`) can contain up to 75 objects independently, for a combined maximum of up to 225 objects per request.
-
-
+Each object can update one user. A single user profile can be updated by multiple objects.
 
 For more information about `/users/track` rate limits, see [POST: Create and update users](https://www.braze.com/docs/api/endpoints/user_data/post_user_track).
 

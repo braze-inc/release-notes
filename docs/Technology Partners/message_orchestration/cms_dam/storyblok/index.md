@@ -43,7 +43,7 @@ Before you start, you need the following:
 
 ## Shared setup: Storyblok credentials
 
-Both approaches need these credentials.
+Both approaches use these credentials.
 
 1. Log in to [Storyblok](https://app.storyblok.com/) and open your space.
 2. Go to **Settings** > **Access Tokens** and copy a **Public** token. Public tokens are read-only, safe to use in delivery requests, and return published content.

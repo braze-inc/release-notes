@@ -77,9 +77,8 @@ You can edit the following settings and details after launching a Canvas:
 After a Canvas has launched:
 
 - Conversion events can't be edited. 
-- The following steps can't be added or removed, and can't be reordered to adjust the ranking: [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths), [Action Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/action_paths), and [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step).
-  - **Workaround 1:** Create a new Audience Paths, Action Paths, or Experiment Paths step and reconfigure the paths to that new step.
-  - **Workaround 2:** Duplicate the Canvas to make your edits.
+- You can't add, remove, or reorder groups in an existing [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) or [Action Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/action_paths) step. Create a new step with the groups you need, or duplicate the Canvas.
+- For [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step) limits, see [Post-launch edits and Experiment Paths](#post-launch-edits-and-experiment-paths).
 
 ### Individual steps
 

@@ -102,19 +102,21 @@ Braze stores a gateway for the token only if the SDK later registers the same to
 There are two ways you can check a user's push subscription state with Braze:
 
 - **User Profile**: You can access individual user profiles through the Braze dashboard on the [User Search](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles) page. After finding a user's profile (by email address, phone number, or external user ID), you can select the **Engagement** tab to view and manually adjust a user's subscription state.
-- **Rest API Export**: You can export individual user profiles in JSON format using the export [Users by segment](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) or [Users by identifier](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_identifier) endpoints. Braze will return a push tokens object that contains push enablement information per device.
+- **Rest API Export**: You can export individual user profiles in JSON format using the export [Users by segment](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) or [Users by identifier](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_identifier) endpoints. Braze returns a push tokens object that contains push enablement information per device.
 
 ### Checking push registration status
 
-On the **Engagement** tab in a user's profile, you will see **Push Registered For** followed by an app name. If no app information exists for that device, you will see two dashes (**&#45;&#45;**). There will be an entry for every device that belongs to the user.
+On the **Engagement** tab in a user's profile, open **Contact Settings** and review **Push Tokens**. Each entry lists an app name and platform. If the user has no push tokens, the **Push Tokens** list isn't shown.
 
-If the device entry's app name is prefixed by `Foreground:`, the app is authorized to receive both foreground push notifications (visible to the user) and background push notifications (not visible to the user) on that device.
+If the entry is prefixed by `Foreground:` or `Provisionally Authorized:`, the app is authorized to receive both foreground push notifications (visible to the user) and background push notifications (not visible to the user) on that device. An `iOS Live Activity:` prefix means the token is for Live Activities rather than standard push.
 
 ![Push Changelog with an example push token.](https://www.braze.com/docs/assets/img/push_changelog.png?0379cb9e30685e7aae34eed3c2f849f3){: style="float:right;max-width:40%;margin-left:15px;margin-top:10px;"}
 
-On the other hand, if the device entry's app name is prefixed by `Background:`, the app is only authorized to receive [background push](https://www.braze.com/docs/user_guide/channels/push/types#background-push-notifications) and cannot display user-visible notifications on that device. This usually indicates the user has disabled notifications for the app on that device.
+If the entry is prefixed by `Background:`, the app is only authorized to receive [background push](https://www.braze.com/docs/user_guide/channels/push/types#background-push-notifications) and cannot display user-visible notifications on that device. This usually indicates the user has disabled notifications for the app on that device.
 
 If a push token is moved to a different user on the same device, that first user will no longer be push registered.
+
+For how tokens, subscription state, and segment filters combine when Braze decides who can receive a send, see [Who receives push?](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#who-receives-push).
 
 ## Push token management
 

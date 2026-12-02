@@ -1,4 +1,4 @@
-<div id='api_flctcerayead' class='api_div' data-search-keywords='export campaign details message created_at updated_at archived draft enabled has_post_launch_draft name description schedule_type channels first_sent last_sent tags teams messages message_variation_id channel has_translatable_content conversion_behaviors extras subject body from reply_to title amp_body preheader custom_plain_text should_inline_css should_whitespace_header email_headers type data pages header text choices choice_id custom_attribute_key custom_attribute_value deleted alert action image_url large_image_url subscription_group_id url headers method template_name template_language_code header_variables body_variables button_variables layout header_text body_text footer_text buttons window product custom_event_name app_ids'>
+<div id='api_mtpvyhiykrpd' class='api_div' data-search-keywords='export campaign details'>
 <h1 id="export-campaign-details">Export campaign details</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/campaigns/details</p>
@@ -8,435 +8,471 @@
   <p>Use this endpoint to retrieve relevant information on a specified campaign, which can be identified by the <code class="language-plaintext highlighter-rouge">campaign_id</code>.</p>
 </blockquote>
 
-<p>If you want to retrieve Canvas data, refer to the <a href="/docs/api/endpoints/export/canvas/get_canvas_details">Export Canvas details</a> endpoint.</p>
+<p>If you want to retrieve Canvas data, refer to the <a href="/docs/api/endpoints/export/canvas/get_canvas_details/">Export Canvas details</a> endpoint.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#aad2a811-7237-43b1-9d64-32042eabecd9">View in Postman</a></p>
 
-<h2 id="prerequisites">Prerequisites</h2>
+<div class="api-reference light-mode" id="endpoint-reference">
+  <div id="scalar-export_campaigns_get_campaign_details"></div>
+</div>
 
-<p>To use this endpoint, you’ll need an <a href="/docs/api/basics#rest-api-key-permissions">API key</a> with the <code class="language-plaintext highlighter-rouge">campaigns.details</code> permission.</p>
+<script>
+  (function () {
+    // Update the integrity hash whenever the pinned version changes.
+    var scalarSrc = "https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.76.2/dist/browser/standalone.js";
+    var scalarIntegrity = "sha384-mCh2A/B6vkfhiHyzwBZm7lbFmEK5fE/96Kbtk+RH1zei1P/XEt0I2MCiG6WfZdor";
+    var specUrl = "/docs/assets/api/openapi/export_campaigns_get_campaign_details.yaml";
+    var baseUrl = "/docs";
+    var mountSelector = "#" + "scalar-export_campaigns_get_campaign_details";
 
-<h2 id="rate-limit">Rate limit</h2>
+    // Scalar renders tooltips in its own containers at the end of <body>.
+    var brandVariables = [
+      ".api-reference.light-mode, .api-reference .light-mode, body > .scalar-app {",
+      "  --scalar-color-accent: #801ed7;",
+      "  --scalar-color-1: #212123;",
+      "  --scalar-color-2: #475467;",
+      "  --scalar-border-color: #dddde2;",
+      "  --scalar-font: \"Aribau Grotesk API Reference\", \"Aribau Grotesk Regular Fallback\", Arial, Helvetica, sans-serif;",
+      "  --scalar-font-code: \"Roboto Mono\", \"Roboto Mono Fallback\", monospace;",
+      "}"
+    ].join("\n");
 
-<!---DEFAULT RATE LIMIT-->
+    function loadScalar() {
+      if (window.Scalar && typeof window.Scalar.createApiReference === "function") {
+        return Promise.resolve(window.Scalar);
+      }
+      if (!window.__brazeScalarPromise) {
+        window.__brazeScalarPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement("script");
+          script.src = scalarSrc;
+          script.integrity = scalarIntegrity;
+          script.crossOrigin = "anonymous";
+          script.addEventListener("load", function () { resolve(window.Scalar); });
+          script.addEventListener("error", reject);
+          document.body.appendChild(script);
+        });
+      }
+      return window.__brazeScalarPromise;
+    }
 
-<!---Additional if statement for Messaging endpoints-->
+    function countLeadingSpaces(line) {
+      var match = line.match(/^ */);
+      return match ? match[0].length : 0;
+    }
 
-<!---Additional if statement for Translation endpoints-->
+    function isBlockScalarKey(line) {
+      return /^(\s*)(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*[|>][+-]?\s*$/.test(line);
+    }
 
-<!---Additional if statement for /messages/send endpoint-->
+    function isYamlKeyLine(trimmedLine, indent, blockIndent) {
+      if (indent > blockIndent) { return false; }
+      if (/^(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*/.test(trimmedLine)) { return true; }
+      if (/^-\s+(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*/.test(trimmedLine)) { return true; }
+      return false;
+    }
 
-<h2 id="request-parameters">Request parameters</h2>
+    function sanitizeYamlBlockScalars(rawYaml) {
+      var lines = rawYaml.replace(/\r\n/g, "\n").split("\n");
+      var blockIndent = null;
+      var contentIndent = null;
 
-<table class="reset-td-br-1 reset-td-br-2 reset-td-br-3 reset-td-br-4" aria-label="Request parameters">
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Required</th>
-      <th>Data Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">campaign_id</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>See <a href="/docs/api/identifier_types">campaign API identifier</a>.<br /><br /> The <code class="language-plaintext highlighter-rouge">campaign_id</code> for API campaigns can be found on the <a href="/docs/user_guide/administer/global/workspace_settings/apis_and_identifiers">API Keys</a> page and the <strong>Campaign Details</strong> page within your dashboard; or you can use the <a href="#campaign-list-endpoint">Export campaigns list endpoint</a>.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">post_launch_draft_version</code></td>
-      <td>Optional</td>
-      <td>Boolean</td>
-      <td>For messages that have a post-launch draft, setting this to <code class="language-plaintext highlighter-rouge">true</code> shows any draft changes available. Defaults to <code class="language-plaintext highlighter-rouge">false</code>.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">include_has_translatable_content</code></td>
-      <td>Optional</td>
-      <td>Boolean</td>
-      <td>When set to <code class="language-plaintext highlighter-rouge">true</code>, the API response includes a <code class="language-plaintext highlighter-rouge">has_translatable_content</code> field for each message. Defaults to <code class="language-plaintext highlighter-rouge">false</code>.</td>
-    </tr>
-  </tbody>
-</table>
+      for (var i = 0; i < lines.length; i += 1) {
+        var line = lines[i];
+        var trimmed = line.trim();
+        var indent = countLeadingSpaces(line);
 
-<h2 id="example-request">Example request</h2>
+        if (blockIndent !== null) {
+          if (trimmed === "") {
+            continue;
+          }
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td><td class="rouge-code"><pre>curl --location -g --request GET 'https://rest.iad-01.braze.com/campaigns/details?campaign_id={{campaign_identifier}}' \
---header 'Authorization: Bearer YOUR-REST-API-KEY'
-</pre></td></tr></tbody></table></code></pre></div></div>
+          if (isYamlKeyLine(trimmed, indent, blockIndent)) {
+            blockIndent = null;
+            contentIndent = null;
+          } else if (indent < contentIndent) {
+            lines[i] = " ".repeat(contentIndent) + trimmed;
+            continue;
+          }
+        }
 
-<h2 id="responses">Responses</h2>
+        if (blockIndent === null && isBlockScalarKey(line)) {
+          blockIndent = indent;
+          contentIndent = indent + 2;
+        }
+      }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">returns</span><span class="w"> </span><span class="err">'success'</span><span class="w"> </span><span class="err">when</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">request</span><span class="w"> </span><span class="err">completes</span><span class="w"> </span><span class="err">without</span><span class="w"> </span><span class="err">errors</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"created_at"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">date</span><span class="w"> </span><span class="err">created</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">ISO</span><span class="w"> </span><span class="mi">8601</span><span class="w"> </span><span class="err">date</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"updated_at"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">date</span><span class="w"> </span><span class="err">last</span><span class="w"> </span><span class="err">updated</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">ISO</span><span class="w"> </span><span class="mi">8601</span><span class="w"> </span><span class="err">date</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"archived"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">archived</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"draft"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">draft</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">active</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">not</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"has_post_launch_draft"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">has</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">post-launch</span><span class="w"> </span><span class="err">draft</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">name</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">campaign</span><span class="w"> </span><span class="err">description</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"schedule_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">type</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">scheduling</span><span class="w"> </span><span class="err">action</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"channels"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">channels</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">send</span><span class="w"> </span><span class="err">via</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"first_sent"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">date</span><span class="w"> </span><span class="err">and</span><span class="w"> </span><span class="err">hour</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">first</span><span class="w"> </span><span class="err">sent</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">ISO</span><span class="w"> </span><span class="mi">8601</span><span class="w"> </span><span class="err">date</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"last_sent"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">date</span><span class="w"> </span><span class="err">and</span><span class="w"> </span><span class="err">hour</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">last</span><span class="w"> </span><span class="err">sent</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="err">ISO</span><span class="w"> </span><span class="mi">8601</span><span class="w"> </span><span class="err">date</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"tags"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">tag</span><span class="w"> </span><span class="err">names</span><span class="w"> </span><span class="err">associated</span><span class="w"> </span><span class="err">with</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">campaign</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"teams"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">names</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">Teams</span><span class="w"> </span><span class="err">associated</span><span class="w"> </span><span class="err">with</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">campaign</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"message_variation_id"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">//</span><span class="w"> </span><span class="err">&lt;=This</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">actual</span><span class="w"> </span><span class="err">id</span><span class="w">
-            </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">channel</span><span class="w"> </span><span class="err">type</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="p">,</span><span class="w"> </span><span class="err">must</span><span class="w"> </span><span class="err">be</span><span class="w"> </span><span class="err">either</span><span class="w"> </span><span class="err">email</span><span class="p">,</span><span class="w"> </span><span class="err">ios_push</span><span class="p">,</span><span class="w"> </span><span class="err">webhook</span><span class="p">,</span><span class="w"> </span><span class="err">content_card</span><span class="p">,</span><span class="w"> </span><span class="err">in-app_message</span><span class="p">,</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">sms</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">dashboard</span><span class="w"> </span><span class="err">(for</span><span class="w"> </span><span class="err">example</span><span class="p">,</span><span class="w"> </span><span class="s2">"Variation 1"</span><span class="err">)</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"has_translatable_content"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">has</span><span class="w"> </span><span class="err">translatable</span><span class="w"> </span><span class="err">content</span><span class="w"> </span><span class="err">(only</span><span class="w"> </span><span class="err">present</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">`include_has_translatable_content`</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="kc">true</span><span class="err">);</span><span class="w"> </span><span class="err">`</span><span class="kc">true</span><span class="err">`</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">locales</span><span class="w"> </span><span class="err">are</span><span class="w"> </span><span class="err">configured</span><span class="w"> </span><span class="err">and</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">contains</span><span class="w"> </span><span class="err">at</span><span class="w"> </span><span class="err">least</span><span class="w"> </span><span class="err">one</span><span class="w"> </span><span class="err">translation</span><span class="w"> </span><span class="err">tag;</span><span class="w"> </span><span class="err">`</span><span class="kc">false</span><span class="err">`</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">no</span><span class="w"> </span><span class="err">locales</span><span class="w"> </span><span class="err">are</span><span class="w"> </span><span class="err">configured</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">no</span><span class="w"> </span><span class="err">translation</span><span class="w"> </span><span class="err">tags</span><span class="w"> </span><span class="err">detected;</span><span class="w"> </span><span class="err">`</span><span class="kc">null</span><span class="err">`</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">detection</span><span class="w"> </span><span class="err">could</span><span class="w"> </span><span class="err">not</span><span class="w"> </span><span class="err">be</span><span class="w"> </span><span class="err">completed</span><span class="p">,</span><span class="w">
-            </span><span class="err">...</span><span class="w"> </span><span class="err">channel-specific</span><span class="w"> </span><span class="err">fields</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">message</span><span class="p">,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">following</span><span class="w"> </span><span class="err">messages</span><span class="w"> </span><span class="err">section</span><span class="w"> </span><span class="err">...</span><span class="w">
-        </span><span class="p">}</span><span class="w">
-    </span><span class="p">},</span><span class="w">
-    </span><span class="nl">"conversion_behaviors"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">conversion</span><span class="w"> </span><span class="err">event</span><span class="w"> </span><span class="err">behaviors</span><span class="w"> </span><span class="err">assigned</span><span class="w"> </span><span class="err">to</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">campaign</span><span class="p">,</span><span class="w"> </span><span class="err">see</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">following</span><span class="w"> </span><span class="err">conversions</span><span class="w"> </span><span class="err">behavior</span><span class="w"> </span><span class="err">section.</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+      return lines.join("\n");
+    }
 
-<h3 id="messages-by-channel">Messages by channel</h3>
+    // Liquid is disabled for the YAML assets, so resolve the site.baseurl
+    // token here before Scalar renders the Markdown links.
+    function loadSpec() {
+      return fetch(specUrl, { credentials: "same-origin" }).then(function (response) {
+        if (!response.ok) { throw new Error("Failed to load " + specUrl); }
+        return response.text();
+      }).then(function (rawSpec) {
+        var withBaseUrl = rawSpec.replace(/\{\{\s*site\.baseurl\s*\}\}/g, baseUrl);
+        return sanitizeYamlBlockScalars(withBaseUrl);
+      });
+    }
 
-<p>The <code class="language-plaintext highlighter-rouge">messages</code> response will contain information about each message. The following includes example message responses for each channel:</p>
+    // Every spec lists the docs home page as `info.license`, which Scalar shows
+    // as a "Braze Documentation" link that repeats the site navigation.
+    function withoutLicense(specText) {
+      return specText.replace(/^ {2}license:\n(?: {4}.*\n)*/m, "");
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"content_cards"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">variant</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"extras"</span><span class="p">:</span><span class="w"> </span><span class="err">(hash)</span><span class="w"> </span><span class="err">any</span><span class="w"> </span><span class="err">key-value</span><span class="w"> </span><span class="err">pairs</span><span class="w"> </span><span class="err">provided;</span><span class="w"> </span><span class="err">only</span><span class="w"> </span><span class="err">present</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">at</span><span class="w"> </span><span class="err">least</span><span class="w"> </span><span class="err">one</span><span class="w"> </span><span class="err">key-value</span><span class="w"> </span><span class="err">pair</span><span class="w"> </span><span class="err">has</span><span class="w"> </span><span class="err">been</span><span class="w"> </span><span class="err">set</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function specTitle(specText) {
+      var match = specText.match(/^ {2}title: (.*)$/m);
+      return match ? match[1].trim() : "";
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"email"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">variant</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"extras"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">email</span><span class="w"> </span><span class="err">extras</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subject</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"body"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">HTML</span><span class="w"> </span><span class="err">body</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">from</span><span class="w"> </span><span class="err">address</span><span class="w"> </span><span class="err">and</span><span class="w"> </span><span class="err">display</span><span class="w"> </span><span class="err">name</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"reply_to"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">reply-to</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">message</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">different</span><span class="w"> </span><span class="err">than</span><span class="w"> </span><span class="s2">"from"</span><span class="w"> </span><span class="err">address</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">email</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"amp_body"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">AMP</span><span class="w"> </span><span class="err">HTML</span><span class="w"> </span><span class="err">body</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"preheader"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">preheader</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"custom_plain_text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">custom</span><span class="w"> </span><span class="err">plain</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"should_inline_css"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">there</span><span class="w"> </span><span class="err">should</span><span class="w"> </span><span class="err">be</span><span class="w"> </span><span class="err">inline</span><span class="w"> </span><span class="err">CSS</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"should_whitespace_header"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">whether</span><span class="w"> </span><span class="err">there</span><span class="w"> </span><span class="err">should</span><span class="w"> </span><span class="err">be</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">whitespace</span><span class="w"> </span><span class="err">header</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"email_headers"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">email</span><span class="w"> </span><span class="err">headers</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    // The page already shows the endpoint name as its title, so the spec title
+    // labels the intro instead, and the operation summary is dropped so Scalar
+    // heads the operation with its route.
+    function forReference(specText) {
+      return withoutLicense(specText)
+        .replace(/^ {2}title: .*$/m, "  title: About this endpoint")
+        .replace(/^( {4}(?:get|post|put|patch|delete):\n) {6}summary: .*\n/m, "$1");
+    }
 
-<p>The response format depends on the type of in-app message. Survey in-app messages return <code class="language-plaintext highlighter-rouge">type</code> and <code class="language-plaintext highlighter-rouge">data</code> fields. Other in-app message types (slideup, modal, and fullscreen) return <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">message</code>, and <code class="language-plaintext highlighter-rouge">extras</code> fields.</p>
+    // The REST API answers CORS preflight requests only for GET and POST, so a
+    // browser can't send PUT, PATCH, or DELETE.
+    function usesPreflightedMethod(specText) {
+      return /^ {4}(put|patch|delete):\s*$/m.test(specText);
+    }
 
-<h4 id="surveys">Surveys</h4>
+    // Lists the description headings, request body, and responses in the page
+    // TOC. Scalar's own title and operation headings are left out.
+    // Scalar's headings sit under the page h1, so screen readers hear them one
+    // level deeper: the intro title and the operation route at level 2, the
+    // description headings at their tag level plus one, and Body and Responses
+    // at level 3.
+    function markTocHeadings(root, title) {
+      var signature = [];
+      var main = root.querySelector("main[aria-label]");
+      if (main && title) { main.setAttribute("aria-label", "API documentation for " + title); }
+      root.querySelectorAll("h1").forEach(function (heading) {
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "2");
+      });
+      root.querySelectorAll('h2[id*="/description/"], h3[id*="/description/"]').forEach(function (heading) {
+        var level = Number(heading.tagName.charAt(1));
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", String(level + 1));
+        heading.setAttribute("data-toc-level", String(level));
+        heading.setAttribute("data-toc-label", heading.textContent.trim());
+        signature.push(heading.id);
+      });
+      root.querySelectorAll('h3:not([id*="/description/"])').forEach(function (heading) {
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "2");
+      });
+      root.querySelectorAll("h4").forEach(function (heading) {
+        var text = heading.textContent.trim();
+        var section = /^Body\b/.test(text) ? { id: "endpoint-request-body", label: "Request body" }
+          : text === "Responses" ? { id: "endpoint-responses", label: "Responses" }
+          : null;
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "3");
+        if (section) {
+          heading.id = section.id;
+          heading.setAttribute("data-toc-level", "2");
+          heading.setAttribute("data-toc-label", section.label);
+          signature.push(section.id);
+        }
+      });
+      return signature.join(",");
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">description</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">in-app</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">type</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="s2">"survey"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-            </span><span class="p">{</span><span class="w">
-                </span><span class="nl">"header"</span><span class="p">:</span><span class="w">
-                    </span><span class="p">{</span><span class="w">
-                         </span><span class="nl">"text"</span><span class="p">:</span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">display</span><span class="w"> </span><span class="err">text</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">header</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">survey</span><span class="w">
-                    </span><span class="p">}</span><span class="w">
-                </span><span class="nl">"choices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-                    </span><span class="p">{</span><span class="w">
-                       </span><span class="nl">"choice_id"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">choice</span><span class="w"> </span><span class="err">identifier</span><span class="p">,</span><span class="w">
-                       </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">display</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w">
-                       </span><span class="nl">"custom_attribute_key"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">custom</span><span class="w"> </span><span class="err">attribute</span><span class="w"> </span><span class="err">key</span><span class="p">,</span><span class="w">
-                       </span><span class="nl">"custom_attribute_value"</span><span class="p">:</span><span class="w"> </span><span class="err">(sting)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">custom</span><span class="w"> </span><span class="err">attribute</span><span class="w"> </span><span class="err">value</span><span class="p">,</span><span class="w">
-                       </span><span class="nl">"deleted"</span><span class="p">:</span><span class="w"> </span><span class="err">(boolean)</span><span class="w"> </span><span class="err">deleted</span><span class="w"> </span><span class="err">from</span><span class="w"> </span><span class="err">live</span><span class="w"> </span><span class="err">campaign</span><span class="w">
-                    </span><span class="p">},</span><span class="w">
-                    </span><span class="err">...</span><span class="w">
-                </span><span class="p">]</span><span class="w">
-            </span><span class="p">}</span><span class="w">
-        </span><span class="p">]</span><span class="w">
-    </span><span class="p">}</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function headingSlug(text) {
+      return text.trim().toLowerCase().replace(/[^\w\- ]+/g, "").replace(/ /g, "-");
+    }
 
-<h4 id="slideup-modal-fullscreen-in-app-messages">Slideup, modal, fullscreen in-app messages</h4>
+    // Finds the element a fragment points to: an element with that id, or a
+    // description heading whose Scalar id ends in that slug or whose text
+    // slugs to it.
+    function findAnchorTarget(root, fragment) {
+      if (!fragment) { return null; }
+      var exact = document.getElementById(fragment);
+      if (exact) { return exact; }
+      var headings = root.querySelectorAll('[id*="/description/"]');
+      for (var i = 0; i < headings.length; i += 1) {
+        var heading = headings[i];
+        if (heading.id.split("/description/").pop() === fragment || headingSlug(heading.textContent) === fragment) {
+          return heading;
+        }
+      }
+      return null;
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"in_app_message"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">variant</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="err">(string</span><span class="p">,</span><span class="w"> </span><span class="err">optional)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">body</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"extras"</span><span class="p">:</span><span class="w"> </span><span class="err">(hash</span><span class="p">,</span><span class="w"> </span><span class="err">optional)</span><span class="w"> </span><span class="err">any</span><span class="w"> </span><span class="err">key-value</span><span class="w"> </span><span class="err">pairs</span><span class="w"> </span><span class="err">provided;</span><span class="w"> </span><span class="err">only</span><span class="w"> </span><span class="err">present</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">at</span><span class="w"> </span><span class="err">least</span><span class="w"> </span><span class="err">one</span><span class="w"> </span><span class="err">key-value</span><span class="w"> </span><span class="err">pair</span><span class="w"> </span><span class="err">has</span><span class="w"> </span><span class="err">been</span><span class="w"> </span><span class="err">set</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function scrollToFragment(root, fragment) {
+      var target = findAnchorTarget(root, fragment);
+      if (target && root.contains(target)) {
+        target.scrollIntoView();
+        return true;
+      }
+      return false;
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">description</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">channel</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="s2">"ios_push"</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="s2">"android_push"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">variant</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"alert"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">alert</span><span class="w"> </span><span class="err">body</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"extras"</span><span class="p">:</span><span class="w"> </span><span class="err">(hash)</span><span class="w"> </span><span class="err">any</span><span class="w"> </span><span class="err">key-value</span><span class="w"> </span><span class="err">pairs</span><span class="w"> </span><span class="err">provided</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">alert</span><span class="w"> </span><span class="err">title</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">action</span><span class="w"> </span><span class="err">link</span><span class="w"> </span><span class="err">from</span><span class="w"> </span><span class="err">click</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"image_url"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">image</span><span class="w"> </span><span class="err">URL</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">an</span><span class="w"> </span><span class="err">Android</span><span class="w"> </span><span class="err">notification</span><span class="w"> </span><span class="err">image</span><span class="p">,</span><span class="w"> </span><span class="err">an</span><span class="w"> </span><span class="err">iOS</span><span class="w"> </span><span class="err">notification</span><span class="w"> </span><span class="err">image</span><span class="p">,</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">a</span><span class="w"> </span><span class="err">Web</span><span class="w"> </span><span class="err">push</span><span class="w"> </span><span class="err">icon</span><span class="w"> </span><span class="err">image</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"large_image_url"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">web</span><span class="w"> </span><span class="err">notification</span><span class="w"> </span><span class="err">image</span><span class="w"> </span><span class="err">URL</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">Android</span><span class="w"> </span><span class="err">Chrome</span><span class="w"> </span><span class="err">and</span><span class="w"> </span><span class="err">Windows</span><span class="w"> </span><span class="err">web</span><span class="w"> </span><span class="err">push</span><span class="w"> </span><span class="err">actions;</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">other</span><span class="w"> </span><span class="err">cases</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function resolveFragmentLinks(root) {
+      document.addEventListener("click", function (evt) {
+        var link = evt.target && evt.target.closest ? evt.target.closest('a[href^="#"]') : null;
+        if (!link) { return; }
+        var fragment = decodeURIComponent(link.getAttribute("href").substring(1));
+        if (!fragment || document.getElementById(fragment)) { return; }
+        if (scrollToFragment(root, fragment)) {
+          evt.preventDefault();
+          history.pushState(null, "", "#" + encodeURIComponent(fragment));
+        }
+      });
+      window.addEventListener("hashchange", function () {
+        scrollToFragment(root, decodeURIComponent(window.location.hash.substring(1)));
+      });
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-  </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sms"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"body"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">payload</span><span class="w"> </span><span class="err">body</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">numbers</span><span class="w"> </span><span class="err">associated</span><span class="w"> </span><span class="err">with</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"subscription_group_id"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">API</span><span class="w"> </span><span class="err">id</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="w"> </span><span class="err">targeted</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">SMS</span><span class="w"> </span><span class="err">message</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function syncTocWithReference(root, title) {
+      var lastSignature = "";
+      var settleTimer = null;
+      new MutationObserver(function () {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          var signature = markTocHeadings(root, title);
+          if (signature === lastSignature) { return; }
+          var isFirstRender = lastSignature === "";
+          lastSignature = signature;
+          document.dispatchEvent(new CustomEvent("api-reference:rendered"));
+          if (isFirstRender && window.location.hash) {
+            scrollToFragment(root, decodeURIComponent(window.location.hash.substring(1)));
+          }
+        }, 200);
+      }).observe(root, { childList: true, subtree: true });
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"webhook"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">URL</span><span class="w"> </span><span class="err">for</span><span class="w"> </span><span class="err">webhook</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"body"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">payload</span><span class="w"> </span><span class="err">body</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">body</span><span class="w"> </span><span class="err">content</span><span class="w"> </span><span class="err">type</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"headers"</span><span class="p">:</span><span class="w"> </span><span class="err">(hash)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">specified</span><span class="w"> </span><span class="err">request</span><span class="w"> </span><span class="err">headers</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">HTTP</span><span class="w"> </span><span class="err">method</span><span class="p">,</span><span class="w"> </span><span class="err">either</span><span class="w"> </span><span class="err">POST</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">GET</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    // Log engagement to Braze via the Web SDK loaded site-wide in analytics.html.
+    // Tracking must never break the page, so guard every call.
+    function brazeLog(eventName, properties) {
+      try {
+        if (window.braze && typeof window.braze.logCustomEvent === "function") {
+          window.braze.logCustomEvent(eventName, properties || {});
+          if (typeof window.braze.requestImmediateDataFlush === "function") {
+            window.braze.requestImmediateDataFlush();
+          }
+        }
+      } catch (err) { /* no-op */ }
+    }
 
-<h4 id="template-messages">Template messages</h4>
+    // Readers can type their own values into the Test Request window, and its
+    // buttons repeat the request URL, so labels from outside the reference drop URLs.
+    function labelOf(el, fromReference) {
+      var text = (el.getAttribute("aria-label") || el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!fromReference) { text = text.replace(/https?:\/\/\S*/g, "").trim(); }
+      return text.slice(0, 80);
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-  </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"whats_app"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"subscription_group_id"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">API</span><span class="w"> </span><span class="err">ID</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="w"> </span><span class="err">selected</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">message</span><span class="w">
-  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">strings</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">numbers</span><span class="w"> </span><span class="err">associated</span><span class="w"> </span><span class="err">with</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"template_name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"template_language_code"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">language</span><span class="w"> </span><span class="err">code</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"header_variables"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">strings</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">Liquid</span><span class="w"> </span><span class="err">variables</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">inserted</span><span class="w"> </span><span class="err">into</span><span class="w"> </span><span class="err">header</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"body_variables"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">strings</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">Liquid</span><span class="w"> </span><span class="err">variables</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">inserted</span><span class="w"> </span><span class="err">into</span><span class="w"> </span><span class="err">body</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"button_variables"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">strings</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">Liquid</span><span class="w"> </span><span class="err">variables</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">inserted</span><span class="w"> </span><span class="err">into</span><span class="w"> </span><span class="err">buttons</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function statusOf(el) {
+      var match = (el.textContent || "").match(/\b([1-5](?:\d\d|XX))\b/);
+      return match ? match[1] : "";
+    }
 
-<h4 id="response-messages">Response messages</h4>
+    function referenceEvent(name, properties) {
+      var props = {
+        page_url: window.location.pathname,
+        page_title: document.title,
+        spec: specUrl.split("/").pop()
+      };
+      Object.keys(properties || {}).forEach(function (key) { props[key] = properties[key]; });
+      brazeLog(name, props);
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-  </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"whats_app"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"subscription_group_id"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">API</span><span class="w"> </span><span class="err">ID</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="w"> </span><span class="err">selected</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">message</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">strings</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">numbers</span><span class="w"> </span><span class="err">associated</span><span class="w"> </span><span class="err">with</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">subscription</span><span class="w"> </span><span class="err">group</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"layout"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">WhatsApp</span><span class="w"> </span><span class="err">template</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="w"> </span><span class="err">(text</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">media</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">quick-reply)</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"header_text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string</span><span class="p">,</span><span class="w"> </span><span class="err">optional)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">header</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"body_text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string</span><span class="p">,</span><span class="w"> </span><span class="err">optional)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">body</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"footer_text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string</span><span class="p">,</span><span class="w"> </span><span class="err">optional)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">text</span><span class="p">,</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="err">present</span><span class="p">,</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">footer</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"buttons"</span><span class="p">:</span><span class="w"> </span><span class="err">(array)</span><span class="w"> </span><span class="err">list</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">button</span><span class="w"> </span><span class="err">objects</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">message</span><span class="w"> </span><span class="err">being</span><span class="w"> </span><span class="err">sent</span><span class="w"> </span><span class="err">(</span><span class="p">{</span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">text</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">button</span><span class="p">}</span><span class="err">)</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    var openMenu = "";
+    var testRequestEndpoint = "";
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">description</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">channel</span><span class="w"> </span><span class="err">that</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">control</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">for</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"control"</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function trackOption(target) {
+      var label = labelOf(target, openMenu === "server");
+      if (openMenu === "server") {
+        referenceEvent("api_server_selected", { server: label });
+      } else if (openMenu === "code_language") {
+        referenceEvent("api_code_language_selected", { language: label });
+      } else if (openMenu === "request_example") {
+        referenceEvent("api_request_example_selected", { example: label });
+      } else if (openMenu === "schema_variant") {
+        referenceEvent("api_schema_variant_selected", { variant: label });
+      } else {
+        referenceEvent("api_test_request_button_clicked", { button: label });
+      }
+      openMenu = "";
+    }
 
-<h3 id="conversion-behaviors">Conversion behaviors</h3>
+    function inResponses(target) {
+      var heading = document.getElementById("endpoint-responses");
+      return !!heading && !!(heading.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }
 
-<p>The <code class="language-plaintext highlighter-rouge">conversion_behaviors</code> array contains information about each conversion event behavior set for the campaign. These behaviors are in order as set by the campaign. For example, Conversion Event A is the first item in the array, Conversion Event B is the second, and so on. The following lists example conversion event behavior responses:</p>
+    function trackTestRequestClick(target) {
+      var label = labelOf(target, false);
+      openMenu = "test_request";
+      if (target.tagName === "INPUT") { return; }
+      if (/^Send\b/.test(label)) {
+        referenceEvent("api_send_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (/^Close Client/.test(label)) {
+        referenceEvent("api_close_test_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (target.getAttribute("role") === "tab") {
+        referenceEvent("api_test_request_tab_clicked", { tab: label });
+      } else {
+        referenceEvent("api_test_request_button_clicked", { button: label });
+      }
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Clicks Email"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function trackReferenceButton(target) {
+      var label = labelOf(target, true);
+      openMenu = "";
+      if (target.classList.contains("scalar-card-checkbox-input")) {
+        referenceEvent("api_response_schema_toggle_clicked", { shown: target.checked });
+      } else if (target.tagName === "INPUT" || target.classList.contains("ask-agent-scalar-send")) {
+        return;
+      } else if (target.classList.contains("show-api-client-button")) {
+        var endpoint = target.textContent.match(/\((\w+) ([^)]+)\)/);
+        testRequestEndpoint = endpoint ? endpoint[1].toUpperCase() + " " + endpoint[2] : "";
+        referenceEvent("api_test_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (/^Server:/.test(label)) {
+        openMenu = "server";
+        referenceEvent("api_server_menu_clicked");
+      } else if (target.classList.contains("client-libraries__select") || target.getAttribute("data-testid") === "client-picker") {
+        openMenu = "code_language";
+        referenceEvent("api_code_language_menu_clicked");
+      } else if (target.classList.contains("client-libraries")) {
+        referenceEvent("api_code_language_clicked", { language: label });
+      } else if (target.getAttribute("data-testid") === "example-picker") {
+        openMenu = "request_example";
+        referenceEvent("api_request_example_menu_clicked");
+      } else if (target.classList.contains("composition-selector")) {
+        openMenu = "schema_variant";
+        referenceEvent("api_schema_variant_menu_clicked");
+      } else if (target.classList.contains("anchor-copy-button") || target.classList.contains("copy-link-trailing")) {
+        referenceEvent("api_copy_link_clicked", { target: label });
+      } else if (label === "Copy as Markdown") {
+        referenceEvent("api_copy_as_markdown_clicked");
+      } else if (target.classList.contains("security-requirement-badge") || /^Authentication Required/.test(label)) {
+        referenceEvent("api_authentication_details_clicked");
+      } else if (target.classList.contains("parameter-item-trigger") && inResponses(target)) {
+        referenceEvent("api_response_details_clicked", { status: statusOf(target) });
+      } else if (target.classList.contains("parameter-item-trigger")) {
+        referenceEvent("api_parameter_details_clicked", { parameter: label });
+      } else if (target.getAttribute("role") === "tab" && target.classList.contains("tab")) {
+        referenceEvent("api_response_example_tab_clicked", { status: statusOf(target) });
+      } else {
+        referenceEvent("api_reference_button_clicked", { button: label });
+      }
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Opens Email"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    var specForDownload = "";
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Makes Any Purchase"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    // Scalar's download button exports the spec as rendered, with the intro
+    // title and without the summary and license, so it saves the spec as written.
+    function downloadSpec() {
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([specForDownload], { type: "application/yaml" }));
+      link.download = specUrl.split("/").pop();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 0);
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Makes Specific Purchase"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"product"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">product</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="s2">"Feline Body Armor"</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    // The Swagger-era event names stay, so existing reports keep working.
+    function trackReferenceClicks() {
+      if (window.__openapiTrackingBound) { return; }
+      window.__openapiTrackingBound = true;
+      document.addEventListener("click", function (evt) {
+        var target = evt.target && evt.target.closest ? evt.target.closest("a, button, [role=option], input") : null;
+        if (!target) { return; }
+        var inReference = !!target.closest(".api-reference");
+        var inScalar = inReference || !!target.closest(".scalar-app");
+        var page = window.location.pathname;
+        var href = target.getAttribute("href") || "";
+        var label = target.getAttribute("aria-label") || "";
+        if (href.indexOf("/assets/api/openapi/") !== -1 || /^Download OpenAPI Document/.test(label)) {
+          if (inReference && !href && specForDownload) {
+            evt.preventDefault();
+            evt.stopPropagation();
+            downloadSpec();
+          }
+          brazeLog("docs_api_spec_download_click", { spec_url: href || specUrl, page: page });
+        } else if (href.indexOf("/api/openapi_schema_validation") !== -1) {
+          brazeLog("docs_api_validation_guide_click", { page: page });
+        } else if (inReference && /^Copy .+ code$/.test(label)) {
+          brazeLog("docs_api_copy_code_click", {
+            block_type: /JSON/.test(label) ? "response" : "request",
+            spec: specUrl.split("/").pop(),
+            page: page
+          });
+        } else if (!inScalar) {
+          return;
+        } else if (target.tagName === "A" && href.indexOf("/braze_support") !== -1) {
+          referenceEvent("api_braze_support_clicked", { link_url: href });
+        } else if (target.tagName === "A") {
+          referenceEvent("api_reference_link_clicked", {
+            link_url: inReference ? href : href.split("?")[0],
+            link_text: labelOf(target, inReference)
+          });
+        } else if (target.getAttribute("role") === "option") {
+          trackOption(target);
+        } else if (target.closest(".scalar-app-layout")) {
+          trackTestRequestClick(target);
+        } else if (inReference) {
+          trackReferenceButton(target);
+        }
+      }, true);
+      document.addEventListener("submit", function (evt) {
+        if (evt.target && evt.target.closest && evt.target.closest(".api-reference .agent-button-container")) {
+          referenceEvent("api_ask_ai_agent_submitted");
+        }
+      }, true);
+      document.addEventListener("keydown", function (evt) {
+        if (evt.key === "Enter" && (evt.metaKey || evt.ctrlKey) && evt.target && evt.target.closest && evt.target.closest(".scalar-app-layout")) {
+          referenceEvent("api_send_request_clicked", { endpoint: testRequestEndpoint, via: "shortcut" });
+        }
+      }, true);
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Performs Custom Event"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"custom_event_name"</span><span class="p">:</span><span class="w"> </span><span class="err">(string)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">name</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="s2">"Used Feline Body Armor"</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    trackReferenceClicks();
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Upgrades App"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"app_ids"</span><span class="p">:</span><span class="w"> </span><span class="err">(array</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="kc">null</span><span class="err">)</span><span class="w"> </span><span class="err">array</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">app</span><span class="w"> </span><span class="err">ids</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="p">[</span><span class="s2">"12345"</span><span class="p">,</span><span class="w"> </span><span class="s2">"67890"</span><span class="p">],</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">`</span><span class="kc">null</span><span class="err">`</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="s2">"Track sessions for any app"</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">selected</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">UI</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
-
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Starts Session"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"window"</span><span class="p">:</span><span class="w"> </span><span class="err">(integer)</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">number</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">seconds</span><span class="w"> </span><span class="err">during</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">can</span><span class="w"> </span><span class="err">convert</span><span class="w"> </span><span class="err">on</span><span class="w"> </span><span class="err">this</span><span class="w"> </span><span class="err">event</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="mi">86400</span><span class="p">,</span><span class="w"> </span><span class="err">which</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">hours</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"app_ids"</span><span class="p">:</span><span class="w"> </span><span class="err">(array</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="kc">null</span><span class="err">)</span><span class="w"> </span><span class="err">array</span><span class="w"> </span><span class="err">of</span><span class="w"> </span><span class="err">app</span><span class="w"> </span><span class="err">ids</span><span class="p">,</span><span class="w"> </span><span class="err">such</span><span class="w"> </span><span class="err">as</span><span class="w"> </span><span class="p">[</span><span class="s2">"12345"</span><span class="p">,</span><span class="w"> </span><span class="s2">"67890"</span><span class="p">],</span><span class="w"> </span><span class="err">or</span><span class="w"> </span><span class="err">`</span><span class="kc">null</span><span class="err">`</span><span class="w"> </span><span class="err">if</span><span class="w"> </span><span class="s2">"Track sessions for any app"</span><span class="w"> </span><span class="err">is</span><span class="w"> </span><span class="err">selected</span><span class="w"> </span><span class="err">in</span><span class="w"> </span><span class="err">the</span><span class="w"> </span><span class="err">UI</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    Promise.all([loadScalar(), loadSpec()]).then(function (results) {
+      var root = document.querySelector(mountSelector);
+      specForDownload = results[1];
+      syncTocWithReference(root, specTitle(results[1]));
+      resolveFragmentLinks(root);
+      results[0].createApiReference(mountSelector, {
+        content: forReference(results[1]),
+        layout: "modern",
+        showSidebar: false,
+        hideSearch: true,
+        hideModels: true,
+        orderSchemaPropertiesBy: "preserve",
+        documentDownloadType: "yaml",
+        defaultHttpClient: { targetKey: "shell", clientKey: "curl" },
+        telemetry: false,
+        persistAuth: false,
+        hideClientButton: true,
+        hideTestRequestButton: usesPreflightedMethod(results[1]),
+        hideDarkModeToggle: true,
+        forceDarkModeState: "light",
+        showDeveloperTools: "never",
+        urlRouting: false,
+        withDefaultFonts: false,
+        customCss: brandVariables
+      });
+    }).catch(function (error) {
+      console.error("[api-reference]", error);
+    });
+  })();
+</script>
 
 <p><strong>Tip:</strong></p>
 
 <p>For help with CSV and API exports, visit <a href="/docs/user_guide/data/distribution/export_braze_data/export_troubleshooting">Export troubleshooting</a>.</p>
+
+<p>You can <a href="/docs/assets/api/openapi/export_campaigns_get_campaign_details.yaml">download the OpenAPI document</a> and use it to validate schemas. To learn how, see <a href="/docs/api/openapi_schema_validation/">Use OpenAPI schemas for request validation</a>.</p>
 
 </div>

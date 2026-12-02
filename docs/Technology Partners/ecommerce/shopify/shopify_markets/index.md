@@ -136,7 +136,7 @@ Translated titles, descriptions, and product URLs live on your market catalog ro
 
 1. Select your `external_id` type from the dropdown.
 2. Turn on email, SMS, and WhatsApp opt-ins from Shopify, which allows Braze to sync email, SMS, and WhatsApp subscription states from Shopify. You have two options:
-   - **Use the integration:** Braze syncs email, SMS, and WhatsApp states. Select the subscription groups they sync to. WhatsApp groups are only available when your workspace has a connected WhatsApp Business Account.
+   - **Use the integration:** Braze syncs email, SMS, and WhatsApp states. Select the subscription groups they sync to. WhatsApp groups are only available when your workspace has a connected Messaging account.
    - **Build your own:** For more control over state management, build a custom integration using the Braze subscription group endpoints.
 3. Select the subscription groups that Shopify consent syncs to:
    - **Store-wide groups (required):** Select at least one group for each channel you turn on. Every opt-in Braze receives from Shopify is recorded here.

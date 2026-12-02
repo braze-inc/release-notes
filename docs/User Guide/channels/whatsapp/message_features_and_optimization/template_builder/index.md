@@ -79,7 +79,7 @@ Fill in the following fields:
 
 | Field | Description |
 | ----- | ----- |
-| **Account** | The WhatsApp Business Account (WABA) you’d like to submit the template to. All subscription groups and phone numbers within a WABA share template access. |
+| **Account** | The Messaging account you’d like to submit the template to. All subscription groups and phone numbers within a Messaging account share template access. |
 | **Language** | The language for this template. WhatsApp requires a separate template for each language. |
 | **Template name** | A unique name for your template. Template names can only contain lowercase letters, numbers, and underscores. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Step 3: Configure template settings" }

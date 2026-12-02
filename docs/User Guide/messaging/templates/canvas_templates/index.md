@@ -51,6 +51,8 @@ There are two ways to use your template when composing a Canvas:
 - **From Messaging**: Go to **Messaging** > **Canvas**. Select the **Create Canvas** button and **Use a Canvas Template**.
 - **From Content**: Go to **Content** > **Canvas** and find your desired template in **Canvas templates**. Then, select the <i class="fas fa-ellipsis-vertical"></i> menu followed by **Apply template**. This brings you to a new Canvas with the template applied in the Canvas composer.
 
+Without the "Edit Canvas Templates" permission, you see credential values masked in the template's webhook steps. Braze leaves them blank in Canvases you create from the template. Re-enter them or select a saved credential before you launch. For more information, see [Masked credentials](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook#masked-credentials).
+
 ### Available Braze templates
 
 For a list of available Canvas templates, refer to [Braze Canvas templates](https://www.braze.com/docs/user_guide/messaging/templates/canvas_templates/braze_templates). For details on using eCommerce Canvas templates, refer to [How to use eCommerce recommended events](https://www.braze.com/docs/ecommerce_use_cases).

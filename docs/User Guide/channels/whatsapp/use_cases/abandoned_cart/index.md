@@ -8,7 +8,7 @@ Before building this Canvas, confirm the following are in place:
 
 | Requirement | Description |
 | --- | --- |
-| WhatsApp Business Account | Your WhatsApp Business Account is connected to Braze and your subscription group is configured. For information on configuration, see [Setting up WhatsApp](https://www.braze.com/docs/user_guide/message_building_by_channel/whatsapp/overview/). |
+| Messaging account | Your Messaging account is connected to Braze and your subscription group is configured. For information on configuration, see [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/). |
 | Approved marketing template | You have at least one approved WhatsApp marketing template for cart reminders. For steps on creating a template, see [WhatsApp Template Builder](https://www.braze.com/docs/user_guide/channels/whatsapp/message_features_and_optimization/template_builder/). |
 | Cart and purchase events | The events that fire when a user adds an item to their cart and when a user completes a purchase are tracked in Braze. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Requirements" }

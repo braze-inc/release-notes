@@ -1,4 +1,4 @@
-<div id='api_nyrhvxenayin' class='api_div' data-search-keywords='merge users'>
+<div id='api_fthamiplgmiu' class='api_div' data-search-keywords='merge users'>
 <h1 id="merge-users">Merge users</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/merge</p>
@@ -8,7 +8,102 @@
   <p>Use this endpoint to merge one user into another user.</p>
 </blockquote>
 
+<h2 id="what-this-endpoint-does">What this endpoint does</h2>
+
+<p>The <code class="language-plaintext highlighter-rouge">/users/merge</code> endpoint combines two user profiles into one. For each merge, you specify a user to merge (<code class="language-plaintext highlighter-rouge">identifier_to_merge</code>) and a user to keep (<code class="language-plaintext highlighter-rouge">identifier_to_keep</code>), and reference each one by <code class="language-plaintext highlighter-rouge">external_id</code>, <code class="language-plaintext highlighter-rouge">user_alias</code>, <code class="language-plaintext highlighter-rouge">email</code>, or <code class="language-plaintext highlighter-rouge">phone</code>. Braze merges data from the user to merge into the user to keep, then removes the user to merge.</p>
+
+<p>For most fields, Braze fills empty fields on the user to keep with values from the user to merge. If a field has a value on both profiles, Braze keeps the value on the user to keep. Some values, such as session count and total number of purchases, are summed from both profiles instead. For the full list, see <a href="#merge-behavior">Merge behavior</a>.</p>
+
+<h2 id="when-to-use-this-endpoint">When to use this endpoint</h2>
+
+<p>Use this endpoint when the same person has more than one profile in your workspace and you want to combine those profiles from your own systems. Common situations include:</p>
+
+<ul>
+  <li>Both profiles already have an <code class="language-plaintext highlighter-rouge">external_id</code>. The <a href="/docs/api/endpoints/user_data/post_user_identify"><code class="language-plaintext highlighter-rouge">/users/identify</code> endpoint</a> combines an alias-only, email-only, or phone number-only profile with a profile that has an <code class="language-plaintext highlighter-rouge">external_id</code>, and this endpoint also merges profiles that both have an <code class="language-plaintext highlighter-rouge">external_id</code>.</li>
+  <li>An unidentified profile belongs to a user you’ve already identified. You can find the unidentified profile by email address or phone number and merge it into the identified user. For examples, see <a href="#use-cases">Use cases</a>.</li>
+  <li>A user creates an account or identifies themselves through email sign-up after Braze already has an alias-only profile for them.</li>
+  <li>A <a href="/docs/api/endpoints/user_data/post_user_track"><code class="language-plaintext highlighter-rouge">/users/track</code> request</a> created a duplicate profile. If a request includes an <code class="language-plaintext highlighter-rouge">external_id</code> that doesn’t match an existing profile, alongside an <code class="language-plaintext highlighter-rouge">email</code> or <code class="language-plaintext highlighter-rouge">phone</code> that does, Braze creates a new profile instead of updating the existing email-only or phone-only profile.</li>
+</ul>
+
+<p>To find and merge duplicates in the Braze dashboard instead, individually, in bulk, or on a daily schedule, see <a href="/docs/user_guide/audience/manage_audience/merge_duplicate_users">Merge duplicate users</a>.</p>
+
+<p><strong>Important:</strong></p>
+
+<p>User merges are difficult to undo. If you’re planning a complex merge across multiple <code class="language-plaintext highlighter-rouge">external_id</code> values or large profile migrations, contact your Braze customer success manager for guidance before you rely on <code class="language-plaintext highlighter-rouge">/users/merge</code>.</p>
+
+<h2 id="why-use-this-endpoint">Why use this endpoint</h2>
+
+<p>Merging keeps each person’s data on a single profile, which helps you maximize the effectiveness of your campaigns and Canvases. The profile you keep gains data from the merged profile that it doesn’t already have, such as custom attributes, custom event and purchase data, device information, and message and message engagement history.</p>
+
+<p>Unlike bulk merging in the dashboard, where Braze finds profiles with matching identifiers and picks the profile to keep based on your tie-resolution settings, this endpoint lets you name the exact user to merge and user to keep for each merge, using identifiers from your own systems. When an <code class="language-plaintext highlighter-rouge">email</code> or <code class="language-plaintext highlighter-rouge">phone</code> identifier matches more than one profile, a <code class="language-plaintext highlighter-rouge">prioritization</code> array tells Braze which profile to use, such as the most recently updated unidentified user.</p>
+
+<h2 id="merge-behavior">Merge behavior</h2>
+
+<p>The following behavior is true for all Braze features that <strong>are not</strong> powered by Snowflake. User merges won’t be reflected for the <strong>Messaging History</strong> tab, Segment Extensions, Query Builder, and Currents.</p>
+
+<p><strong>Important:</strong></p>
+
+<p>The endpoint does not guarantee the sequence of <code class="language-plaintext highlighter-rouge">merge_updates</code> objects being updated.</p>
+
+<p>This endpoint merges the following fields if they’re not found on the target user.</p>
+
+<ul>
+  <li>First name</li>
+  <li>Last name</li>
+  <li>Email addresses (unless they are <a href="/docs/user_guide/data/infrastructure/field_level_encryption">encrypted</a>)</li>
+  <li>Gender</li>
+  <li>Date of birth</li>
+  <li>Phone number</li>
+  <li>Time zone</li>
+  <li>Home city</li>
+  <li>Country</li>
+  <li>Language</li>
+  <li>Device information</li>
+  <li>Session count (the sum of sessions from both profiles)</li>
+  <li>Date of first session (Braze picks the earlier date of the two dates)</li>
+  <li>Date of last session (Braze picks the later date of the two dates)</li>
+  <li>Custom attributes (Braze retains existing custom attributes on the target profile and includes custom attributes that didn’t exist on the target profile)</li>
+  <li>Custom event and purchase event data</li>
+  <li>Custom event and purchase event properties for “X times in Y days” segmentation (where X&lt;=50 and Y&lt;=30)</li>
+  <li>Segmentable custom events summary
+    <ul>
+      <li>Event count (the sum from both profiles)</li>
+      <li>Event first occurred (Braze picks the earlier date of the two dates)</li>
+      <li>Event last occurred (Braze picks the later date of the two dates)</li>
+    </ul>
+  </li>
+  <li>In-app purchase total in cents (the sum from both profiles)</li>
+  <li>Total number of purchases (the sum from both profiles)</li>
+  <li>Date of first purchase (Braze picks the earlier date of the two dates)</li>
+  <li>Date of last purchase (Braze picks the later date of the two dates)</li>
+  <li>App summaries</li>
+  <li>Last_X_at fields (Braze updates the fields if the orphaned profile fields are more recent)</li>
+  <li>Campaign interaction data (Braze picks the most recent date fields)</li>
+  <li>Workflow summaries (Braze picks the most recent date fields)</li>
+  <li>Message and message engagement history</li>
+</ul>
+
+<p>Braze merges session data only if the app exists on both user profiles.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>When merging users, using the <code class="language-plaintext highlighter-rouge">/users/merge</code> endpoint works the same way as using the <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#changeuser"><code class="language-plaintext highlighter-rouge">changeUser()</code> method</a>.</p>
+
+<p>Braze handles three user types differently when merging: users marked for deletion, test users, and Global Control Group users. For details, see <a href="/docs/user_guide/audience/manage_audience/merge_duplicate_users/merge_behavior">User merge behavior</a>.</p>
+
+<h3 id="custom-event-date-and-purchase-event-date-behavior">Custom event date and purchase event date behavior</h3>
+
+<p>These merged fields update “for X events in Y days” filters. For purchase events, these filters include “number of purchases in Y days” and “money spent in last Y days”.</p>
+
+<h2 id="building-your-request">Building your request</h2>
+
 <p>Up to 50 merges may be specified per request. This endpoint is asynchronous.</p>
+
+<p>The request body depends on your use case. Each merge update identifies the user to merge and the user to keep by <code class="language-plaintext highlighter-rouge">external_id</code>, <code class="language-plaintext highlighter-rouge">user_alias</code>, <code class="language-plaintext highlighter-rouge">email</code>, or <code class="language-plaintext highlighter-rouge">phone</code>, and an <code class="language-plaintext highlighter-rouge">email</code> or <code class="language-plaintext highlighter-rouge">phone</code> identifier also requires a <code class="language-plaintext highlighter-rouge">prioritization</code> array. In the reference, select a use case from the example list at the bottom of the request sample, next to <strong>Test Request</strong>, to see its request body. For an explanation of each use case, see <a href="#use-cases">Use cases</a>. To learn which fields Braze merges, see <a href="#merge-behavior">Merge behavior</a>.</p>
+
+<p><strong>Important:</strong></p>
+
+<p>To send a request from the reference, select <strong>Test Request</strong> and enter your own REST API key in the <strong>Bearer Token</strong> field. The documentation site doesn’t save the key, and your browser sends the request straight to the Braze REST API. The request runs against your workspace and merges real user profiles, so use a key for a test workspace. For more information, see <a href="/docs/api/using_openapi_specs">Using Braze OpenAPI specs</a>.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#d262b86d-cf84-46e2-b9d0-f882bb7078de">View in Postman</a></p>
 
@@ -469,44 +564,33 @@
   })();
 </script>
 
+<h2 id="use-cases">Use cases</h2>
+
+<p>Each of the following use cases matches the option with the same name in the example list in the reference, where you can view its request body. The example list also includes request bodies for other use cases, such as merging by phone number or by user alias.</p>
+
+<h3 id="merging-unidentified-user">Merging unidentified user</h3>
+
+<p>The following request merges the most recently updated unidentified user with email address <code class="language-plaintext highlighter-rouge">john.smith@example.com</code> into the user with an external ID <code class="language-plaintext highlighter-rouge">john</code>. In this example, using <code class="language-plaintext highlighter-rouge">most_recently_updated</code> filters the query to one unidentified user. So, if there are two unidentified users with this email address, only one is merged into the user with an external ID <code class="language-plaintext highlighter-rouge">john</code>.</p>
+
+<h3 id="merging-unidentified-user-into-identified-user">Merging unidentified user into identified user</h3>
+
+<p>This next example merges the most recently updated unidentified user with email address <code class="language-plaintext highlighter-rouge">john.smith@example.com</code> into the most recently updated identified user with email address <code class="language-plaintext highlighter-rouge">john.smith@example.com</code>.</p>
+
+<p>Using <code class="language-plaintext highlighter-rouge">most_recently_updated</code> filters the queries to one user (one unidentified user for <code class="language-plaintext highlighter-rouge">identifier_to_merge</code>, and one identified user for the <code class="language-plaintext highlighter-rouge">identifier_to_keep</code>).</p>
+
+<h3 id="merging-an-unidentified-user-without-including-the-most_recently_updated-prioritization">Merging an unidentified user without including the most_recently_updated prioritization</h3>
+
+<p>If there are two unidentified users with the email address <code class="language-plaintext highlighter-rouge">john.smith@example.com</code>, this example request doesn’t merge any users because there are two unidentified users with that email address. This request only works if there is only one unidentified user with the email address <code class="language-plaintext highlighter-rouge">john.smith@example.com</code>.</p>
+
+<h3 id="multiple-merges-in-one-request-external-id-email-and-user-alias">Multiple merges in one request (external ID, email, and user alias)</h3>
+
+<p>This request body shows the pattern of the request, with one merge each by external ID, email address, and user alias.</p>
+
 <h2 id="troubleshooting">Troubleshooting</h2>
 
-<h3 id="a-success-response-was-returned-but-the-merged-user-is-still-searchable">A success response was returned but the merged user is still searchable</h3>
-
-<p>A successful response confirms the request was accepted, but the merge operation involves two steps: merging the profiles and then removing the source profile. Because of this, the <code class="language-plaintext highlighter-rouge">identifier_to_merge</code> profile may remain searchable in the dashboard for a short period after a successful response. This is expected behavior—wait a few minutes and then verify the merge is complete.</p>
+<p>If a success response was returned but the merged user is still searchable, the merge may not be complete yet. A successful response confirms the request was accepted, but the merge operation involves two steps: merging the profiles and then removing the source profile. Because of this, the <code class="language-plaintext highlighter-rouge">identifier_to_merge</code> profile may remain searchable in the dashboard for a short period after a successful response. This is expected behavior—wait a few minutes and then verify the merge is complete.</p>
 
 <p>If the merged user still exists after several minutes, verify that the identifiers in your request are correct and belong to users in the same workspace as the API key used for the request.</p>
-
-<h3 id="error-reference">Error reference</h3>
-
-<p>The following table lists possible error messages that may occur.</p>
-
-<table class="reset-td-br-1 reset-td-br-2" aria-label="Error reference">
-  <thead>
-    <tr>
-      <th>Error</th>
-      <th>Troubleshooting</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">'merge_updates' must be an array of objects</code></td>
-      <td>Check that <code class="language-plaintext highlighter-rouge">merge_updates</code> is an array of objects.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">a single request may not contain more than 50 merge updates</code></td>
-      <td>You can only specify up to 50 merge updates in a single request.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">identifiers must be objects with an 'external_id' property that is a string, 'user_alias' property that is an object, 'email' property that is a string, or 'phone' property that is a string</code></td>
-      <td>Check the identifiers in your request.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">'merge_updates' must only have 'identifier_to_merge' and 'identifier_to_keep'</code></td>
-      <td>Check that <code class="language-plaintext highlighter-rouge">merge_updates</code> only contains the two objects <code class="language-plaintext highlighter-rouge">identifier_to_merge</code> and <code class="language-plaintext highlighter-rouge">identifier_to_keep</code>.</td>
-    </tr>
-  </tbody>
-</table>
 
 <p>You can <a href="/docs/assets/api/openapi/users_merge.yaml">download the OpenAPI document</a> and use it to validate schemas. To learn how, see <a href="/docs/api/openapi_schema_validation/">Use OpenAPI schemas for request validation</a>.</p>
 

@@ -1,4 +1,4 @@
-<div id='api_oejylkbpdrbp' class='api_div' data-search-keywords='delete user relationships in bulk records type_name object_id rel_kind user external_id source_import_id status record_count'>
+<div id='api_etncywcfwamf' class='api_div' data-search-keywords='delete user relationships in bulk'>
 <h1 id="delete-user-relationships-in-bulk">Delete user relationships in bulk</h1>
 <div class="api_type"><div class="method delete ">delete</div>
 <p>/data_objects/user_relationships</p>
@@ -14,287 +14,463 @@
 
 <p>Braze accepts the request and processes it in the background. A <code class="language-plaintext highlighter-rouge">202</code> response means the batch is queued, not applied. To delete one relationship and see the change right away, use <a href="/docs/api/endpoints/data_objects/user_relationships/delete_user_relationship">Delete user relationship</a>. For when to use each, see <a href="/docs/api/endpoints/data_objects#bulk-endpoints">Bulk endpoints</a>.</p>
 
-<h2 id="prerequisites">Prerequisites</h2>
+<div class="api-reference light-mode" id="endpoint-reference">
+  <div id="scalar-data_objects_user_relationships_delete_bulk_user_relationships"></div>
+</div>
 
-<p>To use this endpoint, you need an <a href="/docs/api/basics#rest-api-key-permissions">API key</a> with <code class="language-plaintext highlighter-rouge">data_objects.user_relationships.bulk_delete</code>. The single-record permissions, such as <code class="language-plaintext highlighter-rouge">data_objects.user_relationships.delete</code>, don’t grant access to this endpoint.</p>
+<script>
+  (function () {
+    // Update the integrity hash whenever the pinned version changes.
+    var scalarSrc = "https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.76.2/dist/browser/standalone.js";
+    var scalarIntegrity = "sha384-mCh2A/B6vkfhiHyzwBZm7lbFmEK5fE/96Kbtk+RH1zei1P/XEt0I2MCiG6WfZdor";
+    var specUrl = "/docs/assets/api/openapi/data_objects_user_relationships_delete_bulk_user_relationships.yaml";
+    var baseUrl = "/docs";
+    var mountSelector = "#" + "scalar-data_objects_user_relationships_delete_bulk_user_relationships";
 
-<h2 id="rate-limit">Rate limit</h2>
+    // Scalar renders tooltips in its own containers at the end of <body>.
+    var brandVariables = [
+      ".api-reference.light-mode, .api-reference .light-mode, body > .scalar-app {",
+      "  --scalar-color-accent: #801ed7;",
+      "  --scalar-color-1: #212123;",
+      "  --scalar-color-2: #475467;",
+      "  --scalar-border-color: #dddde2;",
+      "  --scalar-font: \"Aribau Grotesk API Reference\", \"Aribau Grotesk Regular Fallback\", Arial, Helvetica, sans-serif;",
+      "  --scalar-font-code: \"Roboto Mono\", \"Roboto Mono Fallback\", monospace;",
+      "}"
+    ].join("\n");
 
-<p>This endpoint is in the Data Objects bulk write bucket with a default limit of 1,000 requests per minute per workspace. The limit is shared across all six bulk endpoints and with Cloud Data Ingestion syncs of data objects, and is separate from the single-record write limit.</p>
+    function loadScalar() {
+      if (window.Scalar && typeof window.Scalar.createApiReference === "function") {
+        return Promise.resolve(window.Scalar);
+      }
+      if (!window.__brazeScalarPromise) {
+        window.__brazeScalarPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement("script");
+          script.src = scalarSrc;
+          script.integrity = scalarIntegrity;
+          script.crossOrigin = "anonymous";
+          script.addEventListener("load", function () { resolve(window.Scalar); });
+          script.addEventListener("error", reject);
+          document.body.appendChild(script);
+        });
+      }
+      return window.__brazeScalarPromise;
+    }
 
-<h2 id="request-parameters">Request parameters</h2>
+    function countLeadingSpaces(line) {
+      var match = line.match(/^ */);
+      return match ? match[0].length : 0;
+    }
 
-<p>The following table lists and describes the JSON request body parameters for the <code class="language-plaintext highlighter-rouge">/data_objects/user_relationships</code> endpoint.</p>
+    function isBlockScalarKey(line) {
+      return /^(\s*)(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*[|>][+-]?\s*$/.test(line);
+    }
 
-<table class="reset-td-br-1 reset-td-br-2 reset-td-br-3 reset-td-br-4" aria-label="Delete user relationships in bulk request parameters">
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Required</th>
-      <th>Data Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records</code></td>
-      <td>Required</td>
-      <td>Array</td>
-      <td>The user relationships to delete. Must contain 1 to 50 records. Braze rejects any other top-level field.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].type_name</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>Type of the object the user is linked to</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].object_id</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>Identifier of the object the user is linked to</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].rel_kind</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>Name of the relationship type</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user</code></td>
-      <td>Required</td>
-      <td>Object</td>
-      <td>The linked user. Must contain exactly one of <code class="language-plaintext highlighter-rouge">external_id</code>, <code class="language-plaintext highlighter-rouge">braze_id</code>, <code class="language-plaintext highlighter-rouge">email</code>, <code class="language-plaintext highlighter-rouge">phone</code>, or <code class="language-plaintext highlighter-rouge">alias</code>. Sending zero or more than one is an error.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user.external_id</code></td>
-      <td>Optional</td>
-      <td>String</td>
-      <td>The user’s external ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user.braze_id</code></td>
-      <td>Optional</td>
-      <td>String</td>
-      <td>The Braze user ID</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user.email</code></td>
-      <td>Optional</td>
-      <td>String</td>
-      <td>The user’s email address</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user.phone</code></td>
-      <td>Optional</td>
-      <td>String</td>
-      <td>The user’s phone number</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">records[].user.alias</code></td>
-      <td>Optional</td>
-      <td>Object</td>
-      <td>User alias object with <code class="language-plaintext highlighter-rouge">alias_name</code> and <code class="language-plaintext highlighter-rouge">alias_label</code> (both required when used)</td>
-    </tr>
-  </tbody>
-</table>
+    function isYamlKeyLine(trimmedLine, indent, blockIndent) {
+      if (indent > blockIndent) { return false; }
+      if (/^(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*/.test(trimmedLine)) { return true; }
+      if (/^-\s+(?:"[^"]+"|'[^']+'|[A-Za-z0-9_.-]+):\s*/.test(trimmedLine)) { return true; }
+      return false;
+    }
 
-<p>When an email address or phone number matches more than one user, the standard Braze profile-selection rules decide which user is affected.</p>
+    function sanitizeYamlBlockScalars(rawYaml) {
+      var lines = rawYaml.replace(/\r\n/g, "\n").split("\n");
+      var blockIndent = null;
+      var contentIndent = null;
 
-<h3 id="how-braze-processes-the-batch">How Braze processes the batch</h3>
+      for (var i = 0; i < lines.length; i += 1) {
+        var line = lines[i];
+        var trimmed = line.trim();
+        var indent = countLeadingSpaces(line);
 
-<ul>
-  <li>Validation is all-or-nothing. If any record fails validation, Braze rejects the whole request with <code class="language-plaintext highlighter-rouge">400</code>, stores nothing, and lists every error. Fix the errors and resend the whole request.</li>
-  <li>Lookups happen during processing. Braze checks whether the type, relationship type, object, user, and relationship exist when it processes the batch, so a request that returns <code class="language-plaintext highlighter-rouge">202</code> can still produce failures for individual records later. See <a href="#processing-failures">Processing failures</a>.</li>
-  <li>Records are ordered by receipt time. Braze stamps every record with the time it received the request, so don’t send <code class="language-plaintext highlighter-rouge">updated_at</code>. Braze rejects a request that includes it. When two requests change the same relationship, the one Braze received later wins, and Braze skips an older write that arrives afterward.</li>
-  <li>Deletes can wait. A delete of a relationship that doesn’t exist yet waits instead of failing right away. Braze retries for about 40 hours (10 attempts). If the relationship still doesn’t exist after that, the record fails with <code class="language-plaintext highlighter-rouge">data-object-dependency-not-found</code>.</li>
-</ul>
+        if (blockIndent !== null) {
+          if (trimmed === "") {
+            continue;
+          }
 
-<h2 id="example-request">Example request</h2>
+          if (isYamlKeyLine(trimmed, indent, blockIndent)) {
+            blockIndent = null;
+            contentIndent = null;
+          } else if (indent < contentIndent) {
+            lines[i] = " ".repeat(contentIndent) + trimmed;
+            continue;
+          }
+        }
 
-<p>This section includes a sample JSON payload and a sample cURL request.</p>
+        if (blockIndent === null && isBlockScalarKey(line)) {
+          blockIndent = indent;
+          contentIndent = indent + 2;
+        }
+      }
 
-<h3 id="sample-request-payload">Sample request payload</h3>
+      return lines.join("\n");
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-  </span><span class="nl">"records"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="p">{</span><span class="nl">"type_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"account"</span><span class="p">,</span><span class="w"> </span><span class="nl">"object_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acct-001"</span><span class="p">,</span><span class="w"> </span><span class="nl">"rel_kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"owns"</span><span class="p">,</span><span class="w"> </span><span class="nl">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"external_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user-1"</span><span class="p">}}</span><span class="w">
-  </span><span class="p">]</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    // Liquid is disabled for the YAML assets, so resolve the site.baseurl
+    // token here before Scalar renders the Markdown links.
+    function loadSpec() {
+      return fetch(specUrl, { credentials: "same-origin" }).then(function (response) {
+        if (!response.ok) { throw new Error("Failed to load " + specUrl); }
+        return response.text();
+      }).then(function (rawSpec) {
+        var withBaseUrl = rawSpec.replace(/\{\{\s*site\.baseurl\s*\}\}/g, baseUrl);
+        return sanitizeYamlBlockScalars(withBaseUrl);
+      });
+    }
 
-<h3 id="sample-curl-request">Sample cURL request</h3>
+    // Every spec lists the docs home page as `info.license`, which Scalar shows
+    // as a "Braze Documentation" link that repeats the site navigation.
+    function withoutLicense(specText) {
+      return specText.replace(/^ {2}license:\n(?: {4}.*\n)*/m, "");
+    }
 
-<p>This example removes the <code class="language-plaintext highlighter-rouge">owns</code> relationship between the user with external ID <code class="language-plaintext highlighter-rouge">user-1</code> and <code class="language-plaintext highlighter-rouge">acct-001</code>. The user profile and the account record both remain.</p>
+    function specTitle(specText) {
+      var match = specText.match(/^ {2}title: (.*)$/m);
+      return match ? match[1].trim() : "";
+    }
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-6
-7
-8
-</pre></td><td class="rouge-code"><pre>curl <span class="nt">--location</span> <span class="nt">--request</span> DELETE <span class="s1">'https://rest.iad-01.braze.com/data_objects/user_relationships'</span> <span class="se">\</span>
-<span class="nt">--header</span> <span class="s1">'Authorization: Bearer YOUR_REST_API_KEY'</span> <span class="se">\</span>
-<span class="nt">--header</span> <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
-<span class="nt">--data-raw</span> <span class="s1">'{
-  "records": [
-    {"type_name": "account", "object_id": "acct-001", "rel_kind": "owns", "user": {"external_id": "user-1"}}
-  ]
-}'</span>
-</pre></td></tr></tbody></table></code></pre></div></div>
+    // The page already shows the endpoint name as its title, so the spec title
+    // labels the intro instead, and the operation summary is dropped so Scalar
+    // heads the operation with its route.
+    function forReference(specText) {
+      return withoutLicense(specText)
+        .replace(/^ {2}title: .*$/m, "  title: About this endpoint")
+        .replace(/^( {4}(?:get|post|put|patch|delete):\n) {6}summary: .*\n/m, "$1");
+    }
 
-<h2 id="response">Response</h2>
+    // The REST API answers CORS preflight requests only for GET and POST, so a
+    // browser can't send PUT, PATCH, or DELETE.
+    function usesPreflightedMethod(specText) {
+      return /^ {4}(put|patch|delete):\s*$/m.test(specText);
+    }
 
-<p>This section includes a sample successful response and the response fields.</p>
+    // Lists the description headings, request body, and responses in the page
+    // TOC. Scalar's own title and operation headings are left out.
+    // Scalar's headings sit under the page h1, so screen readers hear them one
+    // level deeper: the intro title and the operation route at level 2, the
+    // description headings at their tag level plus one, and Body and Responses
+    // at level 3.
+    function markTocHeadings(root, title) {
+      var signature = [];
+      var main = root.querySelector("main[aria-label]");
+      if (main && title) { main.setAttribute("aria-label", "API documentation for " + title); }
+      root.querySelectorAll("h1").forEach(function (heading) {
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "2");
+      });
+      root.querySelectorAll('h2[id*="/description/"], h3[id*="/description/"]').forEach(function (heading) {
+        var level = Number(heading.tagName.charAt(1));
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", String(level + 1));
+        heading.setAttribute("data-toc-level", String(level));
+        heading.setAttribute("data-toc-label", heading.textContent.trim());
+        signature.push(heading.id);
+      });
+      root.querySelectorAll('h3:not([id*="/description/"])').forEach(function (heading) {
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "2");
+      });
+      root.querySelectorAll("h4").forEach(function (heading) {
+        var text = heading.textContent.trim();
+        var section = /^Body\b/.test(text) ? { id: "endpoint-request-body", label: "Request body" }
+          : text === "Responses" ? { id: "endpoint-responses", label: "Responses" }
+          : null;
+        heading.setAttribute("role", "heading");
+        heading.setAttribute("aria-level", "3");
+        if (section) {
+          heading.id = section.id;
+          heading.setAttribute("data-toc-level", "2");
+          heading.setAttribute("data-toc-label", section.label);
+          signature.push(section.id);
+        }
+      });
+      return signature.join(",");
+    }
 
-<h3 id="example-success-response">Example success response</h3>
+    function headingSlug(text) {
+      return text.trim().toLowerCase().replace(/[^\w\- ]+/g, "").replace(/ /g, "-");
+    }
 
-<p>The status code <code class="language-plaintext highlighter-rouge">202</code> could return the following response body.</p>
+    // Finds the element a fragment points to: an element with that id, or a
+    // description heading whose Scalar id ends in that slug or whose text
+    // slugs to it.
+    function findAnchorTarget(root, fragment) {
+      if (!fragment) { return null; }
+      var exact = document.getElementById(fragment);
+      if (exact) { return exact; }
+      var headings = root.querySelectorAll('[id*="/description/"]');
+      for (var i = 0; i < headings.length; i += 1) {
+        var heading = headings[i];
+        if (heading.id.split("/description/").pop() === fragment || headingSlug(heading.textContent) === fragment) {
+          return heading;
+        }
+      }
+      return null;
+    }
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
-2
-3
-4
-5
-</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
-  </span><span class="nl">"source_import_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-20261022T153012123456-9f3a1c2b"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"queued"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"record_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></pre></td></tr></tbody></table></code></pre></div></div>
+    function scrollToFragment(root, fragment) {
+      var target = findAnchorTarget(root, fragment);
+      if (target && root.contains(target)) {
+        target.scrollIntoView();
+        return true;
+      }
+      return false;
+    }
 
-<h3 id="response-parameters">Response parameters</h3>
+    function resolveFragmentLinks(root) {
+      document.addEventListener("click", function (evt) {
+        var link = evt.target && evt.target.closest ? evt.target.closest('a[href^="#"]') : null;
+        if (!link) { return; }
+        var fragment = decodeURIComponent(link.getAttribute("href").substring(1));
+        if (!fragment || document.getElementById(fragment)) { return; }
+        if (scrollToFragment(root, fragment)) {
+          evt.preventDefault();
+          history.pushState(null, "", "#" + encodeURIComponent(fragment));
+        }
+      });
+      window.addEventListener("hashchange", function () {
+        scrollToFragment(root, decodeURIComponent(window.location.hash.substring(1)));
+      });
+    }
 
-<p>The following table lists and describes the fields in a successful response.</p>
+    function syncTocWithReference(root, title) {
+      var lastSignature = "";
+      var settleTimer = null;
+      new MutationObserver(function () {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          var signature = markTocHeadings(root, title);
+          if (signature === lastSignature) { return; }
+          var isFirstRender = lastSignature === "";
+          lastSignature = signature;
+          document.dispatchEvent(new CustomEvent("api-reference:rendered"));
+          if (isFirstRender && window.location.hash) {
+            scrollToFragment(root, decodeURIComponent(window.location.hash.substring(1)));
+          }
+        }, 200);
+      }).observe(root, { childList: true, subtree: true });
+    }
 
-<table class="reset-td-br-1 reset-td-br-2 reset-td-br-3 reset-td-br-4" aria-label="Delete user relationships in bulk response parameters">
-  <thead>
-    <tr>
-      <th>Parameter</th>
-      <th>Required</th>
-      <th>Data Type</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">source_import_id</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>The identifier Braze generated for this request. Every request is its own import.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">status</code></td>
-      <td>Required</td>
-      <td>String</td>
-      <td>Always <code class="language-plaintext highlighter-rouge">queued</code>. The batch is accepted and waiting to be processed.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">record_count</code></td>
-      <td>Required</td>
-      <td>Integer</td>
-      <td>The number of records in the request</td>
-    </tr>
-  </tbody>
-</table>
+    // Log engagement to Braze via the Web SDK loaded site-wide in analytics.html.
+    // Tracking must never break the page, so guard every call.
+    function brazeLog(eventName, properties) {
+      try {
+        if (window.braze && typeof window.braze.logCustomEvent === "function") {
+          window.braze.logCustomEvent(eventName, properties || {});
+          if (typeof window.braze.requestImmediateDataFlush === "function") {
+            window.braze.requestImmediateDataFlush();
+          }
+        }
+      } catch (err) { /* no-op */ }
+    }
 
-<h2 id="processing-failures">Processing failures</h2>
+    // Readers can type their own values into the Test Request window, and its
+    // buttons repeat the request URL, so labels from outside the reference drop URLs.
+    function labelOf(el, fromReference) {
+      var text = (el.getAttribute("aria-label") || el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!fromReference) { text = text.replace(/https?:\/\/\S*/g, "").trim(); }
+      return text.slice(0, 80);
+    }
 
-<p>Braze doesn’t return these codes from the endpoint. It records them for individual records when it processes a queued batch.</p>
+    function statusOf(el) {
+      var match = (el.textContent || "").match(/\b([1-5](?:\d\d|XX))\b/);
+      return match ? match[1] : "";
+    }
 
-<table class="reset-td-br-1 reset-td-br-2" aria-label="Delete user relationships in bulk processing failure codes">
-  <thead>
-    <tr>
-      <th>Code</th>
-      <th>Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">data-object-type-not-found</code></td>
-      <td><code class="language-plaintext highlighter-rouge">type_name</code> names no active type in the workspace.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">data-object-relationship-type-not-found</code></td>
-      <td><code class="language-plaintext highlighter-rouge">rel_kind</code> names no active relationship type for this type.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">data-object-invalid-user-identifier</code></td>
-      <td>The user identifier can’t be used to find a user.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">data-object-ingestion-rejected</code></td>
-      <td>Any other rejection.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">data-object-dependency-not-found</code></td>
-      <td>The relationship was still missing after about 40 hours of retries.</td>
-    </tr>
-  </tbody>
-</table>
+    function referenceEvent(name, properties) {
+      var props = {
+        page_url: window.location.pathname,
+        page_title: document.title,
+        spec: specUrl.split("/").pop()
+      };
+      Object.keys(properties || {}).forEach(function (key) { props[key] = properties[key]; });
+      brazeLog(name, props);
+    }
 
-<h2 id="errors">Errors</h2>
+    var openMenu = "";
+    var testRequestEndpoint = "";
 
-<p>A <code class="language-plaintext highlighter-rouge">400</code> response means Braze stored nothing. Each error has an <code class="language-plaintext highlighter-rouge">id</code>, a <code class="language-plaintext highlighter-rouge">message</code>, the <code class="language-plaintext highlighter-rouge">parameter</code> at fault when there is one, and, for record-level errors, the record’s <code class="language-plaintext highlighter-rouge">index</code> (its 0-based position in <code class="language-plaintext highlighter-rouge">records</code>). The <code class="language-plaintext highlighter-rouge">parameter</code> uses the names from your request, such as <code class="language-plaintext highlighter-rouge">user.external_id</code>.</p>
+    function trackOption(target) {
+      var label = labelOf(target, openMenu === "server");
+      if (openMenu === "server") {
+        referenceEvent("api_server_selected", { server: label });
+      } else if (openMenu === "code_language") {
+        referenceEvent("api_code_language_selected", { language: label });
+      } else if (openMenu === "request_example") {
+        referenceEvent("api_request_example_selected", { example: label });
+      } else if (openMenu === "schema_variant") {
+        referenceEvent("api_schema_variant_selected", { variant: label });
+      } else {
+        referenceEvent("api_test_request_button_clicked", { button: label });
+      }
+      openMenu = "";
+    }
 
-<p>The following table lists common errors for this endpoint and how to resolve them.</p>
+    function inResponses(target) {
+      var heading = document.getElementById("endpoint-responses");
+      return !!heading && !!(heading.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }
 
-<table class="reset-td-br-1 reset-td-br-2 reset-td-br-3" aria-label="Delete user relationships in bulk errors">
-  <thead>
-    <tr>
-      <th>Status</th>
-      <th>Cause</th>
-      <th>Guidance</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">400</code></td>
-      <td>Invalid request (<code class="language-plaintext highlighter-rouge">invalid-request</code>): the body isn’t a JSON object or is malformed JSON, <code class="language-plaintext highlighter-rouge">records</code> is missing or has fewer than 1 or more than 50 entries, or the body contains a field Braze sets (<code class="language-plaintext highlighter-rouge">source_type</code>, <code class="language-plaintext highlighter-rouge">source_import_id</code>, <code class="language-plaintext highlighter-rouge">source_chunk_id</code>, or <code class="language-plaintext highlighter-rouge">record_type</code>)</td>
-      <td>Send a JSON object whose only field is <code class="language-plaintext highlighter-rouge">records</code>, with 1 to 50 records.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">400</code></td>
-      <td>Schema mismatch (<code class="language-plaintext highlighter-rouge">schema-mismatch</code>): a record is missing a required field, has an unrecognized field (including <code class="language-plaintext highlighter-rouge">updated_at</code>), has a field of the wrong type or an empty string, or has a <code class="language-plaintext highlighter-rouge">user</code> object with more than one identifier</td>
-      <td>Fix every listed record and resend the whole request.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">400</code></td>
-      <td>Missing user identifier (<code class="language-plaintext highlighter-rouge">missing-user-identifier</code>): a record’s <code class="language-plaintext highlighter-rouge">user</code> has no identifier</td>
-      <td>Send exactly one identifier in each record’s <code class="language-plaintext highlighter-rouge">user</code>.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">401</code></td>
-      <td>Missing or invalid REST API key</td>
-      <td>Verify the <code class="language-plaintext highlighter-rouge">Authorization</code> header uses <code class="language-plaintext highlighter-rouge">Bearer YOUR_REST_API_KEY</code> and that the key is active.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">403</code></td>
-      <td>API key lacks permission or request is blocked by allowlist</td>
-      <td>Confirm the key has <code class="language-plaintext highlighter-rouge">data_objects.user_relationships.bulk_delete</code> and that your source IP is on the key allowlist, if configured.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">404</code></td>
-      <td>Data Objects isn’t enabled for your company</td>
-      <td>Confirm your workspace is provisioned for Accounts.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">429</code></td>
-      <td>Rate limit exceeded</td>
-      <td>Retry after <code class="language-plaintext highlighter-rouge">X-RateLimit-Reset</code> and reduce request frequency.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">500</code></td>
-      <td>The batch couldn’t be accepted (<code class="language-plaintext highlighter-rouge">internal-error</code>)</td>
-      <td>Braze accepted nothing, so it’s safe to retry the request.</td>
-    </tr>
-  </tbody>
-</table>
+    function trackTestRequestClick(target) {
+      var label = labelOf(target, false);
+      openMenu = "test_request";
+      if (target.tagName === "INPUT") { return; }
+      if (/^Send\b/.test(label)) {
+        referenceEvent("api_send_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (/^Close Client/.test(label)) {
+        referenceEvent("api_close_test_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (target.getAttribute("role") === "tab") {
+        referenceEvent("api_test_request_tab_clicked", { tab: label });
+      } else {
+        referenceEvent("api_test_request_button_clicked", { button: label });
+      }
+    }
+
+    function trackReferenceButton(target) {
+      var label = labelOf(target, true);
+      openMenu = "";
+      if (target.classList.contains("scalar-card-checkbox-input")) {
+        referenceEvent("api_response_schema_toggle_clicked", { shown: target.checked });
+      } else if (target.tagName === "INPUT" || target.classList.contains("ask-agent-scalar-send")) {
+        return;
+      } else if (target.classList.contains("show-api-client-button")) {
+        var endpoint = target.textContent.match(/\((\w+) ([^)]+)\)/);
+        testRequestEndpoint = endpoint ? endpoint[1].toUpperCase() + " " + endpoint[2] : "";
+        referenceEvent("api_test_request_clicked", { endpoint: testRequestEndpoint });
+      } else if (/^Server:/.test(label)) {
+        openMenu = "server";
+        referenceEvent("api_server_menu_clicked");
+      } else if (target.classList.contains("client-libraries__select") || target.getAttribute("data-testid") === "client-picker") {
+        openMenu = "code_language";
+        referenceEvent("api_code_language_menu_clicked");
+      } else if (target.classList.contains("client-libraries")) {
+        referenceEvent("api_code_language_clicked", { language: label });
+      } else if (target.getAttribute("data-testid") === "example-picker") {
+        openMenu = "request_example";
+        referenceEvent("api_request_example_menu_clicked");
+      } else if (target.classList.contains("composition-selector")) {
+        openMenu = "schema_variant";
+        referenceEvent("api_schema_variant_menu_clicked");
+      } else if (target.classList.contains("anchor-copy-button") || target.classList.contains("copy-link-trailing")) {
+        referenceEvent("api_copy_link_clicked", { target: label });
+      } else if (label === "Copy as Markdown") {
+        referenceEvent("api_copy_as_markdown_clicked");
+      } else if (target.classList.contains("security-requirement-badge") || /^Authentication Required/.test(label)) {
+        referenceEvent("api_authentication_details_clicked");
+      } else if (target.classList.contains("parameter-item-trigger") && inResponses(target)) {
+        referenceEvent("api_response_details_clicked", { status: statusOf(target) });
+      } else if (target.classList.contains("parameter-item-trigger")) {
+        referenceEvent("api_parameter_details_clicked", { parameter: label });
+      } else if (target.getAttribute("role") === "tab" && target.classList.contains("tab")) {
+        referenceEvent("api_response_example_tab_clicked", { status: statusOf(target) });
+      } else {
+        referenceEvent("api_reference_button_clicked", { button: label });
+      }
+    }
+
+    var specForDownload = "";
+
+    // Scalar's download button exports the spec as rendered, with the intro
+    // title and without the summary and license, so it saves the spec as written.
+    function downloadSpec() {
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([specForDownload], { type: "application/yaml" }));
+      link.download = specUrl.split("/").pop();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 0);
+    }
+
+    // The Swagger-era event names stay, so existing reports keep working.
+    function trackReferenceClicks() {
+      if (window.__openapiTrackingBound) { return; }
+      window.__openapiTrackingBound = true;
+      document.addEventListener("click", function (evt) {
+        var target = evt.target && evt.target.closest ? evt.target.closest("a, button, [role=option], input") : null;
+        if (!target) { return; }
+        var inReference = !!target.closest(".api-reference");
+        var inScalar = inReference || !!target.closest(".scalar-app");
+        var page = window.location.pathname;
+        var href = target.getAttribute("href") || "";
+        var label = target.getAttribute("aria-label") || "";
+        if (href.indexOf("/assets/api/openapi/") !== -1 || /^Download OpenAPI Document/.test(label)) {
+          if (inReference && !href && specForDownload) {
+            evt.preventDefault();
+            evt.stopPropagation();
+            downloadSpec();
+          }
+          brazeLog("docs_api_spec_download_click", { spec_url: href || specUrl, page: page });
+        } else if (href.indexOf("/api/openapi_schema_validation") !== -1) {
+          brazeLog("docs_api_validation_guide_click", { page: page });
+        } else if (inReference && /^Copy .+ code$/.test(label)) {
+          brazeLog("docs_api_copy_code_click", {
+            block_type: /JSON/.test(label) ? "response" : "request",
+            spec: specUrl.split("/").pop(),
+            page: page
+          });
+        } else if (!inScalar) {
+          return;
+        } else if (target.tagName === "A" && href.indexOf("/braze_support") !== -1) {
+          referenceEvent("api_braze_support_clicked", { link_url: href });
+        } else if (target.tagName === "A") {
+          referenceEvent("api_reference_link_clicked", {
+            link_url: inReference ? href : href.split("?")[0],
+            link_text: labelOf(target, inReference)
+          });
+        } else if (target.getAttribute("role") === "option") {
+          trackOption(target);
+        } else if (target.closest(".scalar-app-layout")) {
+          trackTestRequestClick(target);
+        } else if (inReference) {
+          trackReferenceButton(target);
+        }
+      }, true);
+      document.addEventListener("submit", function (evt) {
+        if (evt.target && evt.target.closest && evt.target.closest(".api-reference .agent-button-container")) {
+          referenceEvent("api_ask_ai_agent_submitted");
+        }
+      }, true);
+      document.addEventListener("keydown", function (evt) {
+        if (evt.key === "Enter" && (evt.metaKey || evt.ctrlKey) && evt.target && evt.target.closest && evt.target.closest(".scalar-app-layout")) {
+          referenceEvent("api_send_request_clicked", { endpoint: testRequestEndpoint, via: "shortcut" });
+        }
+      }, true);
+    }
+
+    trackReferenceClicks();
+
+    Promise.all([loadScalar(), loadSpec()]).then(function (results) {
+      var root = document.querySelector(mountSelector);
+      specForDownload = results[1];
+      syncTocWithReference(root, specTitle(results[1]));
+      resolveFragmentLinks(root);
+      results[0].createApiReference(mountSelector, {
+        content: forReference(results[1]),
+        layout: "modern",
+        showSidebar: false,
+        hideSearch: true,
+        hideModels: true,
+        orderSchemaPropertiesBy: "preserve",
+        documentDownloadType: "yaml",
+        defaultHttpClient: { targetKey: "shell", clientKey: "curl" },
+        telemetry: false,
+        persistAuth: false,
+        hideClientButton: true,
+        hideTestRequestButton: usesPreflightedMethod(results[1]),
+        hideDarkModeToggle: true,
+        forceDarkModeState: "light",
+        showDeveloperTools: "never",
+        urlRouting: false,
+        withDefaultFonts: false,
+        customCss: brandVariables
+      });
+    }).catch(function (error) {
+      console.error("[api-reference]", error);
+    });
+  })();
+</script>
+
+<p>You can <a href="/docs/assets/api/openapi/data_objects_user_relationships_delete_bulk_user_relationships.yaml">download the OpenAPI document</a> and use it to validate schemas. To learn how, see <a href="/docs/api/openapi_schema_validation">Use OpenAPI schemas for request validation</a>.</p>
+
 </div>

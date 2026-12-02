@@ -120,7 +120,7 @@ Authorization: Bearer YOUR_REST_API_KEY
 }
 ```
 
-For the full request body (including `trigger_properties`, `send_to_existing_only`, `attributes`, etc.), see the [Send campaigns using API-triggered delivery](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns#request-body) endpoint reference.
+For the full request body (including `trigger_properties`, `send_to_existing_only`, `attributes`, etc.), see the [Send campaigns using API-triggered delivery](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns#endpoint-reference) endpoint reference.
 
 ---
 

@@ -83,6 +83,20 @@ Some channels have additional archive rules. See [LINE subscription groups](#lin
 
 You can update a user's subscription group membership through the REST API, SDK, user import, user profile, email preference center, User Update step in a Canvas, and other channel-specific flows. The exact methods depend on the channel—see each [channel section](#channel-specific-behavior) and [SMS, MMS, and RCS subscription groups](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/subscription_groups#set-a-users-state) for SMS-specific timing guidance.
 
+Braze records how each subscription change happened as the `state_change_source` on the [Subscription Group State Change](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/event_glossary/message_engagement_events#subscription-group-state-change-events) Currents event. The following table shows the source for some common methods.
+
+| Method | `state_change_source` |
+|---|---|
+| REST API | `REST API` |
+| SDK | `SDK` |
+| User import (CSV) | `CSV Import` |
+| User profile in the dashboard | `Dashboard` |
+| Preference center | `Preference Center` |
+| User Update step in a Canvas | `Canvas User Update Step` |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Subscription change sources by method" }
+
+For the full list of sources, see the Currents event page.
+
 ## Preference centers
 
 Email subscription groups can appear in an [email preference center](https://www.braze.com/docs/user_guide/audience/subscription_preferences/preference_center) so users can manage category-level email opt-ins in one place. Active email subscription groups are available to add when you build a preference center; legacy preference centers list all active email groups automatically.

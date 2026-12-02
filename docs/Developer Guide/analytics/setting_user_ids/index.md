@@ -261,6 +261,8 @@ For added security, use [SDK Authentication](https://www.braze.com/docs/develope
 
 
 
+User IDs are case-sensitive and can be up to 987 bytes. Characters outside the ASCII range use more than one byte each. For details, see [External ID size and case sensitivity](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#external-id-limits).
+
 While it's essential that you correctly name your user IDs from the start, you can always rename them in the future using the [`/users/external_ids/rename`](https://www.braze.com/docs/api/endpoints/user_data/external_id_migration) endpoint.
 
 | ID types not recommended | Example not recommended |
