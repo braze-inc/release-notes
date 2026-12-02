@@ -385,6 +385,12 @@ Keep track of the following Liquid references with dependencies when copying cam
 - Subscription state tags
 - Voucher and promotion tags
 
+## Copying webhooks with credentials
+
+Saved credentials belong to one workspace, so a webhook's selected credential isn't copied. Create a credential in the destination workspace and select it in the webhook. For more information, see [Use a saved credential (optional)](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook#use-a-saved-credential-optional).
+
+If you can't edit the original campaign or Canvas, Braze leaves credential values in its webhook URL, request body, and request headers blank in the copy. Re-enter them before you launch. For more information, see [Masked credentials](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook#masked-credentials).
+
 ## Copying messages with feature flags
 
 To copy a feature flag campaign and a Canvas with a Feature Flag step between workspaces, make sure the destination workspace has a [feature flag experiment](https://www.braze.com/docs/developer_guide/feature_flags/experiments) configured with an ID that matches either the feature flag referenced in the original campaign or the Feature Flag step referenced in the original Canvas.

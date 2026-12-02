@@ -34,7 +34,7 @@ Yes. You can also save Canvases post-launch with disconnected steps.
 
 ### Where do users go when they've reached a disconnected step?
 
-If a user is in a disconnected step of your Canvas workflow, they will advance to the subsequent step if there is one, and the step's setting will dictate how the user should advance. This is intended to allow users to make changes to steps without having to directly connect them to the rest of the Canvas. This also gives you some room for testing before going live immediately, effectively allowing for saving a draft.
+If a user is in a disconnected step of your Canvas workflow, they advance to the subsequent step if there is one, and the step's setting dictates how the user advances. This is intended to allow users to make changes to steps without having to directly connect them to the rest of the Canvas. This also gives you some room for testing before going live immediately, effectively allowing for saving a draft.
 
 We recommend checking the analytics view for users pending in a Canvas step before disconnecting a step.
 
@@ -42,19 +42,29 @@ We recommend checking the analytics view for users pending in a Canvas step befo
 
 We enqueue a job for each step—they run at around the same time, and one of them "wins". In practice, this may be sorted somewhat evenly, but it's likely to have at least a slight bias toward the step that was created first. 
 
-Moreover, we can't make any guarantees about exactly what that distribution will look like. If you want an even split, add a [Random Bucket Number](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers) filter.
+Moreover, we can't make any guarantees about exactly what that distribution looks like. If you want an even split, add a [Random Bucket Number](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers) filter.
 
-### How are Canvas audiences evaluated? 
+### How are Canvas audiences evaluated?
 
-By default, filters and segments for full steps in the Canvas are checked at send time. The Decision Split step performs an evaluation right after receiving a previous step (or before a delay).
+Braze checks the entry audience when it processes an entry:
+
+- **Scheduled Delivery:** Braze checks the entry audience at each scheduled entry, including each recurrence. For how a recurring schedule interacts with re-eligibility, see [Re-eligibility](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/re_eligibility).
+- **Action-Based Delivery:** Braze checks the entry audience before it evaluates the trigger, except for a [change in attribute](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/attribute_triggers#change-custom-attribute-value) trigger.
+- **API-Triggered Delivery:** Braze checks the entry audience when it processes the trigger request.
+
+After a profile enters, Braze does not check the entry audience again at every step. Later checks depend on the step:
+
+- [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) and [Decision Split](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/decision_split) evaluate the user when they reach that step. A Decision Split runs right after the user receives the previous step (or before a delay).
+- A [Message step](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step) rechecks segments and filters only when you select **Validate audience at message send**. That check runs at send time.
+- For full steps in the original Canvas editor, filters and segments are checked at send time.
 
 ### When does an exception event trigger?
 
-Exception events only trigger while the user is waiting to receive the Canvas component it's associated with. If a user performs an action in advance, the exception event will not trigger. If you want to exclude users who have performed a certain event in advance, use [filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters) instead.
+Exception events only trigger while the user is waiting to receive the Canvas component it's associated with. If a user performs an action in advance, the exception event doesn't trigger. If you want to exclude users who have performed a certain event in advance, use [filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters) instead.
 
 ### How does editing a Canvas affect users already in the Canvas?
 
-If you edit some of the steps of a multi-step Canvas, users who were already in the audience but have not received the steps will receive the updated version of the message. Note that this will only happen if they haven't been evaluated for the step yet.
+If you edit some of the steps of a multi-step Canvas, users who were already in the audience but have not received the steps receive the updated version of the message. Note that this only happens if they haven't been evaluated for the step yet.
 
 For more information on what you can edit after launch, refer to [Changing your Canvas after launch](https://www.braze.com/docs/post-launch_edits).
 
@@ -62,9 +72,9 @@ For more information on what you can edit after launch, refer to [Changing your 
 
 When you stop a Canvas, the following applies:
 
-- Users will be prevented from entering the Canvas.
-- No further messages will be sent out, despite where a user is in the flow.
-- **Exception:** Canvases with emails will not immediately stop. After the send requests go to SendGrid, there is nothing we can do to stop them from being delivered to the user.
+- Users are prevented from entering the Canvas.
+- No further messages are sent out, despite where a user is in the flow.
+- **Exception:** Canvases with emails don't immediately stop. After the send requests go to SendGrid, there is nothing we can do to stop them from being delivered to the user.
 
 ### Should I build one Canvas or separate Canvases per user lifecycle?
 
@@ -74,14 +84,14 @@ Depending on what you’re looking to accomplish with your Canvas, you may need 
 
 ### When are in-app messages in Canvas sent?
 
-In-app messages are sent upon the next session start. This means if the user enters the Canvas step before the Canvas is stopped, they'll still receive the in-app message upon their next session start as long as the in-app message hasn't expired yet.
+In-app messages are sent upon the next session start. This means if the user enters the Canvas step before the Canvas is stopped, they still receive the in-app message upon their next session start as long as the in-app message hasn't expired yet.
 
-It's possible for a user to start a session before the Canvas is stopped, but not be shown the in-app message immediately. This can occur if the in-app message is triggered by a custom event or is delayed. This means it's possible for a user to log an in-app message impression and "receive" the in-app message after the Canvas is stopped. However, the user would have had to start the session before the Canvas was stopped, but **after** they received the Canvas step.
+It's possible for a user to start a session before the Canvas is stopped, but not be shown the in-app message immediately. This can occur if the in-app message is triggered by a custom event or is delayed. This means it's possible for a user to log an in-app message impression and "receive" the in-app message after the Canvas is stopped. However, the user must have started the session before the Canvas was stopped, but after they received the Canvas step.
 
 **Note:**
 
 
-Stopping a Canvas won't cause users who are waiting to receive messages to exit the user journey. If you re-enable the Canvas and users are still waiting for the message, they'll receive it (unless the time they should've been sent the message has passed, then they won't receive it).
+Stopping a Canvas doesn't cause users who are waiting to receive messages to exit the user journey. If you re-enable the Canvas and users are still waiting for the message, they receive it (unless the time they should've been sent the message has passed, then they don't receive it).
 
 
 
@@ -166,7 +176,7 @@ For step-level and variant-level conversion rules in Canvas analytics, see [How 
 
 ### How are user conversions tracked in a Canvas?
 
-A user can only convert once per Canvas entry. Conversions are assigned to the most recent message received by the user for that entry. The summary block at the beginning of a Canvas reflects all conversions performed by users within that path, whether or not they received a message. Each subsequent step will only show conversions that happened while that was the most recent step the user received.
+A user can only convert once per Canvas entry. Conversions are assigned to the most recent message received by the user for that entry. The summary block at the beginning of a Canvas reflects all conversions performed by users within that path, whether or not they received a message. Each subsequent step only shows conversions that happened while that was the most recent step the user received.
 
 **Note:**
 
@@ -186,7 +196,7 @@ There is a Canvas path with 10 push notifications and the conversion event is "s
 - User A opens the app after entering but before receiving the first message.
 - User B opens the app after each push notification.
 
-**Result:** The summary will show two conversions while the individual steps will show a conversion of one on the first step and zero for all subsequent steps.
+**Result:** The summary shows two conversions while the individual steps show a conversion of one on the first step and zero for all subsequent steps.
 
 **Note:**
 
@@ -203,7 +213,7 @@ There is a one-step Canvas with Quiet Hours enabled:
 2. The first step doesn't have a delay, but is within the set Quiet Hours, so the message is suppressed.
 3. User performs the conversion event.
 
-**Result:** The user will count as converted in the overall Canvas variant, but not the step since they didn't receive the step.
+**Result:** The user counts as converted in the overall Canvas variant, but not the step since they didn't receive the step.
 
 
 
@@ -254,7 +264,7 @@ The segmenter is a more accurate statistic for unique user data versus Canvas or
 
 ### Why does the number of users entering a Canvas not match the expected number?
 
-The number of users entering a Canvas may differ from your expected number because of how audiences and triggers are evaluated. In Braze, an audience is evaluated before the trigger (unless using a [change in attribute](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/attribute_triggers#change-custom-attribute-value) trigger). This will cause users to drop out of the Canvas if not part of your selected audience before any trigger actions are evaluated.
+The number of users entering a Canvas may differ from your expected number because of how audiences and triggers are evaluated. In Braze, an audience is evaluated before the trigger (unless using a [change in attribute](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/attribute_triggers#change-custom-attribute-value) trigger). This causes users to drop out of the Canvas if not part of your selected audience before any trigger actions are evaluated.
 
 **Tip:**
 
@@ -294,7 +304,7 @@ The user never entered a variation path of a specific Canvas. All users who aren
 
 The user entered the Canvas, but isn't in the control group and consequently received a variation. This only includes users who entered the Canvas.
 
-Note that variation assignment occurs at Canvas entry. If a user hasn't entered a Canvas, they won't be assigned any variant. In other words, they won't be in the control group or a variant.
+Note that variation assignment occurs at Canvas entry. If a user hasn't entered a Canvas, they aren't assigned any variant. In other words, they aren't in the control group or a variant.
 
 ## Original Canvas editor
 
@@ -322,27 +332,27 @@ Previously, each full step included information such as delay and schedule setti
 
 #### Delay "in" behavior
 
-[Delay components](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/delay_step) will wait the entire delay time before proceeding to the next step. 
+[Delay components](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/delay_step) wait the entire delay time before proceeding to the next step. 
 
 Let's say on April 12 we have a Delay component where the delay is set to send your user to the next step in one day at 2 pm. A user enters the component at 2:01 pm on April 13. 
-- For the original workflow, the user would proceed to the next step at 2 pm on April 14, which is less than one day from the entry time. 
-- In the current editor, the user would proceed to the next step at 2 pm on April 15. Note that this is the same time, but more than one day from the entry time. 
+- For the original workflow, the user proceeds to the next step at 2 pm on April 14, which is less than one day from the entry time. 
+- In the current editor, the user proceeds to the next step at 2 pm on April 15. Note that this is the same time, but more than one day from the entry time. 
 
 #### Intelligent Timing behavior
 
-Since [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing) is stored in the Message component, delays will be applied prior to Intelligent Timing calculations. This means that, depending on when a user enters the component, they may receive the message later than they would in a Canvas built with the original Canvas workflow.
+Since [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing) is stored in the Message component, delays are applied prior to Intelligent Timing calculations. This means that, depending on when a user enters the component, they may receive the message later than they do in a Canvas built with the original Canvas workflow.
 
 Let's say your delay is set for 2 days, Intelligent Timing is turned on, and it has determined that the best time to send your message is 2 pm. A user enters the Delay step at 2:01 pm.
-- **Current workflow:** It will take 48 hours for the delay to pass, so the user receives the message on the third day at 2 pm.
+- **Current workflow:** The delay takes 48 hours to pass, so the user receives the message on the third day at 2 pm.
 - **Original workflow:** The user receives the message on the second day at 2 pm.
 
-Note that if Intelligent Timing is turned on, the message will be sent within 24 hours of the user entering the Message component at the intelligent time identified (even if no Delay component is involved).
+Note that if Intelligent Timing is turned on, the message is sent within 24 hours of the user entering the Message component at the intelligent time identified (even if no Delay component is involved).
 
 #### Exception events
 
 ##### Quiet Hours
 
-Exception event is applied using Action Paths, which are separate from Message steps. Quiet Hours are enforced in the Message component. This means that if a user already passed the Action Paths step (and wasn't excluded with the exception event), then encounters Quiet Hours when they got to the Message component, and had their Canvas configured such that the message re-sends after the Quiet Hours period, the exception event will no longer be applied. Note that this use case is not common.
+Exception event is applied using Action Paths, which are separate from Message steps. Quiet Hours are enforced in the Message component. This means that if a user already passed the Action Paths step (and wasn't excluded with the exception event), then encounters Quiet Hours when they got to the Message component, and had their Canvas configured such that the message re-sends after the Quiet Hours period, the exception event is no longer applied. Note that this use case is not common.
 
 For segments and filters, the Message step has delivery validations that allows users to configure additional segments and filters that are validated at send-time. This prevents the aforementioned Quiet Hours edge case.
 
@@ -393,7 +403,7 @@ Braze hosts a `spacer.gif` placeholder image on `cdn.braze.com` and `braze-image
 
 ### Why won't my Canvas load with an "invalid next-step-id" error?
 
-This console error means at least one step points to a missing or invalid next step—for example, after a partial delete, clone, or import. Open the Canvas in the editor, reconnect orphaned steps, or remove steps that no longer have a valid downstream path. If the Canvas still won't load, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with the Canvas ID and a screenshot of the console error.
+This console error means at least one step points to a missing or invalid next step—for example, after a partial delete, clone, or import. Open the Canvas in the editor, reconnect orphaned steps, or remove steps that no longer have a valid downstream path. If the Canvas still doesn't load, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with the Canvas ID and a screenshot of the console error.
 
 ### Why does a Canvas conversion timestamp in Currents differ from my Canvas analytics?
 

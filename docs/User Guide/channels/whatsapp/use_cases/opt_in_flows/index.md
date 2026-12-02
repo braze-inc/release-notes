@@ -8,7 +8,7 @@ Before setting up opt-in flows, confirm the following are in place:
 
 | Requirement | Description |
 | --- | --- |
-| WhatsApp Business Account | Your WhatsApp Business Account is connected to Braze and your subscription group is configured. |
+| Messaging account | Your Messaging account is connected to Braze and your subscription group is configured. |
 | Meta opt-in policy | You understand Meta's [WhatsApp opt-in requirements](https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in/) and Braze [opt-in and opt-out](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/opt_ins_and_opt_outs) guidance. Users must explicitly agree to receive messages from your business before you can message them. |
 | Opt-in data plan | You have a plan for where opt-in data is captured and how it is passed to Braze (through SDK, API, or your data pipeline). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Requirements" }
@@ -86,7 +86,7 @@ A WhatsApp QR code links directly to a pre-filled message in WhatsApp. When a us
 
 ### Step 1: Generate your WhatsApp QR code
 
-1. In **Meta Business Manager**, navigate to your WhatsApp Business Account.
+1. In **Meta Business Manager**, navigate to your WhatsApp account.
 2. Under **WhatsApp Manager** > **Phone Numbers**, select your business phone number.
 3. Select **WhatsApp Links** (or **QR Code**, depending on your Meta interface version).
 4. Set a pre-filled message for users to send when they scan the code (for example, "I'd like to subscribe" or a keyword like "JOIN"). This message is the inbound trigger you use in Braze.

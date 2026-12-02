@@ -165,7 +165,7 @@ Exclusion groups override segment criteria. If a user falls into your exclusion 
 
 Create an exclusion group by adding filters like you would for filter groups. The _Estimated Reachable Users_ statistic in an exclusion group shows the estimated number of users remaining in your segment after the exclusion criteria is applied.
 
-Excluded users will not be counted as part of your segment’s _Total reachable users_ statistic.
+Excluded users are not counted as part of your segment's _Total reachable users_ statistic. The _Total_ row is segment membership; channel rows such as email count only users who also meet that channel's reachability rules. For more information, see [Understanding reachable users](https://www.braze.com/docs/user_guide/audience/segments/measuring_segment_size#understanding-reachable-users).
 
 ![An exclusion group with two filters.](https://www.braze.com/docs/assets/img_archive/segmenter_exclusion_groups.png?8702c905449c98e955c0f46fd387ff49)
 
@@ -219,7 +219,7 @@ Select **Save**. Now you're ready to start sending messages to your users!
 
 ## Measuring segment size
 
-To learn about monitoring your segment’s membership and size, refer to [Measuring segment size](https://www.braze.com/docs/user_guide/audience/segments/measuring_segment_size).
+To learn about monitoring your segment's membership and size, refer to [Measuring segment size](https://www.braze.com/docs/user_guide/audience/segments/measuring_segment_size).
 
 ## Archiving segments
 

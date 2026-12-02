@@ -26,9 +26,17 @@ This message indicates that APNs rejected the push request due to an invalid pay
 
 For details and next steps, see [Common push error messages](https://www.braze.com/docs/user_guide/channels/push/push_error_codes).
 
+## Why do only some subscribed users receive a push?
+
+`Subscribed` and `Opted-In` are user-level preferences. A default visible push also requires a valid foreground push token for the app and platform you're sending to. Users who are subscribed (or opted in) but only have a `Background:` token, or who have no token on the profile, aren't eligible for that send.
+
+Other common reasons a subset of an audience is skipped include segment filters, frequency capping, control group assignment, and sending a push type that doesn't match the device (for example, an iOS push to an Android token). Rate limits can delay or stop further sends after the limit is reached rather than permanently exclude users. Start with [Who receives push?](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#who-receives-push), then work through [Troubleshooting](https://www.braze.com/docs/user_guide/channels/push/troubleshooting).
+
 ## Why doesn't an opted-in user have a push token?
 
-This can happen if the user’s push token was reassigned to someone else who used the same device.
+Push subscription state and push tokens are independent. A profile can show **Opted In** with no token when the user never registered a token with Braze, the token expired or bounced, the user uninstalled, or the token was reassigned to someone else who used the same device.
+
+If you suspect a reassignment:
 
 1. Go to the **Push Changelog** in the **Engagement** tab of the affected user's profile.
 2. Look for a message that says the push token was moved to another user.
@@ -73,11 +81,14 @@ These segmentation filters check for different conditions:
 
 | Filter | What it checks | Use case |
 |--------|---------------|----------|
-| **Foreground Push Enabled** | The user has a valid foreground push token **and** their push subscription state is `Opted-In` or `Subscribed`. | Target users who can receive visible push notifications. |
-| **Background or Foreground Push Enabled** | The user has any push token (foreground or background) **and** their push subscription state is `Opted-In` or `Subscribed`. This includes users who have disabled visible push notifications but still have a background push token. | Used for [uninstall tracking](https://www.braze.com/docs/user_guide/analytics/tracking/uninstall_tracking), [silent push notifications](https://www.braze.com/docs/developer_guide/push_notifications/silent), and geofencing. |
-{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="What is the difference between the "Foreground Push Enabled" and "Background or Foreground Push Enabled" filters?" }
+| `Foreground Push Enabled` | The user has a valid foreground push token for any app in the workspace. Intended to exclude users whose push subscription is `Unsubscribed`. `Opted-In` isn't required. | Target users who can receive visible push notifications. |
+| `Foreground Push Enabled for App` | The user has a foreground-capable token for a specific app. This filter does not check push subscription state. | Prefer this for app-specific token accuracy. Pair with `Push Subscription Status` when you also need subscription rules. |
+| `Background or Foreground Push Enabled` | The user has any push token (foreground or background) for your apps. Intended to exclude users whose push subscription is `Unsubscribed`. Includes users who disabled visible push but still have a background token. | Used for [uninstall tracking](https://www.braze.com/docs/user_guide/analytics/tracking/uninstall_tracking), [silent push notifications](https://www.braze.com/docs/developer_guide/push_notifications/silent), and geofencing. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="What is the difference between the Foreground Push Enabled and Background or Foreground Push Enabled filters?" }
 
-A user can be `Background or Foreground Push Enabled` without being `Foreground Push Enabled`. This happens when the user has disabled visible push notifications in their device settings but the app still holds a background push token. For more details, see [Push users and subscriptions](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#foreground-push-enabled).
+A user can match `Background or Foreground Push Enabled` without matching `Foreground Push Enabled`. This happens when the user has disabled visible push notifications in their device settings but the app still holds a background push token.
+
+`Foreground Push Enabled` and `Background or Foreground Push Enabled` are intended to exclude unsubscribed users, but they can disagree with the **Push Tokens** list or subscription state in uncommon cases. Prefer `Foreground Push Enabled for App`, and add `Push Subscription Status` when you need subscription rules. For the full eligibility model, see [Who receives push?](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#who-receives-push).
 
 ## How does Braze determine when a push message is sent successfully?
 

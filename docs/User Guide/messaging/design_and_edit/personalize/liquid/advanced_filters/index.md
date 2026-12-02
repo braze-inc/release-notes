@@ -15,6 +15,8 @@
 `hmac_sha1_base64` | Returns hmac-sha1 signature, encoded as a base64 string | `{{'hey' | hmac_sha1_base64: 'secret_key'}}` | KjlpvtJb/u+wCspAY+uVkLTfjw4= |
 `hmac_sha256_hex` | Returns hmac-sha256 signature, encoded as a hex string | `{{'hey' | hmac_sha256_hex: 'secret_key'}}` | 8df897f8da3d7992fe57c8dbc6f27578cfbf2dcc4d0fbb4000b8c924841d508e |
 `hmac_sha256_base64` | Returns hmac-sha256 signature, encoded as a base64 string | `{{'hey' | hmac_sha256_base64: 'secret_key'}}` | jfiX+No9eZL+V8jbxvJ1eM+/LcxND7tAALjJJIQdUI4= |
+`base64_url_safe_encode` | Encodes a string as URL-safe base64 | `{{'hello?world' | base64_url_safe_encode}}` | aGVsbG8_d29ybGQ= |
+`base64_url_safe_decode` | Decodes a URL-safe base64 string. If the input isn't valid URL-safe base64, the message isn't sent. | `{{'aGVsbG8_d29ybGQ=' | base64_url_safe_decode}}` | hello?world |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Encoding filters" }
 
 ## URL filters
@@ -24,6 +26,7 @@
 | `url_escape` | Identifies all characters in a string that are not allowed in URLS, and replaces the characters with their escaped variants | `{{'hey<>hi' | url_escape}}` | hey%3C%3Ehi |
 | `url_param_escape` | Replaces all characters in a string that are not allowed in URLs with their escaped variants, including the ampersand (&) | `{{'hey<&>hi' | url_param_escape}}` | hey%3C%26%3Ehi |
 | `url_encode` | Encodes a string that is URL friendly | `{{ 'google search' | url_encode }}` | google+search |
+| `url_decode` | Decodes a URL-encoded string | `{{ 'google+search' | url_decode }}` | google search |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="URL filters" }
 
 

@@ -25,7 +25,7 @@ By default, `send_to_existing_only` is `true` on [`/campaigns/trigger/send`](htt
 
 For email campaigns, also include `email` (and any other required delivery fields) inside `attributes`. If the profile has no email address when you trigger the send, Braze retries for up to approximately 2 hours while waiting for profile data to arrive. Including `email` in the same call avoids that delay.
 
-For full request parameters, examples, and retry behavior, see [Send API-triggered campaigns](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns#recipient-limits-and-profile-creation) and the [recipients object](https://www.braze.com/docs/api/objects_filters/recipient_object).
+For full request parameters, examples, and retry behavior, see [Send API-triggered campaigns](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns#endpoint-reference) and the [recipients object](https://www.braze.com/docs/api/objects_filters/recipient_object).
 
 **Note:**
 

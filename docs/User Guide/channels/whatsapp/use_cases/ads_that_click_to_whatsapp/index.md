@@ -12,7 +12,7 @@ Ads That Click to WhatsApp are an efficient way to bring both new and existing c
 
 ![Ads Manager with a composer to create an engagement ad.](https://www.braze.com/docs/assets/img/whatsapp/meta_ads_composer.png?113b11545750e3b482691555ad337f5c)
 
-When setting up the pre-filled message, which will be sent by the user to your WhatsApp Business Account, include a specific word or phrase that you’ll use to trigger a response specific to the particular ad. In this example, a food delivery app is using "free delivery" because that is promoted in their ad. 
+When setting up the pre-filled message, which will be sent by the user to your WhatsApp account, include a specific word or phrase that you’ll use to trigger a response specific to the particular ad. In this example, a food delivery app is using "free delivery" because that is promoted in their ad. 
 
 ![Ads Manager template composer with a pre-filled message of "I want free delivery".](https://www.braze.com/docs/assets/img/whatsapp/pre_filled_message.png?19506f057ebc8633dce5817273b66828)
 

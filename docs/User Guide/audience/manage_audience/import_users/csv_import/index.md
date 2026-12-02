@@ -218,6 +218,8 @@ If you are updating subscription group statuses, you must have the following two
 | k2LNhj8Ks | Tom | aea02307-a91e-4bc0-abad-1c0bee817dfa | subscribed |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Updating subscription group status (optional)" }
 
+Braze records subscription changes from a CSV import with the source `CSV Import`. This is the `state_change_source` value on the [Global Subscription State Change and Subscription Group State Change Currents events](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/event_glossary/message_engagement_events#global-subscription-state-change-events).
+
 **Note:**
 
 
@@ -561,6 +563,10 @@ Braze does not recommend using an email address as `external_id`. If you use ema
 ### Quote characters in `external_id` values
 
 If an `external_id` cell contains a double quotation mark, escape it by doubling the character (`""`), as described under [Unescaped or unbalanced double quotation marks](#missing-row). CSV import does not use backslash escaping.
+
+### External ID exceeds the maximum size
+
+An `external_id` can be up to 987 bytes. If a row has a larger `external_id`, Braze skips the row and reports the error `external_id exceeds the maximum size of 987 bytes` in the error report. Shorten the value and re-import the row. For details, see [External ID size and case sensitivity](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#external-id-limits).
 
 ### CSV import isn't available as a segment filter
 

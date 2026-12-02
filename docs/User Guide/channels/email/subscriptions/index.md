@@ -14,6 +14,16 @@ Braze automatically unsubscribes any user who manually unsubscribes through a [c
 
 If a user marks one or more of your emails as spam, Braze sends only transactional emails to that user. Transactional emails refer to the **Send to all users including unsubscribed users** option in **Target Audience**.
 
+#### Unsubscribe link requests
+
+Braze unsubscribes the recipient when the unsubscribe URL is requested, before the confirmation page is shown.
+
+Opening a [preference center](https://www.braze.com/docs/user_guide/audience/subscription_preferences/preference_center) does not change subscription status. The subscription status changes when the recipient submits a subscription change on the form.
+
+A preference center does not replace an unsubscribe link that stays in the message. A request to that link still unsubscribes the recipient. Adding a preference center does not change the [list-unsubscribe header](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/email_preferences#list-unsubscribe). One-click list-unsubscribe still follows that header setting.
+
+For automatic unsubscribes associated with email security software, see [Why are my users being auto-unsubscribed by email security software?](https://www.braze.com/docs/user_guide/channels/email/faq#why-are-my-users-being-auto-unsubscribed-by-email-security-software).
+
 **Tip:**
 
 

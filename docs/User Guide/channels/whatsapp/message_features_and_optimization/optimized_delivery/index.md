@@ -36,8 +36,8 @@ Optimized delivery should be used for **marketing messages**. Braze will automat
 ### Selecting the delivery method
 
 1. In the Braze WhatsApp composer for a campaign or a Canvas message step, go to the **Settings** tab.
-2. In the **Delivery method** section, the checkbox for **Optimized Delivery (Recommended)** will be checked by default if your WhatsApp Business Account (WABA) is enabled. If you don’t want to use optimized delivery for that specific message, uncheck the checkbox.
-- If you select optimized delivery but it isn’t available, the message will automatically fall back to the Cloud API method.
+2. In the **Delivery method** section, the checkbox for **Optimized Delivery (Recommended)** is checked by default if your Messaging account is enabled. If you don't want to use optimized delivery for that specific message, uncheck the checkbox.
+- If you select optimized delivery but it isn't available, the message automatically falls back to the Cloud API method.
 
 ![Message composer with a preview tab that has a checkbox to select optimized delivery.](https://www.braze.com/docs/assets/img/whatsapp/delivery_method_settings.png?c97e0bfc58dea876b6493ce414fba178)
 

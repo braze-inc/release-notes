@@ -68,7 +68,7 @@ For most APIs, Braze has a default rate limit of 250,000 requests per hour. Howe
 
 ### User IDs
 
-- **External user ID**: The `external_id` serves as a unique user identifier for whom you are submitting data. This identifier should be the same as the one you set in the Braze SDK in order to avoid creating multiple profiles for the same user.
+- **External user ID**: The `external_id` serves as a unique user identifier for whom you are submitting data. This identifier should be the same as the one you set in the Braze SDK in order to avoid creating multiple profiles for the same user. An `external_id` is case-sensitive and can be up to 987 bytes. For details, see [External ID size and case sensitivity](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#external-id-limits).
 - **Braze user ID**: `braze_id` serves as a unique user identifier that Braze sets. You can use this identifier to delete users through the REST API in addition to external_ids.
 
 For more information, refer to the following articles based on your platform: [iOS](https://www.braze.com/docs/developer_guide/analytics/setting_user_ids?tab=swift), [Android](https://www.braze.com/docs/developer_guide/analytics/setting_user_ids?tab=android), and [Web](https://www.braze.com/docs/developer_guide/analytics/setting_user_ids?tab=web).

@@ -11,6 +11,13 @@ Workspace messaging rate limits are rolling out gradually. You may not see these
 
 ## How it works
 
+**Note:**
+
+
+Workspace messaging rate limits control how fast Braze sends messages. They're separate from [REST API rate limits](https://www.braze.com/docs/api/api_limits), which limit the number of requests your systems send to Braze.
+
+
+
 Workspace messaging rate limits apply to the aggregate of messages sent in your workspace. By setting and optimizing a rate limit at the workspace level, you can better control the outgoing traffic of your Braze messages, preventing any potential spikes in demand that could affect server performance.
 **Note:**
 

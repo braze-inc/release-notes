@@ -29,6 +29,66 @@ Braze does not automatically change a user's push subscription state to `Unsubsc
 
 
 
+### Who receives push? {#who-receives-push}
+
+Push subscription state, OS-level notification permission, and push tokens answer different questions. Braze sends a visible (foreground) push only when all of the following are true for the user and target app:
+
+| Requirement | What it means | Where you see it |
+| --- | --- | --- |
+| Push subscription is `Subscribed` or `Opted-In` | User-level preference in Braze. `Opted-In` is not required unless your campaign or Canvas is set to send to opted-in users only. | **Engagement** tab → **Contact Settings** → push subscription menu (`Subscribed`, `Opted In`, or `Unsubscribed`) |
+| Valid push token for the app and platform | Braze knows which device and app instance to address. Without a token, Braze cannot send. | **Contact Settings** → **Push Tokens** |
+| Foreground push enabled on that token | The device authorizes user-visible notifications for the app (OS or browser permission is on, not background-only). | Token label prefixed with `Foreground:` or `Provisionally Authorized:` (iOS). A `Background:` prefix means silent or background push only. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Who receives push #who-receives-push" }
+
+Use this decision table when a send reaches only some users who look "subscribed," or when a profile shows `Opted In` with no token:
+
+| Subscription state | Foreground token on profile? | Eligible for a default visible push send? | Typical reason |
+| --- | --- | --- | --- |
+| `Subscribed` or `Opted-In` | Yes (`Foreground:` or provisionally authorized) | Yes | Meets default send eligibility |
+| `Subscribed` or `Opted-In` | Only `Background:` | No (visible push) | OS or browser notifications are off; silent or background push may still be possible |
+| `Subscribed` or `Opted-In` | No token listed | No | Never registered, token bounced or expired, user uninstalled, or token moved to another profile on the same device |
+| `Unsubscribed` | Any | No (by default) | User-level unsubscribe blocks default campaign and Canvas push sends |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Push eligibility decision table" }
+
+**Note:**
+
+
+Silent or background push still requires a push token for the app and a subscription state that isn't `Unsubscribed` (unless you override subscription targeting). It does not require foreground authorization on the token. For how foreground and background tokens differ, see [Foreground vs. background push](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_token_lifecycle#foreground-vs-background).
+
+
+
+#### Why Opted In doesn't guarantee a token
+
+Push subscription state and push tokens update independently:
+
+- Subscription state is a user-level Braze preference. Accepting an OS push prompt can move the state to `Opted-In` (when automatic opt-in is enabled), but that does not by itself keep a token on the profile forever.
+- Tokens are device- and app-specific. They can move to another user who logs in on the same device, be removed after a bounce or uninstall, or never register if the SDK hasn't sent a token to Braze yet.
+
+So a profile can show **Opted In** with an empty **Push Tokens** list. Those users aren't reachable for push until Braze records a valid token again. For token moves, check the **Push Changelog**. See also [Why doesn't an opted-in user have a push token?](https://www.braze.com/docs/user_guide/channels/push/faqs#why-doesnt-an-opted-in-user-have-a-push-token).
+
+#### Profile vs. `Foreground Push Enabled` filter {#profile-vs-foreground-push-filter}
+
+These surfaces describe related ideas, but they aren't identical:
+
+| Surface | What it reflects |
+| --- | --- |
+| **Push Tokens** on the user profile | Live tokens on that profile, labeled `Foreground:`, `Background:`, `Provisionally Authorized:`, or `iOS Live Activity:` per app. |
+| `Foreground Push Enabled` segment filter | Users with foreground push enabled for **any** app in the workspace. Intended to exclude users whose push subscription is `Unsubscribed`. |
+| `Foreground Push Enabled for App` filter | Whether the user has a foreground-capable token for a specific app. This filter does not check push subscription state. Prefer this filter for app-specific token accuracy. |
+| `Background or Foreground Push Enabled` filter | Users with any push token (foreground or background) for your apps. Intended to exclude users whose push subscription is `Unsubscribed`. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Profile vs Foreground Push Enabled filter" }
+
+**Tip:**
+
+
+For the most accurate app-level targeting, use `Foreground Push Enabled for App`. If you also need subscription rules, add a `Push Subscription Status` filter. `Foreground Push Enabled` and `Background or Foreground Push Enabled` are intended to exclude unsubscribed users, but those filters can disagree with the live token list or subscription state in uncommon cases.
+
+
+
+If a profile shows a `Foreground:` token but the user doesn't match `Foreground Push Enabled`, or the reverse, refresh the profile and re-check. Filter values can stay out of sync with the token list or subscription state—for example, an unsubscribed user can still show a foreground token on the profile while the filter excludes them. Another session doesn't always clear the mismatch. For targeting that must match a specific app's tokens, prefer `Foreground Push Enabled for App` paired with `Push Subscription Status` when you need subscription rules.
+
+For filter definitions, see [Segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
+
 ### Push registration and reachable users
 
 Push subscription state reflects a user's preference, but whether they count as **reachable** for push in the dashboard also depends on [push registration](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_token_lifecycle)—that is, a valid foreground push token on their profile. For how Braze calculates channel-level counts, see [Measure segment size](https://www.braze.com/docs/user_guide/audience/segments/measuring_segment_size).
@@ -38,8 +98,6 @@ Push subscription state reflects a user's preference, but whether they count as 
 - **Segments:** Segment membership follows your filters. Users without push registration remain in the segment unless a filter excludes them (for example, **Foreground Push Enabled**). Total segment membership can be higher than the sum of users shown in push-specific **Reachable users** rows.
 
 A user profile can show push subscription state `Subscribed` while no push token is assigned. Those users still don't count toward **Reachable users** for Android Push or iOS Push until Braze records a valid token.
-
-For filter definitions, see [Segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
 
 ### Updating push subscription states {#update-push-subscription-state}
 

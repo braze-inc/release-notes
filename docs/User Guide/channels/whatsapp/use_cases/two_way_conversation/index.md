@@ -8,7 +8,7 @@ Response messages are the primary tool for this use case because they're faster 
 
 Before building this Canvas, confirm the following are in place:
 
-- Your WhatsApp Business Account is connected to Braze and your subscription group is configured. See [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/).
+- Your Messaging account is connected to Braze and your subscription group is configured. See [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/).
 - Your subscription group can receive and process inbound WhatsApp messages. See [Action-based triggers](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/messaging_users/#action-based-triggers).
 - Users who enter this Canvas are opted in to your WhatsApp subscription group.
 - Only one active Canvas should use **None** under **Condition to match** for the same subscription group. If multiple Canvases match the same inbound message, a user may receive multiple responses.

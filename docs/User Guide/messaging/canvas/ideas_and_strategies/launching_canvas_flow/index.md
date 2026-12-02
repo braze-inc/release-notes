@@ -11,9 +11,7 @@ As you prepare to launch your Canvas, Braze recommends that you check your Canva
 
 Consider the [race conditions](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/race_conditions) that may occur before launching your Canvas. 
 
-To enter a Canvas, users must be in the entry audience before the entry schedule occurs regardless of whether the Canvas is scheduled, action-based, or API-triggered.
-
-Users who qualify for your entry audience after the Canvas launches do not enter the Canvas.
+A user must match the entry audience when Braze processes that entry. If a user starts matching the audience after Braze has already processed an entry, that entry does not include them. For more information, see [How are Canvas audiences evaluated?](https://www.braze.com/docs/user_guide/messaging/canvas/faqs#how-are-canvas-audiences-evaluated).
 
 **Tip:**
 
@@ -24,7 +22,7 @@ Check out [Entry schedule types](https://www.braze.com/docs/user_guide/messaging
 
 ### Review entry audience filters
 
-In general, avoid configuring an action-based or API-triggered Canvas with the same trigger as the audience filter. For example, after a Canvas is launched, users who perform a specific action will be included in the entry audience, so there's no need to add the event as an audience filter. 
+In general, avoid configuring an action-based or API-triggered Canvas with the same trigger as the audience filter. For example, after a Canvas is launched, users who perform a specific action are included in the entry audience, so there's no need to add the event as an audience filter. 
 
 For more details on available segmentation filters to target your audience, see [Segmentation Filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
 

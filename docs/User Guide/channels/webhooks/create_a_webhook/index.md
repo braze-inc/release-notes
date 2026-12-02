@@ -142,6 +142,16 @@ The raw text option gives you the flexibility to write a request for an endpoint
 
 Both [personalization](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid) and [translation tags](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages) are supported in raw text.
 
+If your raw text body is JSON, Braze inserts the Liquid output as written. Add the [`json_escape` filter](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters#json-escape-or-string-escape-filter) to any Liquid tag inside a JSON string so that quotes, backslashes, and line breaks in the value don't make the JSON invalid. Keep the quotes around the tag, because `json_escape` doesn't add them.
+
+
+```json
+{
+  "message": "{{event_properties.${message} | json_escape}}"
+}
+```
+
+
 ![An example of a request body with raw text using Liquid.](https://www.braze.com/docs/assets/img_archive/webhook_rawtext.png?bf17237fbbf1ba70de38934d6c262d4f)
 
 If you set the `Content-Type` [request header](#request-headers-optional) to `application/x-www-form-url-encoded`, the request body must be formatted as a URL-encoded string. For example:
@@ -192,6 +202,20 @@ The webhook preview shows the rendered URL, body, and manually entered request h
 
 In the composer, users without "Manage App Group" or the relevant editing permission see **Hidden** in the disabled **Credential** selector when a credential is selected. They can't view or change the selection.
 
+### Masked credentials
+
+If you can view a webhook campaign, Canvas, or webhook template but can't edit it, credential values appear as `*************`. Braze masks:
+
+- Values of request headers, request body keys, and URL query parameters whose names identify a credential, such as `Authorization`, `api_key`, `access_token`, `client_secret`, or `password`
+- The username and password in a URL, such as `https://user:password@example.com`
+- The secret path in Slack, Discord, Microsoft Teams, and Zapier webhook URLs
+
+Header names, body keys, and other values stay visible. Users who can edit the campaign, Canvas, or template see the original values. Editing requires "Edit Campaigns" for campaigns, "Edit Canvases" for Canvases, or "Edit Webhook Templates" for webhook templates.
+
+If you save a webhook that still contains the mask, Braze rejects the save and asks you to re-enter the value.
+
+To keep a secret out of the composer, use a [saved credential](#use-a-saved-credential-optional).
+
 ### Request headers (optional)
 
 Certain endpoints may require that you include headers in your request. In the **Compose** section of the composer, you can add as many headers as needed.
@@ -209,13 +233,15 @@ HTTP header names are case-insensitive per [RFC 7230, section 3.2 ("Each header 
 
 Content type specifications must use the key `Content-Type`. Common values are `application/json` or `application/x-www-form-urlencoded`.
 
-Authorization headers must use the key `Authorization`. Common values are  `Bearer {{YOUR_TOKEN}}` or `Basic {{YOUR_TOKEN}}`  where `YOUR_TOKEN` is the credentials provided by your vendor or system.
+Authorization headers must use the key `Authorization`. Common values are  `Bearer {{YOUR_TOKEN}}` or `Basic {{YOUR_TOKEN}}`  where `YOUR_TOKEN` is the credentials provided by your vendor or system. Users who can't edit the webhook see the token masked. For more information, see [Masked credentials](#masked-credentials).
 
 ## Step 4: Test send your message
 
 Before making your campaign go live, Braze recommends that you test the webhook to make sure the request is formatted properly. If you selected a saved credential, the test send uses it to authenticate the request.
 
 To do so, switch to the **Test** tab and send a test webhook. You can test the webhook as a random user, a specific user (by entering their email address of external user ID), or a customized user with attributes of your choosing.  
+
+To send a test webhook, you need the "Edit Campaigns" permission (or "Edit Canvases" for a Canvas step) in the workspace or for at least one team. Without the permission, **Send Test** is unavailable. Ask a user who has the permission to send the test.
 
 After sending the test webhook, a dialog will appear with the response message. If the webhook request is unsuccessful, refer to the error message for assistance in troubleshooting your webhook. The following example details the response of a webhook with an invalid webhook URL.
 
@@ -382,3 +408,19 @@ If you're making a Braze-to-Braze webhook and using allowlisting, you should all
 To delete an individual user or a segment of users, go to **Audience** > **Manage Audience** > **Delete Users**. The dashboard supports bulk segment deletion (up to 25 million profiles), includes a 7-day cancellation window, and doesn't consume shared REST API rate limits. For steps, limits, and permissions, see [Delete users](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles/delete_users).
 
 For programmatic deletion in smaller batches, use the [`/users/delete` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete) instead of a webhook campaign.
+
+### Names in a webhook campaign {#webhook-names}
+
+Webhook campaigns and webhook templates don't have a **Display Name** field. The names you set when you build a webhook are:
+
+| Name | Where you set it |
+|---|---|
+| Campaign name | When you [create the campaign](#step-1-choose-where-to-build-your-message). |
+| Variant name | When you add a variant to the campaign. |
+| Template name | In the **Template name** field when you [create a webhook template](https://www.braze.com/docs/user_guide/messaging/templates/webhook_templates#step-3-fill-out-template-details). |
+| Credential name | When you [add a saved credential](#use-a-saved-credential-optional). |
+{: aria-label="Names you can set in a webhook campaign"}
+
+These names help you find and organize your webhook content in Braze. The request Braze sends is defined by the URL, HTTP method, request headers, and request body that you configure.
+
+If you're looking for the name a person set in their WhatsApp profile, see [Inbound profile name](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/messaging_users#inbound-profile-name). Braze receives it from Meta's inbound messaging webhook and exposes it as a Liquid attribute.

@@ -5,7 +5,7 @@
 **Tip:**
 
 
-For a marketer-facing walkthrough for every channel (including email, SMS/MMS and RCS, Banners, Content Cards, LINE, WhatsApp, and webhooks), see [Send test messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages/).
+For a marketer walkthrough of each channel and per-channel prerequisites and push-token troubleshooting, see [Send test messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages/).
 
 
 

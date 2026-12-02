@@ -146,7 +146,7 @@ We shorten URLs that are rendered by Liquid, even those included in API-trigger 
 
 ### Shorten URLs in `/messages/send` endpoint
 
-Link shortening is also turned on for API-only messages through the [`/messages/send` endpoint](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages). For a full list of request parameters, see [request parameters](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages#request-parameters).
+Link shortening is also turned on for API-only messages through the [`/messages/send` endpoint](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages). For a full list of request parameters, see [request parameters](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages#endpoint-reference).
 
 | Parameter | Required | Data type | Description |
 | --------- | ---------| --------- | ----------- |

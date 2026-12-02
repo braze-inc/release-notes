@@ -55,9 +55,9 @@ If push notifications are not arriving as expected, work through the following c
 
 ### Push subscription status
 
-Pushes can be sent only to subscribed or opted-in users. In the **User Profile**, open the [Engagement](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles/#engagement-tab) tab and confirm that you are actively registered for push in the workspace you are testing. If you are registered for multiple apps, they are listed in **Push Registered For**:
+Pushes can be sent only to subscribed or opted-in users who also have a valid push token for the target platform. In the user profile, open the [Engagement](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles/#engagement-tab) tab and confirm the push subscription state isn't **Unsubscribed**. If the user is registered for push, apps and platforms appear under **Push Tokens** (for example, `Foreground: Marketing (iOS)`).
 
-![Push Registered For](https://www.braze.com/docs/assets/img_archive/trouble1.png?caff2be534c973738dd957b0fd6609d2)
+Subscription state alone isn't enough. For the full eligibility checklist, see [Who receives push?](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#who-receives-push). For composer test-send requirements, see [Test push requirements](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#test-push-requirements).
 
 You can also export user profiles with Braze export endpoints:
 

@@ -29,11 +29,13 @@ For example, if you're using [LINE](https://www.braze.com/docs/user_guide/channe
 
 To authenticate your webhook, select a saved credential in **Credential**. Use an HTTPS URL and a credential whose allowed domain covers the destination hostname. For setup, permissions, and header behavior, see [Use a saved credential](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook#use-a-saved-credential-optional).
 
+Users without the "Edit Webhook Templates" permission see the template's credential values masked. Braze leaves those values blank when they use the template in a campaign or Canvas, so they must re-enter the values or select a saved credential. For more information, see [Masked credentials](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook#masked-credentials).
+
 ![The "Compose" tab when creating a webhook template. Available fields are webhook URL, HTTP method, request body, and request headers. You can also add languages.](https://www.braze.com/docs/assets/img_archive/Webhook_template_test.png?c87609572f82662db7e492dc0d730d7a){: style="max-width:90%"}
 
 ## Step 5: Test your template
 
-To see how your webhook looks before sending it to your users, you can send a test webhook using the **Test** tab. Here, you can select to preview the message as a random user, existing user, or custom user.
+To see how your webhook looks before sending it to your users, you can send a test webhook using the **Test** tab. Here, you can select to preview the message as a random user, existing user, or custom user. To send a test webhook, you need the "Edit Campaigns" permission in the workspace or for at least one team. Without the permission, **Send Test** is unavailable. Ask a user who has the permission to send the test.
 
 ## Step 6: Save your template
 

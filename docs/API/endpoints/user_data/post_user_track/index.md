@@ -1,4 +1,4 @@
-<div id='api_mgutwubyfklm' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type'>
+<div id='api_mdwyuyennqcm' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type'>
 <h1 id="create-and-update-users">Create and update users</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/track</p>
@@ -706,6 +706,8 @@
 <h2 id="monthly-active-users-cy-24-25-universal-mau-web-mau-and-mobile-mau">Monthly Active Users CY 24-25, Universal MAU, Web MAU, and Mobile MAU</h2>
 
 <p>For customers on new pricing, rate limits are enforced at the company level. Customers can set workspace rate limits for hourly limits, but burst limits are still shared between all workspaces.</p>
+
+<p>Customers who aren’t on these plans are on legacy rate limits. For the differences, including the number of objects allowed in each request, see <a href="/docs/api/api_limits#current-and-legacy-rate-limits">Current and legacy rate limits</a>.</p>
 
 <p>For customers who have purchased Monthly Active Users CY 24-25, Universal MAU, Web MAU, or Mobile MAU, Braze manages different rate limits on its <code class="language-plaintext highlighter-rouge">/users/track</code> endpoint:</p>
 <ul>

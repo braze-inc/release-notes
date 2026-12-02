@@ -274,6 +274,7 @@ Straight quotes are different from curly quotes in Liquid. Be careful when copyi
 | [capitalize](https://shopify.dev/api/liquid/filters/capitalize)     | Capitalizes the first word in a string and downcases the remaining characters.         | ✅  Yes   |
 | [downcase](https://shopify.dev/api/liquid/filters/downcase)      | Converts a string into lowercase.         | ✅  Yes   |
 | [escape](https://shopify.dev/api/liquid/filters/escape)    | Escapes a string.             | ✅  Yes   |
+| [escape_once](https://shopify.dev/docs/api/liquid/filters/escape_once) | Escapes special characters in a string and leaves characters that are already escaped unchanged. | ✅  Yes   |
 | [handleize](https://shopify.dev/api/liquid/filters/handleize)        | Formats a string into a handle.        | ⛔  No    |
 | [md5](https://shopify.dev/api/liquid/filters/md5)    | Converts a string into an MD5 hash. Refer to [Encoding Filters](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters#encoding-filters) for more.   | ✅  Yes   |
 | [sha1](https://shopify.dev/api/liquid/filters/sha1)    | Converts a string into a SHA-1 hash. Refer to [Encoding Filters](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters#encoding-filters) for more.  | ✅  Yes   |
@@ -285,13 +286,15 @@ Straight quotes are different from curly quotes in Liquid. Be careful when copyi
 | [prepend](https://shopify.dev/api/liquid/filters/prepend)     | Prepends characters to a string.      | ✅  Yes   |
 | [remove](https://shopify.dev/api/liquid/filters/remove)      | Removes all occurrences of a substring from a string.       | ✅  Yes   |
 | [remove_first](https://shopify.dev/api/liquid/filters/remove_first)    | Removes only the first occurrence of a substring from a string.      | ✅  Yes   |
+| [remove_last](https://shopify.dev/docs/api/liquid/filters/remove_last)    | Removes only the last occurrence of a substring from a string.      | ✅  Yes   |
 | [replace](https://shopify.dev/api/liquid/filters/replace)        | Replaces all occurrences of a string with a substring.   | ✅  Yes   |
 | [replace_first](https://shopify.dev/api/liquid/filters/replace_first)        | Replaces the first occurrence of a string with a substring.      | ✅  Yes   |
+| [replace_last](https://shopify.dev/docs/api/liquid/filters/replace_last) | Replaces the last occurrence of a string with a substring. | ✅  Yes   |
 | [slice](https://shopify.dev/api/liquid/filters/slice)       | The slice filter returns a substring, starting at the specified index.       | ✅  Yes   |
 | [split](https://shopify.dev/api/liquid/filters/split)  | The split filter takes on a substring as a parameter. The substring is used as a delimiter to divide a string into an array.            | ✅  Yes   |
 | [strip](https://shopify.dev/api/liquid/filters/strip)   | Strips tabs, spaces, and newlines (all whitespace) from the left and right side of a string.                                                                                                    | ✅  Yes   |
-| [lstrip](https://shopify.dev/api/liquid/filters/lstrip)     | Strips tabs, spaces, and newlines (all whitespace) from the left side of a string.    | ⛔  No    |
-| [rstrip](https://shopify.dev/api/liquid/filters/rstrip)             | Strips tabs, spaces, and newlines (all whitespace) from the right side of a string.          | ⛔  No    |
+| [lstrip](https://shopify.dev/api/liquid/filters/lstrip)     | Strips tabs, spaces, and newlines (all whitespace) from the left side of a string.    | ✅  Yes   |
+| [rstrip](https://shopify.dev/api/liquid/filters/rstrip)             | Strips tabs, spaces, and newlines (all whitespace) from the right side of a string.          | ✅  Yes   |
 | [strip_html](https://shopify.dev/api/liquid/filters/strip_html)         | Strips all HTML tags from a string.        | ✅  Yes   |
 | [strip_newlines](https://shopify.dev/api/liquid/filters/strip_newlines)  | Removes any line breaks/newlines from a string.        | ✅  Yes   |
 | [truncate](https://shopify.dev/api/liquid/filters/truncate)    | Truncates a string down to the number of characters passed as the first parameter. An ellipsis (...) is appended to the truncated string and is included in the character count.    | ✅  Yes   |

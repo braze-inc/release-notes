@@ -16,7 +16,7 @@ When users add items to their cart through catalog messages, Braze receives webh
 
 | Requirement | Description |
 | --- | --- |
-| WhatsApp Business Account | To use WhatsApp product messages, you must have a WhatsApp Business Account connected with Braze. |
+| Messaging account | To use WhatsApp product messages, you must have a Messaging account connected with Braze. |
 | Meta catalog | You need to set up a Meta catalog in your Commerce Manager. |
 | Term compliance | Comply with the [Meta Commerce Terms and Policies](https://www.facebook.com/policies_center/commerce). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Requirements" }
@@ -71,8 +71,8 @@ You can either select the products manually with IDs or, if you’ve enabled cat
 
 ## Setting up product messages
 
-1. In the [Meta Commerce Manager](https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fbusiness.facebook.com%2Fcommerce_manager%2F#), follow [Meta's instructions](https://www.facebook.com/business/help/1275400645914358?id=725943027795860&ref=search_new_1) to create your Meta catalog. Make sure you’re in the same Meta Business Portfolio where your Braze-connected WhatsApp Business Account resides.
-2. Follow Meta's instructions to [connect your Meta catalog](https://www.facebook.com/business/help/1953352334878186?id=2042840805783715) to your Braze-connected WhatsApp Business Account by assigning the "Manage Catalog" permission in Meta Business Manager. 
+1. In the [Meta Commerce Manager](https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fbusiness.facebook.com%2Fcommerce_manager%2F#), follow [Meta's instructions](https://www.facebook.com/business/help/1275400645914358?id=725943027795860&ref=search_new_1) to create your Meta catalog. Make sure you’re in the same Meta Business Portfolio where your Braze-connected Messaging account resides.
+2. Follow Meta's instructions to [connect your Meta catalog](https://www.facebook.com/business/help/1953352334878186?id=2042840805783715) to your Braze-connected Messaging account by assigning the "Manage Catalog" permission in Meta Business Manager. 
 
 ![Meta "Catalogs" page with an arrow pointing at the "Assign partner" button for the catalog called "sweeney_catalog".](https://www.braze.com/docs/assets/img/whatsapp/meta_catalog.png?86dce78e85128930d64ccd9a7835a83c){: style="max-width:90%;"}
 
@@ -290,4 +290,4 @@ Cart functionality carries over between test messages, but processing of the inb
 ### Error codes 
 
 - If a product ID doesn't exist in the catalog, you’ll receive the error `product not found for product_retailer_id, fake-product-id, in catalog_id, 1903196950214359`.
-- If a catalog is disconnected from the WABA, you'll receive the error `Check if catalog is linked to the WhatsApp Business Account and the catalog is enabled in the WhatsApp Commerce Settings`.
+- If a catalog is disconnected from the Messaging account, you'll receive the error `Check if catalog is linked to the WhatsApp Business Account and the catalog is enabled in the WhatsApp Commerce Settings`.

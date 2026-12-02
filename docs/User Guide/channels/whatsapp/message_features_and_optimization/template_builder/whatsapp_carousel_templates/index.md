@@ -38,7 +38,7 @@ When creating a template in Braze, you can either use:
 
 
 
-After the template is submitted, it appears in the WABA’s template list and is reviewed within 24 hours. However, a review often occurs within a few minutes.
+After the template is submitted, it appears in the Messaging account’s template list and is reviewed within 24 hours. However, a review often occurs within a few minutes.
 
 ### Step 1: Access the template builder
 
@@ -58,13 +58,13 @@ Fill the required fields.
 
 | Field | Description |
 | --- | --- |
-| WhatsApp Business Account | Select the WABA where this template will be stored. Remember that all subscription groups and phone numbers within this WABA will have access to the template. |
+| Account | Select the Messaging account where this template will be stored. Remember that all subscription groups and phone numbers within this Messaging account will have access to the template. |
 | Template Language | Select the language for your template. Meta restricts templates to a single language, so choose the language your audience will see. |
 | Template Name | Enter a descriptive name that will help you identify this template later. Template names cannot contain spaces—use underscores or remove spaces entirely (such as `carousel_example` or `carouselexample`). |
 | Category | Automatically set to **Marketing**. All carousel messages are categorized as marketing messages. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Step 2: Configure template settings" }
 
-![WhatsApp template details panel with a WhatsApp business account selected, English as a template language, and a template name of “welcome_message”.](https://www.braze.com/docs/assets/img/whatsapp/templates/whatsapp_template_details.png?0c36b581fb9378acbc348c616d77b0a9){: style="max-width:70%"}
+![WhatsApp template details panel with a Messaging account selected, English as a template language, and a template name of "welcome_message".](https://www.braze.com/docs/assets/img/whatsapp/templates/whatsapp_template_details.png?0c36b581fb9378acbc348c616d77b0a9){: style="max-width:70%"}
 
 ### Step 3: Add body content
 
@@ -138,12 +138,12 @@ After your carousel template is approved by Meta, you can use it in campaigns an
 ### Step 1: Create a WhatsApp message
 
 1. In Braze, go to **Campaigns** or **Canvases** and create a WhatsApp message.
-2. Select the subscription group that corresponds to your template's WhatsApp Business Account (WABA).
+2. Select the subscription group that corresponds to your template's Messaging account.
 
 **Important:**
 
 
-If you have multiple WhatsApp Business Accounts, select a subscription group from the same WABA where the template was created. Templates are not shared across WABAs, but are shared across all subscription groups and phone numbers within the same WABA.
+If you have multiple Messaging accounts, select a subscription group from the same Messaging account where the template was created. Templates are not shared across Messaging accounts, but are shared across all subscription groups and phone numbers within the same Messaging account.
 
 
 
@@ -197,10 +197,10 @@ After composition, proceed with your campaign or Canvas launch workflow, includi
 - **Optimal card count:** While you can create up to 10 cards, consider the user experience. Too many cards can be overwhelming; 3–5 cards work well for most use cases.
 - **Default values:** When using Liquid variables, always provide default values for an accurate preview. This helps confirm that the message displays appropriately if certain user profile data is missing.
 
-### WhatsApp Business Accounts and subscription groups
+### Messaging accounts and subscription groups
 
-- **Understand template sharing:** Templates are shared across all subscription groups within the same WhatsApp Business Account (WABA) but not across different WABAs. Plan accordingly if you manage multiple WABAs.
-- **Organize by WABA:** If you have multiple WABAs, consider organizing your templates by business account to avoid confusion when selecting templates in campaigns.
+- **Understand template sharing:** Templates are shared across all subscription groups within the same Messaging account but not across different Messaging accounts. Plan accordingly if you manage multiple Messaging accounts.
+- **Organize by Messaging account:** If you have multiple Messaging accounts, consider organizing your templates by Messaging account to avoid confusion when selecting templates in campaigns.
 
 ### Testing and approval
 
@@ -212,7 +212,7 @@ After composition, proceed with your campaign or Canvas launch workflow, includi
 
 | Issue | Solution |
 | --- | --- |
-| Template not appearing in campaign | Verify that the selected subscription group belongs to the same WABA as the template. Also, check that the template status is **Approved** and not still in **Draft** or **Pending** status. |
+| Template not appearing in campaign | Verify that the selected subscription group belongs to the same Messaging account as the template. Also, check that the template status is **Approved** and not still in **Draft** or **Pending** status. |
 | Cannot place variable at end of body | Move the variable earlier in the text and add at least one character or punctuation mark after it. This is a Meta requirement for WhatsApp templates. |
 | Variables not populating in test | Ensure your Liquid syntax is correct and that the attributes exist in your user profiles. Check for typos in variable names and verify that default values are set where appropriate. |
 | Template name has spaces | Template names cannot contain spaces. Use underscores instead (`template_name`) or remove spaces entirely (`templatename`). |

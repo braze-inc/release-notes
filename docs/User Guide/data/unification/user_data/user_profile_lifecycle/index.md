@@ -38,6 +38,21 @@ Additional benefits of using an `external_id` include the following:
 
  
 
+#### External ID size and case sensitivity {#external-id-limits}
+
+An `external_id` can be up to 987 bytes. Braze measures the limit in bytes, not characters. Characters in the ASCII range use one byte each, but characters outside that range, such as accented letters, non-Latin scripts, and emojis, use more than one byte each. An `external_id` that contains these characters reaches the limit with fewer than 987 characters.
+
+An `external_id` is case-sensitive. For example, `User_123` and `user_123` identify two different user profiles.
+
+If an `external_id` exceeds 987 bytes, Braze doesn't create or update the user profile, and the request returns an error. The error depends on where you set the `external_id`:
+
+| Where you set the `external_id` | What happens |
+| --- | --- |
+| [`/users/track`](https://www.braze.com/docs/api/endpoints/user_data/post_user_track) | The object with the oversized `external_id` returns the error `'external_id' must be fewer than 988 bytes`. |
+| [`/users/external_ids/rename`](https://www.braze.com/docs/api/endpoints/user_data/external_id_migration/post_external_ids_rename) and [`/users/external_ids/remove`](https://www.braze.com/docs/api/endpoints/user_data/external_id_migration/post_external_ids_remove) | The oversized value is listed in the response with the error `External ID must be less than 988 bytes`. |
+| [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) | The row is flagged in the error report with the message `external_id exceeds the maximum size of 987 bytes`. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="External ID size limit errors" }
+
 #### Risk of using an email or hashed email as an external ID
 
 Using an email address or a hashed email address as your Braze external ID can simplify identity management across your data sources; however, it's important to consider the potential risks to user privacy and data security.
@@ -53,17 +68,17 @@ One of two scenarios can occur when you identify anonymous users:
 
 2) **An anonymous user is identified as an already existing user:** <br>If the `external_id` already exists in Braze, then this user was previously identified as a user in the system in some other way, such as through another device (like a tablet) or imported user data. 
 
-In other words, you already have a user profile for this user. In this instance, Braze will do the following:
+In other words, you already have a user profile for this user. In this instance, Braze does the following:
 1. Orphan the anonymous user
-2. Merge [specific user profile fields](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#endpoint-reference) that don't already exist on the identified user profile from the anonymous profile
+2. Merge [specific user profile fields](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#merge-behavior) that don't already exist on the identified user profile from the anonymous profile
 3. Remove the anonymous profile from your user base so the user counts aren't inflated
 
-If both the anonymous user and known user have a first name, the first name of the known user is maintained. If the known user has a null value and the anonymous user has a value, the anonymous user's value is merged into the known user's profile if the value falls under these [specific user profile fields](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#endpoint-reference).
+If both the anonymous user and known user have a first name, the first name of the known user is maintained. If the known user has a null value and the anonymous user has a value, the anonymous user's value is merged into the known user's profile if the value falls under these [specific user profile fields](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#merge-behavior).
 
 **Important:**
 
 
-Not all data is merged from the anonymous profile. Push tokens and message engagement history are carried over (used for campaigns received and segmentation), and custom attributes, custom events, and purchase history from the anonymous profile are merged into the identified user only when those fields don't already exist on the identified user profile. When there is conflicting data, the identified user's values are kept. Note that the **Messaging History** tab is powered by our data warehouse and is not updated after a merge, so pre-merge events won't appear there. See [merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#endpoint-reference) for the full list of fields that are and aren't transferred, including surfaces not reflected by merges.
+Not all data is merged from the anonymous profile. Push tokens and message engagement history are carried over (used for campaigns received and segmentation), and custom attributes, custom events, and purchase history from the anonymous profile are merged into the identified user only when those fields don't already exist on the identified user profile. When there is conflicting data, the identified user's values are kept. Note that the **Messaging History** tab is powered by our data warehouse and is not updated after a merge, so pre-merge events won't appear there. See [merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#merge-behavior) for the full list of fields that are and aren't transferred, including surfaces not reflected by merges.
 
 
 
@@ -71,7 +86,7 @@ For information on how to set an `external_id` against a user profile, see our d
 
 ### Reporting and merged profiles
 
-When anonymous and identified profiles merge after a send, dashboard campaign summaries attribute that send to the surviving (identified) profile. [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents), [Query Builder](https://www.braze.com/docs/user_guide/analytics/reports/query_builder), and the [Messaging History](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles#messaging-history-tab) tab still attribute the send to the orphaned profile's user ID—the ID at send time. This is expected. For the full list of fields that transfer, see [merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#endpoint-reference).
+When anonymous and identified profiles merge after a send, dashboard campaign summaries attribute that send to the surviving (identified) profile. [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents), [Query Builder](https://www.braze.com/docs/user_guide/analytics/reports/query_builder), and the [Messaging History](https://www.braze.com/docs/user_guide/audience/manage_audience/user_profiles#messaging-history-tab) tab still attribute the send to the orphaned profile's user ID—the ID at send time. This is expected. For the full list of fields that transfer, see [merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#merge-behavior).
 
 To find that send in Currents, Query Builder, or Messaging History, look up the orphaned profile's `braze_id`. A query that uses only the identified user's `braze_id` does not return the pre-merge send.
 

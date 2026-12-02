@@ -17,6 +17,27 @@ Before testing your messaging campaign, it's important to identify your test use
 
 A convenient way to organize your test users is by creating a [Content Test Group](https://www.braze.com/docs/user_guide/administer/global/user_management/internal_groups), which includes a group of users that will receive test messages from campaigns. You can add this test group to the **Add Content Test Groups** field under **Test Recipients** in your campaign, and launch your tests without creating or adding individual test users.
 
+## Test-send prerequisites by channel
+
+Use this matrix before you send a test message. The channel tabs in the next section have the full steps.
+
+| Channel | Required for a successful test send | Notes |
+| --- | --- | --- |
+| Push (mobile) | A valid push token for the selected platform on the test user | The user must have started a session in the app and enabled push for that device. |
+| Web push | For individual users or Content Test Groups, a matching web push token; for **Send Test to Myself**, allow notifications from the Braze dashboard | The user must be configured to receive web push for the site or app. |
+| In-app message | A valid push token for a push-enabled app in the workspace; open the test push to display the message | Composer tests deliver the in-app message through a platform push for each matching app (for example, iOS, Android, or web). Open the test push within about 10 minutes. |
+| Content Card | A valid push token for a push-enabled app in the workspace; on iOS, tap the test push to view the card | Test cards are packaged in a push payload. The test Content Card expires in five minutes. |
+| Banner | A Banner campaign and a [placement](https://www.braze.com/docs/developer_guide/banners/placements) in your app or website | Test Banners are viewable on the device for up to five minutes. |
+| Email | An email address or user ID (or Content Test Group) | Preference center and unsubscribe Liquid behave differently in tests—see [Limitations](#limitations). |
+| SMS, MMS, or RCS | A Braze user in the selected subscription group, with a valid phone number, and at least one country under **Geographic Permissions** | To test an individual phone number, use a user profile (or Content Test Group member) that has that number—not a free-form number outside Braze. |
+| WhatsApp | A Braze user (or Content Test Group) with a phone number or WhatsApp BSUID; for response messages, an open conversation window | For response messages, initiate the window by messaging the number shown on the **Test** tab before you send. |
+| KakaoTalk | A Content Test Group or individual user | For live KakaoTalk sends, users generally must be friends of the channel. For more information, see [Preview and test your KakaoTalk message](https://www.braze.com/docs/user_guide/channels/kakaotalk/create_kakaotalk_message/#step-4-preview-and-test-your-kakaotalk-message). |
+| LINE | A Braze user (or Content Test Group) with a LINE user ID who is subscribed to the LINE subscription group | The user must follow the channel so a LINE user ID is on their profile. |
+| Webhook | A webhook URL | You can optionally preview the response as a specific user. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Test-send prerequisites by channel" }
+
+If the dashboard shows **None of the selected users have matching push tokens**, see [Troubleshooting](#troubleshooting).
+
 ## Step 2: Send channel-specific test messages
 
 For steps to send test messages, refer to the following section for your respective channel.
@@ -72,7 +93,7 @@ This process bypasses the normal card delivery system, which is why push must be
 
 Test Content Cards expire approximately five minutes after they are sent.
 
-After creating your Content Card, you can send a test Content Card to your app to see what it will look like in real-time.
+After creating your Content Card, you can send a test Content Card to your app to see what it looks like in real time.
 
 1. Draft your Content Card.
 2. Select the **Test** tab and select at least one Content Test Group or individual user to receive this test message. 
@@ -82,7 +103,7 @@ After creating your Content Card, you can send a test Content Card to your app t
 
 ### Preview
 
-You can preview your card as you compose it in the **Preview** tab. This should help you visualize what your final message will look like from your user's perspective.
+You can preview your card as you compose it in the **Preview** tab. This should help you visualize what your final message looks like from your user's perspective.
 
 **Note:**
 
@@ -170,10 +191,11 @@ If your email campaign includes a large image and isn't displaying as expected i
 **Warning:**
 
 
-To send a test to either [Content Test Groups](https://www.braze.com/docs/user_guide/administer/global/user_management/internal_groups#content-test-groups) or individual users, push must be enabled on your test devices before sending. For example, you must have push enabled on your iOS device in order to tap the notification before the test message displays. 
+To send a test to either [Content Test Groups](https://www.braze.com/docs/user_guide/administer/global/user_management/internal_groups#content-test-groups) or individual users, the test user needs a valid push token for a push-enabled app in the workspace, and push must be allowed on that device or browser. For example, push must be enabled on your iOS device for you to tap the notification before the test message displays.
 
 
-If you have push notifications set up within your app and on your test device, you can send test in-app messages to your app to see what it looks like in real-time. 
+
+If you have push notifications set up within your app or site and on your test device, you can send test in-app messages to see what they look like in real time.
 
 1. Draft your in-app message.
 2. Select the **Test** tab and add your email address or user ID to the **Add Individual Users** field. 
@@ -190,7 +212,9 @@ Test sends may result in more than one in-app message being sent to each recipie
 
 
 
-Directly clicking and opening the push message will send you to your app, where you can view your in-app message test. Note this in-app message testing feature relies on the user clicking a test push notification to trigger the in-app message. As such, the user must be eligible to receive push notifications in the relevant app for the successful delivery of the test push notification.
+Directly clicking and opening the push message will send you to your app, where you can view your in-app message test. This testing path relies on opening the test push while it is still available on the device feed (about 10 minutes). The user must be eligible to receive push for a matching app in the workspace.
+
+To show the same triggered in-app message repeatedly while you iterate, lower the SDK minimum trigger interval for your test build and make sure the campaign allows re-eligibility. For more information, see [Troubleshooting](#troubleshooting) and [Overriding the default rate limit](https://www.braze.com/docs/developer_guide/in_app_messages/triggering_messages/#overriding-the-default-rate-limit).
 
 ### Preview
 
@@ -273,7 +297,7 @@ When you combine automated testing with thoughtful manual review, you’ll catch
 
 ![Test push](https://www.braze.com/docs/assets/img_archive/testpush.png?fe898d4940bf8067e8e0bf74d99e5ad8)
 
-If you see an error that none of the selected users have matching push tokens, the test user does not have a valid push token for the selected platform. The user must have started a session in the app and enabled push for that device. For more information, see [Push enablement and push subscription](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states).
+If you see an error that none of the selected users have matching push tokens, the test user does not have a valid push token for the selected platform. The user must have started a session in the app and enabled push for that device. If every selected user with a matching token is **Unsubscribed**, update the push subscription state on the user profile before retrying. For the full checklist, see [Test push requirements](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states#test-push-requirements).
 
 #### Web push
 
@@ -291,7 +315,9 @@ If you see an error that none of the selected users have matching push tokens fo
 
 
 
-After creating your SMS, MMS, or RCS message, you can send a test message to your phone to see what it will look like in real-time. The recipient must belong to the subscription group you select when sending the test, have a valid phone number, and have at least one country selected under **Geographic Permissions**.
+After creating your SMS, MMS, or RCS message, send a test message to your phone to see what it looks like in real time. The recipient must belong to the subscription group you select when sending the test, have a valid phone number, and have at least one country selected under **Geographic Permissions**.
+
+Braze does not send SMS, MMS, or RCS tests to a free-form phone number that is not on a user profile. To test a specific number, use a Braze user (or Content Test Group member) whose phone field is that number in E.164 format, who belongs to the subscription group used for the test, and whose country is allowed under **Geographic Permissions**. For more information, see [SMS FAQs](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/faqs#does-a-user-need-to-be-part-of-an-sms-subscription-group-to-receive-sms-test-messages).
 
 1. Draft your SMS, MMS, or RCS message.
 2. Select the **Test** tab and select at least one Content Test Group or individual user to receive this test message. 
@@ -302,14 +328,25 @@ After creating your SMS, MMS, or RCS message, you can send a test message to you
 
 
 
+1. Draft your KakaoTalk message.
+2. Select the **Test** tab and select at least one Content Test Group or individual user.
+3. Select **Send Test**.
+
+A notification indicates the result of the test send. For CJ OliveNetworks, a successful response is often `C100`. For more information, see [Preview and test your KakaoTalk message](https://www.braze.com/docs/user_guide/channels/kakaotalk/create_kakaotalk_message/#step-4-preview-and-test-your-kakaotalk-message).
+
+
+
+
 After creating your webhook, you can do a test send to check the webhook response. Select the **Test** tab and select **Send Test** to send a test send to the supplied webhook URL. You can also select an individual user to preview the response as a specific user.
+
+To send a test webhook, you need the "Edit Campaigns" permission (or "Edit Canvases" for a Canvas step) in the workspace or for at least one team. Without the permission, **Send Test** is unavailable. Ask a user who has the permission to send the test.
 
 
 
 
 1. Create your WhatsApp message.
 2. Select the **Test** tab and select at least one Content Test Group or individual user to receive this test message.
-3. Initiate a conversation window by sending a WhatsApp message to the phone number associated with the subscription group you're using for this message. The associated phone number is listed in the alert on the **Test** tab.
+3. For response messages, initiate a conversation window by sending a WhatsApp message to the phone number listed in the alert on the **Test** tab. Template messages don't require an open conversation window.
 4. Select **Send Test** to send your message.
 
 ![Test WhatsApp message.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_test.png?707339787842609493d1c46e8905bf86)
@@ -418,12 +455,36 @@ You can test custom event properties by manually inputting values with Liquid.
 There are a few situations where test messages don't behave the same way as campaigns or Canvases sent to real users. In these instances, consider launching the campaign or Canvas to a limited set of test users to validate this behavior.
 
 - Viewing the Braze [preference center](https://www.braze.com/docs/user_guide/audience/subscription_preferences/preference_center) from test messages causes the **Save Preferences** button to be disabled. Preference center Liquid tags may also not resolve to valid links. This is expected behavior. To test end-to-end, see [Testing preference centers](https://www.braze.com/docs/user_guide/audience/subscription_preferences/preference_center/dnd_preference_center#testing-preference-centers).
-- For testing in-app messages and Content Cards, the target user must have a push token for the target device.
+- For testing in-app messages and Content Cards, the target user must have a valid push token for a push-enabled app in the workspace. See [Test-send prerequisites by channel](#test-send-prerequisites-by-channel).
+- Test Content Cards and test Banners are short-lived: Content Cards expire about five minutes after send, and Banner tests are viewable for up to five minutes.
+- Composer **Send Test** does not evaluate live action-based or API-triggered delivery the same way a launched campaign does. To validate triggers, use a limited test segment on a live or soon-to-launch campaign. For more information, see [API-triggered and action-based campaigns](https://www.braze.com/docs/user_guide/messaging/campaigns/test_campaigns/triggered_action_based).
 - For testing unsubscribe links in emails, `{{${set_user_to_unsubscribed_url}}}` renders as a full URL only when the recipient email address has an associated user profile with an external ID in the workspace. Without a user profile or external ID, the tag renders as `<a href="#">Unsubscribe</a>`. Make sure your test user's email address has an existing profile in the respective workspace.
 - The `List-Unsubscribe` header is not included in emails sent by the test message functionality.
 - Emails sent to seed group users do not update the user profile Campaign Received list or increment Sends in dashboard analytics.
 
 ## Troubleshooting
+
+### None of the selected users have matching push tokens
+
+This warning displays when Braze cannot find a usable push token on the selected test user for the apps and platforms in scope (for example, iOS Push, Android Push, Web Push, or the push path used for test in-app messages and Content Cards).
+
+| Check | What to do |
+| --- | --- |
+| Token on the profile | Open the user in **Search Users**, go to the **Engagement** tab, and under **Contact Settings** check **Push Tokens** for the app and platform (for example, `Foreground: App Name (iOS)`). |
+| Session and permission | The user must have started a session after push was integrated and must have allowed notifications on that device or browser. |
+| Platform match for push tests | For a native or web push test send, the token must match that platform. A token for Android does not satisfy an iOS push test (and the reverse). |
+| Push subscription | If every user who has a matching token is unsubscribed from push, Braze blocks the test and shows a separate unsubscribed-from-push error. |
+| Content Card or in-app test path | These tests still require a push token even though the channel is not push. Enable push, send the test, then open the test notification so the SDK can display the message or card. Open an in-app test push within about 10 minutes. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Matching push tokens troubleshooting" }
+
+For more information, see [Push enablement and push subscription](https://www.braze.com/docs/user_guide/channels/push/push_setup/push_subscription_states) and [Valid push token](https://www.braze.com/docs/user_guide/channels/push/troubleshooting#valid-push-token).
+
+**Note:**
+
+
+A newly registered push token can take a short time to appear on the profile in practice. If the token is missing after you grant permission, refresh the user and retry. That delay is not a fixed documented SLA in product code.
+
+
 
 ### In-app messages
 
@@ -434,3 +495,13 @@ For test sends on Android and iOS, the in-app messages that use the **Request pu
 - **iOS:** We recommend your developer team review the implementation of push notifications for your app and manually remove any code that would request push permissions. For more information, see [Push primer in-app messages](https://www.braze.com/docs/user_guide/channels/push/best_practices).
 
 For an action-based in-app message campaign to deliver, you must log custom events through the Braze SDK, not REST APIs, so users can receive eligible in-app messages directly to their device. Users receive the in-app message if they perform the event during the session.
+
+#### Show an in-app message again while testing
+
+Composer test sends rely on opening a test push while it remains available (about 10 minutes). Send another test and open the notification again when you need another look.
+
+For triggered in-app messages in an app build:
+
+- The SDK rate-limits triggered in-app messages to once every 30 seconds by default. For test builds, lower the minimum trigger interval (commonly to about five seconds, or `0` for aggressive testing). For more information, see [Overriding the default rate limit](https://www.braze.com/docs/developer_guide/in_app_messages/triggering_messages/#overriding-the-default-rate-limit).
+- In the campaign schedule settings, select **Allow users to become re-eligible to receive campaign** if you reuse one campaign for repeated tests.
+- A `0`-second interval does not stack multiple in-app messages on screen at once. Dismiss the current message before another can display.

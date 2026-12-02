@@ -60,7 +60,7 @@ You can choose from the following options for your Braze external ID:
 
 ### Merged fields
 
-When a user profile is synced, the following fields will be merged. For full details on merging behavior, refer to [Merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge/#endpoint-reference).
+When a user profile is synced, the following fields are merged. For full details on merging behavior, refer to [Merge behavior](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge#merge-behavior).
 
 - Device information
 - Total session count (combined from both profiles)
@@ -82,7 +82,7 @@ You can choose to collect subscribers directly through Braze (in your Shopify co
 In the **Manage users** step of your Shopify connector settings, you can use Braze to collect email, SMS, and WhatsApp subscriber opt-ins and organize them into a dedicated subscription group:
 
 1. Create a unique subscription group for each store you connect. This helps you maintain accurate data about where subscribers are coming from.
-2. Enable email, SMS, and WhatsApp subscriber collection. WhatsApp subscriber collection needs a connected WhatsApp Business Account in your workspace.
+2. Enable email, SMS, and WhatsApp subscriber collection. WhatsApp subscriber collection needs a connected Messaging account in your workspace.
 
 
 

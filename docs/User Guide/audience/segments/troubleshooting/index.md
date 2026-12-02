@@ -29,6 +29,12 @@ Use this workflow when a user should be in a segment but isn't, or when a segmen
 5. **Check complexity:** If launch is blocked, see [Target audience is too complex to launch](#target-audience-is-too-complex-to-launch).
 6. **Contact Support:** If you're still blocked, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
 
+## Total reachable users is higher than email or SMS
+
+_Total_ in the **Reachable users** panel counts everyone who matches your segment filters. The _Email_ and _SMS_ rows count only members who also pass that channel’s reachability rules (for example, **Email Available** is true, or a valid phone number in an SMS subscription group).
+
+Profiles with no email address, no phone number, or both can still appear in _Total_. They aren't counted as email-reachable or SMS-reachable until those contact details and eligibility rules are met. For more information, see [Understanding reachable users](https://www.braze.com/docs/user_guide/audience/segments/measuring_segment_size#understanding-reachable-users).
+
 ## Segment shows zero users
 
 Segment size in the dashboard is often an estimate based on a sample of users. Very small segments may show an estimated range that includes 0, even when users match your filters.

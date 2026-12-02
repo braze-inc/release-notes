@@ -11,13 +11,13 @@ The Braze and Fivetran integration allows users to create a zero-maintenance pip
 | Fivetran account | A [Fivetran](https://fivetran.com/login?next=%2Fdashboard) account is required to take advantage of this partnership. |
 | Braze REST API key | A Braze REST API key with the following permissions:<br>- users.export.ids<br>- users.export.segment<br>- email.unsubscribe<br>- email.hard_bounces<br>- messages.schedule_broadcasts<br>- campaigns.list<br>- campaigns.details<br>- canvas.list<br>- canvas.details<br>- segments.list<br>- segments.details<br>- purchases.product_list<br>- events.list<br>- feed.list<br>- feed.details<br>- templates.email.info<br>- templates.email.list<br>- subscription.status.get<br>- subscription.groups.get <br><br> This can be created in the Braze dashboard from **Settings** > **APIs and Identifiers**. |
 | Braze REST endpoint  | Your REST endpoint URL. Your endpoint depends on the [Braze URL for your instance](https://www.braze.com/docs/api/basics/#endpoints). |
-| Braze Currents | [Braze Currents](https://www.braze.com/product/data-agility-management/currents/) should be connected to either Amazon S3 or Google Cloud Storage. |
-| Amazon S3 or Google Cloud Storage | This integration requires you have access to one Amazon S3 or Google Cloud Storage. |
+| Braze Currents | [Braze Currents](https://www.braze.com/product/data-agility-management/currents/) should be connected to Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage. |
+| Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage | This integration requires you have access to Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Prerequisites" }
 
 ## Integration
 
-The following Currents integration is supported for both [Amazon S3](#setting-up-braze-currents-for-s3) and [Google Cloud Storage](#setting-up-braze-currents-for-google-cloud-storage).
+The following Currents integration is supported for [Amazon S3](#setting-up-braze-currents-for-s3), [Google Cloud Storage](#setting-up-braze-currents-for-google-cloud-storage), and [Microsoft Azure Blob Storage](#setting-up-braze-currents-for-microsoft-azure-blob-storage).
 
 ### Setting up Braze Currents for S3
 
@@ -142,6 +142,35 @@ In Fivetran, select **+ Connector**, and then select the **Braze** connector to 
 
 
 Ensure **Google Cloud Storage** is selected as the **Cloud Storage** choice.
+
+
+
+Lastly, select **Save & Test**, and Fivetran syncs with the data from your Braze account!
+
+### Setting up Braze Currents for Microsoft Azure Blob Storage
+
+#### Step 1: Retrieve your connection string {#step-one3}
+
+In the [Fivetran dashboard](https://fivetran.com/dashboard), select **+ Connector**, and then select the **Braze** connector to launch the setup form. Next, select **Azure Blob Storage**.
+
+![The Fivetran set up Braze connector form with Azure Blob Storage selected as the cloud storage option.](https://www.braze.com/docs/assets/img/fivetran_braze_setupform_azure.png)
+
+In the Microsoft Azure console, go to your storage account and navigate to **Access keys**, then select **Show Keys**. Make a note of the connection string; you will need it to configure Fivetran. Fivetran authenticates with this connection string, so keep the container's public access level set to private.
+
+#### Step 2: Complete the Fivetran connector
+
+In Fivetran, select **+ Connector**, and then select the **Braze** connector to launch the setup form. Within the form, fill the given fields with the appropriate values:
+- `Destination schema`: A unique schema name.
+- `API URL`: Your Braze REST API endpoint.
+- `API Key`: Your Braze REST API key. 
+- `Connection String`: The connection string you retrieved from Azure.
+- `Container Name`: Found in your Braze account by navigating to **Partner Integrations** > **Data Export** > your Current name.
+- `Prefix`: Found in your Braze account by navigating to **Partner Integrations** > **Data Export** > your Current name.
+
+**Important:**
+
+
+Ensure **Azure Blob Storage** is selected as the **Cloud Storage** choice.
 
 
 

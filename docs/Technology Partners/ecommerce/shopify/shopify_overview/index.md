@@ -144,7 +144,7 @@ Shopify stores WhatsApp marketing consent on the customer's default phone number
 
 At checkout, Shopify shows either the SMS checkbox or the WhatsApp checkbox for a region, depending on your checkout settings.
 
-To sync WhatsApp opt-ins, select **Collect WhatsApp subscribers** in the **Manage users** step and select the WhatsApp subscription groups to sync to. Your workspace needs a connected WhatsApp Business Account to have WhatsApp subscription groups. To connect one, go to **Technology Partners** > **WhatsApp**.
+To sync WhatsApp opt-ins, select **Collect WhatsApp subscribers** in the **Manage users** step and select the WhatsApp subscription groups to sync to. Your workspace needs a connected Messaging account to have WhatsApp subscription groups. To connect one, go to **Technology Partners** > **WhatsApp**.
 
 Keep the following in mind:
 

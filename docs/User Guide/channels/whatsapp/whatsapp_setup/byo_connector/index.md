@@ -1,6 +1,6 @@
 # Bring Your Own WhatsApp connector
 
-> The Bring Your Own (BYO) WhatsApp connector offers a partnership between Braze and Infobip, in which you give Braze access to your Infobip WhatsApp Business Manager (WABA). This allows you to manage and pay for messaging costs directly with Infobip while using Braze for segmentation, personalization, and campaign orchestration. Braze maintains all existing functionality that the WhatsApp channel offers, such as outbound messages, inbound message processing, WhatsApp flows, and analytics.
+> The Bring Your Own (BYO) WhatsApp connector offers a partnership between Braze and Infobip, in which you give Braze access to your Infobip WhatsApp Messaging account. This allows you to manage and pay for messaging costs directly with Infobip while using Braze for segmentation, personalization, and campaign orchestration. Braze maintains all existing functionality that the WhatsApp channel offers, such as outbound messages, inbound message processing, WhatsApp flows, and analytics.
 
 **Note:**
 
@@ -21,7 +21,7 @@ To connect a number that already belongs to another Business Solution Provider (
 
 ## Set up 
 
-Before setting up the BYO WhatsApp connector, confirm that your WhatsApp Business Account's previous sending hasn’t been done through Infobip.
+Before setting up the BYO WhatsApp connector, confirm that your Messaging account's previous sending hasn’t been done through Infobip.
 
 ### Supported cases
 
@@ -33,15 +33,15 @@ Before setting up the BYO WhatsApp connector, confirm that your WhatsApp Busines
 
 ## Step 1: Retrieve Infobip account information {#step-1}
 
-1. In Infobip, identify the account that you want to use with your WhatsApp Business Account. 
+1. In Infobip, identify the account that you want to use with your Messaging account. 
 2. Go to **Developer Tools** > **API Keys** and select **Create API Key**.
 
 !["Create API key" page with a creation date of "16/12/2025" and expiration date of "16/12/36".](https://www.braze.com/docs/assets/img/whatsapp/byo_connector/create_api_key.png?c7f891eac13ad2ba2a56728049c8d6fb)
 
 {: start="3"}
-3. Give the key a meaningful name, such as “Braze - My Workspace Name - My WABA Name”.
+3. Give the key a meaningful name, such as “Braze - My Workspace Name - My Messaging Account Name”.
 4. Add an expiry date that is far into the future to avoid issues with token expiration.
-    - Make a note to generate a new API key and reconnect your WABA before the expiry date.
+    - Make a note to generate a new API key and reconnect your Messaging account before the expiry date.
 5. Select these scopes:
 - `Message:send`
 - `Whatsapp:manage`
@@ -50,7 +50,7 @@ Before setting up the BYO WhatsApp connector, confirm that your WhatsApp Busines
 - `Subscriptions:manage`
 - `Metrics:manage`
 6. After creating the key, copy the API Key.
-    - The key can only be copied for a limited time after creation. You can repeat these steps to create a new key if you need to connect another WhatsApp Business Account in the future.
+    - The key can only be copied for a limited time after creation. You can repeat these steps to create a new key if you need to connect another Messaging account in the future.
 
 !["Braze Example API Key" with 6 added scopes.](https://www.braze.com/docs/assets/img/whatsapp/byo_connector/api_key.png?8f4da96c7a09a377bb3a109da262d3ec)
 
@@ -72,7 +72,7 @@ Before setting up the BYO WhatsApp connector, confirm that your WhatsApp Busines
 5. Proceed through the [Embedded Signup workflow](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/embedded_signup#whatsapp-embedded-signup-workflow) with these considerations:
 - You can't select the same business portfolio that is used by a different Business Solution Provider.
 - You can't select a phone number that's used by another Business Solution Provider.
-- You must create a new WABA, not select an existing one.
+- You must create a new Messaging account, not select an existing one.
 
 **Note:**
 
@@ -88,7 +88,7 @@ After completing setup, your phone number is listed as a subscription group unde
 **Note:**
 
 
-Connect each WhatsApp Business Account to a single Infobip account. Each time you connect an additional phone number or subscription group, if the WhatsApp Business Account is already connected to an Infobip account, you must re-enter the API credentials for the existing account.
+Connect each Messaging account to a single Infobip account. Each time you connect an additional phone number or subscription group, if the Messaging account is already connected to an Infobip account, you must re-enter the API credentials for the existing account.
 
 
 
@@ -102,12 +102,12 @@ Follow the native integration sending process, including:
 
 ### Couldn’t retrieve WhatsApp Business Account ID
 
-Confirm your WhatsApp Business Account isn’t connected to a different Braze workspace.
+Confirm your Messaging account isn’t connected to a different Braze workspace. (Meta and Braze may still label this ID as a WhatsApp Business Account ID; it maps to your Messaging account ID.)
 
 ### Couldn’t share WhatsApp Business Account ID with Infobip
 
-1. Confirm your WhatsApp Business Account isn’t connected to Braze or another partner.
-2. Confirm no phone numbers in your WhatsApp Business Account are connected to a different Infobip account. For imported numbers, you can find the number in Infobip and select **Cancel number**.
+1. Confirm your Messaging account isn’t connected to Braze or another partner.
+2. Confirm no phone numbers in your Messaging account are connected to a different Infobip account. For imported numbers, you can find the number in Infobip and select **Cancel number**.
 
 ## Considerations 
 
@@ -116,6 +116,6 @@ While all existing functionality with Braze is supported, these use cases are no
 | Use case | Reason |
 | --- | --- |
 | Processing inbound messages in Braze and Infobip | This prevents logic trains that are triggered by either system, consequently generating duplicate and potentially contradictory message threads. |
-| Sending messages from Braze and Infobip | For WhatsApp Business Accounts connected to Braze, all sending originates from Braze. |
+| Sending messages from Braze and Infobip | For Messaging accounts connected to Braze, all sending originates from Braze. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Considerations" }
 

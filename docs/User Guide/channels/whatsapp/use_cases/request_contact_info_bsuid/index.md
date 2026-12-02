@@ -10,7 +10,7 @@ Before you build this workflow, confirm the following:
 
 | Requirement | Description |
 | --- | --- |
-| WhatsApp setup | Your WhatsApp Business Account is connected to Braze and your subscription group can receive inbound messages. See [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/). |
+| WhatsApp setup | Your Messaging account is connected to Braze and your subscription group can receive inbound messages. See [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/). |
 | Contact request messaging | In the WhatsApp message composer, you can select the **Request Contact Info** response layout, or create or select a **Request contact info** template. |
 | Inbound contact share Liquid | You can use `{{whats_app.${contact_shared_phone_number}}}` in a User Update step. For attribute details, see [Contact shared phone number](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/messaging_users/#contact-shared-phone-number). |
 | Merge plan | You have a plan for how shared phone numbers should resolve against existing profiles. See [Merge duplicate users](https://www.braze.com/docs/user_guide/audience/manage_audience/merge_duplicate_users). |
