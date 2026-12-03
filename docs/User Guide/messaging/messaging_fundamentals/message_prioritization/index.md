@@ -242,7 +242,7 @@ For action-based campaigns, retries are based on the time the triggered message 
 
 Action-based campaigns that use exception events do not support retry windows.
 
-Retry windows for Canvas messages are configured at the step level. If a Canvas Message step isn't selected to send and has a retry window configured, Braze can retry that step later within its retry window.
+Retry windows for Canvas messages are configured at the step level. If a Canvas Message step isn't selected to send and has a retry window configured, Braze can retry that step later within its retry window. While the step waits to retry, the user stays in that step and doesn't advance to later Canvas steps until the message sends or the retry window ends and the message is aborted.
 
 ## How Braze evaluates messages
 

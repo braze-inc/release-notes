@@ -1229,7 +1229,7 @@ Adds vertical spacing between blocks.
 
 ### Custom code
 
-Inserts custom HTML for advanced layouts or embedded content (for example video). Clicks inside custom HTML are not tracked unless you call `brazeBridge.logClick()` — see [Custom code and JavaScript bridge for Banners](https://www.braze.com/docs/user_guide/channels/banners/custom_code/).
+Inserts custom HTML for advanced layouts or embedded content (for example video). Clicks inside custom HTML are not tracked unless you call `brazeBridge.logClick()`. For more information, see [Custom code and JavaScript bridge for Banners](https://www.braze.com/docs/user_guide/channels/banners/custom_code/).
 
 | Property | Description |
 | --- | --- |

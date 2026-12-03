@@ -1,4 +1,4 @@
-<div id='api_cxdrubnghltl' class='api_div' data-search-keywords='export send analytics'>
+<div id='api_rngqiletdceq' class='api_div' data-search-keywords='export send analytics'>
 <h1 id="export-send-analytics">Export send analytics</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/sends/data_series</p>

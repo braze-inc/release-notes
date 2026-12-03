@@ -12,6 +12,8 @@ For example, to log a click when a user taps a button in your custom HTML:
 </button>
 ```
 
+To connect a custom form element to a Banner form so it validates and submits with capture blocks such as email or phone, use `window.brazeHelpers.forms.registerFormInput` in a **Custom Code** block. For the API reference and examples, see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks).
+
 For the full JavaScript bridge reference, including all available methods and click tracking options, see [JavaScript bridge](#javascript-bridge).
 
 ## JavaScript bridge {#javascript-bridge}

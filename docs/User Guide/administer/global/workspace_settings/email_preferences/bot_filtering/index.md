@@ -87,7 +87,11 @@ This will not impact metrics for any previous campaigns already sent. When bot f
 
 ### Will bot filtering prevent bots clicking on the Braze unsubscribe link from unsubscribing?
 
-No. All unsubscribe requests will continue to be processed.
+No. All unsubscribe requests will continue to be processed. Suspected bot clicks on unsubscribe links and preference center links can still be excluded from click metrics (*Total Clicks*, *Unique Clicks*, heatmaps, and related engagement stats) when **Remove bot clicks** is turned on, but Braze still processes the unsubscribe or preference-center request itself.
+
+### Does bot filtering apply to preference center and unsubscribe links?
+
+Yes for click reporting. Preference center URLs and Braze unsubscribe URLs are tracked click URLs. When bot filtering is on, suspected bot clicks on those links are removed from click engagement metrics the same way as other links. That does not block unsubscribe or preference-center processing, and it does not change *Machine Opens* (opens are separate from bot click filtering).
 
 ### Are machine opens considered in the bot click filtering?
 

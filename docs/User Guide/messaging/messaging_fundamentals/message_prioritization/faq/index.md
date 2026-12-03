@@ -101,3 +101,7 @@ Avoid [`abort_message` Liquid](https://www.braze.com/docs/user_guide/messaging/d
 ### A Canvas Message step was aborted by Message Prioritization. What happens to that user's Canvas journey?
 
 By default, when a Message step in a Canvas is aborted (including by Message Prioritization), the user advances to later steps.
+
+### A Canvas Message step isn't selected to send and is waiting to retry. Does the user move on to later steps?
+
+No. While a Message step with a retry window waits to retry, the user stays in that step. The user advances to later steps only after the message sends, or after the retry window ends and the message is aborted. For how retries are scheduled, see [Retry windows](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization#retry-windows).
