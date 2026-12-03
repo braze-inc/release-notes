@@ -7,7 +7,7 @@
   }
 </style>
 
-<div id='api_kcbieaasfflm' class='api_div' data-search-keywords='count'>
+<div id='api_fzxtznrbussn' class='api_div' data-search-keywords='count'>
 <h3 id="variation">Variation</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -20,7 +20,7 @@
 
 </div>
 
-<div id='api_brfaimidscyw' class='api_div' data-search-keywords='count'>
+<div id='api_ajuzbrbkejjf' class='api_div' data-search-keywords='count'>
 <h3 id="emailable">Emailable</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -33,7 +33,7 @@
 
 </div>
 
-<div id='api_nxaeqlzvlgxr' class='api_div' data-search-keywords='percentage'>
+<div id='api_mxatiexbtxdb' class='api_div' data-search-keywords='percentage'>
 <h3 id="audience-">Audience %</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -46,7 +46,7 @@
 
 </div>
 
-<div id='api_iwoqaenvwzwv' class='api_div' data-search-keywords='count'>
+<div id='api_uepjiwwhcbac' class='api_div' data-search-keywords='count'>
 <h3 id="unique-recipients">Unique Recipients</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -61,7 +61,7 @@
 
 </div>
 
-<div id='api_mgrwmrepxzhu' class='api_div' data-search-keywords='count'>
+<div id='api_iuoarcinehca' class='api_div' data-search-keywords='count'>
 <h3 id="sends">Sends</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -76,7 +76,7 @@
 
 </div>
 
-<div id='api_efgcuwwbxavj' class='api_div' data-search-keywords='count'>
+<div id='api_setydinaevva' class='api_div' data-search-keywords='count'>
 <h3 id="messages-sent">Messages Sent</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -91,7 +91,7 @@
 
 </div>
 
-<div id='api_nrwzkjtwyvnu' class='api_div' data-search-keywords='count'>
+<div id='api_liwuiayhkwrp' class='api_div' data-search-keywords='count'>
 <h3 id="deliveries">Deliveries</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -100,7 +100,7 @@
 
 <!-- Unique Impressions & Unique Recipients have a dedicated section in campaign_analytics.md -->
 
-<p>For emails, <em>Deliveries</em> is the total number of messages (Sends) successfully sent to and received by emailable parties.</p>
+<p>For emails, <em>Deliveries</em> is the total number of messages (<em>Sends</em>) that the receiving mail server accepted.</p>
 
 <p><span class="calculation-line">Calculation: (Sends) - (Bounces) </span></p>
 
@@ -108,9 +108,13 @@
 
 <p>For user-level <strong>received</strong> state and related logic (such as frequency capping), Braze generally marks a user when the send is processed and handed off for delivery—not when the email service provider (ESP) confirms final delivery to the inbox. That avoids timing gaps between ESP confirmation and in-product rules. It may differ from ESP- or third-party delivery reports.</p>
 
+<p><strong>Important:</strong></p>
+
+<p><em>Deliveries</em> and <em>Bounces</em> in campaign and Canvas analytics do not account for every send while messages are still pending ESP retry, or when a send soft bounces and never delivers. <em>Deliveries</em> can rise during the retry window as deferred messages succeed. <em>Sends</em> for a one-time send stay fixed after the send completes. For how that gap works and how to investigate pending recipients, see <a href="#why-deliveries-can-be-much-lower-than-sends">Why <em>Deliveries</em> can be much lower than <em>Sends</em></a>.</p>
+
 </div>
 
-<div id='api_ctzfuiakomvc' class='api_div' data-search-keywords='percentage'>
+<div id='api_ebfonhunxnmf' class='api_div' data-search-keywords='percentage'>
 <h3 id="deliveries-">Deliveries %</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -123,7 +127,7 @@
 
 </div>
 
-<div id='api_ighhcxmbfydp' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_bljeulijtbgc' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="bounces">Bounces</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -138,7 +142,7 @@
 
 <p><strong>Note:</strong></p>
 
-<p>In <a href="/docs/user_guide/data/distribution/braze_currents">Braze Currents</a>, temporary ESP deferrals are often represented as soft bounces. Deliverability tools (for example, native SendGrid reporting or Looker models) may use deferrals for the same situation. Deferrals are usually temporary, and mail is often delivered after retries. After extended retries (up to roughly 72 hours for soft bounces in campaign analytics), a message may be treated as undeliverable depending on your ESP. Currents email events are append-only—a logged soft bounce is not removed later if the message eventually delivers.</p>
+<p>In <a href="/docs/user_guide/data/distribution/braze_currents">Braze Currents</a>, temporary ESP deferrals are often represented as soft bounces. Deliverability tools (for example, native SendGrid reporting or Looker models) may use deferrals for the same situation. Deferrals are usually temporary, and mail is often delivered after retries. After extended retries (up to 72 hours for SendGrid and SparkPost, or up to 14 hours for Amazon SES), a message may be treated as undeliverable depending on your ESP. Currents email events are append-only—a logged soft bounce is not removed later if the message eventually delivers.</p>
 
 <span class="calculation-line">
     Calculation:
@@ -150,7 +154,7 @@
 
 </div>
 
-<div id='api_qykteediidae' class='api_div' data-search-keywords='count'>
+<div id='api_mehwtmnllhaf' class='api_div' data-search-keywords='count'>
 <h3 id="hard-bounce">Hard Bounce</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -165,7 +169,7 @@
 
 </div>
 
-<div id='api_ghvedsgmvucv' class='api_div' data-search-keywords='count'>
+<div id='api_rifhqbrdfjel' class='api_div' data-search-keywords='count'>
 <h3 id="soft-bounce">Soft Bounce</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -174,15 +178,29 @@
 
 <!-- Unique Impressions & Unique Recipients have a dedicated section in campaign_analytics.md -->
 
-<p>If an email receives a soft bounce, we will usually retry within 72 hours, but the number of retry attempts varies from receiver to receiver.</p>
+<p>When an email soft bounces or is deferred, your ESP retries delivery. SendGrid and SparkPost retry for up to 72 hours; Amazon SES retries for up to 14 hours. The number of retry attempts varies by receiving mailbox provider.</p>
 
-<p>While soft bounces aren’t tracked in your campaign analytics, you can monitor the soft bounces in the <a href="/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log">Message Activity Log</a> or exclude these users from your sending with the <a href="/docs/user_guide/audience/segments/segmentation_filters#soft-bounced">Soft Bounced segment filter</a>. In the Message Activity Log, you can also see the reason for the soft bounces and understand possible discrepancies between the “sends” and “deliveries” for your email campaigns.</p>
+<p><em>Soft Bounces</em> and <em>Deferrals</em> are not separate columns in campaign or Canvas analytics. After the retry window, if the message never delivers, Braze logs one soft bounce event per attempted campaign send (for Currents and related tools). Before February 25, 2025, retries could produce multiple soft bounce events for one campaign send.</p>
+
+<p>To investigate soft bounces and the gap between <em>Sends</em> and <em>Deliveries</em>:</p>
+
+<ul>
+  <li>Review bounce and deferral reasons in the <a href="/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log">Message Activity Log</a></li>
+  <li>Exclude recently soft-bounced addresses with the <a href="/docs/user_guide/audience/segments/segmentation_filters#soft-bounced">Soft Bounced segment filter</a></li>
+  <li>Use Currents or Snowflake deferral and soft bounce events for user-level analysis</li>
+</ul>
+
+<p>Approximate in-flight or unresolved soft bounces with:</p>
+
+<p><span class="calculation-line"><em>Sends</em> − (<em>Deliveries</em> + <em>Hard Bounces</em>) ≈ soft bounces still pending or never delivered</span></p>
+
+<p>For a fuller walkthrough, see <a href="#why-deliveries-can-be-much-lower-than-sends">Why <em>Deliveries</em> can be much lower than <em>Sends</em></a> and <a href="/docs/user_guide/channels/email/reporting#deliveries-and-bounces">Email reporting</a>.</p>
 
 <p><span class="calculation-line">Calculation: Count </span></p>
 
 </div>
 
-<div id='api_hvcwryakbynu' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_tsbvqxeteowi' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="spam">Spam</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -201,7 +219,7 @@
 
 </div>
 
-<div id='api_vkijjrokelhr' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_xbfgldmmtxhp' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="unique-opens">Unique Opens</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -222,7 +240,7 @@
 
 </div>
 
-<div id='api_ywdypkcxgkxv' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_pukcbvqjfxtp' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="unique-clicks">Unique Clicks</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -249,7 +267,7 @@
 
 </div>
 
-<div id='api_sxescmyleufu' class='api_div' data-search-keywords='count, percentage total clicks is the total number of times users clicked links in the delivered email, including multiple clicks by the same user. this includes clicks on braze unsubscribe links and tracked custom unsubscribe urls.'>
+<div id='api_ecxljahhkuhd' class='api_div' data-search-keywords='count, percentage total clicks is the total number of times users clicked links in the delivered email, including multiple clicks by the same user. this includes clicks on braze unsubscribe links and tracked custom unsubscribe urls.'>
 <h3 id="total-clicks">Total Clicks</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -260,7 +278,7 @@
 
 </div>
 
-<div id='api_usryftgzfsmv' class='api_div' data-search-keywords='count, percentage unsubscribes reflect the standard unsubscribe link for braze. custom unsubscribe pages won’t increment this metric unless you update users using the api. subscription group timeseries still reflects api-driven changes.'>
+<div id='api_ervbqzswdztq' class='api_div' data-search-keywords='count, percentage unsubscribes reflect the standard unsubscribe link for braze. custom unsubscribe pages won’t increment this metric unless you update users using the api. subscription group timeseries still reflects api-driven changes.'>
 <h3 id="unsubscribers-or-unsub">Unsubscribers or Unsub</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -292,7 +310,7 @@
 
 </div>
 
-<div id='api_dqekzxtesowb' class='api_div' data-search-keywords='count'>
+<div id='api_blqpnlajgxgf' class='api_div' data-search-keywords='count'>
 <h3 id="revenue">Revenue</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -305,7 +323,7 @@
 
 </div>
 
-<div id='api_ebowmugentrr' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_djkgcjiwrvjl' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="primary-conversions-a-or-primary-conversion-event">Primary Conversions (A) or Primary Conversion Event</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -326,7 +344,7 @@
 
 </div>
 
-<div id='api_qkigtuhwlhcq' class='api_div' data-search-keywords='count'>
+<div id='api_buidyvrmgfvo' class='api_div' data-search-keywords='count'>
 <h3 id="confidence">Confidence</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -337,7 +355,7 @@
 
 </div>
 
-<div id='api_cjuerduygnhp' class='api_div' data-search-keywords=''>
+<div id='api_uigaynryezpq' class='api_div' data-search-keywords=''>
 <h3 id="machine-opens">Machine Opens</h3>
 
 <!-- Pull channels like Banners that don't have a Dispatch ID-->
@@ -346,11 +364,15 @@
 
 <p>This metric is tracked starting November 11, 2021 for SendGrid and December 2, 2021 for SparkPost.</p>
 
+<p>On a campaign <strong>Analytics</strong> performance table, <em>Machine Opens</em> is not a top-level column. Expand <strong>Total Opens</strong> (or <strong>AMP Opens</strong>) for a variation to see the <em>Machine Opens</em> and <em>Other Opens</em> breakdown. You can also select <em>Machine Opens</em> in <a href="/docs/user_guide/analytics/reports/report_builder">Report Builder</a> and on the Email channel analytics dashboard. Currents email open events include a machine-open flag when the ESP provides one.</p>
+
+<p><em>Unique Opens</em> includes machine opens. The unique open rate tooltip in the dashboard states that unique open rate includes machine opens (<em>Unique Opens</em> ÷ <em>Deliveries</em>).</p>
+
 <p><span class="calculation-line">Calculation: Count </span></p>
 
 </div>
 
-<div id='api_faqehgfigien' class='api_div' data-search-keywords='count'>
+<div id='api_rvbhjaymuumi' class='api_div' data-search-keywords='count'>
 <h3 id="other-opens">Other Opens</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -365,7 +387,7 @@
 
 </div>
 
-<div id='api_xgigruktivac' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_gjbwiroywpco' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="estimated-real-opens">Estimated Real Opens</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -374,11 +396,15 @@
 
 <!-- Unique Impressions & Unique Recipients have a dedicated section in campaign_analytics.md -->
 
-<p>Braze recalculates this estimate as new open and click data arrives. The value typically stabilizes a few days after send but continues to update when new qualifying events occur.</p>
+<p>In the dashboard this appears as <strong>Est. Real Open Rate</strong>. It is not <em>Unique Opens</em> minus <em>Machine Opens</em>. ESP machine-open labels can mark real human opens as machine opens, so excluding machine opens underestimates real engagement. Braze uses click data from the campaign in a proprietary model to estimate what the unique open rate would be if machine opens (including Apple Mail Privacy Protection) did not exist. The dashboard describes this estimate as more accurate than excluding <em>Machine Opens</em> alone.</p>
+
+<p>Braze recalculates the estimate as new open and click data arrives. After an evaluation, Braze may reevaluate once after at least 72 hours even if send volume is unchanged; further reevaluations need increased send volume. The value typically stabilizes a few days after send.</p>
+
+<p><em>Est. Real Open Rate</em> is available for email campaigns that meet volume and click thresholds. Braze initially evaluates up to 10,000 delivered emails per variation, and each variation also needs enough qualifying clicks from recipients with <em>Machine Opens</em> and recipients without <em>Machine Opens</em>. If those conditions are not met, the column shows <code class="language-plaintext highlighter-rouge">--</code>. This metric is not available for Canvas analytics and is not reported in Currents events. It is only retroactively calculated for active campaigns launched before November 14, 2023. For more detail, see <a href="/docs/user_guide/channels/email/reporting#estimated-real-open-rate">Estimated real open rate</a>.</p>
 
 </div>
 
-<div id='api_ukwomuitukvf' class='api_div' data-search-keywords='percentage'>
+<div id='api_enxybqvhugfu' class='api_div' data-search-keywords='percentage'>
 <h3 id="click-to-open-rate">Click-to-Open Rate</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -396,6 +422,32 @@
 </div>
 
 ## Email reporting troubleshooting and FAQs
+
+### Why *Deliveries* can be much lower than *Sends*
+
+When *Deliveries* is much lower than *Sends* and *Bounces* (or hard bounces) don't close the gap, messages are often still pending ESP retry, or they soft bounced and never delivered.
+
+| What you see | What it usually means |
+| --- | --- |
+| Gap between *Sends* and (*Deliveries* + *Hard Bounces*) during the first hours or days after send | Soft bounces or deferrals still being retried. *Deliveries* can rise as retries succeed. |
+| Gap remains after the retry window (up to 72 hours for SendGrid and SparkPost; up to 14 hours for Amazon SES) | Those sends soft bounced and were never delivered. Campaign analytics do not count them as *Deliveries* or *Bounces*, so *Deliveries %*, *Bounce %*, and *Spam Rate %* may not sum to 100% of *Sends*. |
+| Low *Deliveries* after retries finish, especially on large sends | Mailbox providers may defer, throttle, or soft bounce mail when volume spikes relative to your sender reputation. Check the Message Activity Log for messages such as `Email was deferred due to the following reason(s): [IPs were throttled by recipient server]`. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Why Deliveries can be much lower than Sends" }
+
+How to find pending or undelivered recipients:
+
+1. Use the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log) to review soft bounce and deferral reasons for the campaign or Canvas step.
+2. Use the [Soft Bounced segment filter](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#soft-bounced) to find users who recently soft bounced.
+3. Export or query Currents soft bounce and deferral events for user-level detail. Currents email events are append-only—a logged soft bounce is not removed later if the message eventually delivers.
+
+Approximate unresolved soft bounces with *Sends* − (*Deliveries* + *Hard Bounces*). Wait until the ESP retry window finishes before judging final delivery performance. For pacing large sends, see [delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting). For more scenarios, see [Email reporting](https://www.braze.com/docs/user_guide/channels/email/reporting#deliveries-and-bounces).
+
+**Note:**
+
+
+*Deferrals* differ from *Soft Bounces*. A deferral is a temporary rejection while the ESP is still retrying. If no email is successfully delivered during the retry period, Braze sends one soft bounce event per attempted campaign send. *Deferrals* are available in Currents and Braze Snowflake features (such as Query Builder), not as a campaign or Canvas analytics column.
+
+
 
 ### Unsubscribe links and Unique Clicks
 

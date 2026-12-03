@@ -15,6 +15,8 @@
 
 
 
+
+
 ## Accessing SCIM provisioning settings
 
 **Important:**
@@ -36,6 +38,10 @@ SCIM provisioning availability depends on your platform edition. If this feature
 
 
 Use the **Okta - Braze app** option if you set up the Braze app for SAML SSO in Okta. If you set up a custom app for SSO, follow the instructions in the [Okta - Custom app integration](https://www.braze.com/docs/user_guide/administer/global/user_management/automated_user_provisioning?tab=okta%20-%20custom%20app%20integration#step-1-set-up-scim-provisioning) tab.
+
+
+
+
 
 
 
@@ -100,6 +106,21 @@ Select **Test API Credentials**. A verification message appears if the integrati
     - Deactivate Users
 3. Review and configure the **Attribute Mapping** section with the mappings that populate within the table on the **Setup SCIM provisioning** page.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Step 2: Assign users to the app
 
 1. Select the **Assignment** tab.
@@ -111,6 +132,10 @@ Select **Test API Credentials**. A verification message appears if the integrati
 
 
 Use the **Okta - Custom app integration** option if you set up a custom app for SSO. If you set up the Braze app for SAML SSO in Okta, follow the instructions in the [Okta - Braze app](https://www.braze.com/docs/user_guide/administer/global/user_management/automated_user_provisioning?tab=okta%20-%20braze%20app#step-1-set-up-scim-provisioning) tab.
+
+
+
+
 
 
 
@@ -164,12 +189,31 @@ Use the **Okta - Custom app integration** option if you set up a custom app for 
     - Deactivate Users
 3. Review and configure the **Attribute Mapping** section with the mappings that populate within the table on the **Setup SCIM provisioning** page.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Step 2: Assign users to the app
 
 1. Select the **Assignment** tab.
 2. Select **Assign** and select an option.
 3. Assign the app to the people who should have access to Braze.
 4. Select **Done**.
+
+
+
+
 
 
 
@@ -226,6 +270,21 @@ Log in to your Microsoft Entra admin center.
 2. Select **Provision Microsoft Entra ID Users**.
 3. Review and configure the **Attribute Mapping** section to match the attributes that populate within the table on the **Setup SCIM provisioning** page.
 4. Close the **Attribute Mapping** page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 **Important:**
 

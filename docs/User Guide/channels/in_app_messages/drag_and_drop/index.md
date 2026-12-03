@@ -133,6 +133,7 @@ Users can select the close X button to exit the message at any time. This button
 Here's where your message gets to strut down the runway, dressed in your brand's signature style. Using a combination of editor blocks and style settings, you can customize and design your in-app message.
 
 - For a list of available editor blocks and their properties, refer to [Editor blocks](https://www.braze.com/docs/user_guide/messaging/design_and_edit/editor_blocks?sdktab=in-app%20messages).
+- To connect a custom form element to a form so it validates and submits with capture blocks, use `registerFormInput` in a **Custom Code** block. For more information, see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks).
 - For help customizing the look and feel of your message, check out [Style settings](https://www.braze.com/docs/user_guide/channels/in_app_messages/customize/style_settings).
 - For best practices creating right-to-left messages, refer to [Creating right-to-left messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/right_to_left_messages).
 

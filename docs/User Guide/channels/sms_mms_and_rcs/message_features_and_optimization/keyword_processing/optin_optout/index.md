@@ -24,13 +24,6 @@ Only the **exact, single-word message** will be processed (case insensitive). Ke
 
 If a recipient uses the keywords `HELP` or `INFO`, a response will be triggered automatically. The default response for these automatic response messages will be set during your [onboarding](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/subscription_groups) and phone number procurement period. Note that you may continue to update these responses after the initial onboarding period.
 
-**Tip:**
-
-
-Interested in expanding your opt-out processing? Try [fuzzy opt-out](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/fuzzy_opt_out), a feature that attempts to recognize when an inbound message does not match an opt-out keyword, but indicates opt-out intent.
-
-
-
 ## Handle natural language opt-outs
 
 You can create a [Braze Agent](https://www.braze.com/docs/user_guide/brazeai/agents) that uses sentiment analysis to help capture opt-out intent that falls outside of standard or custom keywords (such as “Please don’t text me”). See [Handle natural language opt-outs in the Agent Console](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/subscription_groups#handle-natural-language-opt-outs-in-the-agent-console) for steps.

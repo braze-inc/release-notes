@@ -60,16 +60,13 @@ Refer to the following for the default API rate limits of different request type
 | [`/cdi/integrations/{integration_id}/job_sync_status`](https://www.braze.com/docs/api/endpoints/cdi/post_job_sync)                                                                                                                                                                                             | 100 requests per minute.                                                                                                                                                                                                                                                                                                                                                                  |
 | [`/media_library/create`](https://www.braze.com/docs/api/endpoints/media_library/manage_assets/create) | 100 requests per hour. |
 | [`/media_library/replace_file`](https://www.braze.com/docs/api/endpoints/media_library/manage_assets/replace_file) | 100 requests per hour. |
+| [`/app_group/sdk_authentication/create`](https://www.braze.com/docs/api/endpoints/sdk_authentication/post_create_sdk_authentication_key)<br>[`/app_group/sdk_authentication/keys`](https://www.braze.com/docs/api/endpoints/sdk_authentication/get_sdk_authentication_keys)<br>[`/app_group/sdk_authentication/delete`](https://www.braze.com/docs/api/endpoints/sdk_authentication/delete_sdk_authentication_key)<br>[`/app_group/sdk_authentication/primary`](https://www.braze.com/docs/api/endpoints/sdk_authentication/put_primary_sdk_authentication_key) | 100 requests per day, per workspace, shared between the endpoints and `/app_group/apps`. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Requests with different rate limits" }
 
 ### Requests with shared rate limits
 
 The following requests have a rate limit of 250,000 requests per hour, shared between them.
 
-- [`/app_group/sdk_authentication/create`](https://www.braze.com/docs/api/endpoints/sdk_authentication/post_create_sdk_authentication_key)
-- [`/app_group/sdk_authentication/keys`](https://www.braze.com/docs/api/endpoints/sdk_authentication/get_sdk_authentication_keys)
-- [`/app_group/sdk_authentication/delete`](https://www.braze.com/docs/api/endpoints/sdk_authentication/delete_sdk_authentication_key)
-- [`/app_group/sdk_authentication/primary`](https://www.braze.com/docs/api/endpoints/sdk_authentication/delete_sdk_authentication_key)
 - [`/campaigns/details`](https://www.braze.com/docs/api/endpoints/export/campaigns/get_campaign_details)
 - [`/campaigns/list`](https://www.braze.com/docs/api/endpoints/export/campaigns/get_campaigns)
 - [`/campaigns/trigger/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns) (only for non-broadcast calls&#8212;those that specify `external_user_ids` or `aliases`)

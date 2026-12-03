@@ -1,23 +1,25 @@
-# Create custom form blocks on landing pages
+# Create custom form blocks
 
-> Braze landing page [form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages) capture standard inputs, such as text fields, checkboxes, and dropdowns. Custom form blocks expand possibilities by letting you build your own interactive elements, such as a star rating, an emoji sentiment picker, or a scratch-off card.
+> Braze [form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages) capture standard inputs, such as text fields, checkboxes, and dropdowns. Custom form blocks expand possibilities by letting you build your own interactive elements, such as a star rating, an emoji sentiment picker, or a scratch-off card.
 
-When a visitor submits the custom form, the value they selected is validated and saved alongside your standard fields, and then sent to Braze as a custom user attribute. This lets you collect richer, more engaging input without leaving the landing page editor.
+When a user submits the form, the value they selected is validated and saved alongside your standard fields, and then sent to Braze as a custom user attribute. This lets you collect richer, more engaging input without leaving the drag-and-drop editor.
 
-You build custom form blocks with a single JavaScript helper, `window.brazeHelpers.forms.registerFormInput`, which you call from a **Custom Code** block on the landing page.
+You build custom form blocks with a single JavaScript helper, `window.brazeHelpers.forms.registerFormInput`, which you call from a **Custom Code** block. The helper is available on:
+
+<ul class="guide_tiles"><li><a href="/docs/user_guide/messaging/landing_pages/create_landing_pages"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Landing pages</span></span></div></a></li><li><a href="/docs/user_guide/channels/in_app_messages/drag_and_drop"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Drag-and-drop in-app messages</span></span></div></a></li><li><a href="/docs/user_guide/channels/banners/create_a_banner"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Banners</span></span></div></a></li></ul>
 
 **Note:**
 
 
-Surveys and in-app messages have their own form blocks, but `registerFormInput`—the JavaScript API for connecting a custom-coded UI to a form block—is available only on landing pages.
+Survey message types still have their own survey response blocks (for example, rating and NPS). Use `registerFormInput` when you need a custom form element to validate and submit with a capture form alongside blocks such as email, phone, or short text.
 
 
 
 ## How it works
 
-A custom form input is any element on your landing page whose value you want to capture and submit with the form. You connect that element to the Braze form system by registering it. Registration tells Braze which element to watch, how to read its current value, and what to do with that value when the form is submitted.
+A custom form input is any element in your message whose value you want to capture and submit with the form. You connect that element to the Braze form system by registering it. Registration tells Braze which element to watch, how to read its current value, and what to do with that value when the form is submitted.
 
-1. Build your custom UI inside a **Custom Code** block on the landing page and give it a stable CSS selector, such as an `id`.
+1. Build your custom form element inside a **Custom Code** block and give it a stable CSS selector, such as an `id`.
 2. Register the element by calling `window.brazeHelpers.forms.registerFormInput` with a configuration object.
 3. Braze calls your `getValue` function to read the current value when it needs it.
 4. If the field is required, or you provide an `onValidate` function, Braze blocks submission until the value passes, and flags an invalid element with a CSS class you can style. See [Validation and required fields](#validation-and-required-fields).
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
-Call `registerFormInput` once for each custom input on the page. Standard form fields placed through the landing page editor don't need to be registered; registration is only for the custom inputs you build in a **Custom Code** block.
+Call `registerFormInput` once for each custom input in the message. Standard form fields placed through the editor don't need to be registered; registration is only for the custom inputs you build in a **Custom Code** block.
 
 ## Configuration reference
 
@@ -74,9 +76,9 @@ At minimum, you must supply a way to locate the element (`selector` or `element`
 
 ### Act on the value in onSubmit
 
-`onSubmit` is a plain JavaScript callback, so you can act on the captured value however your integration needs. Because `onSubmit` runs as part of form submission, `brazeBridge` calls made inside it work as expected, even for a visitor who opened the landing page anonymously. See [Bridge availability](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#bridge-availability) for the other situation where bridge calls work.
+`onSubmit` is a plain JavaScript callback, so you can act on the captured value however your integration needs. Because `onSubmit` runs as part of form submission, `brazeBridge` calls made inside it work as expected—including for anonymous visitors on a landing page. For landing pages, see [Bridge availability](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#bridge-availability). For Banners, see [Custom code and JavaScript bridge for Banners](https://www.braze.com/docs/user_guide/channels/banners/custom_code/).
 
-The most common pattern is writing the captured value to the user profile with the [Braze JavaScript bridge](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge) available on landing pages:
+The most common pattern is writing the captured value to the user profile with `brazeBridge`:
 
 ```js
 window.brazeBridge.getUser().setCustomUserAttribute("attribute_name", value);
@@ -95,7 +97,7 @@ You don't need to call `requestImmediateDataFlush` inside `onSubmit`. The form s
 
 ## Examples
 
-The following examples are complete and self-contained. Each one is a single block containing markup, a `<script>` tag, and a `<style>` tag that you paste into one **Custom Code** (HTML) block on your landing page. The `registerFormInput` call near the end of each script connects the custom input to the Braze form. Hover over a code sample and select the copy icon to copy it.
+The following examples are complete and self-contained. Each one is a single block containing markup, a `<script>` tag, and a `<style>` tag that you paste into one **Custom Code** (HTML) block on a landing page, drag-and-drop in-app message, or Banner. The `registerFormInput` call near the end of each script connects the custom input to the Braze form. Hover over a code sample and select the copy icon to copy it.
 
 **Important:**
 
@@ -365,11 +367,11 @@ Styling the error state is optional but recommended, so visitors can see which c
 Make sure `isRequired` is set to `true`. Braze treats `null`, `undefined`, empty strings (including whitespace-only strings), and empty arrays as no value—if `getValue` is returning something else (for example, a non-empty default or placeholder) when nothing has been selected, the required check won't catch it.
 
 ### The value doesn't appear on the profile
-Confirm `onSubmit` calls `window.brazeBridge.getUser().setCustomUserAttribute` with the correct attribute name, and that the **Custom Code** block is on the same landing page as the form.
+Confirm `onSubmit` calls `window.brazeBridge.getUser().setCustomUserAttribute` with the correct attribute name, and that the **Custom Code** block is in the same message as the form.
 
 ### Registration seems to do nothing
 Check that the selector matches an element that exists in the DOM when `registerFormInput` runs, and that the script runs after that element is rendered. Then open your browser's developer console: `registerFormInput` validates its configuration and, when something is wrong (for example, a missing `getValue`, a selector that isn't a valid CSS selector, or a property of the wrong type), it ignores the registration and logs a warning prefixed with `[brazeHelpers.forms.registerFormInput]` describing what was invalid.
 
 ## Related content
 
-<ul class="guide_tiles"><li><a href="/docs/user_guide/messaging/landing_pages/javascript_bridge"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">JavaScript bridge for landing pages</span><span class="guide_tile_description">Full <code>brazeBridge</code> reference used in <code>onSubmit</code>.</span></span></div></a></li><li><a href="/docs/user_guide/messaging/landing_pages/create_landing_pages"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Create landing pages</span></span></div></a></li></ul>
+<ul class="guide_tiles"><li><a href="/docs/user_guide/messaging/landing_pages/javascript_bridge"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">JavaScript bridge for landing pages</span><span class="guide_tile_description">Full <code>brazeBridge</code> reference used in <code>onSubmit</code> on landing pages.</span></span></div></a></li><li><a href="/docs/user_guide/channels/banners/custom_code"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">Custom code and JavaScript bridge for Banners</span><span class="guide_tile_description">Banner Custom Code block and click logging with <code>brazeBridge</code>.</span></span></div></a></li></ul>

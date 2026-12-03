@@ -82,7 +82,7 @@ No, there aren't any technical requirements.
 
 ### Is there an HTML editor for landing pages?
 
-Yes. Use the **Custom Code** block in the drag-and-drop editor to add or edit HTML, CSS, or JavaScript—for example, tracking pixels, third-party scripts, or custom CSS such as a `max-width` for wide browsers. To interface with the Braze SDK from your custom code, see [JavaScript bridge for landing pages](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge). To connect a fully custom UI to a landing page form, see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks).
+Yes. Use the **Custom Code** block in the drag-and-drop editor to add or edit HTML, CSS, or JavaScript—for example, tracking pixels, third-party scripts, or custom CSS such as a `max-width` for wide browsers. To interface with the Braze SDK from your custom code, see [JavaScript bridge for landing pages](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge). To connect a custom form element to a form, see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks) (also supported on drag-and-drop in-app messages and Banners).
 
 ### Can I use iframes on landing pages?
 
@@ -103,4 +103,8 @@ No, but the **Submitted a Landing Page form** event can act as a trigger for Can
 
 When the page isn't sent through a Braze channel (such as through a website or ad), a new user profile may be created on submission—even if that person already exists in Braze. To handle this, set up a Canvas triggered by **Submitted a Landing Page form** and add a Braze-to-Braze webhook step that calls the [`/users/merge`](https://www.braze.com/docs/api/endpoints/user_data/post_users_merge) endpoint to merge the new profile into the existing one.
 
-When you use the `landing_page_url` Liquid tag to share the page, form submissions are automatically tied to the existing user profile. You can then reference the user attributes submitted on the landing page through Liquid for subsequent templating. 
+When you use the `landing_page_url` Liquid tag to share the page, form submissions are automatically tied to the existing user profile. You can then reference the user attributes submitted on the landing page through Liquid for subsequent templating.
+
+### Why do I see an "Added App" security event when I open Landing Pages?
+
+When you first go to **Messaging** > **Landing Pages** in a workspace, Braze automatically creates a hidden app to support landing page functionality. That also creates an "Added App" security event in your [security event report](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#security-event-report) for the developer who first opened the page. The app is created once per workspace and remains hidden from the dashboard.

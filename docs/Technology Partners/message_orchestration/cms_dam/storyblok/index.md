@@ -110,7 +110,7 @@ Instead of repeating your token in every Content Block, save it as its own Conte
 
 
 ```html
-<h1>{{response.story.content.title}}</h1>
+<p><strong>{{response.story.content.title}}</strong></p>
 <p>{{response.story.content.intro}}</p>
 <a href="{{response.story.content.cta_url}}">{{response.story.content.cta_label}}</a>
 ```
@@ -216,7 +216,7 @@ function blockDescriptionForStory(story) {
 function renderBlock(block) {
   switch (block.component) {
     case "teaser":
-      return block.headline ? `<h1>${block.headline}</h1>` : "";
+      return block.headline ? `<p><strong>${block.headline}</strong></p>` : "";
     case "feature":
       return block.name ? `<p>${block.name}</p>` : "";
     case "grid":
@@ -229,7 +229,7 @@ function renderBlock(block) {
 function renderContent(story) {
   const c = story.content || {};
   const flat = [
-    c.title ? `<h1>${c.title}</h1>` : "",
+    c.title ? `<p><strong>${c.title}</strong></p>` : "",
     c.intro ? `<p>${c.intro}</p>` : "",
     c.image?.filename ? `<img src="${c.image.filename}/m/600x0/filters:quality(80)" />` : "",
     (c.cta_url && c.cta_label) ? `<a href="${c.cta_url}">${c.cta_label}</a>` : "",

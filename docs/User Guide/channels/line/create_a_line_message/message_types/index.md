@@ -59,9 +59,17 @@ Use cases include:
 |--------------------------|----------------------------|
 | Image file URL length | 2,000 characters maximum  |
 | Image format          | PNG (can be transparent), JPEG             |
-| Aspect ratio          | 1:1 (width:height)
+| Image width           | 1040&nbsp;px exactly             |
+| Aspect ratio          | 1:1 recommended. Other ratios work if the height matches the image's real ratio. |
 | File size     |  10&nbsp;MB maximum |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Image map" }
+
+**Note:**
+
+
+Images wider than 1040&nbsp;px may be cropped in Android LINE messages. Also, if the image URL uses Liquid, Braze can't detect the image's size and assumes 1040×1040&nbsp;px, so dynamic images should be 1040×1040&nbsp;px.
+
+
 
 ### URI link 
 
