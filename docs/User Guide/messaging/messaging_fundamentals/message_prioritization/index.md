@@ -4,18 +4,34 @@
 
 ## Prerequisites
 
-To manage Message Prioritization settings, you need these [permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your workspace:
+Message Prioritization must be turned on for your company. Contact your Braze account team if you don't see Message Prioritization in **Settings** or on the campaign or Canvas delivery step.
+
+### Workspace settings
+
+To open and manage Message Prioritization categories and rules, you need these [permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your workspace:
 
 | Permission | What it allows |
 | --- | --- |
-| "View Message Prioritization Settings" | View Message Prioritization settings |
+| "View Message Prioritization Settings" | Open Message Prioritization settings without making changes |
 | "Edit Message Prioritization Settings" | Create and edit Message Prioritization settings |
 | "Delete Message Prioritization Settings" | Delete Message Prioritization settings |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Message Prioritization permissions" }
 
+### Opt-in on a campaign or Canvas
+
+The **Opt-in to Message Prioritization** checkbox appears on the delivery step for eligible campaigns and Canvases. You also need "Edit Campaigns" or "Edit Canvases" to change the opt-in checkbox or assign a category; workspace Message Prioritization permissions alone are not sufficient.
+
+The Message Prioritization section appears on a campaign or Canvas only when all of the following are true:
+
+- Message Prioritization is turned on for your company
+- The message uses a supported schedule type (scheduled or action-based). API-triggered messages aren't supported.
+- The message uses a supported channel. Content Cards, in-app messages, and some multichannel combinations aren't eligible.
+
+For more information, see [Missing actions in the dashboard](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#missing-dashboard-actions) and [Opting in](#opting-in).
+
 ## Why use Message Prioritization?
 
-Users can only receive so many messages before volume becomes a problem. The messages that reach them should be the ones that matter most to your business.
+Users can receive only so many messages before volume becomes a problem. The messages that reach them should be the ones that matter most to your business.
 
 Most teams control volume with frequency caps. Frequency capping limits how many messages a user receives and sends whatever is due first. Frequency caps don't decide which of those messages matter most. After a user hits their cap, send timing decides what gets through. A promotion that sends earlier can use up the room in the cap that a loyalty reward or time-sensitive message would have needed later that day.
 
@@ -75,7 +91,7 @@ These channels are not eligible for Message Prioritization because they aren't s
 
 In-app messages and Banners use their own priority settings when evaluating which message displays when multiple messages compete for the same trigger or placement. For in-app messages, see [Choose a priority](https://www.braze.com/docs/user_guide/channels/in_app_messages/traditional#choose-a-priority). For Banners, see [Banner priority](https://www.braze.com/docs/user_guide/channels/banners#priority).
 
-If a campaign or Canvas Message step uses only ineligible channels, it won't participate in prioritization. Campaigns that send on more than one channel can't be opted in to Message Prioritization. In an opted-in Canvas, a Message step that sends on more than one channel isn't ranked and sends as usual, even if only one of those channels is supported, such as push plus an in-app message. All push platforms count as one channel.
+If a campaign or Canvas Message step uses only ineligible channels, it doesn't participate in prioritization. Campaigns that send on more than one channel can't be opted in to Message Prioritization. In an opted-in Canvas, a Message step that sends on more than one channel isn't ranked and sends as usual, even if only one of those channels is supported, such as push plus an in-app message. All push platforms count as one channel.
 
 ## Plan your setup
 
@@ -87,7 +103,7 @@ Before you start configuring, three questions can help shape your setup:
 
 With those decisions made, creating [categories](#categories) and [prioritization rules](#prioritization-rules) maps directly to the hierarchy you've already identified.
 
-For example, a beauty brand managing email promotions for paid partnerships and loyalty programs starts by asking those three questions. Their frequency-capped emails include loyalty rewards, seasonal promotions, and partner-sponsored campaigns—all counting toward the same daily email cap. When they ask which message should send if a user can only receive one that day, loyalty rewards for long-term members come first. Partner campaigns rank second.
+For example, a beauty brand managing email promotions for paid partnerships and loyalty programs starts by asking those three questions. Their frequency-capped emails include loyalty rewards, seasonal promotions, and partner-sponsored campaigns—all counting toward the same daily email cap. When they ask which message should send if a user can receive only one that day, loyalty rewards for long-term members come first. Partner campaigns rank second.
 
 The brand creates two categories and ranks them in this order:
 
@@ -169,7 +185,7 @@ To put a campaign or Canvas into the ranked pool, opt it in to Message Prioritiz
 
 ### Campaign opt-in
 
-To opt a campaign into prioritization, select the **Opt-in to Message Prioritization** checkbox in the campaign's delivery settings.
+To opt a campaign into prioritization, select the **Opt-in to Message Prioritization** checkbox in the campaign's delivery settings. You need "Edit Campaigns" to change this setting.
 
 ![The checkbox for "Opt-in to Message Prioritization".](https://www.braze.com/docs/assets/img/message_prioritization/message_prioritization6.png?cfe2a0adb20db275575663531d5d622d)
 
@@ -181,7 +197,7 @@ Message Prioritization supports scheduled campaigns and action-based campaigns. 
 
 ### Canvas opt-in
 
-Canvas opt-in works similarly to campaigns. To opt a Canvas into Message Prioritization, enable Message Prioritization in the Canvas settings and assign the Canvas to a category. All steps in the Canvas share that category and the same priority level, which means you can't set priority individually by step.
+Canvas opt-in works similarly to campaigns. To opt a Canvas into Message Prioritization, enable Message Prioritization in the Canvas settings and assign the Canvas to a category. You need "Edit Canvases" to change these settings. All steps in the Canvas share that category and the same priority level, which means you can't set priority individually by step.
 
 Message Prioritization supports scheduled Canvases and action-based Canvases. API-triggered Canvases aren't supported.
 

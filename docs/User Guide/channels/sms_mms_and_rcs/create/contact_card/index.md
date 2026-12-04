@@ -38,11 +38,13 @@ Alphanumeric codes aren't compatible with two-way messaging.
 
 ### Step 3: Optional fields
 
-![Optional fields for the contact card generator.](https://www.braze.com/docs/assets/img/sms/contact_card2.png?6b8e07199202054a2d0abf9339e55624){: style="float:right;max-width:35%;margin-left:15px;"}
+![Optional fields for the contact card generator.](https://www.braze.com/docs/assets/img/sms/contact_card2.png?6b8e07199202054a2d0abf9339e55624){: style="float:right;max-width:45%;margin-left:15px;"}
 
 #### Upload contact card contact photo
 
-You can upload an optional contact photo for your contact card. We recommend a 240 x 240&nbsp;px JPEG or PNG image. Any high-resolution images uploaded are resized to 240 x 240&nbsp;px to support message deliverability, as MMS messages larger than 5&nbsp;MB may fail. 
+You can upload an optional contact photo for your contact card. We recommend a 240 x 240&nbsp;px JPEG or PNG image. Any high-resolution images uploaded are resized to 240 x 240&nbsp;px to support message deliverability. 
+
+Because contact cards are sent as MMS, keep the contact photo at or below 600&nbsp;KB when possible; the Braze composer blocks uploads above 1&nbsp;MB. See [Sender setup](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/sender_setup) for carrier guidance. 
 
 **Note:**
 

@@ -58,6 +58,8 @@ If all of the messages in your campaign are going to be similar or have the same
 5. Set the priority. The [Banner priority](https://www.braze.com/docs/user_guide/channels/banners#priority) determines the order in which Banners are displayed if they share the same placement.
 6. Set an expiration for the Banner. This can be after a duration of time after the step is available or at a specific date and time. The maximum expiration duration is 31 days after the step becomes available to the user.
 
+If Canvas quiet hours delay the step, a duration expiration starts when the Banner becomes available, after quiet hours end. For more information, see [Banner steps in Canvas](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours/workspace_quiet_hours#banner-steps-in-canvas).
+
 When a user reaches the Banner Message step, Braze opens that user's availability window for the Banner. The Banner can show on the next Banner refresh for that placement while all of the following are true:
 
 - The Canvas is active and the Message step is enabled

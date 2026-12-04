@@ -6,41 +6,14 @@
 
 
 
+**Important:**
+
+
+ is currently in early access. Contact your Braze account manager if you're interested in participating in the early access.
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-_This integration is maintained by Snowflake._
 
 ## About the integration
 
@@ -50,12 +23,50 @@ When you connect Snowflake Cortex AI, Braze shows a curated set of Cortex models
 
 For Snowflake Data Sharing and Cloud Data Ingestion, see [Snowflake](https://www.braze.com/docs/partners/data_and_analytics/data_warehouses/snowflake).
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Prerequisites
 
 | Requirements | Description |
 |---|---|
 | Snowflake account | A Snowflake account with access to Cortex AI. |
-| Programmatic access token | A Snowflake [programmatic access token](https://docs.snowflake.com/en/user-guide/authentication-programmatic-access-tokens) with the `SNOWFLAKE.CORTEX_USER` database role as its default role. |
+| Programmatic access token | A Snowflake [programmatic access token](https://docs.snowflake.com/en/user-guide/authentication-programmatic-access-tokens) whose default role has the `SNOWFLAKE.CORTEX_USER` database role and the `USAGE` privilege on the `SNOWFLAKE` [AI gateway](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-ai-gateway). Snowflake grants `USAGE` on the gateway to `PUBLIC` by default. |
 | Account identifier | Your Snowflake account identifier (the part before `.snowflakecomputing.com` in your account URL). |
 | Braze workspace permissions | [Edit External Integrations](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) permission to connect the Snowflake Cortex AI integration. |
 | Braze instance | You can find your Braze instance on the [API overview page](https://www.braze.com/docs/api/basics/#endpoints) or from your Braze onboarding manager. |
@@ -91,7 +102,7 @@ Braze verifies the credentials by calling Snowflake Cortex AI with a test prompt
 
 After you save, you can select Snowflake Cortex AI models when [creating a custom agent](https://www.braze.com/docs/user_guide/brazeai/agents/creating_agents/) in the Agent Console. Use the model picker as the source of truth for which Claude and GPT models are available for your workspace.
 
-To confirm the integration is working, create a test agent that uses a Snowflake Cortex AI model. Enter a simple instruction, such as "Tell me a joke," and run a test invocation to verify the model responds as expected.
+To confirm the integration is working, create a test agent that uses a Snowflake Cortex AI model. Enter an instruction such as "Tell me a joke," and run a test invocation to verify the model responds as expected.
 
 To remove the integration, select **Disconnect** on the Snowflake partner page.
 

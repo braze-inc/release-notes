@@ -158,7 +158,7 @@ For a consolidated reference of data types across custom attributes, event prope
 
 [Purchase properties](https://www.braze.com/docs/user_guide/data/activation/events/purchase_events) can be used to trigger messages and for personalization using Liquid, also allowing you to segment based on these properties.
 
-<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span><br />
+<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span>
 <p>When you view segmentable purchase properties in <strong>Data Settings</strong> &gt; <strong>Products</strong>, the list displays property keys (names such as “color” or “brand”), not the actual property values (such as “red” or “Nike”).</p>
 </div></div>
 

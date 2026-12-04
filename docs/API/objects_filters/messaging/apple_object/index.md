@@ -30,7 +30,7 @@
 }
 ```
 
-You must include an Apple push object in `messages` if you want users you have targeted to receive a push on their iOS devices. The total number of bytes in your `alert` string, `extra` object and other optional parameters should not exceed 1912. The Messaging API returns an error if you exceed the message size allowed by Apple. Messages that include the keys `ab` or `aps` in the `extra` object are rejected.
+You must include an Apple push object in `messages` if you want users you have targeted to receive a push on their iOS devices. The total size of the push payload, including your `alert` string, `extra` object, other optional parameters, and the fields Braze adds, can't exceed 4,096 bytes. Requests rejected during payload-size validation return HTTP 400 with `Apple max push length exceeded`. If personalization causes a payload to exceed the limit later, Braze cancels the affected device's push send. For more information, see [Title and body limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#title-and-body-limits). Messages that include the keys `ab` or `aps` in the `extra` object are rejected.
 
 **Note:**
 

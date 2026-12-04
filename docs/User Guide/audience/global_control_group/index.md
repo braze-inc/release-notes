@@ -76,6 +76,24 @@ You can only make changes to your Global Control Group by disabling it and creat
 
 You can disable your Global Control Group at any time from the **Global Control Group Settings** tab, but keep in mind that doing so results in users in this group immediately becoming eligible for campaigns and Canvases.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Before disabling your Control Group, [export](#export-group-members) a CSV of users in that group in case you need to reference it at a later point. When you disable a control group, there is no way for Braze to restore the group or identify which users were in this group.
 
 After disabling your Control Group, you can save a new one. When you enter a percentage and save it, Braze generates a new randomly selected group of users. If you enter the same percentage as before, Braze generates a new group of users for your control and treatment groups.
@@ -94,6 +112,10 @@ To run a CSV export, navigate to the **Global Control Group Settings** tab and c
 Historical control groups are not preserved, so you can only export the members of your current group. Make sure to export any necessary information before disabling a control group.
 
 
+
+## Segment by Global Control Group membership
+
+To build a segment of users who are in or out of your Global Control Group, add the **Global Control Group** filter in the segment builder and choose **Included in Global Control Group** or **Excluded from Global Control Group**. For more information, see [Segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#global-control-group).
 
 ## View whether a user is in a Global Control Group
 

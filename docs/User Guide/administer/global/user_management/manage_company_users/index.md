@@ -4,16 +4,29 @@
 
 ## Adding company users
 
-You must have administrator permissions to add users to your Braze account. 
+You can add company users if you are a company admin (the **This user is an admin** setting) or if you have the workspace-level or team-level "Edit Dashboard Users" permission. Limited users with the "Edit Dashboard Users" permission can create and edit other limited users, but they can't create or manage company admin accounts. For more information, see [Limited users](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#limited-users).
 
 To add a new user:
 
 1. Go to **Settings** > **Company Settings** > **User Management** > **Company Users**.
 2. Select **+ Add New User**.
 3. Enter their information as prompted, including their email, department, and [user role](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#creating-a-role).
-4. For users that aren't administrators, select the company-level and workspace-level [permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#edit-a-users-permissions) you want this user to have.
+4. For users who aren't company admins, select the company-level and workspace-level [permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#edit-a-users-permissions) you want this user to have.
 
 ![Workspace-level permissions with a section for custom permissions fields.](https://www.braze.com/docs/assets/img/add_new_user_3.png?ca794c4308af6328b8641cce774f92fb)
+
+### Activation emails
+
+After you add a user, Braze sends them a welcome (activation) email from `@alerts.braze.com` asking them to confirm their email and log in. For more information, see [Access your account](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account).
+
+If the user doesn't receive the email:
+
+- Ask them to check spam or junk folders.
+- Confirm the email address on their **Company Users** profile is correct.
+- Confirm with your IT team that mail from `@alerts.braze.com` isn't blocked, and that `+` aliases are allowed if you used one.
+- Open the user in **Company Users** and select **Resend invitation**. You need the "Edit Dashboard Users" permission. The button appears only while the account is still unconfirmed and isn't suspended.
+
+If the user still can't activate, delete and re-add them with the same details so Braze sends a new welcome email—see [Troubleshooting as a new user](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account#troubleshooting-as-a-new-user).
 
 ### Email address requirements
 
@@ -25,7 +38,7 @@ To use one account across multiple companies without aliases, see [Use multi-com
 
 ### Can I change my Braze account's email address?
 
-For security reasons, users cannot change the email address associated with their Braze account. If a user wants to update their email address, an administrator should [create a new account](#adding-company-users) for them with their preferred email address.
+For security reasons, users cannot change the email address associated with their Braze account. If a user wants to update their email address, a company admin should [create a new account](#adding-company-users) for them with their preferred email address.
 
 ## Assigning user access and responsibilities
 
@@ -33,13 +46,13 @@ For security reasons, users cannot change the email address associated with thei
 
 ## Suspending company users
 
-Suspending a user puts their account into an inactive state, where the user can no longer log in, but the data associated with their account is preserved. Only administrators can suspend or unsuspend company users. Note that suspended users may still receive notifications from Braze.
+Suspending a user puts their account into an inactive state, where the user can no longer log in, but the data associated with their account is preserved. Only company admins can suspend or unsuspend company users. Note that suspended users may still receive notifications from Braze.
 
 To suspend a user, go to **Settings** > **Company Settings** > **User Management** > **Company Users**, find their username, and select <i class="fa-solid fa-user-lock"></i> **Suspend**.
 
 ![Option to suspend a user.](https://www.braze.com/docs/assets/img_archive/suspend_user.png?177147332d932ebf7464e7e24eacddc4)
 
-Administrators can also suspend a user by selecting their name from the list and selecting **Suspend user** in the footer.
+Company admins can also suspend a user by selecting their name from the list and selecting **Suspend user** in the footer.
 
 ![Suspend a user when editing the user details.](https://www.braze.com/docs/assets/img_archive/suspend_user2.png?51bdddb2503dfe3f7c885873dc39f50b){: style="max-width:70%;"}
 
@@ -51,7 +64,7 @@ If your company turns on [Suspend dormant accounts](https://www.braze.com/docs/u
 
 To delete a user, go to **Settings** > **Company Settings** > **User Management** > **Company Users**, find the user's name, and select <i class="fa fa-trash-can"></i> **Delete user**. 
 
-To delete company users, you must be an administrator or have the company-level [Delete dashboard users](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#company-permissions) permission. Only administrators can delete other administrators. Administrators and company-level users can't delete their own accounts. 
+To delete company users, you must be a company admin or have the company-level [Delete dashboard users](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#company-permissions) permission. Only company admins can delete other company admins. Company admins and other users can't delete their own accounts. For how delete differs from "Edit Dashboard Users", see [Nuances of user permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#nuances-of-user-permissions). 
 
 ![Delete a user.](https://www.braze.com/docs/assets/img_archive/delete_user_new.png?10587eba02bc4a23186fb2015567bc24)
 
@@ -78,6 +91,10 @@ Deleting a dashboard user does not significantly affect the assets they created 
 If a new dashboard user is subsequently created with the same email address as the deleted user, Braze does not re-associate the assets created by the deleted user with the new user. The new dashboard user starts with a clean slate and is not credited as the creator of any existing assets in the dashboard.
 
 ## Troubleshooting
+
+### Reset a user's two-factor authentication (2FA)
+
+If a user can't sign in because of 2FA issues, a company admin can reset 2FA from **Settings** > **User Management** by selecting the user and choosing **Reset** under **Two Factor Authentication**. Braze Support can't reset 2FA on a user's behalf. For full steps and what happens after a reset, see [Two-factor authentication (2FA) issues](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account#two-factor-authentication-2fa-issues).
 
 ### "Unable to perform action" when adding a user
 

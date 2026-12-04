@@ -30,9 +30,15 @@ To filter by users who played their most played song at least 300 times, select 
 
 ## Filter for Time data types
 
-When filtering a nested time custom attribute, you can choose to filter with operators under the **Day of Year** or **Time** categories when comparing the date value. 
+When filtering a nested time custom attribute, you can choose operators under the **Day of Year** or **Time** category:
 
-If you select an operator under the **Day of Year** category, only the month and day are checked for comparison instead of the full timestamp of the nested custom attribute value. Selecting an operator under the **Time** category compares the full timestamp, including the year.
+| Category | What it compares | Use for |
+| --- | --- | --- |
+| Day of Year | Month and day only (ignores year) | “Today” and other annual dates |
+| Time | Full timestamp, including year | Relative recency (for example, “less than 6 days ago”) |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Day of Year versus Time nested date filters" }
+
+Relative **Time** operators use rolling windows in the company time zone. They are not calendar weeks. For full operator tables, see [Segmentation filter semantics](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics#date-and-time).
 
 **Note:**
 

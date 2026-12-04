@@ -1,6 +1,6 @@
 # Application-to-Person 10-Digit Long Codes
 
-> A2P 10DLC refers to a system in the United States that allows businesses to send Application-to-Person (A2P) type messaging via a standard 10-digit long code (10DLC) phone number. These registered long codes are granted higher throughput, better deliverability, and improved compliance than the standard long code.
+> A2P 10DLC refers to a system in the United States that allows businesses to send Application-to-Person (A2P) type messaging through a standard 10-digit long code (10DLC) phone number. These registered long codes are granted higher throughput, better deliverability, and improved compliance than the standard long code.
 
 **Important:**
 
@@ -11,15 +11,13 @@ All customers who currently have and/or use US long codes to send to US customer
 
 ## Why it's necessary
 
-10DLC service was created to specifically facilitate A2P messaging using long codes. Historically, long codes were meant for Person-to-Person (P2P) messaging, but when used for marketing reasons, they caused businesses to be constrained by limited throughput and heightened filtering. 
+Historically, long codes were meant for Person-to-Person (P2P) messaging. When businesses used them for commercial messaging, they faced limited throughput and heightened filtering. Major US carriers now require A2P 10DLC registration for commercial messaging on long codes.
 
-10DLC helps alleviate those issues by offering: 
+10DLC offers the following benefits: 
 - **Higher Throughput**: 10DLC numbers support a higher volume of messages than regular long codes.
 - **Better Deliverability**: 10DLC numbers are designated for A2P traffic, so messages sent with these numbers are more likely to reach the recipient and are less likely to get filtered or rejected by the carrier than messages sent via regular local long codes. 
 - **Improved Compliance**: Using a local long code for commercial text messaging is against the [CTIA](https://api.ctia.org/wp-content/uploads/2019/07/190719-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf) guidelines. 10DLC numbers were designated for mass messaging and allow brands to comply with industry regulations without relying on short codes.
-- **Budget Friendly**: 10DLC is a great option for companies who want to get started sending SMS or send SMS at small volumes. For brands sending larger messaging volumes of over 100,000 messages a day, we recommend using a short code. 
-
-Since 2019, carriers have begun adopting 10DLC for commercial messaging, with Verizon and AT&T currently supporting 10DLC, and we expect all major carriers to follow soon. While it may cause inconveniences in the short term, in the long term, customers will enjoy better deliverability rates while protecting their consumers from unwanted messages. 
+- **Lower Cost**: Compared with short codes, 10DLC is typically more cost-effective for lower messaging volumes. For brands sending more than 100,000 messages a day, we recommend using a short code. 
 
 ## What you need to know
 
@@ -35,10 +33,10 @@ Registering with A2P 10DLC may include several types of fees:
 | -------- | ---------- |
 | Registration Fees | Nominal fees applied when registering your brand and use case across all major US networks. |
 | Secondary Vetting Fees | Brands can appeal their [Brand Trust Score](#trust-score) and request a secondary vetting process to improve their overall throughput; there is a fee associated with this process. |
-| Carrier Fees | Fees charged by carriers for outbound SMS and MMS messages sent to users after 10DLC registration. Starting October 1, 2021, carrier fees will be higher on unregistered traffic (standard long codes) than registered traffic (10DLC). |
+| Carrier Fees | Fees charged by carriers for outbound SMS and MMS messages. Unregistered long-code traffic is typically priced and filtered more aggressively than registered 10DLC traffic. Fee amounts change over time—check with your SMS provider for current figures. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Costs" }
 
-Visit the Twilio 10DLC article to check out updated [fee estimates](https://support.twilio.com/hc/en-us/articles/1260803965530-What-pricing-and-fees-are-associated-with-the-A2P-10DLC-service-).
+See Twilio's article [What pricing and fees are associated with the A2P 10DLC service?](https://support.twilio.com/hc/en-us/articles/1260803965530-What-pricing-and-fees-are-associated-with-the-A2P-10DLC-service-) for updated fee estimates.
 
 ### Throughput
 
@@ -58,13 +56,15 @@ The Campaign Registry (TCR) is a third-party agency that uses a reputation algor
 **Tip:**
 
 
-Companies listed in the Russel 3000 Index will be granted a high throughput and brand trust score after 10DLC registration and review. 
+Companies listed in the Russell 3000 Index are typically granted a high throughput and brand trust score after 10DLC registration and review. 
 
  
 
 #### Daily message limits
 
-Daily limits range from 2,000 to 200,000 messages depending on your brand trust score and apply across all long codes. While high brand trust scores come with a throughput of 60 messages per second, any daily message limits set by the carrier will still apply. This means that short codes would be a better option if a brand's daily peak messages are higher than the imposed daily limit. 
+Daily limits range from 2,000 to 200,000 messages depending on your brand trust score and apply across all long codes. High brand trust scores can reach about 75 messages per second per major carrier (see the [trust score table](#trust-score)), but carrier daily caps still apply. 
+
+For mid-to-high volume programs, use registered 10DLC or a short code instead of toll-free numbers. Use a short code when daily peak volume exceeds the 10DLC daily limit.
 
 #### Messaging use cases
 
@@ -117,4 +117,11 @@ Visit the Twilio 10DLC article to check out updated [throughput estimates](https
 
 ## Next steps
 
-Customers who have not yet registered for 10DLC must work with their customer success manager to register their long codes. **If customers fail to register their long codes, starting October 1, 2021, any A2P sender using long codes will experience heavy filtering of all messages.** Contact your customer success manager to get started on your 10DLC registration.
+If you have not yet registered for 10DLC, work with your customer success manager to register your long codes. Contact your customer success manager to get started on your 10DLC registration.
+
+**Important:**
+
+
+Unregistered US long codes used for A2P traffic experience heavy carrier filtering.
+
+

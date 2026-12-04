@@ -97,8 +97,10 @@ All of the following error codes indicate that no messages are sent.
 | `400 The max number of ids per request was exceeded` | Caused by calling more than 50 external IDs.|
 | `400 No message to send` | No payload is specified for the message.|
 | `400 Slideup Message Length Exceeded` | Slideup message contains more than 140 characters.|
-| `400 Apple Push Length Exceeded` | JSON payload is more than 1,912 bytes.|
-| `400 Android Push Length Exceeded` | JSON payload is more than 4,000 bytes.|
+| `400 Apple max push length exceeded` | JSON payload is more than 4,096 bytes.|
+| `400 Android max push length exceeded` | JSON payload is more than 4,096 bytes.|
+| `400 Web push max length exceeded` | JSON payload is more than 4,096 bytes.|
+| `400 Kindle max push length exceeded` | JSON payload is more than 6,144 bytes.|
 | `400 Bad Request` | Cannot parse `send_at` datetime.|
 | `400 Bad Request` | In your request, `in_local_time` is true but `time` has passed in your company’s time zone.|
 | `401 Unauthorized` | Invalid API key. Common causes include:<br><br>- **Missing or malformed Authorization header.** The header value must be `Bearer` followed by a space and then your API key: `Authorization: Bearer YOUR-API-KEY`. Common mistakes include omitting `Bearer`, omitting the key after `Bearer`, or wrapping the value in quotes.<br>- **Wrong REST endpoint.** You're sending the request to the incorrect [instance](https://www.braze.com/docs/user_guide/administer/personal/sdk_endpoints). For example, if your account is on our EU instance (`https://dashboard-01.braze.eu`), the request should be sent to `https://rest.fra-01.braze.eu`.<br>- **Insufficient permissions.** Each API key is scoped to a specific workspace and set of permissions. Verify the key's permissions under **Settings** > **API Keys** in the dashboard.<br>- **Wrong API key.** API keys are workspace-specific. A key from one workspace cannot be used to authenticate requests for a different workspace. |

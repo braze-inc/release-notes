@@ -59,6 +59,10 @@ This is because most composers have restrictions on the image ratio size that is
 
 You can generate images from **Content** > **Media Library** by selecting **Generate with Operator**. You need the "Edit Media Library Assets" permission. If you don't see the option, contact your Braze account team. For steps and policy details, see [Generate images with BrazeAI](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#generate-images) and [Generating images with BrazeAI](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#generate-ai).
 
+### Why can't I see the Replace file button?
+
+**Replace file** appears only if you have the "Replace Media Library Assets" permission. "Edit Media Library Assets" is not enough. Video assets never show **Replace file**, even when you have the replace permission. For more information, see [Replace a file](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#replace-a-file) and [Missing actions in the dashboard](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#missing-dashboard-actions).
+
 ### What happens when I delete an image from the media library?
 
 Deleting an asset removes it from the media library UI, but Braze keeps the file hosted at its existing URL, so active campaigns and Canvases that reference that URL continue to load the image. To permanently remove an asset from Braze hosting, contact Braze Support. To update what recipients see without changing URLs in every message, use [Replace a file](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#replace-a-file) instead.

@@ -1,4 +1,4 @@
-<div id='api_okypeyjdljmu' class='api_div' data-search-keywords='create send ids'>
+<div id='api_quuxasgdwydp' class='api_div' data-search-keywords='create send ids'>
 <h1 id="create-send-ids">Create send IDs</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/sends/id/create</p>

@@ -169,7 +169,8 @@ Each workspace can support up to 200 active Banner campaigns. If this limit is r
 
 Additionally, Banner messages do not support the following features:
 
-- API-triggered and action-based campaigns
+- API-triggered and action-based campaigns, including the `/campaigns/trigger` endpoints
+- Sends through the `/messages` endpoints. For more information, see [Can I send or trigger Banners with the REST API?](https://www.braze.com/docs/user_guide/channels/banners/faq#rest-api).
 - [Connected Content](#connected-content) (in early access)
 - Promotional codes
 - `catalog_items` using the [`:rerender` tag](https://www.braze.com/docs/user_guide/data/activation/catalogs/use#using-liquid)

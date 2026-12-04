@@ -237,7 +237,7 @@ At this time, RCS messaging with Content Optimizer does not support SMS fallback
 
 ## Step states
 
-As a Content Optimizer step runs, Braze evaluates content variant performance and assigns the step one of three states, visible in the Canvas.
+As a Content Optimizer step runs, Braze evaluates content variant performance and assigns the step one of three optimization states, visible in the Canvas.
 
 A step stays in **Learning** for at least seven days. Within 15 days of launch (or of a content edit that resets the optimizer), Braze moves the step to either **Optimizing** or **Action Recommended**.
 
@@ -247,6 +247,10 @@ A step stays in **Learning** for at least seven days. Within 15 days of launch (
 | Optimizing | Content Optimizer has found variants that consistently outperform others and is shifting delivery toward the winning combinations. |
 | Action Recommended | The step reached the end of the learning window (no more than 15 days) without a clear winner. Review your step setup to help Content Optimizer find one. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Content Optimizer step states" }
+
+### Disconnected steps
+
+**Disconnected** is a Canvas step state that appears when no path from the entry step reaches the step. Users entering through the entry step cannot reach a disconnected step. Users already in the disconnected branch continue according to the step settings. A disconnected step shows no optimization state and doesn't count toward the Free plan's active Content Optimizer step limit. To activate the step, connect it to your Canvas and save. For more information, see [Disconnected steps](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch#disconnected-steps).
 
 ### Actions to consider
 

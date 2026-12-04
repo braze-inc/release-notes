@@ -427,6 +427,10 @@ If you're already at the maximum delivery speed rate limit available for your co
 
 In analytics and frequency capping, _Sent_ refers to when Braze dispatches the message (the send is recorded), not guaranteed final delivery to the device or inbox. Frequency capping and send counts use these recorded send events, which can differ from downstream "delivered" metrics.
 
+### Can I see when a frequency capping rule was created or last updated?
+
+No. Frequency capping rules don't show create or last-updated timestamps in the dashboard. Changes to these rules also aren't included in the [Security Event report](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#security-event-report).
+
 ### Why am I seeing email bounces or deferrals?
 
 Email bounce and deferral messages use many different codes and provider-specific text. Don't treat a particular code as a sign of a rate limiting problem, as the cause depends on your sending context and mailbox-provider feedback.

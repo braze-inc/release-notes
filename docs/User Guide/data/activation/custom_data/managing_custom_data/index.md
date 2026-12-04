@@ -57,6 +57,8 @@ All user profile data (custom events, custom attributes, custom data) is stored 
 
 
 
+
+
 ## Descriptions {#descriptions}
 
 You can add a description to a custom attribute or custom event to leave a note for your team. A description can be up to 1,000 characters. This limit applies only to the description. It's separate from the [255-character limit for string attribute values](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#custom-attribute-data-types).

@@ -41,7 +41,7 @@ These fields capture demographic, contact, and locale data about your users.
 | `last_name` | String | The user's last name (for example, `Doe`). |
 | `email` | String | The user's email address (for example, `jane.doe@braze.com`). |
 | `phone` | String | The user's phone number. Use [E.164](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/user_phone_numbers#recommended-format) format (for example, `+14155552671`). |
-| `dob` | String | Date of birth in `YYYY-MM-DD` format (for example, `1988-02-14`). Enables targeting on birthdays. |
+| `dob` | String | Date of birth in `YYYY-MM-DD` format (for example, `1988-02-14`). Enables the **Birthday** and **Age** segment filters. Age Group on the user profile is a display-only bucket derived from `dob` (21 and under, 22-34, 35-44, 45+); it is not a segment filter. See [Birthday, Age, and Age Group](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics#birthday-and-age). |
 | `gender` | String | One of `M`, `F`, `O` (other), `N` (not applicable), `P` (prefer not to say), or `null` (unknown). |
 | `country` | String | A country code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1) format (for example, `US`, `GB`). Setting `country` through CSV import or API prevents the SDK from automatically capturing it. |
 | `home_city` | String | The user's home city (for example, `London`). |

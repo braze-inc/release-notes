@@ -24,6 +24,8 @@ Use the [Subscription Group endpoints](https://www.braze.com/docs/api/endpoints/
 
 
 
+
+
 ## Global subscription state versus subscription groups
 
 Some channels have both a global subscription state and subscription groups:
