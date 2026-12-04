@@ -4,6 +4,64 @@
 
 For best results, refer to the following image size and message length guidelines when crafting your push messages. There may be some variance depending on the presence of an image, the notification state (iOS) and display setting of the user's device, as well as the size of the device. When in doubt, keep your copy short and sweet.
 
+## Title and body limits {#title-and-body-limits}
+
+Braze doesn't enforce a separate maximum character count for a push title or message body. The limit that Braze enforces is the size, in bytes, of the entire push payload. How much of the title and body a user sees depends on their device, operating system, and display settings.
+
+### Payload size limits
+
+The following table lists the payload size limits for each platform. Braze adds its own fields to every payload for integration and analytics purposes, so the approximate content budget is lower than the maximum size.
+
+<table aria-label="Push payload size limits by platform">
+  <caption>Push payload size limits by platform</caption>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Maximum payload size</th>
+      <th>Approximate content budget</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>iOS</td>
+      <td>4,096&nbsp;bytes</td>
+      <td>3,960&nbsp;bytes</td>
+    </tr>
+    <tr>
+      <td>Android</td>
+      <td>4,096&nbsp;bytes</td>
+      <td>3,930&nbsp;bytes</td>
+    </tr>
+    <tr>
+      <td>Web</td>
+      <td>4,096&nbsp;bytes</td>
+      <td>3,794&nbsp;bytes</td>
+    </tr>
+    <tr>
+      <td>Kindle</td>
+      <td>6,144&nbsp;bytes</td>
+      <td>5,985&nbsp;bytes</td>
+    </tr>
+  </tbody>
+</table>
+
+These estimates account for standard Braze overhead. The final serialized payload, including personalization and optional fields, must fit within the maximum payload size.
+
+Huawei push has the same 4,096-byte maximum payload size as iOS, Android, and Web.
+
+The payload size counts everything in the push, not only the title and body. This includes the final render of any Liquid personalization, URLs for images and click targets, button names, and key-value pairs. For the full list, see [What is a push payload?](https://www.braze.com/docs/user_guide/channels/push/best_practices#what-is-a-push-payload)
+
+Keep the following in mind when you check your message against these limits:
+
+- The limits are in bytes, not characters. Characters outside the ASCII set, such as emoji and accented letters, take more than one byte each.
+- Because Liquid renders differently for each user, the size of your payload can vary from user to user.
+- Braze checks the payload size when it validates an API request. This check renders your message without recipient attributes, so [`/messages/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages) returns a 400 error only for payloads that exceed the maximum size at that point. For details, see [API errors](https://www.braze.com/docs/api/errors).
+- If personalization causes a payload to exceed the maximum size later, the request can still succeed, but Braze cancels the push send for the affected device.
+
+### Display length
+
+Devices truncate long titles and bodies when they display a push. For recommended lengths, refer to the **Text** tab for each platform in the following sections. For more information about how iOS truncates text, see [iOS character count guidelines](https://www.braze.com/docs/user_guide/channels/push/platform_specific_resources/ios/rich_notifications#character-count).
+
 ## iOS and Android push
 
 
@@ -43,6 +101,8 @@ Inline image push uses a 3:2 aspect ratio.
 
 
 
+
+
 | Message Type | Recommended Message Length (Text only) | Recommended Message Length (Rich)
 --- | ---
 (iOS) Lock Screen | 160 characters | 130 characters
@@ -54,15 +114,7 @@ Inline image push uses a 3:2 aspect ratio.
 
 Wondering how many characters you can use in an iOS push notification without it being truncated? Check out our [iOS character count guidelines](https://www.braze.com/docs/user_guide/channels/push/platform_specific_resources/ios/rich_notifications#character-count).
 
-
-
-
-**Platform** | **Size**
---- | ---
-pre iOS 8 | 0.256 KB
-post iOS 8 | 2 KB
-Android (FCM) | 4 KB
-{: .reset-td-br-1 .reset-td-br-2 aria-label="iOS and Android push" }
+For the maximum payload size, see [Payload size limits](#payload-size-limits).
 
 
 
@@ -133,7 +185,9 @@ Opera | macOS | N/A
 
 
 
-| **Browser** | **Platform** | **Maximum Title Length**  | **Maximum Message Body Length**
+These character counts are display guidance, not limits enforced by Braze. The enforced limit applies to the entire serialized push payload. For more information, see [Payload size limits](#payload-size-limits).
+
+| **Browser** | **Platform** | **Title display-length guidance**  | **Body display-length guidance**
 | --- | --- | --- | ---
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Web push" }
 Chrome | Android | 35 | 50

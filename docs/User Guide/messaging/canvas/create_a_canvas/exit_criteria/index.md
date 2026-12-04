@@ -70,16 +70,16 @@ Array attributes aren’t currently supported as exit criteria on exception even
 
 When the exit event and conversion event are the same, both the conversion and exit events will be accounted for. For example, if a Canvas has a Delay step and a user performs the exit criteria while in that Delay step, the exit event will increment as soon as the user exits the Delay step. The conversion will also increment as soon as the event is logged on the user profile.
 
-Conversions are tracked even after the Canvas ends, but exits are not tracked once the user exits the Canvas. The conversion window extends to three days beyond the maximum duration of the Canvas. This means conversions will continue to be tracked after exits stop being tracked. 
+Conversions still count after a user exits the Canvas, until the conversion window measured from their entry ends. That window is the conversion deadline plus the Canvas maximum duration. Exits stop once the user exits. For more information, see [When does conversion tracking begin?](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events#when-does-conversion-tracking-begin).
 
-The minimum time for a conversion window is five minutes. Set the conversion windows to five minutes for your conversion events to get as close as possible to parity with exit events. We also recommend setting the conversion window to at least match the longest path in the Canvas.
+The minimum conversion deadline is five minutes. To align exit tracking as closely as possible, set each conversion event deadline to five minutes.
 
-Consider the following example on how analytics are calculated:
+Consider the following example of how these metrics are calculated:
 
 1. Ten users go through the Canvas.
-2. Three users perform the conversion event within five minutes (the number of exit events is three, and the number of conversion events is three).
-3. Another five users exit the Canvas after five minutes but perform the conversion event after two days (the number of exit events remains the same, but the conversion event increases to eight).
-4. The last two users exit the Canvas after five minutes but don't perform the conversion event, or perform it after three days and five minutes (they aren't counted in either exit events or conversion events metrics).
+2. Three users perform the conversion event within five minutes. Exit events are three, and conversions are three.
+3. Another five users exit the Canvas after five minutes, then perform the conversion event while the conversion window is still open. Exit events stay at three, and conversions increase to eight.
+4. The last two users exit the Canvas after five minutes. They either don't perform the conversion event, or they perform it after the conversion window ends. They aren't counted in exit events or in conversions.
 
 ## Example
 

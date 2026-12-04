@@ -172,6 +172,15 @@ You can use the Braze [`/users/track endpoint`](https://www.braze.com/docs/api/e
 
 You can also import users and update customer attribute values through a one-time [CSV upload](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users) to the dashboard. Uploading CSVs can be helpful for marketers, while our REST API allows for greater flexibility.
 
+#### Deciding what to backfill {#deciding-what-to-backfill}
+
+Braze SDKs log activity from the point you integrate them, so earlier activity, such as past purchases, exists in Braze only if you import it. This applies to every platform, including the Web SDK. Before you backfill, consider the following:
+
+- Import data you plan to use. Data points are for capturing the data your marketers need, not every piece of data available. Backfill the attributes, events, and purchases you'll use for segmentation, personalization, or triggering. For more information, see [Data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points).
+- Backfilled data can count as data points. Each custom event, purchase, and custom attribute update you send through the API counts toward your data points, and custom attributes uploaded through CSV import count as well. CSV imports that include only an identifier, such as `external_id`, for segmentation don't log data points. For details, see [Consumption count](https://www.braze.com/docs/user_guide/data/infrastructure/data_points#consumption-count).
+- Check your active triggers first. Backdated custom events may trigger entry into action-based campaigns and Canvases, and Braze evaluates delays from the event timestamp, so a backdated event can cause a message to send immediately. For details, see [How do historical custom event timestamps affect action-based Canvases and campaigns?](https://www.braze.com/docs/user_guide/messaging/canvas/faqs#how-do-historical-custom-event-timestamps-affect-action-based-canvases-and-campaigns).
+- Send accurate event times. Events with a timestamp in the future default to the current time. For the supported formats, see the [event object](https://www.braze.com/docs/api/objects_filters/event_object).
+
 ### Setting up session tracking
 
 The Braze SDK generates "open session" and "close session" data points. The Braze SDK also flushes data at regular intervals. Refer to these links for session tracking default values, all of which can be customized ([Android](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=android), [iOS](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=swift), [web](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=web)).

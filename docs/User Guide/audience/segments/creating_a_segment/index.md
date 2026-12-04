@@ -64,6 +64,8 @@ Add at least one filter to your segment. You can combine as many filters as you 
 
 
 
+
+
 ### Filter groups
 
 Filters are organized into filter groups. Every filter must be part of a filter group that has a minimum of one filter. A segment can have multiple filter groups. To add one, select **Add filter group**. Edit the filter group name by selecting the icon that appears when you hover next to it.
@@ -155,7 +157,7 @@ Standard segments don't use one shared maximum for every time-based filter. How 
 | [Segment Extensions](https://www.braze.com/docs/user_guide/audience/segments/segment_extension) and [calculated filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) | Extensions or calculated filters, then referenced from a segment | Up to 730 days (2 years) for relative ranges | Users who purchased a product 16 months ago, or who completed an event with a property in the past year |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 role="presentation" }
 
-For individual filter descriptions and their lookback notes, see [Segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters). For Segment Extensions that use a fixed date range, see also [two-year lookback enforcement](https://www.braze.com/docs/segment_extensions_fixed_date_range/).
+<ul class="guide_tiles"><li><a href="/docs/user_guide/audience/segments/segmentation_filters"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">Segmentation filters</span><span class="guide_tile_description">Individual filter descriptions and lookback notes.</span></span></div></a></li><li><a href="/docs/user_guide/audience/segments/segmentation_filter_semantics"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">Segmentation filter semantics</span><span class="guide_tile_description">How relative date operators, blank values, and Canvas retargeting filters evaluate.</span></span></div></a></li><li><a href="/docs/segment_extensions_fixed_date_range"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">Two-year lookback enforcement</span><span class="guide_tile_description">Fixed date ranges for Segment Extensions.</span></span></div></a></li></ul>
 
 ### Exclusion groups (optional) {#exclusion}
 

@@ -1,4 +1,4 @@
-<div id='api_xpftvnoelgpb' class='api_div' data-search-keywords='create scheduled messages'>
+<div id='api_pmthdmnbpjph' class='api_div' data-search-keywords='create scheduled messages'>
 <h1 id="create-scheduled-messages">Create scheduled messages</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/messages/schedule/create</p>
@@ -9,6 +9,8 @@
 </blockquote>
 
 <p>If you’re targeting a segment, a record of your request will be stored in the <a href="https://dashboard.braze.com/app_settings/developer_console/activitylog/">Developer Console</a> after all scheduled messages have been sent.</p>
+
+<p>This endpoint doesn’t support <a href="/docs/user_guide/channels/banners">Banner campaigns</a>. Banner campaigns can’t use API-triggered delivery, so a request with a Banner <code class="language-plaintext highlighter-rouge">campaign_id</code> returns a <code class="language-plaintext highlighter-rouge">400</code> error. To make users eligible for a Banner through the REST API, use an API-triggered Canvas with a Banner Message step and the <a href="/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases"><code class="language-plaintext highlighter-rouge">/canvas/trigger/send</code></a> endpoint. For more information, see <a href="/docs/user_guide/channels/banners/faq#rest-api">Can I send or trigger Banners with the REST API?</a></p>
 
 <p><strong>Tip:</strong></p>
 

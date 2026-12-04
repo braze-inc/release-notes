@@ -74,11 +74,11 @@ Alternatively, upload assets individually to the media library without zipping t
 
 You can replace the file of an existing asset in the media library while keeping its URL and asset ID stable. Because the URL doesn't change, any message or campaign that references that asset—including already-sent emails—automatically reflects the updated file. This is useful when you want to update a shared asset (such as a logo) in one place rather than updating every campaign individually.
 
-To replace an asset, you must have the "Replace Media Library Assets" permission:
+To replace an asset, you need the "Replace Media Library Assets" permission. If you don't see **Replace file** after you select an asset, ask a workspace admin to grant that permission. "Edit Media Library Assets" alone does not show the button.
 
 1. Go to **Content** > **Media Library**.
 2. Select the asset you want to replace.
-3. In the modal, select **Replace file**.
+3. Select **Replace file**.
 4. Upload the replacement file.
 
 ![Media library edit modal showing the Replace file, Crop image, and Delete buttons for an asset.](https://www.braze.com/docs/assets/img_archive/media_library_replace_file.png?f89ead56ea0078ba7ba211829b8bb40f){: style="max-width:60%;border:none"}

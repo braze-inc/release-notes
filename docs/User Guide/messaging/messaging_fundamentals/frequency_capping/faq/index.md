@@ -37,3 +37,7 @@ Braze sends up to the limit. When multiple sends compete in the same window, the
 ### Do failed webhooks count toward the global frequency cap?
 
 No. A webhook counts toward the cap when Braze records a successful delivery. Unsuccessful webhook responses (for example, `4xx` or `5xx` status codes) don't count toward the cap.
+
+### Can I see when a frequency capping rule was created or last updated?
+
+No. Frequency capping rules don't show create or last-updated timestamps in the dashboard. Changes to these rules also aren't included in the [Security Event report](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#security-event-report).

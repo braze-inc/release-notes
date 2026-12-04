@@ -20,6 +20,12 @@ Yes. The test push is sent to every push-enabled device associated with the sele
 
 To send the test push to only one device, you can remove push tokens for the other devices from the user profile before testing. Alternatively, if you're sending with the [`/messages/send` endpoint](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages), set `send_to_most_recent_device_only` to `true` in the `apple_push` or `android_push` object so that only the most recently active device receives the push.
 
+## What are the character limits for push notification titles and bodies?
+
+Braze doesn't enforce a separate character limit for the title or body. The limit that Braze enforces is the size, in bytes, of the entire push payload, which is 4,096 bytes for most platforms. The approximate content budget is lower. Devices also truncate long titles and bodies when they display a push.
+
+For the limit for each platform and recommended lengths, see [Title and body limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#title-and-body-limits).
+
 ## What does “Error sending push because the payload was invalid” mean?
 
 This message indicates that APNs rejected the push request due to an invalid payload (for example, an empty payload or a payload that’s too large).

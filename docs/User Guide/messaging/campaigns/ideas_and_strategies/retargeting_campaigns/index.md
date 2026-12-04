@@ -6,6 +6,8 @@ Braze provides support for retargeting users based on messages they have receive
 
 Each of these retargeting filters provides you with several options after you add them. For more on targeting users, check out our [Braze Learning course](https://learning.braze.com/campaign-setup-delivery-targeting-conversions) on campaign setup!
 
+For Canvas retargeting filter details, see [Segmentation filter semantics](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics#canvas-retargeting).
+
 ![Segment Details section with the dropdown menu for the available filters.](https://www.braze.com/docs/assets/img_archive/retarget.png?96752e5a651441b6810919bc21ad6e2c){: style="max-width:80%;"}
 
 ## Retargeting filters
@@ -87,6 +89,22 @@ Use this filter to find users who last received a campaign or Canvas with a give
 Users in a campaign control group don't count as having received that campaign. For Canvases, an earlier control entry doesn't keep users excluded; if a user later re-enters the Canvas and receives a message, they match.
 
 ![Last received message from campaign or Canvas with tag filter.](https://www.braze.com/docs/assets/img_archive/last_received_campaign_with_tag.png?52e364ac991ef7a517cc286f51f501af)
+
+### Received message from Canvas step
+
+Use this filter to find users who have or have not received a specific Canvas message step. Non-message steps do not appear. This filter is not live "currently in this step" membership. For live membership approximation, see [Currently in a Canvas or at a step](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics#currently-in-canvas).
+
+
+
+
+
+
+
+
+
+### Entered Canvas variation
+
+Use this filter to find users who have or have not entered a variation (including control, depending on your selection). This is a lifetime has or has not filter with no recency window. "Has not entered" includes users who never entered the Canvas.
 
 ### Received message from campaign 
 

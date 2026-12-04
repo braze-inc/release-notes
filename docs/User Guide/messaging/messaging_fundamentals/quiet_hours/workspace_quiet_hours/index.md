@@ -92,6 +92,24 @@ What happens to a message that falls inside a quiet hours window depends on the 
 - **Campaigns using Intelligent Timing:** No separate fallback is needed. Braze already factors the workspace quiet hours window into the optimal send time it calculates for each user, so messages aren't scheduled inside the window in the first place.
 - **API-triggered campaigns and API campaigns:** Fallback is always **Abort message**.
 
+### Banner steps in Canvas
+
+You can't set a workspace quiet hours window for Banners. Canvas quiet hours still apply to Banner Message steps.
+
+When a user reaches a Banner step during quiet hours, Braze follows the Canvas fallback:
+
+- **Abort message:** Braze doesn't make the Banner available, and the user advances to the next step.
+- **Send at next available time:** The Banner stays unavailable during quiet hours. After quiet hours end, Braze makes it available for the SDK to retrieve.
+
+For a duration expiration, the timer starts when the Banner becomes available. If quiet hours delay the step, the timer starts when quiet hours end. An exact date and time expiration remains at the time you set.
+
+For example, if quiet hours end at 8 am and the expiration is one day after the Banner becomes available:
+
+- The Banner becomes available at 8 am.
+- The Banner expires at 8 am the next day.
+
+For how long the Banner stays available after the user advances, see [Create a Banner](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner).
+
 ### API-triggered and API campaigns
 
 Quiet hours work differently for API-triggered campaigns and API campaigns.

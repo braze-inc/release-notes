@@ -75,7 +75,7 @@ These views provide periodic snapshots of user profile attributes. The data is d
 * Faster query execution, particularly when filtering on attributes other than `USER_ID`.
 * **Limitation:** Data is not up to date in real time.
 
-<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span><br />
+<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span>
 <p><strong>Understanding date fields:</strong></p>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">TIME</code> and <code class="language-plaintext highlighter-rouge">TIME_MS</code>: Represent the time the user profile update occurred in Braze (in seconds and milliseconds, respectively). For backfilled data, these values are the time of the backfill.</li>
@@ -109,7 +109,7 @@ These views provide periodic snapshots of user profile attributes. The data is d
 | `ARCHIVED` | BOOLEAN | Whether the user profile is archived |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="USERDEFAULTATTRIBUTESVIEWSHARED schema" }
 
-<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span><br />
+<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span>
 <p>The <code class="language-plaintext highlighter-rouge">ARCHIVED</code> field has been populated in Snowflake since May 1, 2026. Users archived before that date don’t have the flag set, so <code class="language-plaintext highlighter-rouge">ARCHIVED</code> is <code class="language-plaintext highlighter-rouge">NULL</code> for those profiles. No backfill is available for earlier archives. Segment Extensions and queries that filter on <code class="language-plaintext highlighter-rouge">ARCHIVED</code> don’t include those users in archived-status results.</p>
 </div></div>
 
@@ -130,7 +130,7 @@ These views provide periodic snapshots of user profile attributes. The data is d
 | `ARCHIVED` | BOOLEAN | Whether the user profile is archived |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="USERCUSTOMATTRIBUTESVIEWSHARED schema" }
 
-<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span><br />
+<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span>
 <p>The <code class="language-plaintext highlighter-rouge">ARCHIVED</code> field has been populated in Snowflake since May 1, 2026. Users archived before that date don’t have the flag set, so <code class="language-plaintext highlighter-rouge">ARCHIVED</code> is <code class="language-plaintext highlighter-rouge">NULL</code> for those profiles. No backfill is available for earlier archives. Segment Extensions and queries that filter on <code class="language-plaintext highlighter-rouge">ARCHIVED</code> don’t include those users in archived-status results.</p>
 </div></div>
 
@@ -194,7 +194,7 @@ These views provide near real-time updates on user profile attributes, with data
     * Queries without USER_ID filters require aggregation across all users, leading to significantly longer execution times.
     * Queries on a large dataset (such as over 100 million users) may take many minutes.
 
-<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span><br />
+<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span>
 <p><strong>Understanding date fields:</strong></p>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">TIME</code> and <code class="language-plaintext highlighter-rouge">TIME_MS</code>: Represent the time the user profile update occurred in Braze (in seconds and milliseconds, respectively). For backfilled data, these values are the time of the backfill.</li>
@@ -228,7 +228,7 @@ These views provide near real-time updates on user profile attributes, with data
 | `TIME_ZONE` | VARCHAR | User's timezone |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="USERLATESTSTATEDEFAULTATTRIBUTESVIEWSHARED schema" }
 
-<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span><br />
+<div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span>
 <p>The <code class="language-plaintext highlighter-rouge">ARCHIVED</code> field has been populated in Snowflake since May 1, 2026. Users archived before that date don’t have the flag set, so <code class="language-plaintext highlighter-rouge">ARCHIVED</code> is <code class="language-plaintext highlighter-rouge">NULL</code> for those profiles. No backfill is available for earlier archives. Segment Extensions and queries that filter on <code class="language-plaintext highlighter-rouge">ARCHIVED</code> don’t include those users in archived-status results.</p>
 </div></div>
 
@@ -274,7 +274,7 @@ These views store historical change logs of user attributes, capturing changes w
 * Data is snapshotted every 12 hours, meaning multiple updates in this window are combined into a single record. Individual changes within this period are not separately retained.
 * `EFF_DT` and `END_DT` mark the start and end of a user’s attribute state.
 
-<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span><br />
+<div class='alert alert-note' role='alert'><img src='/docs/assets/img/message-note.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>note</span>
 <p><strong>Understanding date fields:</strong></p>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">TIME</code> and <code class="language-plaintext highlighter-rouge">TIME_MS</code>: Represent the time the user profile update occurred in Braze (in seconds and milliseconds, respectively). For backfilled data, these values are the time of the backfill.</li>

@@ -124,6 +124,10 @@ Target segments for local time zone campaigns should include at least a 48-hour 
 
 Local time zone delivery may miss users in this segment based on the delivery time and the users' local time zone. This is because a user can leave the segment by the time their time zone triggers delivery.
 
+### Why can't I change a scheduled campaign's send time?
+
+You need the "Edit Campaigns" permission for that workspace. View-only access opens the campaign without schedule or audience edit controls. If a draft already exists for an active campaign, launch or discard that draft before you edit the live campaign again. For more information, see [Edit your campaign after launch](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/change_your_campaign_after_launch) and [Missing actions in the dashboard](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#missing-dashboard-actions).
+
 ### What changes can I make to scheduled campaigns ahead of launch?
 
 When the campaign is scheduled, you must make edits to anything other than the message composition before we enqueue the messages to send. As per all campaigns, you can't edit conversion events after launch.

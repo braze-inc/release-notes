@@ -10,6 +10,13 @@
 
 Use permission sets to bundle permissions related to specific subject areas or actions. You can apply permission sets to dashboard users who need the same access across different workspaces. To create a permission set, go to **Settings** > **User Management** > **Permission Sets**, then select **Create permission set**. For a description of each permission, see [List of permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#list-of-permissions).
 
+**Note:**
+
+
+Merging or importing user permissions from one dashboard user to another isn't supported.
+
+
+
 
 
 |Name|Permissions|
@@ -53,39 +60,41 @@ Limited users have specific permissions that allow them to manage certain aspect
 | Scope | Description |
 | --- | --- |
 | Permissions | Limited users can edit the permissions of other limited users if they have the "Edit Dashboard Users" permission. They can also create new limited users and modify their permission sets. However, they can't create or manage company admin accounts. |
-| Role limitations | If a limited user has all permissions except "Workspace Admin", they still have access to all other permissions typically granted to a workspace admin. |
-| Visibility of permissions | If a limited user has the "Edit Dashboard Users" permission for one workspace (such as Dev) but not for another (such as Prod), they won't see the Prod workspace permissions in their dashboard users detail page. |
+| Role limitations | If a limited user has all permissions except workspace admin access, they still have access to all other permissions typically granted to a workspace admin. |
+| Visibility of permissions | If a limited user has the "Edit Dashboard Users" permission for one workspace (such as Dev) but not for another (such as Prod), they won't see the Prod workspace on the user detail page—including its permission checkboxes and permission-set options. Permission sets still exist company-wide even when they don't appear for workspaces you can't manage.<br><br>This difference in visibility can make **Company Users** counts or role scope look inconsistent with what another admin sees. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Permissions for limited users" }
 
 ### Compare limited users
 
 | Limited user type | Description |
 | --- | --- |
-| Workspace Admin | Workspace Admins have permissions specific to managing Workspaces but do not have the same authority as Company Admins. Limited Users can inherit permissions similar to those of Workspace Admins if they have the necessary permissions checked. |
-| Admin (Company Admin) | Company Admins have broader permissions, including the ability to delete any dashboard user, including other Company Admins. However, they cannot delete their own accounts and must contact another Company Admin for that action. |
+| Workspace admin | Workspace admins have permissions specific to managing Workspaces but do not have the same authority as company admins. Limited users can inherit permissions similar to those of workspace admins if they have the necessary permissions checked. |
+| Admin (company admin) | Company admins have broader permissions, including the ability to delete any dashboard user, including other company admins. However, they cannot delete their own accounts and must contact another company admin for that action. |
 | View-only access | To access parts of the dashboard, such as the Campaigns page, users must have view permissions assigned to them.
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Comparison of limited users" }
 
 ### Limited access error
 
-Users may encounter messages like "You need “View Landing Pages” permissions to access this page”. In such cases, the user and account admin should verify that the required permissions are granted. If they are, try resolving the issue by disabling and then re-enabling the user’s permissions. 
+Users may encounter messages like "You need 'View Landing Pages' permissions to access this page". If this happens, verify that the required permissions are granted. Permission changes take effect the next time the user performs an action in the dashboard. If the user still sees the message, have them sign out and sign back in, or temporarily clear and re-select the permission.
 
-**Note:**
+### Missing actions in the dashboard {#missing-dashboard-actions}
 
+If an action or setting doesn't appear, check the workspace permission that controls it. View-only access often lets a user open a page without showing edit controls.
 
-It isn't possible to merge or import user permissions from one dashboard user to another.
-
-
+| If you can't see | Required permission | Also check | More information |
+| --- | --- | --- | --- |
+| **Replace file** after you select a media library asset | "Replace Media Library Assets" | Videos can't be replaced even with this permission | [Replace a file](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#replace-a-file) |
+| Message Prioritization settings (categories and rules) | "View Message Prioritization Settings" to open the page; "Edit Message Prioritization Settings" to create or update settings | Your company must have Message Prioritization turned on | [Message Prioritization prerequisites](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization#prerequisites) |
+| **Opt-in to Message Prioritization** on a campaign or Canvas | "Edit Campaigns" or "Edit Canvases" | Supported schedule types and channels only; API-triggered messages aren't supported | [Opting in](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization#opting-in) |
+| Options to edit a scheduled campaign's send time or audience | "Edit Campaigns" | An open draft of an active campaign locks edits on the live campaign until you launch or discard the draft | [Edit your campaign after launch](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/change_your_campaign_after_launch) |
+| **Stop Campaign**, **Resume**, or other launch controls | "Launch Campaigns" | Separate from "Edit Campaigns" | [List of permissions](#list-of-permissions) |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Missing dashboard actions and required permissions" }
 
 ## Nuances of user permissions
 
 Keep the following behaviors in mind when you assign dashboard access:
 
-- **Workspace Admin versus Company Admin:** Workspace Admins manage permissions within assigned workspaces. Company Admins have company-wide authority, including deleting other dashboard users.
-- **Limited users:** Limited users with the "Edit Dashboard Users" permission can manage other limited users but cannot create or manage Company Admin accounts.
-- **Delete Dashboard Users:** This company-level permission lets a user who isn't a Company Admin delete other dashboard users. It's separate from "Edit Dashboard Users". A user who has only "Delete Dashboard Users" can open **Company Users** and delete users, but can't add users or change their details or permissions. Users with this permission can't delete Company Admins.
-- **Edit Dashboard Users scope:** On the user detail page, permissions appear only for workspaces the editor can access. A limited user who can edit users in one workspace may not see another workspace's permission checkboxes.
-- **Assign permissions button:** When you edit a user and they already have workspace-level permissions or permission sets for every workspace you can manage, the **Assign permissions** button disappears. This happens because there are no additional workspaces left to assign at the workspace level.
+- **Delete Dashboard Users:** This company-level permission is separate from "Edit Dashboard Users". A user who has only "Delete Dashboard Users" can open **Company Users** and delete other limited users, but can't add users or change their details or permissions. Users with this permission can't delete company admins. For steps, see [Deleting company users](https://www.braze.com/docs/user_guide/administer/global/user_management/manage_company_users#deleting-company-users).
 - **Export User Data:** Exporting user data requires workspace-level access in addition to the export permission.
 - **Composite permissions:** Some areas require multiple permissions. For example, configuring [Technology Partners](https://www.braze.com/docs/partners) typically requires both partner access and a baseline read permission for the related workspace features.
 - **Import and Update User Data:** This permission includes the ability to edit app user profiles through import flows, not only dashboard user records.
@@ -130,6 +139,8 @@ To manage a user's company-level permissions, check or uncheck the box next to e
 
 You can give a user different permissions for each workspace they belong to in Braze. To manage their workspace-level permissions, select **Select workspaces and permissions**, then choose their permissions manually or assign one or more [permission sets](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#create-a-permission-set) or a [role](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#creating-a-role) you previously created. If you need to give a user different permissions for different workspaces, repeat this process as many times as needed. For a description of each permission, see [List of permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#list-of-permissions).
 
+If the user already has workspace-level permissions or permission sets for every workspace you can manage, the **Assign permissions** button disappears because there are no additional workspaces left to assign.
+
 
 
 
@@ -164,7 +175,7 @@ When you're finished, select **Update user**.
 
 ## Exporting user permissions
 
-To download a list of your users and their permissions, go to **Settings** > **User Management** > **Company Users**, then select **Export Users**. A CSV file will be sent to your email address shortly.
+To download a list of your users and their permissions—including permission sets and roles—go to **Settings** > **User Management** > **Company Users**, then select **Export Users**. Braze emails a CSV to your address shortly. Company admins can export; use this export when you need to see which users have a given permission set or role.
 
 ## List of permissions
 
@@ -180,11 +191,13 @@ Company permissions are assigned to each user from the [Company tab](https://www
 | Create and delete workspaces | Allows users to create and delete workspaces. |
 | View domain settings | Allows users to view verified domains. |
 | Edit domain settings | Allows users to add and delete verified domains and view custom domains. |
-| Delete dashboard users | Allows users to delete other dashboard users. Users with this permission can't delete Company Admins or their own account. To add users or edit their details and permissions, users also need the "Edit Dashboard Users" permission, which is assigned at the workspace or team level. |
+| Delete dashboard users | Allows users to delete other dashboard users. Users with this permission can't delete company admins or their own account. To add users or edit their details and permissions, users also need the "Edit Dashboard Users" permission, which is assigned at the workspace or team level. |
 | View MCP Servers | Allows users to view the [MCP servers](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities/mcp_servers) your company has added for BrazeAI Operator, and their tools. |
 | Edit MCP Servers | Allows users to add and edit MCP servers, connect to them, and choose which tools BrazeAI Operator can use. |
 | Archive MCP Servers | Allows users to delete MCP servers. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Company permissions" }
+
+Company-level MCP permissions control which MCP servers your company adds for Operator. They don't grant a user the ability to connect MCP clients in a workspace—that requires the workspace-level "Use MCP Server" permission. For setup details, see [MCP OAuth administration](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin).
 
 ### Messaging
 

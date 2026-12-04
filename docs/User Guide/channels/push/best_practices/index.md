@@ -13,21 +13,13 @@ Your push messages must fall within the guidelines of the Apple App Store and Go
 
 ## Compose your push message
 
-As a best practice, Braze recommends keeping each line of text for both the optional title and message body to approximately 30-40 characters in a mobile push notification. Note that the character counter in the composer doesn't account for Liquid characters. This means the final character count of a message depends on how Liquid renders for each user. When in doubt, keep it short and sweet.
+As a best practice, Braze recommends keeping each line of text for both the optional title and message body to approximately 30-40 characters in a mobile push notification. Note that the character counter in the composer doesn't account for Liquid characters. This means the final character count of a message depends on how Liquid renders for each user. When in doubt, keep it short and sweet. For the limits that Braze enforces, see [Title and body limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#title-and-body-limits).
 
 ## Reduce push notification payload size
 
-The maximum payload size depend on the platform.
+The maximum payload size depends on the platform. For the limit for each platform, see [Payload size limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#payload-size-limits).
 
-| Platform | Maximum payload size |
-| --- | --- |
-| Web | 3,807 bytes |
-| Android | 3,930 bytes |
-| iOS | 3,960 bytes |
-| Kindle | 5,985 bytes |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Reduce push notification payload size" }
-
-If your push exceeds the maximum payload size, the message may not be sent. As a best practice, keep your payload to a few hundred bytes.
+If your push exceeds the maximum payload size, Braze doesn't send it to that device. As a best practice, keep your payload to a few hundred bytes.
 
 ### What is a push payload?
 
@@ -40,7 +32,7 @@ Push service providers calculate whether your push notification can be displayed
 
 These push services will refuse any notification that exceeds this limit.
 
-Braze reserves a portion of the push payload for integration and analytics purposes. Given that, our maximum payload size is **3,807 bytes**. If your push exceeds this size, the message may not be sent. As a best practice, keep your payload to a few hundred bytes.
+Braze reserves a portion of the push payload for integration and analytics purposes. Given that, the approximate content budget is lower than the service limit. For the size for each platform, see [Payload size limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#payload-size-limits).
 
 The following elements in your push make up your push payload:
 
@@ -57,7 +49,7 @@ To reduce payload size:
 
 - Keep your message brief. A good general guideline is to make it actionable and beneficial in less than 40 characters.
 - Omit whitespace and line breaks from your copy.
-- Consider how Liquid will render on send. Because the final render of any Liquid personalization will vary from user to user, Braze can't determine if a push payload will exceed the size limit when Liquid is included. If your Liquid renders a shorter message, you might be fine. However, if your Liquid results in a longer message, your push may exceed the payload size limit. Always test your push message on a real device before sending it to users.
+- Consider how Liquid renders on send. Because Liquid renders differently for each user, Braze can't determine whether a push payload exceeds the size limit when Liquid is included. If your Liquid renders a shorter message, you might be fine. However, if your Liquid results in a longer message, your push may exceed the payload size limit. Always test your push message on a real device before sending it to users.
 - Consider shortening URLs using a URL shortener.
 
 ## Optimize targeting
@@ -114,8 +106,8 @@ To do this, create a [sunset policy](https://www.braze.com/docs/user_guide/chann
 
 1. Identify unresponsive users based on direct or influenced opens.
 2. Gradually stop sending push notifications to those users.
-3. Before removing push notifications entirely, deliver one final notification explaining why they will no longer receive them. This gives users a chance to demonstrate their interest in continued pushes by opening that notification.
-4. After the sunset policy goes into effect, use an [in-app message](https://www.braze.com/docs/user_guide/channels/in_app_messages) to remind these users that while they will no longer receive pushes, in-app messaging channels will continue to deliver interesting, helpful information.
+3. Before removing push notifications entirely, deliver one final notification explaining why they no longer receive them. This gives users a chance to demonstrate their interest in continued pushes by opening that notification.
+4. After the sunset policy goes into effect, use an [in-app message](https://www.braze.com/docs/user_guide/channels/in_app_messages) to remind these users that while they no longer receive pushes, in-app messaging channels will continue to deliver interesting, helpful information.
 
 Although you may be reluctant to stop sending pushes to users who originally opted into them, remember that other messaging channels can more effectively reach these users, especially if they have previously ignored your pushes. If the user opens your emails, email campaigns are a good way to reach them outside your app. If not, then in-app messages are the best way to deliver content without risking the user uninstalling your app.
 

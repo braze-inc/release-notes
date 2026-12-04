@@ -6,6 +6,8 @@
 
 You can upload user attributes and events through a CSV import in Braze, a serverless S3 Lambda CSV import script, direct API calls, or Cloud Data Ingestion from your data warehouse.
 
+If you're importing historical data after integrating an SDK, see [Deciding what to backfill](https://www.braze.com/docs/developer_guide/getting_started/integration_overview#deciding-what-to-backfill).
+
 ### Braze CSV import
 
 You can use CSV import to record and update the following user attributes and custom events. To get started, see [CSV Import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import).

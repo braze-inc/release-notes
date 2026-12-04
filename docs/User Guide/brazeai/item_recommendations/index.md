@@ -297,6 +297,8 @@ Remind users of their interest in items that they recently added to their cart, 
 
 The "Trending" recommendation model features items that have shown the most positive momentum in recent user interactions. We calculate this using a weighted analysis of approximately 10 weeks of event history, with the heaviest weighting applied to the most recent approximate 2 weeks. To prevent small fluctuations from affecting the recommendation quality, we apply an activity threshold and statistical smoothing techniques.
 
+Recipients can see different items from this list, in a different order, each time a message is sent. For how Braze chooses those items, see [Why do users see different items from the same recommendation?](#why-do-users-see-different-items-from-the-same-recommendation).
+
 Unlike the "Most Popular" model, which features items with consistently high interaction, this model features items that have experienced an uptick in interactions. You can use it to recommend products that are up-and-coming, and currently seeing increased traction.
 
 #### Use cases
@@ -463,13 +465,15 @@ Because each recommendation operates independently, the same item can appear in 
 
 ### Do existing recommendations train weekly after upgrading to Item Recommendations Pro?
 
-Yes, but only after their next scheduled update. Existing recommendations don’t switch to weekly training and daily prediction immediately upon upgrading to Item Recommendations Pro. However, they will adopt the new schedule automatically at their next retraining cycle. For example, if a recommendation was last trained on February 1 and is set to retrain every 30 days, it will adopt the new weekly schedule after its next update on March 2.
+Yes, but only after their next scheduled update. Existing recommendations don’t switch to weekly training and daily prediction immediately upon upgrading to Item Recommendations Pro. However, they adopt the new schedule automatically at their next retraining cycle. For example, if a recommendation was last trained on February 1 and is set to retrain every 30 days, it adopts the new weekly schedule after its next update on March 2.
 
-### Why do users see different items from the same recommendation?
+### Why do users see different items from the same recommendation? {#why-do-users-see-different-items-from-the-same-recommendation}
 
-When Braze renders a recommendation in a message, it uses weighted selection from the top 30 items in that model's ranked list. This applies to every AI recommendation type. Items closer to the top are more likely to be selected, so the items each recipient sees, and their order, can differ.
+When Braze renders a recommendation in a message, it uses weighted selection from the top 30 items in that model's ranked list. This applies to every AI recommendation type, including Trending. Items closer to the top of the list are more likely to appear.
 
-Braze runs this selection again on every send. The same user can see different items, in a different order, on a later send.
+Braze runs this selection on each send so a message that shows only some of those items can differ by recipient. The same recipient can see a different mix on a later send.
+
+Trending uses one ranked list for all recipients. A recipient's own activity doesn't change which items are on that list. On the **Quality and reach** tab, **Trending items** shows the first 10 items. Messages can include items past those 10, up to 30.
 
 ### How can I make all recommendations that last multiple days expire at once?
 

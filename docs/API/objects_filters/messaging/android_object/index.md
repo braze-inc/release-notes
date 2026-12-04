@@ -4,7 +4,7 @@
 
 ## Android push object
 
-You must include an Android push object in `messages` if you want users you have targeted to receive a push on their Android devices. The total number of bytes in your `alert` string and `extra` object should not exceed 4,000. The Messaging API returns an error if you exceed the message size allowed by Google.
+You must include an Android push object in `messages` if you want users you have targeted to receive a push on their Android devices. The total size of the push payload, including your `alert` string, `extra` object, and the fields Braze adds, can't exceed 4,096 bytes. Requests rejected during payload-size validation return HTTP 400 with `Android max push length exceeded`. If personalization causes a payload to exceed the limit later, Braze cancels the affected device's push send. For more information, see [Title and body limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#title-and-body-limits).
 
 ```json
 {

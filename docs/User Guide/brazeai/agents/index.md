@@ -52,7 +52,7 @@ For a full comparison of BrazeAI features, see [BrazeAI](https://www.braze.com/d
 
 Features for Braze Agents include:
 
-- **Flexible setup:** Use a Braze-provided LLM or connect your own [AI model providers](https://www.braze.com/docs/partners/ai_model_providers) (such as OpenAI, Anthropic, Google Gemini, or Databricks Mosaic).
+- **Flexible setup:** Use a Braze-provided LLM or connect your own [AI model providers](https://www.braze.com/docs/partners/ai_model_providers) (such as OpenAI, Anthropic, Google Gemini, Databricks Mosaic, or Snowflake Cortex AI).
 - **Seamless integration:** Deploy agents directly in Canvas steps or catalog fields.
 - **Testing, logging, and version history:** Preview your agent's output by testing with sample inputs before you launch. View logs for each time the agent runs, including the input and output for that run. Use the **Version history** tab to review past versions and inline diffs of instruction changes.
 - **Usage controls:** Daily limits help manage performance and costs.
@@ -91,7 +91,7 @@ Agent Console previews and Test Canvas runs that use **Simulate response** also 
 
 #### What goes in
 
-- **Model:** The Braze-provided **Auto** model (Google Gemini), or your own [AI model provider](https://www.braze.com/docs/partners/ai_model_providers), such as OpenAI, Anthropic, Google Gemini, Amazon Bedrock, Microsoft Foundry, or Databricks Mosaic.
+- **Model:** The Braze-provided **Auto** model (Google Gemini), or your own [AI model provider](https://www.braze.com/docs/partners/ai_model_providers), such as OpenAI, Anthropic, Google Gemini, Amazon Bedrock, Microsoft Foundry, Databricks Mosaic, or Snowflake Cortex AI.
 - **Instructions:** The system prompt, applied on every run.
 - **User context (Canvas Step Agents):** User attributes and Canvas context variables referenced with Liquid, [segment membership](https://www.braze.com/docs/user_guide/brazeai/agents/reference#segment-membership-context), **All Canvas Context**, and [user interaction history](https://www.braze.com/docs/user_guide/brazeai/agents/reference#user-history).
 - **Catalog data (Catalog Agents):** The fields of the catalog row being processed.

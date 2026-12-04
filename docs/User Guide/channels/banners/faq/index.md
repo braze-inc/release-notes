@@ -81,6 +81,15 @@ For example, to show a special Banner only to users who have completed a `purcha
 When the user starts a new session or refreshes Banners after performing the action, Braze evaluates their eligibility. If they match the "Purchase" segment, the high-priority Banner is displayed.
 
 
+## Can I send or trigger Banners with the REST API? {#rest-api}
+
+Not through Banner campaigns or the `/messages` endpoints. Braze delivers a Banner when the Braze SDK requests content for a placement, so Banners can't be sent or scheduled through the following REST API endpoints:
+
+- **[`/campaigns/trigger/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns) and the `/campaigns/trigger/schedule` endpoints:** Banner campaigns can't use [API-triggered delivery](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/api_triggered_delivery), so a request with a Banner `campaign_id` returns a `400` error.
+- **[`/messages/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_messages) and the `/messages/schedule` endpoints:** These endpoints send message content that you define in the request. There's no Banner messaging object, because Braze renders each Banner from its campaign or Canvas step at the time the SDK requests it.
+
+To make users eligible for a Banner through the REST API, use a Canvas with [API-triggered entry](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#step-12-determine-your-canvas-entry-schedule) and a Banner Message step. Add users with the [`/canvas/trigger/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases) or [`/canvas/trigger/schedule/create`](https://www.braze.com/docs/api/endpoints/messaging/schedule_messages/post_schedule_triggered_canvases) endpoint. When a user reaches the Banner step, the Banner becomes available to them and appears the next time your app or website refreshes Banners.
+
 ## Can users dismiss a Banner?
 
 Yes. You can allow users to manually dismiss a Banner. See [Configure dismissal behavior](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#dismiss-behavior) for details on how to configure dismissal in both the builder and the HTML editor.

@@ -93,6 +93,7 @@
 ## E
 
 - [Eagle Eye](https://www.braze.com/docs/partners/data_and_analytics/loyalty/eagleeye)
+- [EdgeKit](https://www.braze.com/docs/partners/message_orchestration/templates/edgekit)
 - [eduMe](https://www.braze.com/docs/partners/additional_channels_and_extensions/extensions/learning/edume)
 - [Email Love](https://www.braze.com/docs/partners/message_orchestration/templates/email_love)
 - [EmailShepherd](https://www.braze.com/docs/partners/message_orchestration/templates/emailshepherd)
@@ -289,6 +290,7 @@
 - [Redpoint](https://www.braze.com/docs/partners/data_and_analytics/customer_data_platform/redpoint)
 - [Refiner](https://www.braze.com/docs/partners/additional_channels_and_extensions/extensions/surveys/refiner)
 - [Regal](https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/instant_chat/regal)
+- [Referral Factory](https://www.braze.com/docs/partners/message_personalization/referrals/referral_factory)
 - [Remerge](https://www.braze.com/docs/partners/message_orchestration/retargeting/remerge)
 - [RevenueCat](https://www.braze.com/docs/partners/ecommerce/ordering_payments_subscription/revenuecat)
 - [RudderStack](https://www.braze.com/docs/partners/data_and_analytics/customer_data_platform/rudderstack)

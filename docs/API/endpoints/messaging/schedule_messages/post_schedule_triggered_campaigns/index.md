@@ -1,4 +1,4 @@
-<div id='api_bpuotxfdldgk' class='api_div' data-search-keywords='schedule api-triggered campaigns'>
+<div id='api_usbztpsyxybg' class='api_div' data-search-keywords='schedule api-triggered campaigns'>
 <h1 id="schedule-api-triggered-campaigns">Schedule API-triggered campaigns</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/campaigns/trigger/schedule/create</p>
@@ -11,6 +11,8 @@
 <p>You can pass in <code class="language-plaintext highlighter-rouge">trigger_properties</code> that will be templated into the message itself.</p>
 
 <p>Note that to send messages with this endpoint, you must have a <a href="/docs/api/identifier_types">campaign ID</a>, created when you build an <a href="/docs/user_guide/messaging/campaigns/schedule_your_campaign/api_triggered_delivery">API-triggered campaign</a>.</p>
+
+<p>This endpoint doesn’t support <a href="/docs/user_guide/channels/banners">Banner campaigns</a>. Banner campaigns can’t use API-triggered delivery, so a request with a Banner <code class="language-plaintext highlighter-rouge">campaign_id</code> returns a <code class="language-plaintext highlighter-rouge">400</code> error. To make users eligible for a Banner through the REST API, use an API-triggered Canvas with a Banner Message step and the <a href="/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases"><code class="language-plaintext highlighter-rouge">/canvas/trigger/send</code></a> endpoint. For more information, see <a href="/docs/user_guide/channels/banners/faq#rest-api">Can I send or trigger Banners with the REST API?</a></p>
 
 <p><strong>Important:</strong></p>
 

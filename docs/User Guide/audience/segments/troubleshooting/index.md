@@ -16,6 +16,7 @@
 | Nested custom attribute not available as filter | [Nested custom attribute not available as a filter option](#nested-custom-attribute-not-available-as-a-filter-option) |
 | User on wrong app | [Info displays for users of other apps](#info-displays-for-users-of-other-apps-when-i-filter-for-a-specific-app) |
 | Was a user in this segment at a past time? | [Retroactive segment membership](#retroactive-segment-membership) |
+| Relative dates, blanks, app version, birthday, or Canvas filters behave unexpectedly | [Segmentation filter semantics](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Start here: Match your symptom" }
 
 ## Standard investigation path

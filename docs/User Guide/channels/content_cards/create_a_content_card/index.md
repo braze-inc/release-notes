@@ -185,6 +185,8 @@ For example, if an action-based Content Card is sent at 2 pm today with a 1-day 
 
 
 
+
+
 For action-based delivery, there is an expected short delay before the Content Card appears. For details on why this happens and how to minimize it, see [Why don't Content Cards appear immediately after a trigger event?](https://www.braze.com/docs/user_guide/channels/content_cards/create_a_content_card#why-dont-content-cards-appear-immediately-after-a-trigger-event).
 
 #### Scheduled delivery

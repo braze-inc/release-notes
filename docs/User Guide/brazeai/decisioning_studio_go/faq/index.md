@@ -63,6 +63,20 @@ The minimum random control size is 5%. We recommend scaling the split to your au
 
 You can, but it's strongly discouraged and a warning appears. When the same users receive messages from Decisioning Studio Go and from other Canvases or campaigns at the same time, the other messages affect engagement in ways the agent can't account for. The cleanest setup is a segment dedicated to the agent.
 
+## Targeting and eligibility
+
+### Do users need an external ID to receive sends from Decisioning Studio Go?
+
+Yes. Users without an external ID stay in your selected segment and count toward the audience size on the decisioning agent's **Review** screen. Decisioning Studio Go schedules sends with each user's external ID, so the decisioning agent does not schedule a send for these users.
+
+If the audience size on **Review** is higher than the send count, users without an external ID are one cause. Assign an external ID to include them. They become eligible after the decisioning agent's next daily audience refresh.
+
+### Do users need click tracking enabled to use Decisioning Studio Go?
+
+Yes. Decisioning Studio Go learns from clicks so it can personalize. If **Click Tracking** is disabled for a user, the agent can't learn from that user's clicks and can't personalize for them.
+
+Enable **Click Tracking** for the users you want the agent to personalize. On the user profile, this setting is under **Email Open/Click Tracking Pixel** on the **Engagement** tab. For how to update it, see [Email open pixel and click tracking](https://www.braze.com/docs/user_guide/channels/email/email_setup/open_pixel_and_click_tracking).
+
 ## Configuration
 
 ### What can I personalize?

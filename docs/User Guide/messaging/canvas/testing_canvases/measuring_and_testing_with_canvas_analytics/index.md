@@ -2,7 +2,7 @@
 
 > You need to know if what you're building is moving you toward your goals. With Canvas analytics, you can build a complete picture to understand how the experiences you're building are impacting your goals.
 
-Once you build your Canvas and set it live, navigate to the **Canvas** page and select your Canvas to open the details page. Here, you can measure and test the performance of your Canvas.
+After you build your Canvas and set it live, navigate to the **Canvas** page and select your Canvas to open the details page. Here, you can measure and test the performance of your Canvas.
 
 For per-channel campaign analytics (email, push, SMS, and more), see [Campaign analytics](https://www.braze.com/docs/user_guide/analytics/reports/campaign_analytics). For funnel and retention analysis shared across campaigns and Canvases, see [Funnel reports](https://www.braze.com/docs/user_guide/analytics/reports/funnel_reports) and [Retention reports](https://www.braze.com/docs/user_guide/analytics/reports/retention_reports).
 
@@ -98,9 +98,9 @@ Basic metrics include the following:
 
 Beyond that, you can see a more explicit breakdown of [conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events), including the following:
 
-- Conversion totals and conversion rates for each conversion event
-- Uplift against the control variant
-- Statistical confidence for each conversion event
+- Conversion totals and conversion rates for each conversion event. For how those rates are calculated, see [Canvas conversion counts and rates](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events#canvas-conversion-counts-and-rates).
+- Uplift (percent change) against a reference variant. By default, the reference is the control group if your Canvas has one, or the first variant if it doesn't. You can select a different reference variant. Braze calculates uplift as the difference between the variant's conversion rate and the reference's conversion rate, divided by the reference's conversion rate.
+- Statistical confidence for each conversion event, which is the confidence that the variant is outperforming the reference variant. If either the variant or the reference has no entries, confidence shows as `--`.
 
 ### How revenue is attributed
 
@@ -111,6 +111,8 @@ For example, if a user completes two steps and then makes a purchase, that reven
 ### How conversions are tracked
 
 A user can only convert once per conversion event per Canvas entry. Conversions are assigned to the most recent message received by the user for that entry. The Canvas summary reflects all conversions performed by users in that path and whether or not they received a message. Each subsequent step only shows conversions that happened while that was the most recent step the user received.
+
+Conversions still count after a user exits the Canvas, until the window measured from their entry ends. For how conversion rates are calculated and why step counts can differ, see [Canvas conversion counts and rates](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events#canvas-conversion-counts-and-rates).
 
 Consider the following example: a Canvas has 10 push notifications and the conversion event is "Opens App" (or "Session Start").
 - User A opens the app after entering but before receiving the first message.

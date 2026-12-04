@@ -20,6 +20,12 @@ Conversion tracking begins when a user enters the Canvas. For Canvas steps, conv
 
 While a user is in a Delay step or other non-message step, conversions that occur during that wait are still attributed to the last message step received until the user receives another message step. After the user receives the last message step in their path, conversions can still be recorded until the conversion deadline (counted from Canvas entry), even if there are no further message steps.
 
+The conversion window for a Canvas is the conversion deadline you set plus the Canvas [maximum duration](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#maximum-duration). That duration is the longest path a user can take. The dashboard shows this total as **Final conversion deadline**.
+
+The maximum duration doesn't include personalized delays. If your Canvas uses them, extend the conversion deadline to cover the extra time.
+
+Conversions still count after a user exits the Canvas, until the window measured from their entry ends. That includes users who complete the Canvas and users who meet [exit criteria](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/exit_criteria).
+
 
 
 
@@ -60,6 +66,12 @@ If you abort messages using the Liquid `abort` tag, Braze aborts messages only f
 
 
 
+### Multiple conversion events
+
+Braze tracks each conversion event independently, with its own conversion deadline. One action can count for more than one event when it matches each event. Additional events appear in reporting as the *Conversion Event B*, *Conversion Event C*, and *Conversion Event D* metrics.
+
+For a Canvas, assign conversion events while you create it. You can't add, remove, or edit them after launch. For more information, see [Edit Canvases after launch](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch).
+
 ## Creating a campaign with conversion tracking
 
 ### Step 1: Set up your campaign
@@ -75,9 +87,9 @@ First, select the general type of event you'd like to use:
 | Conversion Event Type   | Description                |
 |-------------------------|----------------------------|
 | **Starts Session**      | A user is counted as having converted when they open any one of the apps that you specify (defaults to all apps in the workspace).|
-| **Makes Purchase**      | A user is counted as having converted when they record a [Purchase event](https://www.braze.com/docs/api/objects_filters/purchase_object). This tracks any purchase by default, or you can specify a particular product.|
+| **Makes Purchase**      | A user is counted as having converted when they record a [Purchase event](https://www.braze.com/docs/api/objects_filters/purchase_object). This tracks any purchase by default, or you can specify a particular product. Purchases from any app count.|
 | **Places Order**        | A user is counted as having converted when they trigger the [Order Placed eCommerce recommended event](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events#ecommerce-recommended-events?tab=ecommerce.order_placed). This tracks any order by default, or you can narrow it with [property filters](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events#property-filters) on the order, including nested filters such as `products[].product_id` to scope the conversion to a specific product.<br><br>The "Places Order" event is currently in early access. Contact your customer success manager if you're interested in participating in this early access. If "Places Order" is enabled for your account, select **Places Order** instead of `ecommerce.order_placed` under **Performs Custom Event** for new conversion setups. Existing campaigns that use **Performs Custom Event** with `ecommerce.order_placed` continue to run. |
-| **Performs Custom Event**| A user is counted as having converted when they perform one of your existing custom events (no default, you must specify the event).|
+| **Performs Custom Event**| A user is counted as having converted when they perform one of your existing custom events (no default, you must specify the event). Events from any app count.|
 | **Upgrade App**         | A user is counted as having converted when they upgrade the app version on any one of the apps that you specify (defaults to all apps in the workspace). Braze performs a best-efforts numerical comparison to determine if the change was an upgrade. Non-numeric versions are counted as conversions if the version changes.|
 | **Opens email**         | A user is counted as having converted when they open the email (only for email campaigns).|
 | **Clicks email**        | A user is counted as having converted when they click a link within the email (only for email campaigns).|
@@ -92,7 +104,7 @@ Nested properties aren't supported for **Makes Purchase**, **Performs Custom Eve
 
 
 
-Set your conversion deadline. This is the maximum amount of time that can pass before Braze considers a conversion. You can set a window of up to 30 days during which Braze counts the conversion if the user takes the specified action.
+Set your conversion deadline. This is the maximum amount of time that can pass before Braze counts a conversion. For campaigns, you can set a window of up to 30 days. For Canvases, you can set a conversion deadline of up to 156 weeks. Braze then adds the Canvas maximum duration, as described in [When does conversion tracking begin?](#when-does-conversion-tracking-begin).
 
 ![The "Makes Purchase" conversion event type as an example to record conversions for users who make any purchase. This has a conversion deadline of 12 hours.](https://www.braze.com/docs/assets/img_archive/conversion_event_selection.png?808b9c3eee84519da1a698702b487c64)
 
@@ -113,7 +125,27 @@ Additionally, for multivariate messages, you can see the number of conversions a
 
 ![Four conversion events that track conversions based on when a purchase was made within three hours, made a purchase within two hours, started a session within 30 minutes, and started a session within 25 minutes.](https://www.braze.com/docs/assets/img_archive/conversion_event_details.png?8cdf01c0afbac99e7ad0c28d54aca409)
 
-## Canvas step versus variant conversion rates
+## Canvas conversion counts and rates
+
+### How Canvas conversion rates are calculated
+
+Braze calculates Canvas conversion rates differently at the Canvas or variant level and at the step level:
+
+| Level | Conversion rate |
+| --- | --- |
+| Canvas or variant | Conversions divided by total entries. Each entry counts, so users who re-enter the Canvas count once per entry. |
+| Step | Conversions attributed to the step divided by the step's unique recipients. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="How Canvas conversion rates are calculated" }
+
+Because variant rates use entries, control groups have a conversion rate even though they don't receive messages.
+
+The dashboard shows `--` when a step's recipient count is missing, or when the step has conversions and zero recipients. Zero conversions with zero entries or zero recipients shows as 0%, including steps that don't send messages. Step rates display at most 100%, even when conversions exceed unique recipients, such as when re-eligible users convert on more than one entry.
+
+### Why later steps can show more conversions than earlier steps
+
+When users pass through several Message steps before converting, the later step gets the conversion and the earlier steps don't. A later step can show more conversions than an earlier step, even when fewer users reached it. Steps that don't send messages, such as Delay steps and Audience Paths steps, don't receive conversion attribution.
+
+### Canvas step versus variant conversion counts
 
 It's common for a Canvas variant's total conversion count to be higher than the sum of its individual steps' conversion counts. This happens because conversions are tracked differently at the variant level and the step level:
 

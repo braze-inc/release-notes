@@ -12,7 +12,7 @@ Teams aren't available on all Braze contracts. The **Internal Teams** page appea
 
 ## Create Teams {#creating-teams}
 
-Go to **Settings** > **Internal Teams** and select <i class="fas fa-plus"></i> **Add Team**. You need the **Edit Teams** workspace permission to create a team.
+Go to **Settings** > **Internal Teams** and select <i class="fas fa-plus"></i> **Add Team**. You need the workspace-level "Edit Teams" permission to create or update a team. Assigning users to teams and granting team-level permissions is done from **Company Users**—typically by a company admin or a limited user with the "Edit Dashboard Users" permission.
 
 ![Window to add a new Team.](https://www.braze.com/docs/assets/img_archive/adding_a_team.png?c7e9f1259a0d556d24f6a39ef149e4b8)
 

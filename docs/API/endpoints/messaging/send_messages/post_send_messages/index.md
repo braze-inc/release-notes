@@ -1,4 +1,4 @@
-<div id='api_hovzrxpiiqqo' class='api_div' data-search-keywords='send messages immediately using the api only'>
+<div id='api_qbcmuxxzflqb' class='api_div' data-search-keywords='send messages immediately using the api only'>
 <h1 id="send-messages-immediately-using-the-api-only">Send messages immediately using the API only</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/messages/send</p>
@@ -9,6 +9,8 @@
 </blockquote>
 
 <p>If you are targeting a segment, a record of your request is stored in the <a href="https://dashboard.braze.com/app_settings/developer_console/activitylog/">Developer Console</a>.</p>
+
+<p>This endpoint doesn’t support <a href="/docs/user_guide/channels/banners">Banner campaigns</a>. Banner campaigns can’t use API-triggered delivery, so a request with a Banner <code class="language-plaintext highlighter-rouge">campaign_id</code> returns a <code class="language-plaintext highlighter-rouge">400</code> error. To make users eligible for a Banner through the REST API, use an API-triggered Canvas with a Banner Message step and the <a href="/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases"><code class="language-plaintext highlighter-rouge">/canvas/trigger/send</code></a> endpoint. For more information, see <a href="/docs/user_guide/channels/banners/faq#rest-api">Can I send or trigger Banners with the REST API?</a></p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#946cb701-96e3-48d7-868c-f079785b6d24">View in Postman</a></p>
 

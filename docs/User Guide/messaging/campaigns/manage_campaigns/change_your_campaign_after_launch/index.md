@@ -2,6 +2,18 @@
 
 > This article gives an overview of the result of editing certain aspects of a campaign post-launch.
 
+## Prerequisites
+
+| Permission | What it allows |
+| --- | --- |
+| "Edit Campaigns" | Change campaign content, schedule, audience, and other editable fields |
+| "Launch Campaigns" | Stop, resume, pause, or otherwise launch existing campaigns |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Campaign edit and launch permissions" }
+
+If you can open a campaign but don't see options to change the scheduled send time or audience, confirm you have "Edit Campaigns" for that workspace. View-only access shows the campaign without those controls.
+
+An open draft of an active campaign also blocks edits on the live campaign until you launch or discard the draft. For more information, see [Saving drafts of active campaigns](#campaign-drafts) and [Missing actions in the dashboard](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#missing-dashboard-actions).
+
 ## Why you should stop a campaign before editing {#risks-of-editing-live}
 
 **Important:**

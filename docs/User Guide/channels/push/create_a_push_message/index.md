@@ -117,6 +117,8 @@ You **cannot** send an Android push message without a title&#8212;however, you c
 
 
 
+Braze doesn't enforce a separate character limit for the title or body. The limit is the size of the entire push payload. For the limits for each platform and recommended lengths, see [Title and body limits](https://www.braze.com/docs/user_guide/channels/push/create_a_push_message/message_and_image_formats#title-and-body-limits).
+
 #### Newlines for iOS push titles
 
 iOS push notification titles display as a single line on the device. If your Liquid output includes newline characters, users may only see text before the first line break. To keep the title on one line, apply the [`strip_newlines`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/filters#string-filters) filter to your final output. For example:
