@@ -105,7 +105,9 @@ Verified domains let you grant Braze control of a specific subdomain so Braze ca
 **Important:**
 
 
-Verified domains currently support Amazon SES only. If you're using SendGrid or SparkPost, this feature isn't available.<br><br>Verified domains is supported for email only. 
+Verified domains currently support Amazon SES only. If you're using SendGrid or SparkPost, this feature isn't available.
+
+Verified domains is supported for email only. 
 
 
 

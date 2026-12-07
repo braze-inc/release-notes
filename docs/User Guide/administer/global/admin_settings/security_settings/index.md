@@ -312,7 +312,9 @@ For the existing team permission capabilities, refer to [Setting user permission
 **Important:**
 
 
-Selecting and defining certain fields as PII fields only affects what users can view on the Braze dashboard and does not impact how the End User data in such PII fields is handled.<br><br>Consult your legal team to align your dashboard's settings with any privacy regulations and policies applicable to your company, including those related to [data retention](https://www.braze.com/docs/data_retention).
+Selecting and defining certain fields as PII fields only affects what users can view on the Braze dashboard and does not impact how the End User data in such PII fields is handled.
+
+Consult your legal team to align your dashboard's settings with any privacy regulations and policies applicable to your company, including those related to [data retention](https://www.braze.com/docs/data_retention).
 
 
 

@@ -11,7 +11,9 @@ The Braze and Transifex integration uses Connected Content to allow you to pull 
 **Important:**
 
 
-As of April 7, 2022, Transifex has deprecated their API versions 2 and 2.5 to make way for version 3. v2 and v2.5 are no longer operational, and relevant requests will fail. <br><br>The following integration instructions reflect the version 3 update. Update your Connected Content calls accordingly.
+As of April 7, 2022, Transifex has deprecated their API versions 2 and 2.5 to make way for version 3. v2 and v2.5 are no longer operational, and relevant requests will fail.
+
+The following integration instructions reflect the version 3 update. Update your Connected Content calls accordingly.
 
 
 

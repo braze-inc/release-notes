@@ -67,8 +67,8 @@ Schedule your delivery, set your **Target Audiences** to target the segment [you
 
 
 This process can also be done through an API client, such as Postman, by making a request directly to the [SessionM Tag endpoint](https://docs.sessionm.com/developer/APIs/Core/Customers/customers_tags.htm#create-or-increment-a-customer-tag) specifying the customer, the tag name, and a time to live for each user in the call (single user per call).
-<br><br>
-The following example request uses cURL. 
+
+The following example request uses cURL.
 
 
 ```bash

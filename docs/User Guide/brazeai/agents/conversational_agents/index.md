@@ -5,7 +5,9 @@
 **Important:**
 
 
-Conversational Agent is currently in beta. Contact your Braze account manager if you're interested in participating in this beta.<br><br>Before you deploy to production, consult your legal team about the implications of using conversational AI.
+Conversational Agent is currently in beta. Contact your Braze account manager if you're interested in participating in this beta.
+
+Before you deploy to production, consult your legal team about the implications of using conversational AI.
 
 
 

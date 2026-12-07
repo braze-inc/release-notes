@@ -53,7 +53,9 @@ Select a recommendation type. Each type uses the last six months of item interac
 **Tip:**
 
 
-When using **Most Recent** or **AI Personalized**, users with insufficient data to create individualized recommendations receive **Most Popular** items as a fallback. The **Most Popular** fallback only returns items that exist in the linked catalog.<br><br>For **AI Personalized** recommendations, view the **Personalization rate** on the **Analytics** page to see what percentage of users who performed the configured event in the past 24 months have personalized recommendations stored on their profile. For **Most Recent** recommendations, the **Analytics** page shows the share of users receiving **Most Recent** recommendations versus the **Most Popular** fallback.
+When using **Most Recent** or **AI Personalized**, users with insufficient data to create individualized recommendations receive **Most Popular** items as a fallback. The **Most Popular** fallback only returns items that exist in the linked catalog.
+
+For **AI Personalized** recommendations, view the **Personalization rate** on the **Analytics** page to see what percentage of users who performed the configured event in the past 24 months have personalized recommendations stored on their profile. For **Most Recent** recommendations, the **Analytics** page shows the share of users receiving **Most Recent** recommendations versus the **Most Popular** fallback.
 
 
 
@@ -91,7 +93,9 @@ Select the event you want this recommendation to optimize for. This event is usu
 **Tip:**
 
 
-When configuring AI item recommendations, your choice of event is important. Your triggering event determines who gets an AI-generated recommendation—AI item recommendations are generated for users who have completed the event you configure, so this choice directly determines who receives recommendations. Select an event that covers the full audience segment you want to reach.<br><br>At the same time, balance coverage against relevance. Top-of-funnel events (like Product Viewed) tend to capture a broader audience but be less connected to business outcomes, whereas bottom-of-funnel events (like Purchased) tend to produce more targeted, business-relevant recommendations. The best event is one that balances coverage with influence on the bottom line.
+When configuring AI item recommendations, your choice of event is important. Your triggering event determines who gets an AI-generated recommendation—AI item recommendations are generated for users who have completed the event you configure, so this choice directly determines who receives recommendations. Select an event that covers the full audience segment you want to reach.
+
+At the same time, balance coverage against relevance. Top-of-funnel events (like Product Viewed) tend to capture a broader audience but be less connected to business outcomes, whereas bottom-of-funnel events (like Purchased) tend to produce more targeted, business-relevant recommendations. The best event is one that balances coverage with influence on the bottom line.
 
 
 

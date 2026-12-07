@@ -8,7 +8,7 @@ Braze sends audience updates to DV360 through Google's Data Manager API with Cus
 
 
 Audience Sync to DV360 differs from [Audience Sync to Google](https://www.braze.com/docs/partners/canvas_audience_sync/google_audience_sync/) in two ways:
-<br><br>
+
 - Every DV360 connection uses Data Manager, so there is no legacy Ads API option like there can be for Google Ads.
 - DV360 uses a separate Technology Partners connection from Google Ads, so you can select DV360 advertisers in Canvas.
 

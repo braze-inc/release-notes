@@ -38,7 +38,7 @@ To view the likelihood score for a single user, look up that user in the dashboa
 **Note:**
 
 
-While both predictive events and [predictive churn](https://www.braze.com/docs/user_guide/brazeai/predictive_suite/predictive_churn) assign scores to users, there are important differences:<br><br>
+While both predictive events and [predictive churn](https://www.braze.com/docs/user_guide/brazeai/predictive_suite/predictive_churn) assign scores to users, there are important differences:
 
 - **Predictive events** (purchase predictions): Consider all users in the prediction audience, regardless of whether they've performed the target event before. For example, a purchase prediction can identify users likely to make their first purchase.
 - **Predictive churn**: Only considers users who have already performed the custom event. Churn predictions identify users who have done something before and are likely to stop doing it. A user who has never logged in cannot be considered "churned" if they don't log in.

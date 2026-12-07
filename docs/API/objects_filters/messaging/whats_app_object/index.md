@@ -98,7 +98,7 @@ The `header_variables` object lets you specify values for header variables in th
 **Note:**
 
 
-You can use `header_variables` only with templates that have TEXT-type headers. For IMAGE headers, use `header_media_uri` instead. DOCUMENT, VIDEO, and other media header types are not supported by the `messages/send` API.<br><br>
+You can use `header_variables` only with templates that have TEXT-type headers. For IMAGE headers, use `header_media_uri` instead. DOCUMENT, VIDEO, and other media header types are not supported by the `messages/send` API.
 
 `header_image_uri` is used only for response message types (such as `quick_reply_response_message`), not template messages.
 

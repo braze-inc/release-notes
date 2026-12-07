@@ -100,7 +100,9 @@ Your selection for **Rows** affects the metrics you can select.
 **Tip:**
 
 
-If you want to report on Canvas variants or steps, select **Canvases** for rows and either leave the field empty or select **Date** as the drilldown. After running the report, a **Canvas View** dropdown appears on the results page to view metrics for the Canvas only, or group metrics by variant, step, or message.<br><br> When editing your report, the preview table shows a maximum of 50 rows. Run the report to view all rows on the results page with pagination (100 rows per page) or export the full dataset as a CSV.
+If you want to report on Canvas variants or steps, select **Canvases** for rows and either leave the field empty or select **Date** as the drilldown. After running the report, a **Canvas View** dropdown appears on the results page to view metrics for the Canvas only, or group metrics by variant, step, or message.
+
+When editing your report, the preview table shows a maximum of 50 rows. Run the report to view all rows on the results page with pagination (100 rows per page) or export the full dataset as a CSV.
 
 ![The opened "Canvas View" dropdown.](https://www.braze.com/docs/assets/img/report_builder_2/canvas_view_dropdown.png?ac6ed27e6aa75a07b508c2e2063bab66){: style="width:40%;"}
 

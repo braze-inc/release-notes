@@ -5,7 +5,9 @@
 **Important:**
 
 
-Security event cloud export availability depends on your platform edition. If this feature isn't in your workspace, contact your customer success manager for information.<br><br>Starting December 2026, this export is planned to run hourly instead of daily. Review any downstream jobs that expect a single daily file.
+Security event cloud export availability depends on your platform edition. If this feature isn't in your workspace, contact your customer success manager for information.
+
+Starting December 2026, this export is planned to run hourly instead of daily. Review any downstream jobs that expect a single daily file.
 
 
 

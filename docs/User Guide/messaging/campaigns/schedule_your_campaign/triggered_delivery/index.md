@@ -249,7 +249,9 @@ Additionally, if a campaign is action-based and has a delay, you can check the o
 
 For campaigns that involve a delay before sending (including rate limiting, local time zone, Intelligent Timing, or a trigger schedule), when the segment is re-evaluated depends on campaign type and settings.
 
-In action-based campaigns with a delay, if you select **Re-evaluate segment membership at send-time**, users are re-evaluated before the message is sent, so only users who still meet the segment criteria at send time receive the message.
+In action-based campaigns, date-based filters are measured from the current time. If the campaign has a delay and you select **Re-evaluate segment membership at send-time**, Braze checks the segment again before the message is sent, so only users who still meet the segment criteria at send time receive the message.
+
+For more information about scheduled campaigns that use local time zone delivery or Intelligent Timing, see [Local time zone delivery and Intelligent Timing](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/scheduled_delivery#local-time-zone-delivery-and-intelligent-timing).
 
 If your campaign is triggered by a specific custom event and you select a segment as the audience, users must perform the same custom event to be included in the segment. This means users need to be part of the audience before an action-based campaign can be triggered. The general workflow for a triggered campaign is as follows:
 

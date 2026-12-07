@@ -49,9 +49,33 @@ Here is an example message marked for translation: `{% translation greeting %}He
 **Tip:**
 
 
-Highlight the text you want to translate and use the keyboard shortcut **Cmd + Alt + L** (macOS) or **Ctrl + Alt + L** (Windows) to wrap in translation tags.<br><br> This shortcut works in all channels that support multi-language messaging except for the drag-and-drop editors for email and Content Blocks. For those, use the **Add personalization** button to add translation tags.
+Highlight the text you want to translate and use the keyboard shortcut **Cmd + Alt + L** (macOS) or **Ctrl + Alt + L** (Windows) to wrap in translation tags.
+
+This shortcut works in all channels that support multi-language messaging except for the drag-and-drop editors for email and Content Blocks. For those, use the **Add personalization** button to add translation tags.
 
 
+
+#### Liquid in translation tags
+
+Wrap a full line, including its Liquid personalization, in one translation tag. Braze renders that Liquid in the default text and in each locale's translation.
+
+
+```liquid
+{% translation greeting %}Hi {{${first_name} | default: 'there'}}, your order is ready.{% endtranslation %}
+```
+
+
+Keep the Liquid in every locale, including filters. Translate the surrounding words and any default text inside a filter. A Spanish translation of the greeting example is:
+
+
+```liquid
+Hola {{${first_name} | default: 'amigo'}}, tu pedido está listo.
+```
+
+
+A translation you upload in a CSV or send in `translation_map` cannot include a `{% translation %}` tag or a Content Block tag (`{{content_blocks.${...}}}`). Place Content Block tags outside the translation tag. For more information, see [Content Blocks containing translation](#content-blocks-containing-translation).
+
+For URLs inside a translation tag, see [Localize URLs](#localize-urls) and [Email link tracking](#email-link-tracking). For HTML, see [HTML attributes and structure](#html-attributes-and-structure).
 
 #### Localize URLs
 
@@ -188,7 +212,7 @@ To prevent display issues with non-English characters, avoid using Excel for you
 
 
 
-When you fill out the template, translate only the text content for each locale. If HTML tags are present in the downloaded template, leave them unchanged and translate only the text within the tags.
+When you fill out the template, translate only the text content for each locale. If the default text includes Liquid, keep that Liquid in every locale and translate the surrounding words and any default text inside a filter. For more information, see [Liquid in translation tags](#liquid-in-translation-tags). If HTML tags are present in the downloaded template, leave them unchanged and translate only the text within the tags.
 
 For example, if the template contains:
 
@@ -206,6 +230,8 @@ Then, upload the completed file and translations will be applied to your message
 
 
 Use a partner translation API to manage and update translations in your campaigns, Canvases, Content Blocks, email templates, and webhook templates. This is useful if you use an external system for localization or want to directly connect with a translation partner.
+
+Include Liquid personalization in each `translation_map` value. Braze renders that Liquid in the message. For more information, see [Liquid in translation tags](#liquid-in-translation-tags).
 
 To use the translations endpoints with Canvases, include the following parameters:
   - `workflow_id`

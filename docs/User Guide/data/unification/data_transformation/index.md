@@ -63,9 +63,21 @@ Early access users of Braze Data Transformation who started before April 2023 ma
 
 
 
+### How do I pass an identifier the user doesn't type into a form?
+
+Use a source-platform hidden or metadata field (for example, Typeform Hidden Fields), include the Braze identifier when you generate the form link, then map that field in your transformation code. Braze only uses values you template into the `/users/track` return value. See [Identify users in transformation code](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases#identify-users-in-transformation-code).
+
+### What values can I set for `email_subscribe`?
+
+`opted_in`, `subscribed`, and `unsubscribed`. See [Update email subscription state](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases#update-email-subscription-state) and the [user attributes object](https://www.braze.com/docs/api/objects_filters/user_attributes_object).
+
+### Can a transformation trigger a Canvas?
+
+Not as a direct destination. Write a custom event or attribute update with `/users/track`, then configure the Canvas to enter on that custom event or audience criteria. See [Write custom events that can enter a Canvas](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases#write-custom-events-that-can-enter-a-canvas).
+
 ### Does Braze Data Transformation log data points?
 
-Yes, in most cases. Braze Data Transformation eventually creates a `/users/track` call that writes the attributes, events, and purchases you want. These will log data points in the same way as if the `/users/track` call was made independently. You have control over how many data points are logged based on how you write your transformation.
+Yes, in most cases. Braze Data Transformation eventually creates a `/users/track` call that writes the attributes, events, and purchases you want. These log data points in the same way as if the `/users/track` call was made independently. You have control over how many data points are logged based on how you write your transformation.
 
 ### How can I get help setting up my use case or with my transformation code?
 

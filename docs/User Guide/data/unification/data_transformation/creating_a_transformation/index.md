@@ -145,12 +145,12 @@ return brazecall;
 
 {:start="2"}
 2. To include custom attributes, custom events, and purchases in your transformation calls, skip to step 3. Otherwise, delete the sections that you don't need.<br><br>
-3. Each attribute, event, and purchase object requires a user identifier, either an `external_id`, `user_alias`, `braze_id`, `email`, or `phone`. Find the user identifier in the incoming webhook's payload, and template in that value in your transformation code via a payload line. Use dot notation to access payload object properties. <br><br>
-4. Find the webhook values you’d like to represent as attributes, events, or purchases, and template those values in your transformation code via a payload line. Use dot notation to access payload object properties.<br><br>
-5. For each attribute, event, and purchase object, examine the `_update_existing_only` value. The default template sets this to `true`, which means only existing user profiles will be updated. To create new users when they don't exist, set this to `false`. If you omit this field entirely from an object, the behavior is the same as `false` (new users will be created).<br><br>
+3. Each attribute, event, and purchase object requires a user identifier, either an `external_id`, `user_alias`, `braze_id`, `email`, or `phone`. Find the user identifier in the incoming webhook's payload, and template in that value in your transformation code with a payload line. Use dot notation to access payload object properties. If the source sends the ID in a hidden or metadata field (for example, Typeform Hidden Fields), map that field explicitly—Braze doesn't infer identifiers from unused payload keys. For worked examples, see [Identify users in transformation code](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases#identify-users-in-transformation-code).<br><br>
+4. Find the webhook values you’d like to represent as attributes, events, or purchases, and template those values in your transformation code with a payload line. Use dot notation to access payload object properties. To set email subscription state, use `email_subscribe` with `opted_in`, `subscribed`, or `unsubscribed`. See [Update email subscription state](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases#update-email-subscription-state).<br><br>
+5. For each attribute, event, and purchase object, examine the `_update_existing_only` value. The default template sets this to `true`, which means only existing user profiles are updated. To create new users when they don't exist, set this to `false`. If you omit this field entirely from an object, the behavior is the same as `false` (new users are created).<br><br>
 6. Click **Validate** to return a preview of your code’s output and to check if it is an acceptable `/users/track` request.<br><br>
 7. Activate your transformation. For additional help with your code before activating it, contact your Braze account manager.<br><br>
-7. Have your source platform begin sending webhooks. Your transformation code will run for each incoming webhook, and user profiles will begin updating. 
+8. Have your source platform begin sending webhooks. Your transformation code runs for each incoming webhook, and user profiles begin updating.
 
 Your webhook integration is now complete!
 
@@ -263,10 +263,21 @@ It’s a good goal to have 100% of incoming requests leading to deliveries. The 
 
 ### Troubleshooting
 
-For more detailed monitoring and troubleshooting, refer to the **Logs** page for specific logs, which is where the last 1,000 incoming requests to all transformations across your workspaces are logged. You can select each log to view the incoming request body, transformation output, and response body from the transformation’s destination.
+For more detailed monitoring and troubleshooting, go to the **Logs** page. Braze stores the last 1,000 incoming requests to all transformations across your workspaces. Select each log to view the incoming request body, transformation output, and response body from the transformation’s destination.
 
 If there are no deliveries, check your transformation code for any syntax errors and confirm that the code compiles. Then, check whether the output is a valid destination request.
 
 Deliveries less than the number of incoming requests indicate that at least some webhooks are delivered successfully. Refer to transformation logs for example errors, and look to see if the transformation output is expected. It’s possible that your transformation code is not accounting for every variation of webhooks received.
+
+#### Profile or attribute didn't update
+
+If incoming requests and deliveries look healthy, but the wrong profile updates—or no profile updates—use the log detail to verify:
+
+1. Confirm the **Request body** includes the identifier and attributes you expect (including hidden or metadata fields).
+2. Confirm the **Transformation output** mapped those fields onto a `/users/track` identifier (`external_id`, `user_alias`, `braze_id`, `email`, or `phone`) and that string attributes such as `email_subscribe` use an accepted value.
+3. Check the **Response body** for API errors returned by `/users/track` or `/catalogs`.
+4. If `_update_existing_only` is `true` and no matching profile exists, Braze doesn't create a user.
+
+For identity-passthrough and subscription examples, see [Data Transformation use cases](https://www.braze.com/docs/user_guide/data/unification/data_transformation/use_cases).
 
 

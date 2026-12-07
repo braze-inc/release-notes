@@ -135,10 +135,12 @@ If you select a limit for push notifications, you can't set individual push chan
 **Important:**
 
 
-**Updates to rate-limiting interface**<br>
-Braze updated the rate-limiting interface to provide more transparency and control on how rate limits apply to multichannel campaigns and Canvases.<br><br>
+**Updates to rate-limiting interface**
 
-- **Existing campaigns and Canvases:** All existing campaigns and Canvases have been migrated to this interface. Their delivery behavior remains the same. The dashboard displays whether the campaign uses shared or per-channel logic.<br>
+Braze updated the rate-limiting interface to provide more transparency and control on how rate limits apply to multichannel campaigns and Canvases.
+
+- **Existing campaigns and Canvases:** All existing campaigns and Canvases have been migrated to this interface. Their delivery behavior remains the same. The dashboard displays whether the campaign uses shared or per-channel logic.
+
 - **New campaigns and Canvases:** For all new campaigns and Canvases, there is a manual toggle to choose your preferred rate limit logic. Make sure to select the rate-limiting behavior that aligns with your intended behavior when setting or updating a campaign or Canvas rate limit.
 
 
@@ -183,7 +185,8 @@ Connected Content requests are not rate-limited independently and will follow th
 **Note:**
 
 
-**Rate limits are speed limits and do not define an exact send speed.** Generally, messages are spread out evenly within any given minute, and in the vast majority of cases, they are sent at or very close to the configured limit. This is not always the case—for example, when messages are very large (such as emails with many Content Blocks, Connected Content tags, or Catalog item tags), or when there are many Liquid aborts (aborted messages still consume a slot and can reduce effective send rates).<br><br>
+**Rate limits are speed limits and do not define an exact send speed.** Generally, messages are spread out evenly within any given minute, and in the vast majority of cases, they are sent at or very close to the configured limit. This is not always the case—for example, when messages are very large (such as emails with many Content Blocks, Connected Content tags, or Catalog item tags), or when there are many Liquid aborts (aborted messages still consume a slot and can reduce effective send rates).
+
 In practice, the sustained send rate (completed messages per minute) may be lower than the configured rate limit due to retries, network variability, downstream endpoint latency, and per-minute smoothing. If you consistently see significantly lower throughput than expected, check Connected Content response times, error rates (such as `429`), and retry behavior.
 
 

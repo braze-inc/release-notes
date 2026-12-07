@@ -7,7 +7,9 @@ Snowflake Data Sharing is part of Braze Data Distribution. For a full overview o
 **Tip:**
 
 
-**Interested in having access to Snowflake-level data without the need for a Snowflake account?**<br>Check out [Snowflake Reader Accounts](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/use_cases/how_braze_uses_currents/#snowflake-reader-accounts). With Reader Accounts, Braze creates and shares your data into an account and provides you credentials to log in and access your data. This results in all data sharing and usage billing being handled entirely by Braze.
+**Interested in having access to Snowflake-level data without the need for a Snowflake account?**
+
+Check out [Snowflake Reader Accounts](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/use_cases/how_braze_uses_currents/#snowflake-reader-accounts). With Reader Accounts, Braze creates and shares your data into an account and provides you credentials to log in and access your data. This results in all data sharing and usage billing being handled entirely by Braze.
 
 
 

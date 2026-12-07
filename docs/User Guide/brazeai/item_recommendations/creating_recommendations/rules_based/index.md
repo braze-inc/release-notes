@@ -9,7 +9,9 @@ A rules-based recommendation engine uses user data and product information to su
 **Important:**
 
 
-Rules-based recommendations are based on fixed logic that you must manually set. This means your recommendations won’t adjust to a user's purchase history and tastes unless you update the logic.<br><br>To create personalized AI recommendations that automatically adjust to a user’s history, check out [AI item recommendations](https://www.braze.com/docs/user_guide/brazeai/item_recommendations/creating_recommendations/ai).
+Rules-based recommendations are based on fixed logic that you must manually set. This means your recommendations won’t adjust to a user's purchase history and tastes unless you update the logic.
+
+To create personalized AI recommendations that automatically adjust to a user’s history, check out [AI item recommendations](https://www.braze.com/docs/user_guide/brazeai/item_recommendations/creating_recommendations/ai).
 
 
 

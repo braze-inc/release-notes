@@ -7,7 +7,9 @@ Currents for Data Storage is a continuous stream of data from our platform to a 
 **Important:**
 
 
-This content **only applies to the flat file event data we send to Data Warehouse Storage partners (Google Cloud Storage, Amazon S3, and Microsoft Azure Blob Storage)**. <br><br>For content that applies to other partners, refer to our list of [available partners](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/setting_up_currents/available_partners) and check their respective pages.
+This content **only applies to the flat file event data we send to Data Warehouse Storage partners (Google Cloud Storage, Amazon S3, and Microsoft Azure Blob Storage)**.
+
+For content that applies to other partners, refer to our list of [available partners](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/setting_up_currents/available_partners) and check their respective pages.
 
 
 
@@ -18,7 +20,7 @@ When you set up a Currents integration, click **Send Test Events** to verify the
 **Important:**
 
 
-**Test event data format:** Test events contain placeholder values that match the correct data types for each field, but they don't contain realistic or accurate data. For example, a `timezone` field may contain a UUID-like string instead of a valid timezone identifier (such as "America/Chicago"), and other fields like `campaign_name` and `ip_pool` may also contain placeholder values rather than actual data.<br>
+**Test event data format:** Test events contain placeholder values that match the correct data types for each field, but they don't contain realistic or accurate data. For example, a `timezone` field may contain a UUID-like string instead of a valid timezone identifier (such as "America/Chicago"), and other fields like `campaign_name` and `ip_pool` may also contain placeholder values rather than actual data.
 
 This is expected behavior. Test events are primarily for testing the connection and integration setup, not for validating data accuracy. To see real events with accurate data, use a test Currents integration to send actual event data through your pipeline.
 

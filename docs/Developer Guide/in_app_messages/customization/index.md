@@ -1392,7 +1392,9 @@ Next, create an in-app messaging campaign with the following:
 **Tip:**
 
 
-Apple limits App Store review prompts to a maximum of three times per year for each user, so your campaign should be [rate-limited](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping) to three times per year per user.<br><br>Users may turn off App Store review prompts. As a result, your custom review prompt should not promise that a native App Store review prompt will appear or directly ask for a review.
+Apple limits App Store review prompts to a maximum of three times per year for each user, so your campaign should be [rate-limited](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping) to three times per year per user.
+
+Users may turn off App Store review prompts. As a result, your custom review prompt should not promise that a native App Store review prompt will appear or directly ask for a review.
 
 
 

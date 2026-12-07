@@ -265,7 +265,9 @@ Do the following:
 **Note:**
 
 
-When you use [link templates](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/link_template) with Liquid-generated URLs, Braze may conservatively normalize the rendered URL after Liquid runs when it contains exactly two `?` characters used as query separators. The second `?` may be rewritten to `&` so Braze changes as little of the URL as possible. <br><br>Braze does not try to fix every duplicate-`?` pattern, and handling of more complex URLs stays intentionally limited. Add the correct `?` or `&` in your markup first, and treat any normalization as a limited safeguard—not a substitute for well-formed URLs or for getting links recognized in **Link Management** when no delimiter is present.
+When you use [link templates](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/link_template) with Liquid-generated URLs, Braze may conservatively normalize the rendered URL after Liquid runs when it contains exactly two `?` characters used as query separators. The second `?` may be rewritten to `&` so Braze changes as little of the URL as possible.
+
+Braze does not try to fix every duplicate-`?` pattern, and handling of more complex URLs stays intentionally limited. Add the correct `?` or `&` in your markup first, and treat any normalization as a limited safeguard—not a substitute for well-formed URLs or for getting links recognized in **Link Management** when no delimiter is present.
 
 
 

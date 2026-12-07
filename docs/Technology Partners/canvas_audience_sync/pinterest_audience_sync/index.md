@@ -15,7 +15,8 @@ This feature allows brands to control what specific first-party data is shared w
 **Important:**
 
 
-**Audience Sync Pro disclaimer**<br>
+**Audience Sync Pro disclaimer**
+
 Braze Audience Sync to Pinterest is an Audience Sync Pro integration. For more information on this integration, contact your Braze account manager.
 
 

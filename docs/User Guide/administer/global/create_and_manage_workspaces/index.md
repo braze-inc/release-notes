@@ -13,8 +13,11 @@ Before you begin, make sure you've worked with your team and your Braze onboardi
 **Warning:**
 
 
-**Best practice: Use dedicated Firebase projects per workspace**<br>
-While Braze allows uploading the same Firebase Service Account JSON to multiple workspaces, all workspaces using the same Google Project ID share Firebase Cloud Messaging's default rate limit of 600,000 messages per minute. High-volume senders may encounter "Quota Exceeded" errors during simultaneous campaign launches across workspaces.<br><br>For isolated deliverability and quota management, use separate, dedicated Firebase projects for each Braze workspace.
+**Best practice: Use dedicated Firebase projects per workspace**
+
+While Braze allows uploading the same Firebase Service Account JSON to multiple workspaces, all workspaces using the same Google Project ID share Firebase Cloud Messaging's default rate limit of 600,000 messages per minute. High-volume senders may encounter "Quota Exceeded" errors during simultaneous campaign launches across workspaces.
+
+For isolated deliverability and quota management, use separate, dedicated Firebase projects for each Braze workspace.
 
 
 
@@ -85,7 +88,9 @@ Repeat steps 2 and 3 to set up as many workspaces as your plan requires. As a be
 **Tip:**
 
 
-**Add a testing workspace**<br>You can perform app testing by completely sandboxing certain users from your production instance. Create a new workspace, and when you publish your application, be sure to change the API key that Braze is using to match that of your production workspace rather than your testing workspace.
+**Add a testing workspace**
+
+You can perform app testing by completely sandboxing certain users from your production instance. Create a new workspace, and when you publish your application, be sure to change the API key that Braze is using to match that of your production workspace rather than your testing workspace.
 
 
 

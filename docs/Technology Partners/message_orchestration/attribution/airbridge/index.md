@@ -269,7 +269,8 @@ idfv={{most_recently_used_device.${id}}}
 **Note:**
 
 
-**This recommendation is purely optional**<br>
+**This recommendation is purely optional**
+
 If you currently don't use any device identifiers—such as the Braze device ID or GAID—in your click tracking links, or don't plan to in the future, Airbridge can still attribute these clicks through their probabilistic modeling.
 
 

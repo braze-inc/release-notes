@@ -5,7 +5,9 @@
 **Note:**
 
 
-On the Free plan, you can have only one active Content Optimizer step at a time per workspace. You can continue editing and save additional steps as drafts, but you can't launch another until you free up the active slot—by disconnecting the existing active step and saving the Canvas, or by stopping or archiving another Canvas that has an active Content Optimizer step.<br><br>On the Pro plan, you can launch unlimited Content Optimizer steps. Contact your Braze account manager if you need more than one active step. For details, see [Plan tiers](https://www.braze.com/docs/user_guide/brazeai/content_optimizer#plan-tiers).
+On the Free plan, you can have only one active Content Optimizer step at a time per workspace. You can continue editing and save additional steps as drafts, but you can't launch another until you free up the active slot—by disconnecting the existing active step and saving the Canvas, or by stopping or archiving another Canvas that has an active Content Optimizer step.
+
+On the Pro plan, you can launch unlimited Content Optimizer steps. Contact your Braze account manager if you need more than one active step. For details, see [Plan tiers](https://www.braze.com/docs/user_guide/brazeai/content_optimizer#plan-tiers).
 
 
 

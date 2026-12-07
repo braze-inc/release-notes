@@ -140,10 +140,14 @@ To help understand the ratings for IP reputation, refer to this table:
 **Important:**
 
 
-The spam complaint data shown in Braze is based on feedback loop (FBL) reports from email providers who share them, such as Microsoft, Yahoo, and Comcast. When users at these providers report mail as spam, those complaints are sent back to Braze.<br><br>
-However, Gmail and iCloud do not operate traditional feedback loops and do not report spam complaints back to Braze. This means:<br>
-- Spam complaints from Gmail users are not included in Braze metrics or available in Snowflake or Currents data.<br>
-- You can view Gmail spam data only as aggregate percentages in [Gmail Postmaster Tools](https://www.gmail.com/postmaster/), not as individual addresses.<br>
+The spam complaint data shown in Braze is based on feedback loop (FBL) reports from email providers who share them, such as Microsoft, Yahoo, and Comcast. When users at these providers report mail as spam, those complaints are sent back to Braze.
+
+However, Gmail and iCloud do not operate traditional feedback loops and do not report spam complaints back to Braze. This means:
+
+- Spam complaints from Gmail users are not included in Braze metrics or available in Snowflake or Currents data.
+
+- You can view Gmail spam data only as aggregate percentages in [Gmail Postmaster Tools](https://www.gmail.com/postmaster/), not as individual addresses.
+
 - If you see high spam rates in Gmail Postmaster Tools, those numbers do not match your Braze spam complaint metrics because Gmail doesn't share that data with senders.
 
 

@@ -11,7 +11,8 @@
 **Important:**
 
 
-**Audience Sync Pro disclaimer**<br>
+**Audience Sync Pro disclaimer**
+
 Braze Audience Sync to The Trade Desk is an Audience Sync Pro integration. For more information on this integration, contact your Braze account manager.
 
 

@@ -43,11 +43,13 @@ A Delay Group appears in your path distribution only if your Canvas is set up fo
 
 A single Experiment Path component can contain up to four paths. However, if your Canvas is set up for [one-time entry](#one-time-entry), one path must be reserved for the Delay Group that Braze automatically adds when Winning Path is turned on. This means for Canvases with one-time entry, you can add up to three paths to your experiment.
 
-Finish setting up your Canvas as needed, then launch it. While the experiment is running, the Experiment Path step shows **Experiment in progress** in Canvas analytics. After the experiment window ends and Braze selects the Winning Path, you can view [Winning Path analytics](#analytics) to [track your experiment's performance](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step#tracking-performance).
+Finish setting up your Canvas as needed, then launch it. While the experiment is running, the Experiment Path step shows **Experiment in progress** in Canvas analytics. When the experiment window ends, the step shows **Experiment complete**, and the Delay Group receives no new users. You can then view [Winning Path analytics](#analytics) to [track your experiment's performance](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step#tracking-performance).
 
 After a Winning Path concludes, all subsequent users who enter the Canvas go down the Winning Path, including users who re-entered and were previously in the control group of the Experiment Path step.
 
 An in-progress Winning Path experiment keeps running if you select **Update Canvas** and leave the experiment unchanged. The experiment is abandoned when the update changes the conversion event, experiment window, paths, a path's next step, or the audience distribution. For the edit rules, see [Post-launch edits and Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch#post-launch-edits-and-experiment-paths).
+
+If those edits abandon the experiment while Winning Path remains enabled, the step also shows **Experiment complete**. Braze does not select a winner, and new users go down the mix of paths.
 
 ## Analytics {#analytics}
 

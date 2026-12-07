@@ -89,7 +89,9 @@ Existing styles for paragraphs and buttons automatically apply to the text and b
 **Important:**
 
 
-If you’re using the Braze and Shopify integration for [product syncing](https://www.braze.com/docs/shopify_catalogs), you don’t need to take any additional steps to use drag-and-drop product blocks.<br><br> If you don’t have product variant information, you need to duplicate their top-level product information in both the product and the product variant fields within the event payloads and catalogs. This means you need to provide the same product details for both identifiers to maintain consistency for the product block to work properly.
+If you’re using the Braze and Shopify integration for [product syncing](https://www.braze.com/docs/shopify_catalogs), you don’t need to take any additional steps to use drag-and-drop product blocks.
+
+If you don’t have product variant information, you need to duplicate their top-level product information in both the product and the product variant fields within the event payloads and catalogs. This means you need to provide the same product details for both identifiers to maintain consistency for the product block to work properly.
 
 
 

@@ -32,3 +32,5 @@ Before testing updating translations, you must:
 2. Create a message and use translation tags where appropriate.
 3. Save the message.
 4. Select the locales to be included.
+
+Include Liquid personalization in each translation string. Braze renders that Liquid in the message. For more information, see [Liquid in translation tags](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages#liquid-in-translation-tags).

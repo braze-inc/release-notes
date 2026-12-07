@@ -23,7 +23,7 @@ Segments are saved as soon as you select **Create Segment**. You don't need to s
 
 
 If you have the team-level "Edit Segments" permission only (not workspace-level), Braze assigns a team when the segment is created:
-<br><br>
+
 - **One eligible team:** That team is assigned automatically.
 - **Multiple eligible teams:** Braze assigns the first team in your list of eligible teams. You can change the team on the segment editor before sharing or using the segment.
 
@@ -120,7 +120,7 @@ If `not included`, `is not`, `does not equal`, or `does not match regex` are use
 
 ### Filter operators
 
-Depending on the specific filter you select, you will have different operators for identifying filter values. To dive deeper into the operators available for different types of custom attributes, see [Custom attribute storage](https://www.braze.com/docs/user_guide/data/activation/attributes/custom_attributes#set-custom-attributes). Note that when using the “is any of” operator, the maximum number of items you can include in that field is 256.
+Depending on the specific filter you select, different operators are available for identifying filter values. For the operators available for each custom attribute data type, see [Custom attribute data types](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#strings). When using multi-value operators such as **is any of**, you can include up to 256 values. For examples, case sensitivity, and regex limits, see [String filter operators](https://www.braze.com/docs/user_guide/audience/segments/regex#string-filter-operators).
 
 **Note:**
 
@@ -139,7 +139,7 @@ When you set a relative time filter using days (such as an event performed more 
 
 
 Segments already using the **Segment Membership** filter cannot be further included or nested into other segments. This prevents a cycle where Segment A includes Segment B, which then tries to include Segment A again. If this occurs, the segment keeps referencing itself, making it impossible to calculate who belongs in it.
-<br><br>
+
 Also, nesting segments like this adds complexity and can slow things down. Instead, recreate the segment you're trying to include using the same filters.
 
 
@@ -231,7 +231,7 @@ If you no longer need or wish to retire a specific segment, you can archive it b
 
 
 When you archive a segment, any campaigns or Canvases using it (even if the segment is only used in a single Canvas component) will also be archived. This also includes nested segments where both segments and any campaigns or Canvases using them will also be archived.
-<br><br>
+
 You will get a warning listing which campaigns and Canvases are about to be archived by archiving the associated segment.
 
 

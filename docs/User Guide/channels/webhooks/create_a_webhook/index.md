@@ -140,7 +140,7 @@ You can personalize your key-value pairs using Liquid, such as including any use
 
 The raw text option gives you the flexibility to write a request for an endpoint that expects a body of any format. For example, you might use this to write a request for an endpoint that expects your request to be in XML format. 
 
-Both [personalization](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid) and [translation tags](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages) are supported in raw text.
+Both [personalization](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid) and [translation tags](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages) are supported in raw text. Include personalization Liquid inside a translation tag. For more information, see [Liquid in translation tags](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages#liquid-in-translation-tags).
 
 If your raw text body is JSON, Braze inserts the Liquid output as written. Add the [`json_escape` filter](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters#json-escape-or-string-escape-filter) to any Liquid tag inside a JSON string so that quotes, backslashes, and line breaks in the value don't make the JSON invalid. Keep the quotes around the tag, because `json_escape` doesn't add them.
 
@@ -334,7 +334,9 @@ When the webhook request is sent, the receiving server will return a response co
 **Note:**
 
 
-Braze retries the retriable status codes in this section for up to five total attempts (the initial request plus four retries), with increasing delay between attempts. If Braze can't reach your endpoint, retries can continue for up to 24 hours.<br><br>Each webhook request is allowed 120 seconds before it times out.
+Braze retries the retriable status codes in this section for up to five total attempts (the initial request plus four retries), with increasing delay between attempts. If Braze can't reach your endpoint, retries can continue for up to 24 hours.
+
+Each webhook request is allowed 120 seconds before it times out.
 
 
 

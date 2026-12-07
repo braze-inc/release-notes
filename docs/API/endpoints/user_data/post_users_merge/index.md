@@ -1,4 +1,4 @@
-<div id='api_fsypdhbqtall' class='api_div' data-search-keywords='merge users'>
+<div id='api_dmjbqkputppa' class='api_div' data-search-keywords='merge users'>
 <h1 id="merge-users">Merge users</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/merge</p>
@@ -76,14 +76,14 @@
   <li>Total number of purchases (the sum from both profiles)</li>
   <li>Date of first purchase (Braze picks the earlier date of the two dates)</li>
   <li>Date of last purchase (Braze picks the later date of the two dates)</li>
-  <li>App summaries</li>
+  <li>App summaries (only for apps that exist on both user profiles)</li>
   <li>Last_X_at fields (Braze updates the fields if the orphaned profile fields are more recent)</li>
   <li>Campaign interaction data (Braze picks the most recent date fields)</li>
   <li>Workflow summaries (Braze picks the most recent date fields)</li>
   <li>Message and message engagement history</li>
 </ul>
 
-<p>Braze merges session data only if the app exists on both user profiles.</p>
+<p>Braze merges session data only if the app exists on both user profiles. If an app exists only on the user to merge, Braze doesn’t add its app summary to the target user. The profile’s total session count, date of first session, and date of last session still merge.</p>
 
 <p><strong>Note:</strong></p>
 

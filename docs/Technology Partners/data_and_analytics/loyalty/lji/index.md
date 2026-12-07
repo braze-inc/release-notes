@@ -81,7 +81,9 @@ To configure field mapping in GRAVTY®:
 **Important:**
 
 
-You don't need to map `external_id`. GRAVTY® generates it internally by hashing the member ID (the unique member identifier in GRAVTY®), and Braze receives that hashed value as `external_id` on the user profile.<br><br> Before you enable the integration, confirm this matches how you set `external_id` in Braze today. If Braze already uses a different `external_id` for the same people, work with LJI to align identifiers before you sync data.
+You don't need to map `external_id`. GRAVTY® generates it internally by hashing the member ID (the unique member identifier in GRAVTY®), and Braze receives that hashed value as `external_id` on the user profile.
+
+Before you enable the integration, confirm this matches how you set `external_id` in Braze today. If Braze already uses a different `external_id` for the same people, work with LJI to align identifiers before you sync data.
 
 
 

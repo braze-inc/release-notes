@@ -1,26 +1,92 @@
 # [![Braze Learning course](https://www.braze.com/docs/assets/img/bl_icon3.png?5f6465f63e399dec15d7020b6f4d2452)](https://learning.braze.com/regular-expression-basics-for-braze){: style="float:right;width:120px;border:0;" class="noimgborder"} Regular expressions
 
-> Regular expression, known commonly as a regex, is a sequence of characters that defines a search pattern. Regular expressions let you validate text groupings and perform find and replace actions. At Braze, we leverage regular expressions to give you a more flexible string matching solution in your segmentation and campaign filtering for your target audience.<br><br>This page covers regular expressions (regex), how to use them, frequently asked questions, and provides a regex debugger to test regular expressions.
+> Regular expression, known commonly as a regex, is a sequence of characters that defines a search pattern. Regular expressions let you validate text groupings and perform find and replace actions. Braze uses regular expressions to give you a more flexible string matching solution in your segmentation and campaign filtering for your target audience.<br><br>This page covers string filter operators, regular expressions (regex), how to use them, frequently asked questions, and a regex debugger to test regular expressions.
 
 <!--<iframe width="560" height="315" src="https://www.youtube.com/embed/" title="Video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen class="media_embed "></iframe>
 
 -->
 
-In the linked Braze Learning course, we show you how regular expressions can be used and tested on [Regex101](https://regex101.com/). We also offer an [in-house regex tester](#regex-debugger), a helpful reference page, sample data referenced in the regex Braze Learning video, as well as some frequently asked questions.
+The linked Braze Learning course shows how regular expressions can be used and tested on [Regex101](https://regex101.com/). This page also includes an [in-house regex tester](#regex-debugger), a helpful reference page, sample data referenced in the regex Braze Learning video, and frequently asked questions.
 
 ## Resources
 
 - [Regular expression basics](https://learning.braze.com/regular-expression-basics-for-braze) Braze Learning course
 - [Regex Cheat Sheet](https://www.braze.com/docs/regex_cheat_sheet)
 - [Sample Data RTF](https://www.braze.com/docs/assets/download_file/regex-dummy-data.rtf?a2fce36c12fb35f03ae3b0819aca3ee8)
+- [Custom attribute data types](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#strings) (full string and array operator tables)
+
+## String filter operators {#string-filter-operators}
+
+Use these operators when filtering string custom attributes (and similar string fields) in the segment builder. Braze uses [Perl Compatible Regular Expressions (PCRE)](https://www.pcre.org/current/doc/html/pcre2syntax.html) for regex filters. For the complete data-type tables, see [Strings](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#strings) and [Arrays](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#arrays).
+
+### Choose an operator
+
+| Operator | Match type | Case sensitivity | Multi-value limit | Example |
+| -------- | ---------- | ---------------- | ----------------- | ------- |
+| **Is any of** | Exact match against any listed value | Case sensitive | Up to 256 values | Values `gold`, `Gold` only match a profile whose attribute is exactly `gold` or exactly `Gold`—not `gold_tier`. |
+| **Is none of** | Exact match against none of the listed values | Case sensitive | Up to 256 values | Values `gold`, `silver` exclude profiles whose attribute is exactly `gold` or `silver`. |
+| **Contains any of** | Partial (substring) match against any listed value | Case sensitive | Up to 256 values | Value `gold` matches `gold`, `gold_tier`, and `former_gold_tier`. |
+| **Doesn't contain any of** | No listed value appears as a substring | Case sensitive | Up to 256 values | Value `gold` matches profiles that do not include `gold` anywhere in the string. |
+| **Matches regex** | Partial match or regular expression | Not case sensitive for segment filters (equivalent to `/gi`) | Pattern up to 10,000 bytes | Pattern `gold` matches `gold`, `Gold`, and `gold_tier`. Pattern `^gold$` matches only the exact value `gold` (any casing). |
+| **Does not match regex** | Does not partially match the string or regex | Not case sensitive for segment filters | Pattern up to 10,000 bytes | Blank values are not included—see the [FAQ](#frequently-asked-questions). |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 .reset-td-br-5 aria-label="String filter operators" }
+
+### Case sensitivity
+
+| Context | Case sensitivity | Example |
+| ------- | ---------------- | ------- |
+| Custom attribute names | Case sensitive | `Home_City` and `home_city` are different attributes. |
+| Exact and contains operators (**is any of**, **is none of**, **contains any of**, **doesn't contain any of**) | Case sensitive | Filter value `gold` matches `gold` but not `Gold`. |
+| Segment **matches regex** or **does not match regex** | Not case sensitive (equivalent to `/gi`) | Pattern `gold` matches `gold`, `Gold`, and `GOLD`. |
+| Custom event trigger properties and trigger filters | Case sensitive unless you add `(?i)`. See [Regex debugger](#regex-debugger). | Pattern `STOP` matches `STOP` but not `stop`. Pattern `(?i)STOP(?-i)` matches both. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Case sensitivity" }
+
+### Match many values at once
+
+To match more than one value in a single filter, use a multi-value operator or a regex pattern with OR logic:
+
+- **Is any of** or **contains any of:** Enter each value as its own entry in the filter (up to 256). Do not rely on commas or pipes inside a single field to create OR logic for these operators.
+- **Matches regex:** Use alternation (`|`) for OR logic in one pattern. Anchor with `^` and `$` when you need exact values and want to avoid partial matches:
+
+```
+(^gold$)|(^silver$)|(^bronze$)
+```
+
+For very large value lists (thousands of IDs, emails, or zip codes), use a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) over a long **is any of** or regex list. Large multi-value or regex filters can hit audience complexity or per-filter size limits—see [Target audience is too complex to launch](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#target-audience-is-too-complex-to-launch) and [Filter exceeds 10,000 bytes](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#filter-exceeds-10000-bytes-or-is-too-long-to-save).
+
+### Regex anchors, wildcards, and escaping
+
+These tokens control where a pattern matches and how special characters are treated:
+
+| Token | Meaning | Example |
+| ----- | ------- | ------- |
+| `^` | Start of the string | `^San` matches values that begin with `San` |
+| `$` | End of the string | `@braze.com$` matches values that end with `@braze.com` |
+| `.` | Any single character | `a.c` matches `abc` and `a-c` |
+| `\w` | Word character | `^San \w` matches `San Francisco` |
+| `\d` | Digit | `^1?718\d{7}` matches many `718` phone formats |
+| `\` | Escape a special character | `\.` matches a period `.`; `\+` matches a plus sign `+` |
+| Pipe character | Alternation (OR) | `gmail|yahoo` matches either substring |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Common regex tokens" }
+
+For a longer token list, see the [Regex cheat sheet](https://www.braze.com/docs/regex_cheat_sheet).
+
+### How array **includes value** differs from regex
+
+On array custom attributes:
+
+- **Includes value** and **includes any of** require an exact match to an array element (case sensitive).
+- **Matches regex** can partially match an array element, or match a regular expression (pattern up to 10,000 bytes).
+
+On string custom attributes, there is no **includes value** operator—use **is any of** for exact matches, **contains any of** for substrings, or **matches regex** for patterns.
 
 ## Regex debugger
 
 **Important:**
 
 
-This tool is only meant as a reference, and does not guarantee that the regex matches 100% with the Braze platform. Regular expressions in Braze for segmentation and filters automatically add the `/gi` modifier. The [gi modifier](https://w3schools.sinsixx.com/jsref/jsref_regexp_modifier_gi.asp.htm) is used to do a case-insensitive search of all occurrences of a regular expression in a string.  
-<br>
+This tool is only meant as a reference, and does not guarantee that the regex matches 100% with the Braze platform. Regular expressions in Braze for segmentation and filters automatically add the `/gi` modifier. The [gi modifier](https://w3schools.sinsixx.com/jsref/jsref_regexp_modifier_gi.asp.htm) is used to do a case-insensitive search of all occurrences of a regular expression in a string.
+
 Regular expressions for custom event trigger properties and trigger filters use the `/g` modifier (case sensitive, see [g modifier](https://www.w3schools.com/jsref/jsref_regexp_g.asp)) and do not use the `/i` modifier. For case insensitivity for custom event trigger properties and trigger filters, use `(?i)` instead. For example, `Matches regex (?i)STOP(?-i)` catches any use of "STOP" in any case (such as "stop", "please stop", and "never stop sending me messages").
 
 
@@ -132,17 +198,34 @@ $( document ).ready(function() {
 
 ## Frequently asked questions
 
+### Are string filter values case-sensitive?
+
+It depends on the operator:
+
+- **Is any of**, **is none of**, **contains any of**, and **doesn't contain any of** are case-sensitive.
+- **Matches regex** and **does not match regex** in segment filters are not case-sensitive (equivalent to `/gi`).
+- Custom attribute names are always case-sensitive.
+
+For a full comparison, see [String filter operators](#string-filter-operators).
+
+### What are the limits for `is any of` and regex filters?
+
+- Multi-value operators such as **is any of** and **contains any of** accept up to 256 values.
+- A regex pattern can't exceed 10,000 bytes (the same limit as any individual segment filter value). Very large lists can make an audience too complex to launch—use a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) instead. See [Troubleshooting](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#errors).
+
 ### Does the `does not match regex` filter include blank values?
 
 No. If the value is blank, the user will not be included in the `does not match regex` filter.
 
 ### How do I match any of several exact values (OR logic) for a string custom attribute?
 
-Use alternation with start and end anchors so each value matches exactly and you do not pick up partial matches. For example, to match `gold`, `silver`, or `bronze` exactly:
+Use **is any of** when you have a manageable list of exact values (up to 256). To express the same logic with regex, use alternation with start and end anchors so each value matches exactly and you do not pick up partial matches. For example, to match `gold`, `silver`, or `bronze` exactly:
 
 ```
 (^gold$)|(^silver$)|(^bronze$)
 ```
+
+See also [Match many values at once](#match-many-values-at-once).
 
 ### How do I filter for inbox-specific email addresses when segmenting?
 

@@ -33,7 +33,9 @@ The connector deploys and configures the Braze SDK in your channel, so you will 
 **Important:**
 
 
-The Celebrus connector for Braze SDK will insert and initialize the Braze SDK to identify the user and add the identifier to Celebrus' Identity Graph. This connector will not log data to the user profile or trigger other Braze SDK methods. <br><br>You can call any desired methods directly within your code base to log data via the [Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration/?sdktab=web) or take advantage of other Braze SDK-supported features. 
+The Celebrus connector for Braze SDK will insert and initialize the Braze SDK to identify the user and add the identifier to Celebrus' Identity Graph. This connector will not log data to the user profile or trigger other Braze SDK methods.
+
+You can call any desired methods directly within your code base to log data via the [Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration/?sdktab=web) or take advantage of other Braze SDK-supported features.
 
 
 
@@ -56,7 +58,9 @@ Celebrus uses the defined identifiers to send the customer attributes that are d
 **Important:**
 
 
-For now, this release doesn't support events and purchases.<br><br> This integration sends attributes as string values, so some attributes are lists (such as signals). For now, lists can't be converted to arrays. There are no nested attributes.
+For now, this release doesn't support events and purchases.
+
+This integration sends attributes as string values, so some attributes are lists (such as signals). For now, lists can't be converted to arrays. There are no nested attributes.
 
 
 

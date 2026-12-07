@@ -42,7 +42,11 @@ For this case, we select `do not` and `start a session`. You can combine other f
 **Note:**
 
 
-For `do`, we assume that active users did not take the action you specify for this row before becoming churned. Doing the action causes them to become churned. <br><br>For `do not`, we consider active users to be those who performed that action in the days prior, and then stopped. <br><br>**Example:** If churn is defined as "has not started a session in the past 60 days", we consider active users those who did start a session in the past 60 days. As a result, anybody who didn't start a session in the last 60 days is not considered an active user. This means a churn audience created from this churn definition would only include users who have started a session in the past 60 days. This may make the resulting predictive churn audience look significantly smaller than the original population—most users in a workspace might already meet the definition of churned and therefore not be active in the churn prediction.
+For `do`, we assume that active users did not take the action you specify for this row before becoming churned. Doing the action causes them to become churned.
+
+For `do not`, we consider active users to be those who performed that action in the days prior, and then stopped.
+
+**Example:** If churn is defined as "has not started a session in the past 60 days", we consider active users those who did start a session in the past 60 days. As a result, anybody who didn't start a session in the last 60 days is not considered an active user. This means a churn audience created from this churn definition would only include users who have started a session in the past 60 days. This may make the resulting predictive churn audience look significantly smaller than the original population—most users in a workspace might already meet the definition of churned and therefore not be active in the churn prediction.
 
 
 

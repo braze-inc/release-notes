@@ -11,7 +11,8 @@ Common use cases for exporting Facebook Custom Audiences include:
 **Note:**
 
 
-The Facebook audience export uses the **User Access Token** to authorize requests.<br><br>
+The Facebook audience export uses the **User Access Token** to authorize requests.
+
 If you are using this feature alongside the [Audience Sync to Facebook](https://www.braze.com/docs/audience_sync_facebook/) feature, Braze defaults to using the more reliable **System User Token** that you have already generated to authorize requests.
 
 
@@ -51,9 +52,9 @@ If you are participating in testing Meta Work Accounts in beta, ensure you disco
 **Important:**
 
 
-For customers that have previously undergone the Facebook app review process for [Ads Management](https://developers.facebook.com/docs/facebook-login/permissions/#reference-ads_management) and [Ads Management Standard Access](https://developers.facebook.com/docs/marketing-api/access#standard), your system user token is still valid for the Facebook audience step. You cannot edit or revoke the Facebook system user token through the Facebook partner page. Instead, you can connect your Facebook account to replace your Facebook system user token within your Braze workspace. 
+For customers that have previously undergone the Facebook app review process for [Ads Management](https://developers.facebook.com/docs/facebook-login/permissions/#reference-ads_management) and [Ads Management Standard Access](https://developers.facebook.com/docs/marketing-api/access#standard), your system user token is still valid for the Facebook audience step. You cannot edit or revoke the Facebook system user token through the Facebook partner page. Instead, you can connect your Facebook account to replace your Facebook system user token within your Braze workspace.
 
-<br><br>The new Facebook oAuth configuration also applies to [Facebook exports via segments](https://www.braze.com/docs/partners/message_orchestration/additional_channels/retargeting/facebook/#prerequisites). 
+The new Facebook oAuth configuration also applies to [Facebook exports via segments](https://www.braze.com/docs/partners/message_orchestration/additional_channels/retargeting/facebook/#prerequisites).
 
 
 

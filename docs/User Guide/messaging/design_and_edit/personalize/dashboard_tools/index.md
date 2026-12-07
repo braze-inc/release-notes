@@ -72,7 +72,7 @@ You have ${{custom_attribute.${giftcard_balance} | plus: {{balance}}}} to spend!
 **Tip:**
 
 
-Find yourself assigning the same variables in every message? Instead of writing out the `assign` tag over and over again, you can save that tag as a Content Block and put it at the top of your message instead.<br><br>
+Find yourself assigning the same variables in every message? Instead of writing out the `assign` tag over and over again, you can save that tag as a Content Block and put it at the top of your message instead.
 
 1. [Create a Content Block](https://www.braze.com/docs/user_guide/messaging/design_and_edit/content_blocks#create-a-content-block).
 2. Give your Content Block a name (no spaces or special characters).

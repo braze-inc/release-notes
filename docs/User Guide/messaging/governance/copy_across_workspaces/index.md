@@ -82,7 +82,9 @@ Segments, teams, tags, catalog fields, the brand guideline, and knowledge source
 **Note:**
 
 
-You can copy a campaign or Canvas to another workspace at any point in its lifecycle, including after it's launched. Braze copies the active version.<br><br>If you have [saved draft changes](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/change_your_campaign_after_launch#campaign-drafts) for a campaign or [saved a Canvas draft](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/canvas_drafts) that you haven't launched yet, Braze doesn't include those pending edits. Launch the draft in the original workspace first, then copy.
+You can copy a campaign or Canvas to another workspace at any point in its lifecycle, including after it's launched. Braze copies the active version.
+
+If you have [saved draft changes](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/change_your_campaign_after_launch#campaign-drafts) for a campaign or [saved a Canvas draft](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/canvas_drafts) that you haven't launched yet, Braze doesn't include those pending edits. Launch the draft in the original workspace first, then copy.
 
 
 

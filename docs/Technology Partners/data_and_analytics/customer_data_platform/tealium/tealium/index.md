@@ -33,9 +33,10 @@ To learn more about the pros and cons of each method, refer to the following [Te
 **Important:**
 
 
-Tealium offers both batch and non-batch connector actions. The non-batch connector should be used when real-time requests are important to the use case and there are no concerns about hitting the Braze API rate limit specifications. Contact Braze Support or your customer success manager if you have any questions.<br><br>
+Tealium offers both batch and non-batch connector actions. The non-batch connector should be used when real-time requests are important to the use case and there are no concerns about hitting the Braze API rate limit specifications. Contact Braze Support or your customer success manager if you have any questions.
 
-For batch connectors, requests are queued until one of the following thresholds is met:<br><br>
+For batch connectors, requests are queued until one of the following thresholds is met:
+
 - Maximum number of requests: 75
 - Maximum time since oldest request: 10 minutes
 - Maximum size of requests: 1 MB

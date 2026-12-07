@@ -105,7 +105,9 @@ MAU calculations follow specific rules to ensure accurate and consistent billing
 **Note:**
 
 
-Anonymous users also count toward your MAU. For mobile devices, anonymous users are device-dependent. For web users, anonymous users are browser cache-dependent. <br><br> MAU counts in Braze can differ from tools such as Amplitude when each product uses a different definition of an active user. Compare configuration in Amplitude (and your [MAU calculation rules](#mau-calculation-rules)) before investigating a discrepancy as a data pipeline issue.
+Anonymous users also count toward your MAU. For mobile devices, anonymous users are device-dependent. For web users, anonymous users are browser cache-dependent.
+
+MAU counts in Braze can differ from tools such as Amplitude when each product uses a different definition of an active user. Compare configuration in Amplitude (and your [MAU calculation rules](#mau-calculation-rules)) before investigating a discrepancy as a data pipeline issue.
 
 
 
@@ -140,7 +142,9 @@ MAU counts in Braze depend on where you view them. Total MAU is calculated at th
 **Note:**
 
 
-When you initially integrate Braze, all users will look like new users because Braze has never recorded a session for them before. <br><br> Unlike MAU, the *New Users* count can decrease retroactively when Braze merges an anonymous profile into an identified profile and orphans the anonymous profile. Braze removes the orphaned profile from app usage totals, which can lower *New Users* for dates you already viewed. For profile linking behavior, see [User profile lifecycle](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle).
+When you initially integrate Braze, all users will look like new users because Braze has never recorded a session for them before.
+
+Unlike MAU, the *New Users* count can decrease retroactively when Braze merges an anonymous profile into an identified profile and orphans the anonymous profile. Braze removes the orphaned profile from app usage totals, which can lower *New Users* for dates you already viewed. For profile linking behavior, see [User profile lifecycle](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle).
 
 
 
