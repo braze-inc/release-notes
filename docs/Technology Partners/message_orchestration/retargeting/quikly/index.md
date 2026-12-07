@@ -169,7 +169,9 @@ Preview your request in the **Preview** panel or navigate to the `Test` tab, whe
 **Important:**
 
 
-Remember to save your template before leaving the page! <br>Updated webhook templates can be found in the **Saved Webhook Templates** list when creating a new [webhook campaign](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook/).
+Remember to save your template before leaving the page!
+
+Updated webhook templates can be found in the **Saved Webhook Templates** list when creating a new [webhook campaign](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook/).
 
 
 

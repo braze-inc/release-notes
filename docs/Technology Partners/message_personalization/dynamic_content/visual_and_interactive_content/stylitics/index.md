@@ -47,7 +47,7 @@ You or your ESP can make an API call per item to populate bundle data into your 
 
 
 If you run a Stylitics-run A/B test, the `styliticsCID` and `styliticsoverride` parameters must be appended to the PDP URLs of the Stylitics items the user clicks in the email.
-<br><br>
+
 For example, `&styliticsoverride=001?styliticsCID=email[clientname]`
 
 

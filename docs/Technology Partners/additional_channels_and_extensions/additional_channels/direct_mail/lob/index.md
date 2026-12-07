@@ -82,7 +82,9 @@ At this point, your campaign should be ready to test and send. Check the Lob das
 **Important:**
 
 
-Remember to save your template before leaving the page! <br>Updated webhook templates can be found in the **Saved Webhook Templates** list when creating a new [webhook campaign](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook/). 
+Remember to save your template before leaving the page!
+
+Updated webhook templates can be found in the **Saved Webhook Templates** list when creating a new [webhook campaign](https://www.braze.com/docs/user_guide/channels/webhooks/create_a_webhook/).
 
 
 

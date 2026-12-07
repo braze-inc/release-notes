@@ -144,8 +144,8 @@ Remember that there is a delay in reporting for users synced and users errored m
 **Important:**
 
 
-LinkedIn provides additional metrics around match rates within their platform. To review the match of your specific Audience Sync, select the Audience Sync step metrics to go into the **Canvas Step Details** page. 
-<br><br>
+LinkedIn provides additional metrics around match rates within their platform. To review the match of your specific Audience Sync, select the Audience Sync step metrics to go into the **Canvas Step Details** page.
+
 Select the partner as **LinkedIn**, your ad account, and the audience to see the audience size and match rate from LinkedIn.
 
 ![An example of Audience Sync step metrics with 10,000 entered users.](https://www.braze.com/docs/assets/img/linkedin/linkedin11.png?e25599ce60643f74944af238c2449a13)

@@ -45,6 +45,8 @@ The global header is almost always visible at the top of the screen. It provides
 
 
 
+
+
 ### Use the side navigation
 
 The vertical menu on the primary side organizes Braze tools by function and keeps your most-used items within reach. Select a main menu item to reveal its options in a stacked vertical layout. 

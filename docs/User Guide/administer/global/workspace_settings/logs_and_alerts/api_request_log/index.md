@@ -101,7 +101,7 @@ If the request body wasn't recorded, the panel shows **Payload unavailable**. Th
 ## Considerations
 
 - The request log retains requests for 14 days. Older requests aren't available.
-- The request log only includes REST API requests. SDK requests don't appear in the request log.
+- The request log only includes REST API requests. SDK requests and Cloud Data Ingestion (CDI) requests don't appear in the request log.
 - The request log shows up to the 1,000 most recent requests that match your date, time, filters, and search. When more requests match, a message prompts you to narrow your search. To reach older requests, narrow the date or time range, add filters, or refine your search.
 
 ## Related articles

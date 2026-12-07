@@ -56,7 +56,9 @@ Give the role a name, then select **+Add Permissions** and choose the following:
 **Note:**
 
 
-The `storage.objects.delete` permission is optional. It allows Braze to clean up incomplete files.<br><br>In rare circumstances, Google Cloud may terminate connections early, resulting in Braze writing incomplete files to Google Cloud Storage. In most cases, Braze will retry and create a new file with the correct data, leaving the old file in Google Cloud Storage.
+The `storage.objects.delete` permission is optional. It allows Braze to clean up incomplete files.
+
+In rare circumstances, Google Cloud may terminate connections early, resulting in Braze writing incomplete files to Google Cloud Storage. In most cases, Braze will retry and create a new file with the correct data, leaving the old file in Google Cloud Storage.
 
 
 

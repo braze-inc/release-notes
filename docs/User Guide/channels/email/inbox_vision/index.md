@@ -5,7 +5,9 @@
 **Important:**
 
 
-Inbox Vision may not work if your email content relies on templating information such as user profile data. Braze templates an empty user when sending emails for this feature.<br><br>Add default values to any Liquid in your email message. Without defaults you may receive a false positive or the test may fail.
+Inbox Vision may not work if your email content relies on templating information such as user profile data. Braze templates an empty user when sending emails for this feature.
+
+Add default values to any Liquid in your email message. Without defaults you may receive a false positive or the test may fail.
 
 
 
@@ -136,7 +138,9 @@ Inbox Vision classifies accessibility issues by severity to help you prioritize 
 **Important:**
 
 
-The drag-and-drop editor does not support setting a document `<title>` element, so the accessibility scanner always fails this check.<br><br>This limitation is tracked for future improvements. 
+The drag-and-drop editor does not support setting a document `<title>` element, so the accessibility scanner always fails this check.
+
+This limitation is tracked for future improvements. 
 
 
 

@@ -93,9 +93,9 @@ If you're targeting an audience that has performed an action in a certain period
 
 ![Filters for the target audience where the campaign targets users who first used app between 1 and 4 days ago.](https://www.braze.com/docs/assets/img/intelligent_timing/first_used_app.png?8b858d1546e734aa0a65f8a0810ae437)
 
-This is also because of time zones—selecting a period of less than 3 days may cause some users to fall out of the segment before their optimal send time is reached.
+For scheduled campaigns, Braze runs the first segmentation check in Samoa time (UTC+13), which can be many hours before a user's optimal send time. That check is at midnight on the scheduled day. If quiet hours are on, Braze runs the check at the earliest time a message can send in Samoa time. For example, if quiet hours are 12 pm to 8 am, the check is at 8 am Samoa time. A window shorter than 3 days can exclude users at that first check. At the optimal send time, date-based filters use the original dispatch time as their reference.
 
-For more information, refer to [FAQ: Intelligent Timing](#when-does-braze-check-the-eligibility-criteria-for-segment-and-audience-filters).
+For more information, see [When does Braze check the eligibility criteria for segment and audience filters?](#when-does-braze-check-the-eligibility-criteria-for-segment-and-audience-filters).
 
 #### Schedule the optimized send at least 2 days after the A/B test
 
@@ -305,16 +305,23 @@ Leave enough time for the A/B test to finish and schedule the optimized send for
 
 #### When does Braze check the eligibility criteria for segment and audience filters?
 
-Braze performs two checks when a campaign is launched:
+For scheduled campaigns that use Intelligent Timing or local time zone delivery, Braze evaluates segmentation at the original dispatch time to decide which users enter the campaign. The original dispatch time is Samoa time (UTC+13).
 
-1. **Initial check:** At midnight in the first timezone on the day of send.
-2. **Scheduled time check:** Just before sending at the time Intelligent Timing selected for the user.
+For Intelligent Timing, that check is at midnight in Samoa time on the scheduled day. If quiet hours are on, Braze runs the check at the earliest time a message can send in Samoa time. For example, if quiet hours are 12 pm to 8 am, the check is at 8 am Samoa time. For scheduled local time zone campaigns, Braze enters users when the scheduled send time is reached in Samoa time (UTC+13).
+
+At the actual local or optimal send time, Braze re-evaluates segmentation before the message sends. Date-based filters use the original dispatch time as their reference. A filter such as `First used app less than 1 day ago` is measured from that dispatch time, including when the send happens later in the user's time zone.
+
+If the campaign uses [Message Prioritization](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization) and Braze retries the send, date-based filters still use the original dispatch time as their reference.
+
+For local time zone examples, see [When does Braze evaluate users for local time zone delivery?](https://www.braze.com/docs/user_guide/messaging/campaigns/faq#when-does-braze-evaluate-users-for-local-time-zone-delivery).
 
 Be careful when filtering based on other campaign sends to avoid targeting ineligible segments. For example, if you were to send out two campaigns on the same day for different times, and add a filter that only allows users to receive the second campaign if they’ve received the first, users won’t receive the second campaign. This is because no one was eligible when the campaign was first created, and segments were formed.
 
 #### Can I use quiet hours in my Intelligent Timing campaign?
 
-Quiet hours can be used on a campaign that uses Intelligent Timing. The Intelligent Timing algorithm will avoid quiet hours so that it still sends the message to all eligible users. That said, we recommend turning quiet hours off unless there are policy, compliance, or other legal implications to when messages can and can't be sent.
+Quiet hours can be used on a campaign that uses Intelligent Timing. The Intelligent Timing algorithm avoids quiet hours so that it still sends the message to all eligible users. Turn off quiet hours unless there are policy, compliance, or other legal implications to when messages can and can't be sent.
+
+When quiet hours are on, that also changes when Braze runs the first segmentation check. See [When does Braze check the eligibility criteria for segment and audience filters?](#when-does-braze-check-the-eligibility-criteria-for-segment-and-audience-filters).
 
 #### What happens if the optimal time for a user is within the quiet hours? 
 

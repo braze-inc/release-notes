@@ -82,7 +82,7 @@ Use LILT's AI for immediate, on-brand translations for time-sensitive communicat
 ### Step 3: Send content to LILT for translation 
 
 1. After setting up the LILT Braze Connector, use Liquid translation tags within your Braze email templates to identify content for translation. 
-- Example:  `{% translation id_0 %}`Hello, `{{first_name}}!{% endtranslation %}`
+- Example: `{% translation id_0 %}Hello, {{${first_name}}}!{% endtranslation %}`
 2. Initiate translation by updating the template tag to indicate the desired workflow: 
 - Choose `LILT: Ready` for Verified Translation
 - Choose `LILT: Instant` for brand-aligned Instant Translation

@@ -152,7 +152,9 @@ The trigger condition `songs[].album.yearReleased` "is" "1968" will match an eve
 **Important:**
 
 
-The **does not equal** filter only matches if none of the properties in your array equal the provided value. <br><br>For example, let's say Canvas A has the action-based custom event nested property filter **equals** "smartwatch", and Canvas B has the action-based custom event nested property filter **does not equal** "simphone". If you have "smartwatch" and "simphone" in your properties, both Canvases will trigger. But if you have "simphone" or "sim only" in any property, neither Canvas will trigger.
+The **does not equal** filter only matches if none of the properties in your array equal the provided value.
+
+For example, let's say Canvas A has the action-based custom event nested property filter **equals** "smartwatch", and Canvas B has the action-based custom event nested property filter **does not equal** "simphone". If you have "smartwatch" and "simphone" in your properties, both Canvases will trigger. But if you have "simphone" or "sim only" in any property, neither Canvas will trigger.
 
 
 

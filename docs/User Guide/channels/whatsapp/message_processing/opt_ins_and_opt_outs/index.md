@@ -81,7 +81,9 @@ This can be set up as a Canvas or a campaign, depending on whether you'd like th
 **Tip:**
 
 
-Note that you can build a URL or QR code to join a WhatsApp channel from within the [WhatsApp manager](https://business.facebook.com/wa/manage/phone-numbers/) under **Phone Number** > **Message Links**.<br>![WhatsApp QR code composer.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp115.png?5a236225d93e6ac70c2c4814a6c6d292){: style="max-width:55%;"}
+Note that you can build a URL or QR code to join a WhatsApp channel from within the [WhatsApp manager](https://business.facebook.com/wa/manage/phone-numbers/) under **Phone Number** > **Message Links**.
+
+![WhatsApp QR code composer.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp115.png?5a236225d93e6ac70c2c4814a6c6d292){: style="max-width:55%;"}
 
 
 

@@ -16,6 +16,8 @@
 
 
 
+
+
 In the Braze dashboard, go to **Audience** > **Email Preference Centers**.
 
 This is where you can manage and view each subscription group. Each subscription group you create is added to this preference center list. You can create multiple preference centers.
@@ -52,7 +54,9 @@ The [Generate preference center URL endpoint](https://www.braze.com/docs/api/end
 **Note:**
 
 
-Braze renders `confirmation_page_html` in an iframe that uses a `data:` URL. Browsers treat `data:` URLs as opaque origins. As a result, scripts in that iframe can't load additional external resources, and navigating the parent window or communicating across frames from that page fails.<br><br>Instead, you can link to external content, such as a hosted survey URL, instead of embedding scripts. If you must embed a third-party tool and the vendor allows it, use an `<iframe title="Description of the embedded content" src="https://example.com/...">` pointing to the tool's hosted HTTPS URL.
+Braze renders `confirmation_page_html` in an iframe that uses a `data:` URL. Browsers treat `data:` URLs as opaque origins. As a result, scripts in that iframe can't load additional external resources, and navigating the parent window or communicating across frames from that page fails.
+
+Instead, you can link to external content, such as a hosted survey URL, instead of embedding scripts. If you must embed a third-party tool and the vendor allows it, use an `<iframe title="Description of the embedded content" src="https://example.com/...">` pointing to the tool's hosted HTTPS URL.
 
 
 

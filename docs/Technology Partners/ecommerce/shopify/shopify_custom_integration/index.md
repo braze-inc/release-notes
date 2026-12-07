@@ -14,7 +14,9 @@ To integrate your Shopify headless store with Braze, you need to complete these 
 **Important:**
 
 
-Before starting your integration, confirm you have correctly set up the checkout subdomain for your Shopify storefront. For more information, refer to [Migrate from the online store to Hydrogen](https://shopify.dev/docs/storefronts/headless/hydrogen/migrate).<br><br> If this setup isn't done correctly, Braze can't process Shopify checkout webhooks. It also won't be possible to test the integration in a local development environment, because that relies on a shared domain between your storefront and the checkout page.
+Before starting your integration, confirm you have correctly set up the checkout subdomain for your Shopify storefront. For more information, refer to [Migrate from the online store to Hydrogen](https://shopify.dev/docs/storefronts/headless/hydrogen/migrate).
+
+If this setup isn't done correctly, Braze can't process Shopify checkout webhooks. It also won't be possible to test the integration in a local development environment, because that relies on a shared domain between your storefront and the checkout page.
 
 
 
@@ -707,7 +709,7 @@ Select your `external_id` type from the dropdown.
 **Important:**
 
 
-Using an email address or a hashed email address as your Braze external ID can help simplify identity management across your data sources. However, it's important to consider the potential risks to user privacy and data security.<br><br>
+Using an email address or a hashed email address as your Braze external ID can help simplify identity management across your data sources. However, it's important to consider the potential risks to user privacy and data security.
 
 - **Guessable Information:** Email addresses are easily guessable, making them vulnerable to attacks.
 - **Risk of Exploitation:** If a malicious user alters their web browser to send someone else's email address as their external ID, they could potentially access sensitive messages or account information.
@@ -719,7 +721,8 @@ By default, Braze automatically converts emails from Shopify to lowercase before
 **Note:**
 
 
-The next steps depend on your external ID selection:<br><br>
+The next steps depend on your external ID selection:
+
 - **If you selected a custom external ID type:** Complete steps 6.1—6.3 to set up your custom external ID configuration.
 - **If you selected Shopify customer ID, email, or hashed email:** Skip steps 6.1—6.3 and continue directly to step 6.4.
 
@@ -806,7 +809,8 @@ If you sync email marketing opt-ins from Shopify, Braze automatically creates an
 **Note:**
 
 
-As mentioned in [Shopify overview](https://www.braze.com/docs/shopify_overview), if you want to use a third-party capture form, your developers need to integrate Braze SDK code. This will let you capture the email address and global email subscription status from form submissions. Specifically, you need to implement and test these methods to your `theme.liquid` file:<br><br>
+As mentioned in [Shopify overview](https://www.braze.com/docs/shopify_overview), if you want to use a third-party capture form, your developers need to integrate Braze SDK code. This will let you capture the email address and global email subscription status from form submissions. Specifically, you need to implement and test these methods to your `theme.liquid` file:
+
 - [setEmail](https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.user.html#setemail): Sets the email address on the user profile
 - [setEmailNotificationSubscriptionType](https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.user.html#setemailnotificationsubscriptiontype): Updates the global email subscription status
 

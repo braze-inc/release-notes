@@ -42,7 +42,9 @@ If an array custom attribute appears on a user profile without values, verify th
 **Important:**
 
 
-For proper message targeting, be sure that your custom attribute data type matches the actual custom attribute. <br><br>For example, if `newsletter_subscribed` is defined as a string, your Liquid syntax should look like ```{% if {{custom_attribute.${newsletter_subscribed}}} == 'true' %}```. If `newsletter_subscribed` is defined as a Boolean, the Liquid syntax shouldn't have single-quotation marks: ```{% if {{custom_attribute.${newsletter_subscribed}}} == true %}```.
+For proper message targeting, be sure that your custom attribute data type matches the actual custom attribute.
+
+For example, if `newsletter_subscribed` is defined as a string, your Liquid syntax should look like ```{% if {{custom_attribute.${newsletter_subscribed}}} == 'true' %}```. If `newsletter_subscribed` is defined as a Boolean, the Liquid syntax shouldn't have single-quotation marks: ```{% if {{custom_attribute.${newsletter_subscribed}}} == true %}```.
 
 
 

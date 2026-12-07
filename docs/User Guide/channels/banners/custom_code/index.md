@@ -21,7 +21,10 @@ For the full JavaScript bridge reference, including all available methods and cl
 Custom HTML in-app messages and Banners support a JavaScript "bridge" to interface with the Braze SDK, allowing you to trigger custom Braze actions when users click on elements with links or otherwise engage with your content. These methods exist with the global `brazeBridge` or `appboyBridge` variable.
 
 <div class='alert alert-important' role='alert'><img src='/docs/assets/img/message-important.png' alt='' class='alert-icon' width='70' height='70'><div class='alert-msg'><span class='alert-label' role='heading' aria-level='6'>important</span>
-<p>Braze recommends that you use the global <code class="language-plaintext highlighter-rouge">brazeBridge</code> variable. The global <code class="language-plaintext highlighter-rouge">appboyBridge</code> variable is deprecated but will continue to function for existing users. If you are using <code class="language-plaintext highlighter-rouge">appboyBridge</code>, we suggest you migrate to <code class="language-plaintext highlighter-rouge">brazeBridge</code>. <br /><br /> <code class="language-plaintext highlighter-rouge">appboyBridge</code> was deprecated in the following SDK versions:<br /><br /></p>
+<p>Braze recommends that you use the global <code class="language-plaintext highlighter-rouge">brazeBridge</code> variable. The global <code class="language-plaintext highlighter-rouge">appboyBridge</code> variable is deprecated but will continue to function for existing users. If you are using <code class="language-plaintext highlighter-rouge">appboyBridge</code>, we suggest you migrate to <code class="language-plaintext highlighter-rouge">brazeBridge</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">appboyBridge</code> was deprecated in the following SDK versions:</p>
+
 <ul>
   <li>Web: <a href="/docshttps://github.com/braze-inc/braze-web-sdk/blob/master/CHANGELOG.md#330">3.3.0+</a></li>
   <li>Android: <a href="/docshttps://github.com/braze-inc/braze-android-sdk/blob/master/CHANGELOG.md#1400">14.0.0+</a></li>

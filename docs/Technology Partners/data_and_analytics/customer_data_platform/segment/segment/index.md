@@ -86,7 +86,6 @@ If you use [destination filters](https://segment.com/docs/connections/destinatio
 
 The source code for the Android device mode integration is maintained by Braze and is updated regularly to reflect new Braze SDK releases.
 
-<br>
 The Braze SDK you use will depend on which Segment SDK you use:
 
 | | Segment SDK | Braze SDK |
@@ -94,8 +93,6 @@ The Braze SDK you use will depend on which Segment SDK you use:
 | Preferred | [Analytics-Kotlin](https://github.com/segmentio/analytics-kotlin) | [Braze Segment Kotlin](https://github.com/braze-inc/braze-segment-kotlin) |
 | Legacy | [Analytics-Android](https://github.com/segmentio/analytics-android) | [Braze Segment Android](https://github.com/braze-inc/braze-segment-android) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Side-by-side SDK integration" }
-
-
 
 
 
@@ -113,7 +110,6 @@ The source code for the [Android device mode](https://github.com/braze-inc/braze
 
 The source code for the iOS device mode integration is maintained by Braze and is updated regularly to reflect new Braze SDK releases.
 
-<br>
 The Braze SDK you use will depend on which Segment SDK you use:
 
 | | Segment SDK | Braze SDK |

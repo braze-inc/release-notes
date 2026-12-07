@@ -111,7 +111,7 @@ When segmenting using the **DOES NOT MATCH REGEX** filter, it is required that t
 
 
 For more on how to use our regular expressions filter, check out this documentation on [Perl compatible regular expressions (PCRE)](http://www.regextester.com/pregsyntax.html).
-<br>
+
 More resources on regex:
 - [Regex with Braze](https://www.braze.com/docs/user_guide/audience/segments/regex)
 - [Regex Debugger and Tester](https://regex101.com/)

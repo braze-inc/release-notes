@@ -1,4 +1,4 @@
-<div id='api_pgnjgvhskkkz' class='api_div' data-search-keywords='update scheduled api-triggered campaigns'>
+<div id='api_bkknndfgpsxv' class='api_div' data-search-keywords='update scheduled api-triggered campaigns'>
 <h1 id="update-scheduled-api-triggered-campaigns">Update scheduled API-triggered campaigns</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/campaigns/trigger/schedule/update</p>

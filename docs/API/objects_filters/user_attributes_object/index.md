@@ -273,9 +273,8 @@ Specify your app's `app_id` during push token migration to associate the appropr
 
 It is not possible to migrate web push tokens through the API. This is because web push tokens do not conform to the same schema as other platforms.
 
-<br>If you are attempting to migrate web push tokens programmatically, you might see an error like the following: `Received '400: Invalid subscription auth' sending to 'https://fcm.googleapis.com/fcm/send`
+If you are attempting to migrate web push tokens programmatically, you might see an error like the following: `Received '400: Invalid subscription auth' sending to 'https://fcm.googleapis.com/fcm/send`
 
-<br>
 As an alternative to API migration, we recommend that you integrate the SDK and allow your token base to repopulate naturally.
 
 

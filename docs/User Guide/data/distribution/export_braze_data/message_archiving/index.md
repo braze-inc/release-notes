@@ -37,7 +37,8 @@ The MD5 digest can only be calculated using a known downcased email address, pus
 **Tip:**
 
 
-**Having trouble finding your push tokens in your buckets?**<br>
+**Having trouble finding your push tokens in your buckets?**
+
 Braze downcases your push tokens before we hash them. This results in the push token `Test_Push_Token12345` being downcased to `test_push_token12345` in the key path with the hash `32b802170652af2b5624b695f34de089`.
 
 

@@ -1,4 +1,4 @@
-<div id='api_pblwvothipqp' class='api_div' data-search-keywords='delete sdk authentication key'>
+<div id='api_hpchrmvgzclr' class='api_div' data-search-keywords='delete sdk authentication key'>
 <h1 id="delete-sdk-authentication-key">Delete SDK Authentication key</h1>
 <div class="api_type"><div class="method delete ">delete</div>
 <p>/app_group/sdk_authentication/delete</p>

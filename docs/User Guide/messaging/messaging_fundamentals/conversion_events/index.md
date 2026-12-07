@@ -99,7 +99,7 @@ First, select the general type of event you'd like to use:
 
 
 Nested properties are supported only on the **Places Order** conversion event. You can filter on nested properties such as `products[].product_id` or `products[].metadata.category`, and the conversion counts only when an order satisfies the filter.
-<br><br>
+
 Nested properties aren't supported for **Makes Purchase**, **Performs Custom Event**, or the other eCommerce conversion events that use a custom event, such as **Update Cart**. If `product_code` or `product_name` are nested within a `products` array (such as `products[].product_code`), you can't use them to check whether a specific product was purchased.
 
 

@@ -64,7 +64,9 @@ Keep in mind that paths and their downstream steps cannot be removed from a Canv
 **Important:**
 
 
-An in-progress Winning Path or Personalized Paths experiment keeps running if you select **Update Canvas** and leave that experiment unchanged. The experiment is abandoned when the update changes the conversion event, experiment window, paths, a path's next step, or audience distribution.<br><br>To run Winning Path again, disconnect the existing Experiment Path and add a new one, or duplicate the Canvas and launch the duplicate. For the edit rules, see [Post-launch edits and Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch#post-launch-edits-and-experiment-paths).
+An in-progress Winning Path or Personalized Paths experiment keeps running if you select **Update Canvas** and leave that experiment unchanged. The experiment is abandoned when the update changes the conversion event, experiment window, paths, a path's next step, or audience distribution.
+
+To run Winning Path again, disconnect the existing Experiment Path and add a new one, or duplicate the Canvas and launch the duplicate. For the edit rules, see [Post-launch edits and Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch#post-launch-edits-and-experiment-paths).
 
 
 
@@ -98,7 +100,9 @@ The conversion window starts when the user enters the Experiment Path step, not 
 **Important:**
 
 
-If you're using Intelligent Timing on a Message step within an experiment path, the time between experiment entry and the actual message send reduces the effective conversion window for that path. For example, if your experiment has a 5-day conversion window and Intelligent Timing delays the message by 2 days, users on that path only have 3 days after receiving the message to convert within the experiment window—even though the Message step's own analytics track conversions from the time of message send.<br><br>For cleaner experiment analytics, place any delays (such as Delay steps) **before** the Experiment Path step rather than within an experiment path. This way, all paths start from the same point and delays don't consume any of the conversion window.
+If you're using Intelligent Timing on a Message step within an experiment path, the time between experiment entry and the actual message send reduces the effective conversion window for that path. For example, if your experiment has a 5-day conversion window and Intelligent Timing delays the message by 2 days, users on that path only have 3 days after receiving the message to convert within the experiment window—even though the Message step's own analytics track conversions from the time of message send.
+
+For cleaner experiment analytics, place any delays (such as Delay steps) **before** the Experiment Path step rather than within an experiment path. This way, all paths start from the same point and delays don't consume any of the conversion window.
 
 
 

@@ -246,7 +246,9 @@ On market rows, these fields have market-specific values:
 **Important:**
 
 
-`inventory_quantity` isn't included on market rows. It appears on default rows only, where it reflects the total available inventory for a product variant across all Shopify locations.<br><br>When you use `compare_at_price` in Liquid, check for "0" before you display it or calculate a discount. A market without a compare-at price renders a price of zero or an incorrect discount.
+`inventory_quantity` isn't included on market rows. It appears on default rows only, where it reflects the total available inventory for a product variant across all Shopify locations.
+
+When you use `compare_at_price` in Liquid, check for "0" before you display it or calculate a discount. A market without a compare-at price renders a price of zero or an incorrect discount.
 
 
 

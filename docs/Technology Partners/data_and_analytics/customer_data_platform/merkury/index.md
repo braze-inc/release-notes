@@ -22,7 +22,9 @@ The Braze and Merkury integration allows you to leverage the `MerkuryID` to incr
 **Important:**
 
 
-The Merkury identity connector requests to Braze operate within Braze API rate limit specifications. Contact Braze or your Merkle account manager if you have any questions.<br><br>Merkury sends at least one request at the end of a qualified session.
+The Merkury identity connector requests to Braze operate within Braze API rate limit specifications. Contact Braze or your Merkle account manager if you have any questions.
+
+Merkury sends at least one request at the end of a qualified session.
 
 
 

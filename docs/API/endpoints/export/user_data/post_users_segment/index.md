@@ -1,4 +1,4 @@
-<div id='api_uofllfixgafa' class='api_div' data-search-keywords='export user profile by segment'>
+<div id='api_ibqggjgvckkv' class='api_div' data-search-keywords='export user profile by segment'>
 <h1 id="export-user-profile-by-segment">Export user profile by segment</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/export/segment</p>
@@ -10,7 +10,16 @@
 
 <p><strong>Important:</strong></p>
 
-<p>When using this endpoint, note the following:<br /><br />1. The <code class="language-plaintext highlighter-rouge">fields_to_export</code> field in this API request is <strong>required</strong>.<br />2. The fields for <code class="language-plaintext highlighter-rouge">custom_events</code>, <code class="language-plaintext highlighter-rouge">purchases</code>, <code class="language-plaintext highlighter-rouge">campaigns_received</code>, and <code class="language-plaintext highlighter-rouge">canvases_received</code> only contain data from the last 90 days.</p>
+<p>When using this endpoint, note the following:</p>
+
+<ol>
+  <li>
+    <p>The <code class="language-plaintext highlighter-rouge">fields_to_export</code> field in this API request is <strong>required</strong>.</p>
+  </li>
+  <li>
+    <p>The fields for <code class="language-plaintext highlighter-rouge">custom_events</code>, <code class="language-plaintext highlighter-rouge">purchases</code>, <code class="language-plaintext highlighter-rouge">campaigns_received</code>, and <code class="language-plaintext highlighter-rouge">canvases_received</code> only contain data from the last 90 days.</p>
+  </li>
+</ol>
 
 <p>User data is exported as multiple files of user JSON objects separated by new lines (such as one JSON object per line). Data is exported to an automatically generated URL or to an S3 bucket if this integration is already set up.</p>
 

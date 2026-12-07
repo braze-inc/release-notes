@@ -59,7 +59,9 @@ When the sync runs, users in your source table begin to enter the Canvas. Use Ca
 **Tip:**
 
 
-Review your entire configuration (from sync behavior to Canvas setup) to avoid unexpected sends. Canvas settings such as rate limiting, frequency capping, and segmentation filters can further refine message delivery.<br><br>Braze recommends conducting a trial run with a small or test audience before implementing production use cases.
+Review your entire configuration (from sync behavior to Canvas setup) to avoid unexpected sends. Canvas settings such as rate limiting, frequency capping, and segmentation filters can further refine message delivery.
+
+Braze recommends conducting a trial run with a small or test audience before implementing production use cases.
 
 
 

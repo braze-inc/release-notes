@@ -58,9 +58,9 @@ You can check your company's time zone in your [company settings](https://www.br
 
 ### When does Braze evaluate users for local time zone delivery?
 
-Braze evaluates users for their entry eligibility at:
+For scheduled campaigns, Braze evaluates users for their entry eligibility at:
 
-- Samoa time (UTC+13) on the scheduled day
+- Samoa time (UTC+13), the original dispatch time, on the scheduled day
 - The local time of the scheduled day
 
 For a user to be eligible for entry, they must be eligible for both checks. For example, if a Canvas is scheduled to launch on August 7, 2021 at 2 pm local time zone, then targeting a user located in New York would require the following checks for eligibility:
@@ -70,29 +70,17 @@ For a user to be eligible for entry, they must be eligible for both checks. For 
 
 To enter, a user must match your audience and filters at both evaluation times. If the user is not eligible at the first check, Braze does not run the second check. There is no minimum length of time that a user must have been in the segment before launch. Only eligibility at each check matters.
 
+The Samoa time (UTC+13) check is the original dispatch time used to enter users into the campaign. At the local send time, Braze re-evaluates segmentation. Date-based filters use the original dispatch time as their reference. A filter such as `First used app less than 1 day ago` is measured from that dispatch time, including when the user's local send time is hours later.
+
+If the campaign uses Message Prioritization and Braze retries the send, date-based filters use that same original dispatch time. Scheduled [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing#when-does-braze-check-the-eligibility-criteria-for-segment-and-audience-filters) campaigns use this same evaluation at the optimal send time.
+
 This evaluation behavior is separate from [how far in advance you schedule the campaign in the dashboard](#how-do-i-schedule-a-local-time-zone-campaign). Scheduling at least 24 hours ahead is a recommendation because it helps messages deliver throughout the full 24-hour local time zone window, not a requirement that each user has been in the audience for 24 hours.
 
 #### Examples
 
-For example, if a campaign is scheduled to be delivered at 7 pm UTC, we start queuing the campaign sends as soon as a time zone is identified (such as Samoa). This means we're getting ready to send the message, not sending the campaign. If users don't match any filters when we check eligibility, they won't fall into the target audience.
+If a campaign is scheduled to be delivered at 7 pm UTC, Braze queues the sends for later delivery as soon as the original dispatch time, Samoa time (UTC+13), is reached. If users don't match any filters when Braze checks eligibility, Braze excludes them from the target audience.
 
-As another example, say you want to create two campaigns scheduled to send on the same day—one in the morning and one in the evening—and add a filter that users can only receive the second campaign if they've already received the first. With local time zone delivery, some users may not receive the second campaign. This is because we check eligibility when the user's time zone is identified, so if the scheduled time hasn't occurred in their time zone yet, they haven't received the first campaign, meaning they won't be eligible for the second campaign.
-
-The following timeline assumes a segment definition that includes a time-limited membership window. In this example, users exit the segment 24 hours after they join. That filter behavior is one reason a user can pass the first check and fail the second.
-
-![Timeline of a user entering the segment before the first check, then leaving before the second.](https://www.braze.com/docs/assets/img/local_time_zone_diagram.png?1cffbe31e55ccd8e4a4e2b1762fba5a5)
-
-**Timeline description**
-
-
-
-1. User A enters the segment at 6:59 PST (4:59 Samoan).
-2. Braze checks for segment membership at 7 Samoan to determine which users are eligible to receive the campaign in the next 24 hours. User A is in the segment at this point.
-3. The segment has a 24 hour window, so User A exits the segment 24 hours after they joined: 6:59 PST (4:59 Samoan).
-4. The local time campaign sends at 7 PST, but User A has already exited the segment.
-
-
-
+As another example, say you want to create two campaigns scheduled to send on the same day—one in the morning and one in the evening—and add a filter that users can only receive the second campaign if they've already received the first. With local time zone delivery, some users may not receive the second campaign. This is because Braze checks eligibility when the user's time zone is identified, so if the scheduled time hasn't occurred in their time zone yet, they haven't received the first campaign, meaning they won't be eligible for the second campaign.
 
 ### How do I schedule a local time zone campaign?
 

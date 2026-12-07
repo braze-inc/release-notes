@@ -230,7 +230,8 @@ For non-user calculated fields (for example, campaign or Canvas revenue), revenu
 **Note:**
 
 
-Revenue calculations cap individual product quantities at 1,000 units per order. If a quantity field is missing for a product, it defaults to one unit. The original `ecommerce.order_placed` event retains the full quantity you sent—only the revenue calculation applies the cap.<br><br>
+Revenue calculations cap individual product quantities at 1,000 units per order. If a quantity field is missing for a product, it defaults to one unit. The original `ecommerce.order_placed` event retains the full quantity you sent—only the revenue calculation applies the cap.
+
 If you're migrating from legacy purchase events to `ecommerce.order_placed`, coordinate with your Braze account team before making any integration changes. During the transition period, send both legacy purchase and `ecommerce.order_placed` events to confirm they're triggering correctly and to prepare your active campaigns, Canvases, and segments to migrate to the new event. Your account team can then help you plan the cutover to switch revenue reporting from legacy purchase events to `ecommerce.order_placed`.
 
 

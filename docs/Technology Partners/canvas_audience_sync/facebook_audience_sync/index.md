@@ -59,9 +59,9 @@ Your Facebook connection is applied at the Braze workspace level. If your Facebo
 **Important:**
 
 
-For customers who have previously undergone the Facebook App Review process for [Ads Management](https://developers.facebook.com/docs/facebook-login/permissions/#reference-ads_management) and [Ads Management Standard Access](https://developers.facebook.com/docs/marketing-api/access#standard), your System User Token will still be valid for the Facebook Audience component. You won't be able to edit or revoke the Facebook System User Token through the Facebook partner page. Instead, you can connect your Facebook account to replace your Facebook System User Token within your Braze workspace. 
+For customers who have previously undergone the Facebook App Review process for [Ads Management](https://developers.facebook.com/docs/facebook-login/permissions/#reference-ads_management) and [Ads Management Standard Access](https://developers.facebook.com/docs/marketing-api/access#standard), your System User Token will still be valid for the Facebook Audience component. You won't be able to edit or revoke the Facebook System User Token through the Facebook partner page. Instead, you can connect your Facebook account to replace your Facebook System User Token within your Braze workspace.
 
-<br><br>The Facebook oAuth configuration will also apply to [Facebook exports using Segments](https://www.braze.com/docs/partners/message_orchestration/additional_channels/retargeting/facebook/#prerequisites). 
+The Facebook oAuth configuration will also apply to [Facebook exports using Segments](https://www.braze.com/docs/partners/message_orchestration/additional_channels/retargeting/facebook/#prerequisites).
 
 
 

@@ -44,7 +44,11 @@ Context variables that are created or updated in the step can be assigned the fo
 **Note:**
 
 
-Context variables have the same expected formats for data types as [event properties](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#expected-format). <br><br>When using the array type, Braze tries to parse the value as JSON, which allows arrays of objects to be successfully created. If the objects within your arrays are not valid JSON, the result will be a simple array of strings. <br><br>For nested objects and array of objects, use the [`as_json_string` Liquid filter](#converting-connected-content-strings-to-json). If you're creating the same object in a Context step, you'll need to render the object using `as_json_string`, such as ```{{context.${object_array} | as_json_string }}```
+Context variables have the same expected formats for data types as [event properties](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#expected-format).
+
+When using the array type, Braze tries to parse the value as JSON, which allows arrays of objects to be successfully created. If the objects within your arrays are not valid JSON, the result will be a simple array of strings.
+
+For nested objects and array of objects, use the [`as_json_string` Liquid filter](#converting-connected-content-strings-to-json). If you're creating the same object in a Context step, you'll need to render the object using `as_json_string`, such as ```{{context.${object_array} | as_json_string }}```
 
 
 

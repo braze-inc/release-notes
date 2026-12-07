@@ -62,7 +62,11 @@ If you have an iOS app, you may opt to collect IDFV by setting the `useUUIDAsDev
 **Note:**
 
 
-If you are planning to send post-install events from Adjust into Braze, you will need to: <br><br>1) Ensure that you append `external_id` as a session and event parameter within the Adjust SDK. For revenue event forwarding, you will also need to set up `product_id` as a parameter for events. Visit [Adjust's documentation](https://github.com/adjust/sdks) for more information on defining partner parameters for event forwarding.<br><br>2) Generate a new API key to input into Adjust. This can be done by selecting the **Generate API Key** button found within the Adjust partner page in the Braze dashboard.
+If you are planning to send post-install events from Adjust into Braze, you will need to:
+
+1) Ensure that you append `external_id` as a session and event parameter within the Adjust SDK. For revenue event forwarding, you will also need to set up `product_id` as a parameter for events. Visit [Adjust's documentation](https://github.com/adjust/sdks) for more information on defining partner parameters for event forwarding.
+
+2) Generate a new API key to input into Adjust. This can be done by selecting the **Generate API Key** button found within the Adjust partner page in the Braze dashboard.
 
 
 
@@ -134,7 +138,8 @@ idfv={{most_recently_used_device.${id}}}
 **Note:**
 
 
-**This recommendation is purely optional**<br>
+**This recommendation is purely optional**
+
 If you currently do not use any device identifiers—such as the Braze device ID or GAID—in your click tracking links, or do not plan to in the future, Adjust can still attribute these clicks through their probabilistic modeling.
 
 

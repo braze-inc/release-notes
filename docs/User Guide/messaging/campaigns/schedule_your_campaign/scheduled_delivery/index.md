@@ -68,7 +68,13 @@ Intelligent Timing campaigns work best for one-off and recurring messages where 
 
 ## Audience criteria evaluation with delays
 
-For campaigns that use scheduled delivery, audience criteria are always evaluated at the time of the scheduled send, not when the campaign launches. This applies to any delay between scheduling and sending—for example, rate limiting, local time zone, Intelligent Timing, or a trigger schedule.
+For campaigns that use scheduled delivery, audience criteria are always evaluated at the time of the scheduled send, not when the campaign launches.
+
+### Local time zone delivery and Intelligent Timing
+
+For scheduled campaigns that use local time zone delivery or Intelligent Timing, Braze evaluates segmentation at the original dispatch time, Samoa time (UTC+13), to enter users into the campaign. At the local or optimal send time, Braze re-evaluates segmentation and uses that original dispatch time as the reference for date-based filters. If the campaign uses Message Prioritization, retries use the same reference.
+
+For more information about local time zone delivery, see [When does Braze evaluate users for local time zone delivery?](https://www.braze.com/docs/user_guide/messaging/campaigns/faq#when-does-braze-evaluate-users-for-local-time-zone-delivery). For Intelligent Timing, see [When does Braze check the eligibility criteria for segment and audience filters?](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing#when-does-braze-check-the-eligibility-criteria-for-segment-and-audience-filters).
 
 ### Timing of segment changes
 

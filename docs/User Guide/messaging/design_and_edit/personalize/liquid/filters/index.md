@@ -7,7 +7,9 @@ Filters are how you can modify the output of numbers, strings, variables, and ob
 **Important:**
 
 
-Braze does not support all Liquid filters from Shopify. This page attempts to outline the Liquid filters that Braze has tested, but it may not be a complete list. Always test your Liquid before sending out any messages. <br><br>If you have any questions about a filter that is not listed here, contact your customer success manager.
+Braze does not support all Liquid filters from Shopify. This page attempts to outline the Liquid filters that Braze has tested, but it may not be a complete list. Always test your Liquid before sending out any messages.
+
+If you have any questions about a filter that is not listed here, contact your customer success manager.
 
 
 
@@ -120,7 +122,8 @@ Math filters allow you to perform mathematical operations. If you use multiple f
 
 When dividing integers (whole numbers) by integers in Liquid, if the answer is a float (number with a decimal), Liquid will automatically round down to the nearest integer. However, dividing integers by floats will always give you a float. That means you can turn your integers into a float (1.0, 2.0, 3.0) to return a float.
 
-<br><br>For example,`{{15 | divided_by: 2}}` will output `7`, whereas  `{{15 | divided_by: 2.0}}` will output `7.5`.
+
+For example,`{{15 | divided_by: 2}}` will output `7`, whereas  `{{15 | divided_by: 2.0}}` will output `7.5`.
 
 
 
@@ -185,7 +188,8 @@ If you're updating a user on their purchase, an account balance, or anything reg
 **Important:**
 
 
-To properly format a number with the `money` filter, remove any commas in the number and add the `plus: 0` filter before the `money` filter. For example, see the following Liquid:<br><br>
+To properly format a number with the `money` filter, remove any commas in the number and add the `plus: 0` filter before the `money` filter. For example, see the following Liquid:
+
 
 ```liquid
 {% assign my_int = "350000.25" | plus: 0 %}

@@ -1169,7 +1169,9 @@ Add the following code to the `application:didFinishLaunchingWithOptions:` metho
 **Note:**
 
 
-The following code sample includes integration for provisional push authentication (lines 5 and 6). If you are not planning on using provisional authorization in your app, you can remove the lines of code that add `UNAuthorizationOptionProvisional` to the `requestAuthorization` options.<br>Visit [iOS notification options](https://www.braze.com/docs/user_guide/channels/push/platform_specific_resources/ios/notification_options) to learn more about push provisional authentication.
+The following code sample includes integration for provisional push authentication (lines 5 and 6). If you are not planning on using provisional authorization in your app, you can remove the lines of code that add `UNAuthorizationOptionProvisional` to the `requestAuthorization` options.
+
+Visit [iOS notification options](https://www.braze.com/docs/user_guide/channels/push/platform_specific_resources/ios/notification_options) to learn more about push provisional authentication.
 
 
 
@@ -1249,7 +1251,9 @@ Add the following code to your app's `application:didRegisterForRemoteNotificati
 **Important:**
 
 
-The `application:didRegisterForRemoteNotificationsWithDeviceToken:` delegate method is called every time after `application.registerForRemoteNotifications()` is called. <br><br>If you are migrating to Braze from another push service and your user's device has already registered with APNs, this method will collect tokens from existing registrations the next time the method is called, and users will not have to re-opt-in to push.
+The `application:didRegisterForRemoteNotificationsWithDeviceToken:` delegate method is called every time after `application.registerForRemoteNotifications()` is called.
+
+If you are migrating to Braze from another push service and your user's device has already registered with APNs, this method will collect tokens from existing registrations the next time the method is called, and users will not have to re-opt-in to push.
 
 
 

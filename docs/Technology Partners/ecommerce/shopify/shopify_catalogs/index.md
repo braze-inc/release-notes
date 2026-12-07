@@ -29,7 +29,8 @@ The value you select becomes the catalog `item_id` and can only contain letters,
 **Note:**
 
 
-If using SKU as your catalog ID, make sure that all your products and variants in your store have a SKU set and they are unique.<br><br>  
+If using SKU as your catalog ID, make sure that all your products and variants in your store have a SKU set and they are unique.
+
 - If an item has a missing SKU, Braze can't sync that product into the catalog.
 - If you have more than one product with the same SKU, this can cause unexpected behavior or unintentionally override product information.
 
@@ -738,7 +739,9 @@ WHERE
 **Tip:**
 
 
-You can also set up [price drop notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/price_drop_notifications/) and [back-in-stock notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/back_in_stock_notifications/)!<br><br> Note that for each use case, you must create a custom event that captures a user's subscription status in your catalog. The custom event requires an event property that maps to either the <a href="/docs/partners/ecommerce/shopify/shopify_catalogs#step-2-select-your-product-identifier">SKU or Shopify variant ID</a> that you have selected as part of your Shopify product sync. 
+You can also set up [price drop notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/price_drop_notifications/) and [back-in-stock notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/back_in_stock_notifications/)!
+
+Note that for each use case, you must create a custom event that captures a user's subscription status in your catalog. The custom event requires an event property that maps to either the <a href="/docs/partners/ecommerce/shopify/shopify_catalogs#step-2-select-your-product-identifier">SKU or Shopify variant ID</a> that you have selected as part of your Shopify product sync.
 
 
 

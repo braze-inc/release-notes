@@ -32,6 +32,16 @@ Choose your conversion event type, then select the conversions to record. These 
 
 If your Canvas has multiple variants or a control group, Braze uses this conversion event to determine the best variation for achieving this conversion goal. Using the same logic, you can create multiple conversion events.
 
+#### How the final conversion deadline is calculated
+
+When you set a **Conversion deadline**, Braze adds the **Longest path inside Canvas** to that deadline. The sum is the **Final conversion deadline**.
+
+For example, an Action Paths step with a three-day evaluation window and a three-day conversion deadline shows a final conversion deadline of six days.
+
+That longest path is the Canvas [maximum duration](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#maximum-duration), which includes the delays and trigger windows. [Personalized delays](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/delay_step#personalized-delays) are not included, because each user can wait a different amount of time. If the Canvas uses personalized delays, include that extra time in the conversion deadline.
+
+Braze measures this window from Canvas entry. For how conversions are attributed across steps, see [Conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events#when-does-conversion-tracking-begin).
+
 ## Step 2: Choose an entry schedule {#step-12-determine-your-canvas-entry-schedule}
 
 You can choose one of three ways in which users can enter your Canvas. 
@@ -237,15 +247,21 @@ You can add additional variants by selecting the <i class="fas fa-plus-circle"><
 **Tip:**
 
 
-By default, Canvas variant assignment uses a deterministic hash of the user ID and Canvas ID (not a user's [random bucket number](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers)). A user stays on the same variant on re-entry if the distribution percentages are unchanged. If percentages change after launch, re-entering users may get a different variant.<br><br>For assignment that stays fixed when percentages change, use one variant, store a random number with a [User Update](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update) step, then route with [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths). Expand the following steps for the full pattern.
+By default, Canvas variant assignment uses a deterministic hash of the user ID and Canvas ID (not a user's [random bucket number](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers)). A user stays on the same variant on re-entry if the distribution percentages are unchanged. If percentages change after launch, re-entering users may get a different variant.
+
+For assignment that stays fixed when percentages change, use one variant, store a random number with a [User Update](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update) step, then route with [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths). Expand the following steps for the full pattern.
 
 **Expand for steps**
 
 
 
-1. Create a **Number** custom attribute to store your random number. Name it something easy to locate, like `lottery_number` or `random_assignment`. In your dashboard, go to **Data Settings** > **Custom Attributes**.<br><br>
-2. Use a single Canvas variant (or add the same User Update step to each variant). Add a [User Update](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update) step at the beginning of the journey. This step generates and stores the random number before users reach your Audience Paths step.<br><br>
-3. In the User Update step, select the [Advanced JSON Editor](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update#advanced-json-editor). Use the {% random %} tag to generate the number. For details, see [Send messages with a random number](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags#send-messages-with-a-random-number). For example, `{% random 10 %}` returns an integer from 0 through 9. Set the custom attribute from step 1 using JSON like this:<br><br>
+1. Create a **Number** custom attribute to store your random number. Name it something easy to locate, like `lottery_number` or `random_assignment`. In your dashboard, go to **Data Settings** > **Custom Attributes**.
+
+2. Use a single Canvas variant (or add the same User Update step to each variant). Add a [User Update](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update) step at the beginning of the journey. This step generates and stores the random number before users reach your Audience Paths step.
+
+3. In the User Update step, select the [Advanced JSON Editor](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update#advanced-json-editor). Use the {% random %} tag to generate the number. For details, see [Send messages with a random number](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags#send-messages-with-a-random-number). For example, `{% random 10 %}` returns an integer from 0 through 9. Set the custom attribute from step 1 using JSON like this:
+
+
 ```json
 {% if {{custom_attribute.${lottery_number}}} == blank %}
 {% capture lottery_number_str %}{% random 10 %}{% endcapture %}
@@ -259,11 +275,13 @@ By default, Canvas variant assignment uses a deterministic hash of the user ID a
 {% endif %}
 ```
 
-<br><br>
-The `{% if %}` block sets the number only when the attribute is blank, so users keep the same assignment when they re-enter the Canvas.<br><br>
+
+The `{% if %}` block sets the number only when the attribute is blank, so users keep the same assignment when they re-enter the Canvas.
 
 {: start="4"}
-4. Add an [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) step after the User Update step. In each audience group, add filters based on your custom attribute instead of using variant distribution percentages.<br><br>For example, if you used `{% random 10 %}`, one group might use `lottery_number` **is less than 4**, another **is more than 3 and less than 7**, and a third **is more than 6 and less than 10**.
+4. Add an [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) step after the User Update step. In each audience group, add filters based on your custom attribute instead of using variant distribution percentages.
+
+For example, if you used `{% random 10 %}`, one group might use `lottery_number` **is less than 4**, another **is more than 3 and less than 7**, and a third **is more than 6 and less than 10**.
 
 
 
