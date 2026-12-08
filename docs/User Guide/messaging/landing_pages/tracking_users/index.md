@@ -1,6 +1,6 @@
 # Track users through a form
 
-> Learn how to track users who submit a form through your landing page by adding a landing page Liquid tag to your  messages. This Liquid tag is supported across all Braze messaging channels, including email, SMS, in-app messages, and more. To learn more about tracking data, see [About landing page tracking data](https://www.braze.com/docs/user_guide/messaging/landing_pages/about_tracking_data).
+> Learn how to track users who submit a form through your landing page by adding a landing page Liquid tag to your messages. This Liquid tag is supported across all Braze messaging channels, including email, SMS, in-app messages, and more. To learn more about tracking data, see [About landing page tracking data](https://www.braze.com/docs/user_guide/messaging/landing_pages/about_tracking_data).
 
 ## Prerequisites
 
@@ -8,7 +8,7 @@ Before you start, you'll need to create a [landing page](https://www.braze.com/d
 
 ## How it works
 
-You can add a `{% landing_page_url %}` Liquid tag to any of your single or multi-channel messages in Braze. When a user visits that landing page and submits the form, Braze will automatically link that data to their existing profile, rather than create a new profile for that user. In the following example, a the landing page Liquid tag is used to link customers to a survey:
+You can add a `{% landing_page_url %}` Liquid tag to any of your single or multi-channel messages in Braze. When a user visits that landing page and submits the form, Braze automatically links that data to their existing profile, rather than create a new profile for that user. In the following example, the landing page Liquid tag is used to link customers to a survey:
 
 
 ```html
@@ -77,3 +77,22 @@ When you're ready, you can send the message to start tracking users through your
 ### Use landing page URLs in Content Cards
 
 Content Cards have a [2&nbsp;KB payload limit](https://www.braze.com/docs/user_guide/channels/content_cards/create_a_content_card#content-card-size-limitations) that applies to the entire card after Liquid is rendered. When you include a `{% landing_page_url %}` Liquid tag, Braze counts the landing page tracking token as a fixed 32&nbsp;bytes toward that limit—not the full length of the token. The rest of the URL and the card's title, body, and other fields still count toward the limit as usual.
+
+## Form data and Currents {#form-data-and-currents}
+
+When someone submits a standard (non-survey) landing page form:
+
+1. Mapped field values are written to the user profile as standard or custom attributes, including subscription updates for email, phone, or **Manage Subscriptions** blocks.
+2. Braze logs a Landing Page Form Submission event, `users.messages.landingpage.FormSubmission`, for Currents and other engagement exports.
+
+That form submission event records that a form was submitted (landing page identifiers, time, and user IDs). It doesn't include individual field values as event properties. To use answers in segmentation or messaging, rely on the attributes written to the profile, or log a custom event with properties from a [custom form block](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks) or [JavaScript bridge](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge) call.
+
+Landing page surveys write survey response events instead of form submission events. For the difference, see [Landing page surveys](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/surveys) and the [Currents event glossary](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/event_glossary/message_engagement_events/#landing-page-form-submission-events).
+
+### Identified and anonymous submissions
+
+- Visiting through a `{% landing_page_url %}` Liquid tag initializes the Braze web SDK for that known user so form submission updates their existing profile.
+- Opening the public URL without that Liquid tag (for example, from an external channel) keeps the visit anonymous until form submission. Submit can create a new Braze profile. Braze doesn't automatically merge that profile with an existing user who shares the same email or phone. For more information, see [Merging duplicate user profiles](https://www.braze.com/docs/user_guide/messaging/landing_pages/about_tracking_data#merging-duplicate-user-profiles).
+- Currents Landing Page Form Submission, Landing Page Click, and Landing Page Impression payloads always include the Braze `user_id`. `external_user_id` is optional and is present only when that Braze user has an external ID. A missing `external_user_id` usually means the profile is still anonymous (no external ID assigned), not that the event failed.
+
+For when `brazeBridge` calls take effect on the page, see [Bridge availability](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#bridge-availability).

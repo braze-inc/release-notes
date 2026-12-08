@@ -101,9 +101,9 @@ No, the SDK must be initialized to download and synchronize feature flags for th
 
 ### How frequently does the SDK refresh feature flags? {#refresh-frequency}
 
-Feature flags are refreshed at session start and when changing active users. Feature flags can also be manually refreshed using the SDK's [refresh method](https://www.braze.com/docs/developer_guide/feature_flags/create#refreshing). Feature flag refreshes are rate limited to once every five minutes (subject to change).
+Feature flags are refreshed at session start and when changing active users. Feature flags can also be manually refreshed using the SDK's [refresh method](https://www.braze.com/docs/developer_guide/feature_flags/create#refreshing). Feature flag refreshes are subject to global and per-endpoint rate limits.
 
-Keep in mind that good data practices recommend not refreshing feature flags too quickly (with potential rate limiting if done so), so it's best only to refresh before a user interacts with new features or periodically in the app if necessary.
+Keep in mind that good data practices recommend not refreshing feature flags too quickly, so it's best only to refresh before a user interacts with new features or periodically in the app if necessary.
 
 ### Are feature flags available while a user is offline? {#offline}
 

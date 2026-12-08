@@ -1,4 +1,4 @@
-<div id='api_qhzejowzaxxe' class='api_div' data-search-keywords='list upcoming scheduled campaigns and canvases'>
+<div id='api_cbuokyniqhdi' class='api_div' data-search-keywords='list upcoming scheduled campaigns and canvases'>
 <h1 id="list-upcoming-scheduled-campaigns-and-canvases">List upcoming scheduled campaigns and Canvases</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/messages/scheduled_broadcasts</p>

@@ -1,8 +1,6 @@
 # Set up RCS
 
-> This article covers the requirements needed to get your RCS channel running.
-
-Setting up RCS is as straightforward as setting up SMS. Keep reading to learn how you can begin sending rich and interactive messages.
+> This article covers the requirements needed to set up your RCS channel and start sending rich and interactive messages.
 
 ## Step 1: Meet the eligibility criteria
 
@@ -37,19 +35,28 @@ To be eligible for sending RCS with Braze, your business must meet three criteri
 
 
 {: start="3"}
-3. You must procure an RCS SKU(s) in your contract.
+3. Your contract must include RCS. Contact your Braze account team if you aren't sure whether RCS is available on your account.
 
 RCS is available with Infobip and Twilio as your SMS service provider. For feature differences, refer to [Provider differences](#provider-differences).
 
 ## Step 2: Register an RCS-verified sender
 
-Before you can send RCS messages, you must register an RCS-verified sender. This is the representation of your brand that users see on their mobile devices, which includes your brand’s name, logo, a verification badge, and an optional tagline. The RCS-verified sender reinforces customer trust and confirms your messages come from an authenticated source. 
+Before you can send RCS messages, you must register an RCS-verified sender. This is the representation of your brand that users see on their mobile devices, which includes your brand's name, logo, a verification badge, and an optional tagline. This confirms your messages come from an authenticated source.
+
+Plan for one RCS-verified sender for each country you send to, and for each distinct brand display name you use in that country. Separate messaging purposes (for example, transactional versus promotional) typically need separate senders as well. Your account team confirms the right quantity for your launch.
 
 ![An example RCS-verified sender in an RCS message called "Cat Failz Cafe".](https://www.braze.com/docs/assets/img/rcs/rcs_sender.png?fab92ec899380150cc13efd9cb65d5ec){: style="max-width:60%;"}
 
-After you have added the RCS SKU(s) to your order form, Braze is notified and contacts you with RCS sender registration information. The format of these depends on the countries you wish to send RCS messages to. 
+After RCS is added to your contract, Braze contacts you with RCS sender registration information. The forms and required materials depend on the countries you want to send RCS messages to. Registration and compliance requirements (such as third-party verification or required disclosures) also vary by country; Braze shares the country-specific checklist with you during setup.
 
-When you've submitted your completed forms to Braze, Braze completes the registration process on your behalf. 
+After you submit your completed forms to Braze, Braze completes the registration process on your behalf.
+
+**Important:**
+
+
+An RCS-verified sender can belong to only one subscription group. Within a country, you can't reuse the same sender display name on more than one RCS-verified sender.
+
+
 
 ### Step 2.1: Set up SMS fallbacks for RCS subscription groups
 

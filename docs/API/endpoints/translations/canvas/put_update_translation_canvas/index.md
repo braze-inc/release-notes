@@ -1,4 +1,4 @@
-<div id='api_uzidfoivoaht' class='api_div' data-search-keywords='update translation in a canvas'>
+<div id='api_inkvizacirfy' class='api_div' data-search-keywords='update translation in a canvas'>
 <h1 id="update-translation-in-a-canvas">Update translation in a Canvas</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/canvas/translations</p>

@@ -1,4 +1,4 @@
-<div id='api_endmopzqlbqw' class='api_div' data-search-keywords='view translations for a webhook template'>
+<div id='api_ufnfbmyaxcqu' class='api_div' data-search-keywords='view translations for a webhook template'>
 <h1 id="view-translations-for-a-webhook-template">View translations for a webhook template</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/templates/webhook/translations</p>

@@ -4,13 +4,10 @@
 
 ## Prerequisites
 
-To export Canvas user data as a CSV, you need these [permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your workspace:
+To export Canvas user data as a CSV, you need the "Export User Data" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your workspace.
 
-| Permission | What it allows |
-| --- | --- |
-| "Export User Data" | Export Canvas user data as a CSV |
-| "View PII" | Export email addresses (email-only CSV exports also include first and last name fields) |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Canvas CSV export permissions" }
+
+
 
 ## Exporting data for a Canvas
 

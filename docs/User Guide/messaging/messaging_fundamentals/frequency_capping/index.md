@@ -35,44 +35,46 @@ If you have other, more targeted segments receiving notifications recently, you 
 
 Appending this filter to all segments targeted by campaigns would cause your users to receive a maximum of one push every 24 hours. You could then prioritize your messaging by ensuring that your most important messages are delivered before less important messages.
 
-#### Setting a maximum user cap
+#### Limiting send volume {#setting-a-maximum-user-cap}
 
-In the **Target Audiences** step of your campaign composer, you can also limit the total number of users that will receive your message. This serves as a check that is independent of your campaign filters.
+In the **Target Audiences** step of your campaign composer, select **Limit send volume** and enter a value for **Maximum sends**. This limit is separate from your campaign filters.
 
 ![Audience Summary with a selected checkbox for limiting the number of people who receive the campaign.](https://www.braze.com/docs/assets/img_archive/total_limit.png?a3c421dd7b3b820575e2efced037a1a1){: style="max-width:50%;"} 
 
-By selecting the maximum user limit, you can limit the volume of messages sent on a per-channel basis or globally across all message types. Braze does not dispatch messages to users assigned to control groups, so they do not count toward the limit.
+**Limit send volume** caps how many users can receive the campaign. Within one scheduled send, each user counts once, even if they get the campaign on more than one channel. With **Every time campaign is scheduled**, the limit resets for each scheduled send. With **Lifetime of the campaign**, earlier sends count toward the limit, but they're counted by messages sent on the busiest channel, not by unique users.
+
+Users in the campaign control group are part of the capped audience and count toward **Maximum sends**. Braze does not send them the message.
 
 **Note:**
 
 
-The maximum user cap limits the number of users dispatched, not the number of messages successfully sent. Because aborted messages count toward this cap, the actual number of messages sent may be lower than the configured limit. For example, if you set a cap of 10,000 and 2,000 messages are aborted due to Liquid logic or other conditions, only 8,000 messages are sent.
+This limit counts the users Braze selects for the send. Aborted messages count toward this limit, so Braze may send fewer messages than the number you set. For example, if you set **Maximum sends** to 10,000 and Liquid logic or other conditions abort 2,000 messages, Braze sends 8,000 messages.
 
 
 
-##### Maximum user cap for multichannel campaigns
+##### Send volume limits for multichannel campaigns
 
-For multichannel campaigns, Braze first selects one audience up to your configured maximum user cap. Braze then evaluates each user in that capped audience for each channel in the campaign.
+For multichannel campaigns, Braze first selects one audience up to your **Maximum sends** value. Braze then evaluates each user in that capped audience for each channel in the campaign.
 
-As a result, the capped audience size stays the same, but sends per channel can differ based on channel eligibility. For example, if you set a maximum user cap of 500,000 and a user is only eligible for push and Content Cards, that user receives those channels but not email.
+As a result, the capped audience size stays the same, but sends per channel can differ based on channel eligibility. For example, if you set **Maximum sends** to 500,000 and a user is only eligible for push and Content Cards, that user receives those channels but not email.
 
-If you split those channels into separate campaigns that each target the same segment and each has its own maximum user cap, each campaign evaluates and caps users independently. Braze does not guarantee that each campaign selects the exact same subset of users.
+If you split those channels into separate campaigns that each target the same segment and each has its own **Maximum sends** value, each campaign evaluates and caps users independently. Braze does not guarantee that each campaign selects the exact same subset of users.
 
 If you need follow-up campaigns to target users who were sent an earlier campaign, create a segment using the **Received Campaign** filter, then use that segment for the follow-up campaigns.
 
-##### Maximum user cap with optimizations
+##### Send volume limits with optimizations
 
 For a single-send campaign using **Optimize with BrazeAI™**, the campaign consists of two sends: the initial experiment and the optimized send.
 
-To set up a maximum user cap in this scenario, select **Limit send volume**, then select **Lifetime of the campaign**, and enter a value for **Maximum sends**. Your audience limit is split by the percentages shown in the **A/B Testing** panel.
+To set up this limit, select **Limit send volume**, then select **Lifetime of the campaign**, and enter a value for **Maximum sends**. Braze splits your **Maximum sends** value by the percentages shown in the **A/B Testing** panel.
 
-If you select **Every time campaign is scheduled**, those two phases will be separately limited to the number set. This is typically not desirable.
+If you select **Every time campaign is scheduled**, the experiment and the optimized send each have their own limit. This is typically not desirable.
 
 #### Setting a maximum impression cap on campaigns
 
-For in-app messages, you can control marketing pressure by setting a maximum number of impressions that will be displayed to your user base, after which Braze will not send down more messages to your users. However, it is important to note that this cap is not exact. 
+For in-app messages, you can control marketing pressure by setting the maximum number of impressions your user base sees. After your user base reaches that number, Braze doesn't send more messages. This cap is not exact.
 
-In-app message rules are sent down to an app on session start, meaning that Braze can send a message to the user before the cap is hit, but by the time the user triggers the message, the cap has now been hit. In this situation, the device will still display the message.
+Braze sends in-app message rules to an app at session start. Braze can send a message before impressions reach the cap. If the user triggers that message after impressions reach the cap, the device still displays it.
 
 For example, let's say you have a game with an in-app message that triggers when a user beats a level, and you cap it at 100 impressions. There have been 99 impressions so far. Alice and Bob both open the game, and Braze tells their devices that they are eligible to receive the message when they beat a level. Alice beats a level first and gets the message. Bob beats the level next, but because his device hasn't communicated with Braze servers since his session started, his device is unaware that the message has met its cap, and he also receives the message. However, when an impression cap has been hit, the next time any device requests the list of eligible in-app messages, the system does not send that message and removes the message from that device.
 
@@ -86,7 +88,7 @@ If you anticipate large campaigns driving a spike in user activity and overloadi
 
 When targeting users during campaign creation, you can navigate to **Target Audiences** (for campaigns) or **Send Settings** (for Canvas) to select a rate limit (in various increments from as low as 10 to as high as 500,000 messages per minute).
 
-Note that non-rate-limited campaigns may exceed these delivery limits. However, be aware that messages will be aborted if they’re delayed 72 hours or more due to a low rate limit. If the rate limit is too low, the creator of the campaign will receive alerts in the dashboard and by email.
+Non-rate-limited campaigns may exceed these delivery limits. If a low rate limit delays a message for 72 hours or more, Braze aborts that message. If the rate limit is too low, the campaign creator receives alerts in the dashboard and by email.
 
 **Tip:**
 

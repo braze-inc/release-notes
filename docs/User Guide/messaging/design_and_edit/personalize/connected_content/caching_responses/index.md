@@ -124,3 +124,52 @@ With a POST you don’t need to cache bust, because POST requests are not cached
     - `{{${email_address}}}`
     - `{{${phone_number}}}`
     - `{{${date_of_birth}}}`
+
+
+## Best practices for Connected Content calls
+
+Each Liquid field in a message, such as the subject line, body, custom list-unsubscribe URL, push title, or deep link, renders on its own. A Connected Content tag runs once in every field it appears in, including when it comes from a Content Block that several fields include. Follow these practices to keep calls to your endpoint low and sends fast.
+
+### Make the call only where you use the response
+
+If a Content Block makes a Connected Content call and you include that block in every field, each field calls your endpoint, even fields that never use the response. Include the call only in the fields that read the response. If the block also holds settings that every field needs, split it into a settings block and a block that makes the call.
+
+### Share one response across repeat calls for the same user
+
+Braze doesn't cache POST requests by default, so a POST that runs in several fields of the same message calls your endpoint once per field. To have those repeats reuse the first response, add `:cache_max_age` and write the user identifier directly in the tag:
+
+
+```liquid
+{% connected_content https://example.com/customer-info
+  :method post
+  :content_type application/json
+  :body {"userId":"{{${user_id}}}"}
+  :cache_max_age 300
+  :save customer %}
+```
+
+
+Because the tag contains `{{${user_id}}}`, Braze treats the call as user-specific. Repeat calls for the same user in the same send reuse the response, and Braze doesn't keep the response in the shared cache for later sends.
+
+### Write user identifiers directly in the tag
+
+Braze recognizes a user-specific call by the snippets listed in the [Things to know](#things-to-know) section of this page, such as `{{${user_id}}}`, in the tag itself. If you assign the identifier to a variable first and use that variable in the tag, Braze can't tell that the call is user-specific. With `:cache_max_age`, it then stores a copy of each user's response in the shared cache. The following example compares the two approaches:
+
+
+```liquid
+{% comment %}Avoid: the tag only sees a variable{% endcomment %}
+{% assign uid = {{${user_id}}} %}
+{% connected_content https://example.com/customer-info :method post :content_type application/json :body {"userId":"{{uid}}"} :cache_max_age 300 :save customer %}
+
+{% comment %}Instead: the user ID is written in the tag{% endcomment %}
+{% connected_content https://example.com/customer-info :method post :content_type application/json :body {"userId":"{{${user_id}}}"} :cache_max_age 300 :save customer %}
+```
+
+
+### Cache calls that are the same for every user
+
+If a request doesn't depend on the user, such as fetching an access token for your API, all recipients can share it. Add `:cache_max_age` with a value shorter than the token's lifetime, so Braze calls your endpoint once per cache period instead of once per message.
+
+### Request only the data you use
+
+If your endpoint lets you choose which data it returns, ask only for the fields your Liquid reads. Smaller responses are faster for your endpoint to build and for Braze to process, and Braze doesn't cache responses over 1&nbsp;MB.

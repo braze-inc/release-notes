@@ -63,7 +63,6 @@ You can use these blocks to add content and customize the layout of your landing
 | Title       | A text block for adding a heading or title to your content. Useful for structuring sections and improving readability. |
 | Paragraph   | A text block for longer descriptions or additional context. Supports rich text formatting. |
 | Button      | A clickable element that directs users to a specified action, such as opening a link or submitting a form. |
-| Radio Button | Adds a list of options from which users are required to select one. When submitted, the user profile logs the associated custom attribute. |
 | Image       | A block for displaying images. You can upload an image or provide a URL to reference an external source. |
 | Link        | A hyperlink that users can click to navigate to a specified URL. Can be embedded within text or standalone. |
 | Spacer      | An invisible block that adds vertical spacing between elements for improved layout and readability. |
@@ -89,7 +88,7 @@ Adjust the span properties to update your text styling, which includes:
 
 
 
-You can use these blocks to create a form that links user-submitted data to their profile in Braze. Keep in mind, if you use form blocks, you'll also need to create an additional landing page for the confirmation state.
+You can use these blocks to create a form that links user-submitted data to their profile in Braze. If you place form blocks directly in a row (not in a multi-step **Form** row), create a confirmation experience after submit—typically a second landing page linked from the **Submit** button.
 
 ![A form block that registers a new customer and sends a discount code to their email.](https://www.braze.com/docs/assets/img/landing_pages/form.png?b13f9c730db6ff88091d8f5213c4a0c4){: style="max-width:70%;"}
 
@@ -102,14 +101,15 @@ You can break a long form into multiple steps, each with its own fields and a bu
 
 | Block Type     | Description |
 |---------------|-------------|
-| Email Capture | A form field for email addresses. When submitted, the email address is added to that user's profile in Braze. |
-| Phone Capture | A form field for phone numbers. When submitted, the user is subscribed to your SMS or WhatsApp subscription group. |
-| Input Field   | A form field that supports standard attributes (such as first and last name) or a custom attribute string of your choice. |
-| Dropdown      | Users can select an item from a pre-defined list. You can add any custom attribute strings to the list. |
-| Checkbox      | If a user checks the box, the block's attribute is set to `true`. If left unchecked, its attribute is set to `false`. |
-| Checkbox Group| Users can select from multiple choices presented. Values are either set or added to a defined array custom attribute. |
+| Email Capture | A form field for email addresses. When submitted, the email address is added to that user's profile in Braze. Only one **Email Capture** block is allowed per landing page. |
+| Phone Capture | A form field for phone numbers. When submitted, the user is subscribed to your SMS or WhatsApp subscription group. Only one **Phone Capture** block is allowed per landing page. |
+| Short Text | A single-line open-text field for standard attributes (such as first and last name) or a string custom attribute of your choice. |
+| Dropdown | Users can select an item from a pre-defined list. You can add any custom attribute strings to the list. |
+| Checkbox | If a user checks the box, the block's attribute is set to `true`. If left unchecked, its attribute is set to `false`. |
+| Checkbox Group | Users can select from multiple choices presented. Values are either set or added to a defined array custom attribute. |
+| Radio Button | Adds a list of options from which users must select one. When submitted, the user profile logs the associated string custom attribute. Radio buttons are always required. |
 | Manage Subscriptions | A checklist of email, SMS, or WhatsApp subscription groups. Users select which groups they want to join when they submit the form. Each block is for one channel. For more information, see [Manage Subscriptions block](https://www.braze.com/docs/user_guide/messaging/landing_pages/manage_subscriptions/). |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Span text" }
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Form blocks" }
 
 **Important:**
 
@@ -224,7 +224,15 @@ Aggressive pop-up blockers and ad blockers on iOS and in Safari (including Safar
 
 Landing page templates are reusable design starting points that help you build landing pages faster. A template has no public URL and can't be visited by customers. To create a live landing page from a template, select the template when creating a new landing page, customize it as needed, then publish it.
 
-Templates can be accessed and managed in both the landing page editor and from the **Landing Page Templates** page (**Content** > **Landing Page**). Landing page templates require a name and optional description. 
+Templates can be accessed and managed in both the landing page editor and from the **Landing Page Templates** page (**Content** > **Landing Page**). Landing page templates require a name and optional description.
+
+Two template sources appear in the picker:
+
+| Source | What you can do |
+| --- | --- |
+| **Your Templates** | Create, edit, duplicate, archive, and reuse templates owned by your workspace. |
+| **Braze Templates** | Start from Braze-provided presets. You can create a landing page from a Braze template, but you can't edit, duplicate, search, filter, or archive the Braze template itself. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Landing page template sources" }
 
 ## Manage templates
 
@@ -234,9 +242,13 @@ You can preview, archive, or edit landing page templates. You can duplicate your
 
 ## View analytics
 
-To analyze the effectiveness of your landing page, go to **Messaging** > **Landing Pages**, then selected a landing page you've published. Here, you can track the number of page views, page clicks, page submissions, and the submission rates for your landing page.
+To analyze the effectiveness of your landing page, go to **Messaging** > **Landing Pages**, then select a landing page you've published. Here, you can track the number of page views, page clicks, page submissions, and the submission rates for your landing page.
 
 ![The analytics section for a landing page.](https://www.braze.com/docs/assets/img/landing_pages/analytics.png?3676211dc200d07bd03f3b87aa3bd848)
+
+These metrics are aggregates for the landing page. Standard (non-survey) forms don't show a per-field response table or CSV of individual answers in landing page analytics. Field values are written to user profiles and custom attributes you mapped on each block. For Currents export of the submission event itself without field values, see [Track users through a form](https://www.braze.com/docs/user_guide/messaging/landing_pages/tracking_users#form-data-and-currents).
+
+For survey response charts and CSV export, use a [landing page survey](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/surveys) instead of a standard form.
 
 ## Handle form submission errors {#handling-form-submission-errors}
 
@@ -248,4 +260,23 @@ Common causes:
 - Special characters are used in text inputs
 - A required checkbox is not selected
 
-Error messages shown to users can’t be customized. Preview your landing page to confirm field behavior before publishing. 
+Error messages shown to users can’t be customized. Preview your landing page to confirm field behavior before publishing.
+
+## Form capabilities {#form-capabilities}
+
+Use this matrix to see what standard landing page forms support. Survey-only blocks and survey response export are covered in [Landing page surveys](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/surveys).
+
+| Capability | Support |
+| --- | --- |
+| Open-text fields | Supported with **Short Text** (single-line). Multi-line **Long Text**, **Rating**, and **NPS** blocks are available only when **Message type** is **Survey**. |
+| Email, phone, dropdown, checkbox, checkbox group, radio button | Supported as native form blocks. Email and phone are limited to one of each per page. |
+| File upload | Not supported as a native form block. |
+| Multi-step forms | Supported with a **Form** row. Steps follow a fixed order. Answer-based branching or skip logic isn't available. |
+| Multi-language forms | Workspace [multi-language](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/multi_language_settings) isn't supported for landing page Liquid personalization. Create separate pages if you need localized copies. For Liquid limits, see [Personalize landing pages](https://www.braze.com/docs/user_guide/messaging/landing_pages/personalize_landing_pages). |
+| Custom validation message text | Not supported for native form blocks. Error copy is generic. For custom validation and error styling, see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks). |
+| Post-submit confirmation | Supported: link the **Submit** button to another URL (**Open web URL**), keep the user on the page (**None**), or use the locked **Confirmation** step in a [multi-step form](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/multi_step_forms). |
+| Log values to the user profile | Supported. Native blocks map to standard or custom attributes. Custom Code can also write profile updates on submit—see [Create custom form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/custom_form_blocks) and [JavaScript bridge for landing pages](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge). |
+| Field values on Currents Landing Page Form Submission | Not included. That event records that a form was submitted. Field values stay on the user profile. For details, see [Form data and Currents](https://www.braze.com/docs/user_guide/messaging/landing_pages/tracking_users#form-data-and-currents). |
+| In-dashboard field-level response export (non-survey) | Not available. Use survey mode for response charts and CSV, or read attributes from user profiles / your Currents pipeline. |
+| Click tracking from Custom Code | Supported. See [Click tracking](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#click-tracking) on the JavaScript bridge page. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Landing page form capabilities" } 

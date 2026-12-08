@@ -1,4 +1,4 @@
-<div id='api_xzfvzdfriqwe' class='api_div' data-search-keywords='create data object'>
+<div id='api_vbsoveldurfu' class='api_div' data-search-keywords='create data object'>
 <h1 id="create-data-object">Create data object</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/data_objects/objects/{type_name}</p>

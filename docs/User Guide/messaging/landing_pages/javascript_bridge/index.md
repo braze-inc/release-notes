@@ -32,6 +32,8 @@ Having the bridge object available doesn't mean the Braze SDK is initialized for
 
 If a visitor opens the landing page directly, without a landing page Liquid tag, and never submits the form, the page is anonymous to Braze, and bridge method calls have no effect.
 
+After the SDK initializes, Currents landing page events include the Braze `user_id`. `external_user_id` is optional and appears only when that user has an external ID. Anonymous profiles created from a public-URL visit won't have `external_user_id` until you identify them (for example with `brazeBridge.changeUser` or a later identify or merge workflow). For how form attributes and Form Submission events relate, see [Form data and Currents](https://www.braze.com/docs/user_guide/messaging/landing_pages/tracking_users#form-data-and-currents).
+
 **Note:**
 
 
