@@ -91,11 +91,25 @@ The report may take up to a few minutes to run, depending on the date range and 
 
 ## Supported channels
 
-Report Builder includes metrics for Braze messaging channels such as email, push, in-app messages, Content Cards, SMS, MMS, RCS, WhatsApp, and webhooks. For SMS, MMS, and RCS, you can report on RCS metrics alongside SMS—including sends, deliveries, rejections, clicks, and related rates. For how RCS and SMS fallback appear in reporting, see [RCS and SMS fallback metrics](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/reporting#rcs-and-sms-fallback-metrics).
+Report Builder includes metrics for these Braze messaging channels:
+
+- Email
+- Push (combined or by platform)
+- In-app messages
+- Content Cards
+- SMS, MMS, and RCS
+- WhatsApp
+- Webhooks
+- Banner
+- Feature Flag Experiment
+
+For SMS, MMS, and RCS, you can report on RCS metrics alongside SMS—including sends, deliveries, rejections, clicks, and related rates. For how RCS and SMS fallback appear in reporting, see [RCS and SMS fallback metrics](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/reporting#rcs-and-sms-fallback-metrics).
+
+LINE isn't available in Report Builder (as a channel filter, row, or metric set). For LINE performance, use [LINE reporting](https://www.braze.com/docs/user_guide/channels/line/reporting) on the campaign or Canvas analytics page.
 
 ## Metrics availability
 
-Your selection for **Rows** affects the metrics you can select.
+Your selection for **Rows** and **Drilldown** affects which metrics you can select. Metrics that aren't available for your configuration appear disabled in **Customize Metrics** rather than returning blank values after you run the report.
 
 **Tip:**
 
@@ -110,12 +124,15 @@ When editing your report, the preview table shows a maximum of 50 rows. Run the 
 
 | Metric | Description |
 | --- | --- |
-| Conversion metrics | Available for Campaigns, Canvases, Campaigns and Canvases. |
+| Conversion metrics | Available for Campaigns, Canvases, Campaigns and Canvases. Unavailable with **Channels** drilldown. For segment-dimensioned reports, conversion counts and conversion event names are available only when a campaign or Canvas dimension appears with **Segments**—see [Segment reporting metrics](https://www.braze.com/docs/user_guide/analytics/reports/report_builder/segment_reporting#metrics-availability). |
+| Conversion confidence and percent change from control | Available when you drill down by **Variant**, or when **Rows** is **Canvases** with no drilldown or a **Date** drilldown. These multivariate metrics stay disabled for other row and drilldown combinations, including segment-only reports. |
 | Entries | Available for Campaigns, Canvases, Campaigns and Canvases, Tags. |
 | Last Sent Date | Available for Campaigns, Canvases, Campaigns and Canvases. Only displays for scheduled campaigns—does not populate for action-based or API-triggered campaigns. |
 | Tags | Available for Campaigns, Canvases, Campaigns and Canvases. Lists the tags applied to each campaign or Canvas. When a message has multiple tags, they appear as a semicolon-separated list. |
 | Sends | Available for each relevant channel. |
 | Messages Sent | Available for Campaigns, Canvases, Campaigns and Canvases, Tags. |
+| Soft bounces and soft bounce rate | Available when **Segments** is in **Rows** or as a drilldown. |
+| Click-to-open rate | Available as an email metric for supported row and drilldown combinations (including segment-dimensioned reports). If the value is zero, there may be no clicks or opens in the **Show data for** range. |
 | Subject line | Available for email Campaigns with **Variant** drilldown, Canvases, and Canvases with **Variant** drilldown. |
 | Total Revenue | Available for Campaigns, Canvases, Campaigns and Canvases, Tags. Unavailable with **Channels** drilldown. Unavailable when **Countries (Shopify Markets)** is the row or a drilldown. |
 | Unique Impressions | Available for Campaigns, Canvases, Campaigns and Canvases, Tags. |
@@ -123,6 +140,15 @@ When editing your report, the preview table shows a maximum of 50 rows. Run the 
 | Revenue (Shopify Markets) | Available when **Countries (Shopify Markets)** is the row or a drilldown. Country-level revenue from Shopify order events, shown in the order’s presentment currency. Matches **Total revenue** on the campaign or Canvas **Performance by country** table. |
 | Purchases (Shopify Markets) | Available when **Countries (Shopify Markets)** is the row or a drilldown. Country-level purchases from Shopify order events. Matches **Total Purchases** on the campaign or Canvas **Performance by country** table. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Metrics availability" }
+
+### Control groups and variants
+
+To see control-group and variant performance in Report Builder, follow these steps:
+
+1. Set **Rows** to **Campaigns** or **Canvases**.
+2. Add a **Variant** drilldown (for Canvases, you can also leave drilldown empty or use **Date**, then use **Canvas View** on the results page).
+
+Without that configuration, multivariate metrics such as conversion confidence and percent change from control stay disabled. For multi-channel campaigns, channel metrics still roll up at the campaign or Canvas level unless you add a **Channels** drilldown.
 
 ### Countries (Shopify Markets)
 
@@ -144,6 +170,29 @@ Statistics for deleted message variants are not displayed when you break down yo
 
 In the same report, _Unique Recipients_ can be higher than _Unique Impressions_ when a message variant was deleted after send. Campaign-level _Unique Recipients_ can still include users who received the deleted variant, while _Unique Impressions_ omit stats from deleted variants in message-level aggregations.
 
+## Date filters
+
+Report setup uses two related date controls:
+
+| Control | What it does |
+| --- | --- |
+| **Last sent** | Filters which campaigns or Canvases appear in the report. The message's last send must fall in this window. The window must be within the last 12 months. |
+| **Show data for** | Sets the date range for metric values (sends, opens, clicks, revenue, and so on). Activity outside this range doesn't populate metrics, even if the campaign or Canvas is included by the **Last sent** filter. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Report Builder date filters" }
+
+Dates use your company time zone in the dashboard. When you drill down by **Date** with a **Weeks** interval, weeks start on Sunday.
+
+For how these controls can produce a row with zero sends, see [Report shows no sends for a campaign or Canvas](#report-shows-no-sends-for-a-campaign-or-canvas).
+
+## Filters and unsupported options
+
+When you build a report, these limits apply to how you filter campaigns and Canvases, group by audience, clone reports, and include channels:
+
+- **Tags and channels:** When you add campaigns or Canvases manually or automatically, you can filter by tags or channels. Tag filters match campaigns and Canvases that have those tags applied.
+- **Segments:** To filter or group by audience membership, use **Segments** in **Rows** or as a drilldown. Report Builder doesn't support filtering or grouping directly on a custom attribute—create or use a segment that includes that attribute, then report on the segment. For details, see [Segment reporting](https://www.braze.com/docs/user_guide/analytics/reports/report_builder/segment_reporting).
+- **Clone:** You can clone a report within the same workspace (**Copy of** the original name). You can't copy a Report Builder report from one workspace to another.
+- **LINE and other unsupported channels:** LINE and some other channels aren't available in Report Builder. For the full list of supported channels, see [Supported channels](#supported-channels).
+
 ## Viewing a report
 
 After running your report, you can view your results in table format on the report results page.
@@ -152,7 +201,7 @@ After running your report, you can view your results in table format on the repo
 
 ### Creating a report chart
 
-At the bottom of the page you can create a chart of your data by selecting a **Chart type** and configuring the chart metrics. By default, you'll see the first metric.
+At the bottom of the page you can create a chart of your data by selecting a **Chart type** and configuring the chart metrics. By default, you'll see the first metric. You can chart up to five metrics at once.
 
 ![A chart of the report data with options to configure the chart's x-axis, y-axis, chart type, and more.](https://www.braze.com/docs/assets/img/report_builder_2/visualize_table.png?99e5333ae555eca549084a68743c6ecf){: style="max-width:90%;"}
 
@@ -171,9 +220,10 @@ To download an image of the report chart, select the dotted icon then choose a d
 
 ## Sharing a report
 
-You can share a dashboard link to the report by selecting **Share** and one of these options:
+Share a dashboard link to the report by selecting **Share** and one of these options:
 - **Share a link:** Copy and share the link.
-- **Send or schedule an email:** Send an email immediately or at a designated time that contains a download link that expires after one hour. You can select recipients from the company users listed in the **Email Recipients** dropdown or enter any other email address.
+- **Send or schedule an email:** Send an email immediately or at a designated time that contains a download link that expires after one hour. Select recipients from the company users listed in the **Email Recipients** dropdown or enter any other email address. For scheduled delivery, choose a one-time send or a recurring **Send frequency** of daily, weekly, or monthly (weekly schedules require at least one day of the week). The schedule uses your company time zone.
+- **Download CSV:** Download a CSV of the report.
 
 **Note:**
 
@@ -183,8 +233,6 @@ The **Email Recipients** dropdown lists Braze company users only, and saves thei
 
 
 !["Schedule an email" window with fields to choose how the report is formatted, who should receive it, and when it should send.](https://www.braze.com/docs/assets/img/report_builder_2/schedule_an_email.png?9b5ff267b21fccfa03de75c91e3904ea){: style="max-width:70%;"}
-
-- **Download CSV:** Download a CSV of the report.
 
 ## Adding a report to a dashboard
 
@@ -206,6 +254,14 @@ Users with team-level ["View Dashboard Reports"](https://www.braze.com/docs/user
 [Report Builder (legacy)](https://www.braze.com/docs/report_builder_legacy/) scopes which campaigns and Canvases you can add to a report by team, but saved reports are not filtered from the list the same way as in Report Builder (New). For permission setup, see [Setting user permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) and [Teams](https://www.braze.com/docs/user_guide/administer/global/user_management/teams).
 
 ## Troubleshooting
+
+### A metric is disabled or missing in Customize Metrics
+
+Check your **Rows** and **Drilldown** settings. Metrics that don't apply to the current configuration appear disabled. Common cases include the following:
+
+- Soft bounce metrics require **Segments** in rows or as a drilldown.
+- Conversion confidence and percent change from control require a **Variant** drilldown (or a Canvas report with no drilldown or **Date**).
+- Some metrics, such as unique recipients and total revenue, aren't available with a **Channels** drilldown.
 
 ### Report shows no sends for a campaign or Canvas
 

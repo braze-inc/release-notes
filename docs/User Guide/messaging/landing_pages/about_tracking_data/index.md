@@ -18,6 +18,8 @@ When a form is submitted, the SDK will collect the following data:
 - Device ID (a unique ID that is generated, but not stored, for the device)
 - Country determined by IP address
 
+Form field values are stored on the user profile. The Currents Landing Page Form Submission event confirms the submission but doesn't include those field values as properties. For details, see [Form data and Currents](https://www.braze.com/docs/user_guide/messaging/landing_pages/tracking_users#form-data-and-currents).
+
 ### Anonymized data
 
 Before a user submits a form, the data tracked on a landing page consists only of anonymized, non-identifiable information. This consists of standard website aggregate metrics like the number of page views (impressions) and clicks that a landing page receives.

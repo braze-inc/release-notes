@@ -54,7 +54,7 @@ When using rate limiting with an A/B test, the rate limit isn't applied to the c
 
 #### Control groups with Optimize with BrazeAI™
 
-For a multi-send campaign with [Optimize with BrazeAI™](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection), the initial control-group size depends on the number of variants. If each variant receives more than 20% of users, the control group starts at 20%, and the variants split the remaining 80% evenly. With more variants, the control group starts smaller. As BrazeAI analyzes performance, the control group may grow or shrink.
+For a multi-send campaign with [Optimize with BrazeAI™](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection), the control group stays at the percentage you set. When you turn on optimization with a control group, Braze sets the control group to 5% and splits the rest evenly between the variants. BrazeAI only adjusts the split between the variants. For more information, see [Multi-send campaigns](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection#multi-send-campaigns).
 
 ### Holdout group versus control group {#holdout-group-versus-control-group}
 

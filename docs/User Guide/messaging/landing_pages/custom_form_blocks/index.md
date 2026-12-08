@@ -84,9 +84,9 @@ The most common pattern is writing the captured value to the user profile with `
 window.brazeBridge.getUser().setCustomUserAttribute("attribute_name", value);
 ```
 
-Use a custom attribute name that already exists, or one you want to create, in your workspace. The value you pass is stored on the user's profile and can then be used for segmentation, personalization, and triggering follow-up messages.
+Use a custom attribute name that already exists in your workspace, or one you want to create. The value you pass is stored on the user's profile and can then be used for segmentation, personalization, and triggering follow-up messages. Standard Landing Page Form Submission Currents events don't include these field values—they stay on the profile or on any custom event you log from `onSubmit`. For more information, see [Form data and Currents](https://www.braze.com/docs/user_guide/messaging/landing_pages/tracking_users#form-data-and-currents).
 
-You aren't limited to custom attributes. From the same callback, you can call any [`brazeBridge.getUser()` method](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#supported-methods). For example, to add the user to a subscription group, set a standard attribute, log a custom event, or send the value to your own API endpoint.
+You aren't limited to custom attributes. From the same callback, you can call any [`brazeBridge.getUser()` method](https://www.braze.com/docs/user_guide/messaging/landing_pages/javascript_bridge#supported-methods). For example, to add the user to a subscription group, set a standard attribute, log a custom event with properties, or send the value to your own API endpoint.
 
 **Note:**
 

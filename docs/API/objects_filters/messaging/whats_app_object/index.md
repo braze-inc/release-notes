@@ -149,7 +149,7 @@ For all variables objects (`header_variables`, `body_variables`, `button_variabl
 
 ##### Button variables object
 
-The `button_variables` object lets you specify values for button variables in the WhatsApp template. Each key is the zero-based index of the WhatsApp template variable to replace, starting at `0` for the first variable.
+The `button_variables` object lets you specify values for button variables in the WhatsApp template. Each key is the zero-based index of the button in the template, starting at `0` for the first button.
 
 ```json
 {
@@ -157,7 +157,7 @@ The `button_variables` object lets you specify values for button variables in th
 }
 ```
 
-Currently, only one button variable can be specified, which is the path component of a call-to-action URL. The variable index must match the CTA URL button index in the template. For example, if your CTA button is the second button in your template, use variable index "1".
+You can specify one value for each button that has a variable. Each key is the zero-based index of the button in the template. The value is the path component for a URL button or the code for a copy code button. For example, if your CTA URL button is the second button in your template, use key `"1"`.
 
 ###### Example
 

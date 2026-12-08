@@ -333,7 +333,7 @@ You can adjust the distribution between your messages by selecting the **Variant
 
 ### Optimize Canvas variants with BrazeAI {#optimize-canvas-variants-with-brazeai}
 
-For a Canvas with multiple top-level variants, turn on **Optimize with BrazeAI** (shown as **Intelligent Selection** in some workspaces) to automatically adjust the percentage of users entering each variant. BrazeAI uses variant performance to maximize the expected number of conversions.
+For a Canvas with multiple top-level variants, turn on **Optimize with BrazeAI** to automatically adjust the percentage of users entering each variant. BrazeAI uses variant performance to maximize the expected number of conversions. If your Canvas has a control group, it stays at the percentage you set. BrazeAI only adjusts the split between the variants. You can also choose when to stop optimizing. For more information, see [Multi-send campaigns](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection#multi-send-campaigns). Canvases that turned on optimization before this behavior was released keep the previous behavior. If optimization is still running, turn it off, save, then turn it on again to switch.
 
 Add at least two variants and one conversion event. Then, select a variant percentage to open **Edit Variant Distribution** and turn on **Optimize with BrazeAI**.
 

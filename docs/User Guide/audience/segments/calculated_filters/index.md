@@ -60,6 +60,13 @@ For **User activity filters**, select **Enable recurring audience update** to re
 
 
 
+**Note:**
+
+
+To build a Data Object filter, you need the "View Data Objects" and "Edit Segments" permissions in the workspace.
+
+
+
 If you selected **Data Object filters**, choose a data object, then add attribute, relationship, or filter group conditions. For account-based targeting, see [Account objects](https://www.braze.com/docs/user_guide/data/activation/accounts/).
 
 

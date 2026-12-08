@@ -292,5 +292,122 @@ With standard catalog calls, you match a value against the `id` column. By inser
 
 The key difference is that standard catalog calls look up a single known item by `id`, while catalog selections query across the catalog and return multiple items that match your filter criteria.
 
+## Best practices for catalog Liquid
+
+Each catalog tag runs once per recipient for every message field it appears in, even when it finds nothing. Fewer catalog tags means faster rendering, which helps large sends finish sooner. Follow these practices when you write catalog Liquid.
+
+### Avoid lookups inside loops
+
+Calling a catalog tag once per loop iteration multiplies the work by the number of iterations. Prefer one tag that returns what you need:
+
+- Use a selection. If you're looping over keys to find matching items, a [catalog selection](https://www.braze.com/docs/user_guide/data/activation/catalogs/selections) that filters on that column can often replace the loop, as long as the filter can read the keys from a user attribute or a single value.
+- Look up several IDs in one tag. `catalog_items` accepts up to three item IDs and ignores any extra IDs. If you use `:rerender`, put it after the IDs. If an ID doesn't exist, the remaining items move up in the `items` array, so match items by `id` rather than by position.
+
+If you must loop, stop as soon as you have enough. If the message shows eight entries, don't look up all 100. The following example stops after it finds eight live posts:
+
+
+```liquid
+{% assign shown = 0 %}
+{% for post_id in post_ids %}
+  {% if shown >= 8 %}{% break %}{% endif %}
+  {% catalog_items Posts {{post_id}} %}
+  {% if items[0].is_live %}
+    {% assign shown = shown | plus: 1 %}
+    ...
+  {% endif %}
+{% endfor %}
+```
+
+
+### Check before you look up
+
+If some users won't match, check for that before the catalog tag rather than after it. A lookup that finds nothing costs about as much as one that finds items. The following example compares the two approaches:
+
+
+```liquid
+{% comment %}Avoid: every user runs the lookup, even with no saved items{% endcomment %}
+{% catalog_selection_items Products saved_items %}
+{% if items.size > 0 %}...{% endif %}
+
+{% comment %}Instead: skip the lookup for users who can't match{% endcomment %}
+{% if {{custom_attribute.${saved_item_ids}}} != blank %}
+  {% catalog_selection_items Products saved_items %}
+  {% if items.size > 0 %}...{% endif %}
+{% endif %}
+```
+
+
+The same applies to `abort_message`. If a condition decides whether the message sends at all, check it before any catalog tags. Where you can, use a segment or audience filter so those users never enter the message.
+
+### Keep Liquid out of catalog items where you can
+
+With `:rerender`, Braze renders each catalog field that contains Liquid again for every recipient. For basic personalization, store a plain placeholder in the catalog and replace it in the message:
+
+
+```liquid
+{% comment %}Catalog value: "Welcome back, [first_name]!"{% endcomment %}
+{% assign fn = ${first_name} | default: 'there' %}
+{% catalog_items Messages greet_msg %}
+{{ items[0].Welcome_Message | replace: '[first_name]', fn }}
+```
+
+
+If only some columns need Liquid, keep it in those columns and leave the rest as plain text. Use `:rerender` when an item needs conditional logic or filters that a placeholder can't express. For more information, see [Templating catalog items including Liquid](#templating-catalog-items-including-liquid).
+
+### Build keys in one consistent format
+
+Catalog item IDs, and selection filters that use the `equals` operator, match exact values. If your Liquid builds several variations of a key (different orderings, casings, or separators) and looks each one up to see which exists, most of those lookups find nothing. Instead, store each key in one format in the catalog and build it the same way in Liquid. The following example keys content on a set of values in any order:
+
+
+```liquid
+{% assign key = values | downcase | split: ',' | sort | join: '_' %}
+{% catalog_items Content {{key}} %}
+```
+
+
+Item IDs can contain only letters, numbers, hyphens, and underscores.
+
+### Look up an item once and reuse it
+
+Assign the result of a lookup to a variable the first time you need it, then reference that variable instead of repeating the tag. Any catalog tag in between replaces `items`, so a saved variable is also easier to read. The following example compares the two approaches:
+
+
+```liquid
+{% comment %}Avoid: repeating the same tag{% endcomment %}
+{% catalog_items Sites {{site_id}} %}{{ items[0].name }}
+...
+{% catalog_items Sites {{site_id}} %}{{ items[0].logo_url }}
+
+{% comment %}Instead: look it up once{% endcomment %}
+{% catalog_items Sites {{site_id}} %}
+{% assign site = items[0] %}
+{{ site.name }}
+...
+{{ site.logo_url }}
+```
+
+
+**Note:**
+
+
+Braze renders each message field on its own. For example, a variable assigned in a push notification's title isn't available in its body. Place the lookup in each field that needs it, and only in those fields.
+
+
+
+### Keep selection results small
+
+Set a selection's **Results limit** to the number of items the message actually shows. Each returned item adds work, so returning 50 items to show five wastes most of it.
+
+### Place selections before large variables
+
+Selections can get slower as a message stores more data in variables, such as large Connected Content responses. Where your logic allows, put `catalog_selection_items` tags before those.
+
+**Tip:**
+
+
+In email, Braze generates the plain-text version from your HTML body by default, which renders its Liquid a second time. The preheader renders as part of the body, so lookups in the preheader also run in both renders. For emails with many catalog tags, a custom plain-text version without catalog tags avoids that second render. A custom plain-text version doesn't update when you edit the HTML.
+
+
+
 [1]: /docs/assets/img_archive/use_catalog_personalization.png?362644459eb9e05831c96632c4c703fb
 [2]: /docs/assets/img_archive/catalog_multiple_items.png?fc8380c2670e9d911306fcbdf7429824

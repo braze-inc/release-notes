@@ -28,10 +28,13 @@ This approach replaces duplicating the same account attributes across many user 
 
 ## Prerequisites
 
-Before you start:
-
-- Your workspace must be provisioned for Accounts. Although Accounts is generally available, you must request provisioning before you can use it in the dashboard or through the [Data Objects endpoints](https://www.braze.com/docs/api/endpoints/data_objects). For steps, see [Step 1: Enable Accounts](#step-1-enable-accounts).
-- You must already have users in Braze.
+| Requirement | Description |
+| --- | --- |
+| Accounts provisioning | Your workspace must be provisioned for Accounts. Although Accounts is generally available, you must request provisioning before you can use it in the dashboard or through the [Data Objects endpoints](https://www.braze.com/docs/api/endpoints/data_objects). For steps, see [Step 1: Enable Accounts](#step-1-enable-accounts). |
+| Existing users | You must already have users in Braze. |
+| "View Data Objects" | Needed to view accounts or add account data to messages with Liquid. |
+| "Edit Segments" | Needed with the "View Data Objects" permission to build account-based filters. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Prerequisites" }
 
 ## Account data model
 

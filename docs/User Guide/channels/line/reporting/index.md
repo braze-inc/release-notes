@@ -2,6 +2,13 @@
 
 > After launching your campaign or Canvas, you can view key metrics on the campaign details page or Canvas analytics. This article covers where you can find those metrics and what they represent.
 
+**Note:**
+
+
+LINE isn't available in [Report Builder](https://www.braze.com/docs/user_guide/analytics/reports/report_builder#supported-channels). Use campaign or Canvas analytics for LINE performance.
+
+
+
 ## Viewing analytics
 
 Once you've launched your campaign, you can return to the details page for that campaign to view key metrics. Navigate to the **Campaigns** page and select your campaign to open the details page. For messages sent in Canvas, refer to [Canvas analytics](https://www.braze.com/docs/user_guide/analytics/reports/canvas_analytics).

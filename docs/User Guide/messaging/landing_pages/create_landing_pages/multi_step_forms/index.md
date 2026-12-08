@@ -28,7 +28,7 @@ Because the **Form** row manages its own multi-step navigation, all of your step
 1. In the landing page editor, go to the **Build** panel and select **Layout**.
 2. Drag the **Form** row into your page.
 3. With the **Form** row selected, use the **Steps** section in the right-side properties panel to build out your form:
-   - Add [form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/#step-3-customize-the-page) (such as **Email Capture**, **Phone Capture**, **Input Field**, **Dropdown**, **Checkbox**, or **Checkbox Group**) to **Step 1**.
+   - Add [form blocks](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/#step-3-customize-the-page) to **Step 1**.
    - Select **Add step** to create additional steps, and add form blocks to each one.
 
 For example, a three-step form might ask for a name on **Step 1**, a phone number on **Step 2**, and then land on the **Confirmation** step to thank the user for submitting.
@@ -93,6 +93,8 @@ This differs from [landing page surveys](https://www.braze.com/docs/user_guide/m
 
 - A landing page supports a single **Form** row, so all of your steps and your confirmation step live in that one row.
 - You can add up to 10 data-collection steps. The **Confirmation** step doesn't count toward that limit.
+- Steps follow a fixed order. Answer-based branching or skip logic isn't available; you can't show or hide a later step based on an earlier answer.
 - Each step includes a default button with on-click set to go to the next step. That action validates and saves the current step's inputs; on the last data-collection step, it also logs the **Submitted a Landing Page form** event and advances to **Confirmation**. If a step isn't connected, add on-click behavior so the button goes to the next step. For more information, see [Button](https://www.braze.com/docs/user_guide/messaging/design_and_edit/editor_blocks/?sdktab=landing%20pages) in Editor blocks.
 - You don't need to create or link to a second landing page to serve as your confirmation experience because the **Confirmation** step is built into the **Form** row.
 - If you don't see the **Form** row under **Layout**, contact your Braze account manager.
+- For a broader list of supported and unsupported form features, see [Form capabilities](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/#form-capabilities).

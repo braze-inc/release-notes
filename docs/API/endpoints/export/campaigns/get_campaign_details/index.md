@@ -1,4 +1,4 @@
-<div id='api_ivhiojczivdq' class='api_div' data-search-keywords='export campaign details'>
+<div id='api_deqrgfzoajzm' class='api_div' data-search-keywords='export campaign details'>
 <h1 id="export-campaign-details">Export campaign details</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/campaigns/details</p>

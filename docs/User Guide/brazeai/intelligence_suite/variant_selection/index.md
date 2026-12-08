@@ -49,7 +49,12 @@ This method is Optimize with BrazeAI, formerly known as Intelligent Selection.
 
 The initial distribution may be even while BrazeAI™ gathers performance data. The distribution changes as the optimization identifies performance trends.
 
-Open **Advanced controls** to add or remove a control group. A control group provides a baseline for measuring campaign performance and doesn't receive a message.
+Open **Advanced controls** to add or remove a control group. A control group doesn't receive a message. Braze uses its conversion rate as the baseline for measuring lift. The control group stays at the percentage you set while optimization is on. BrazeAI only changes the split between your message variants.
+
+Under **When to stop optimizing**, select one of the following. You can't change this after optimization starts.
+
+- **Send the top variant once it reaches 95% confidence** (default): At least three days after the first send, Braze stops optimizing when it is at least 95% confident that one variant is best and further optimization is unlikely to improve results. Braze then sends that variant to all users outside the control group, and Optimize with BrazeAI™ turns off for that campaign. You can't turn it on again.
+- **Keep optimizing**: Braze keeps adjusting the split between variants until you turn off optimization.
 
 ## Reporting
 
@@ -75,4 +80,6 @@ BrazeAI™ begins with an initial distribution to gather performance data. It ad
 
 ### Can a multi-send campaign stop optimizing without selecting one variant?
 
-Yes. Optimization stops when BrazeAI™ has 95% confidence that continuing the experiment won't improve the conversion rate by more than 1% of its current rate.
+No. Optimization stops only when **Send the top variant once it reaches 95% confidence** is selected and one variant reaches that confidence. With **Keep optimizing**, optimization continues until you turn it off.
+
+Campaigns and Canvases that turned on Optimize with BrazeAI™ before this behavior was released keep the previous behavior, where the control group could change and optimization could stop without a winner. If optimization is still running, you can switch to the current behavior: turn Optimize with BrazeAI™ off, save, then turn it on again.

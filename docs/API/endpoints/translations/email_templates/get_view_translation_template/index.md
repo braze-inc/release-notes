@@ -1,4 +1,4 @@
-<div id='api_osazslfxywkz' class='api_div' data-search-keywords='view all translations and locales for an email template'>
+<div id='api_miuuqujhljmd' class='api_div' data-search-keywords='view all translations and locales for an email template'>
 <h1 id="view-all-translations-and-locales-for-an-email-template">View all translations and locales for an email template</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/templates/email/translations/</p>

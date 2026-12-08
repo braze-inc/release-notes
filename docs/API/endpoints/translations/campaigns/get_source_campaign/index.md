@@ -1,4 +1,4 @@
-<div id='api_zhwdngvslxjb' class='api_div' data-search-keywords='view default source values for a campaign’s translation tags'>
+<div id='api_qjxxtxggnkuo' class='api_div' data-search-keywords='view default source values for a campaign’s translation tags'>
 <h1 id="view-default-source-values-for-a-campaigns-translation-tags">View default source values for a campaign’s translation tags</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/campaigns/translations/source</p>

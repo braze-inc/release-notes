@@ -114,7 +114,7 @@ Review audience filters, action triggers, or segments in the beginning component
 
 ### Canvas control group
 
-Review the distribution between variants and your control group. Is the control group larger than intended? If [Optimize with BrazeAI™](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#optimize-canvas-variants-with-brazeai) (shown as **Intelligent Selection** in some workspaces) is on and the control group is winning, consider stopping the Canvas and trying a new approach.
+Review the distribution between variants and your control group. Is the control group larger than intended? If [Optimize with BrazeAI™](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#optimize-canvas-variants-with-brazeai) is on and the control group is winning, consider stopping the Canvas and trying a new approach.
 
 - Investigate empty audience: Usually a race condition or an over-restrictive filter. Confirm the segment has users via **Target Population**. For action-based entry, verify you haven't duplicated the trigger in **Target Audience**.
 - Investigate unexpected drop-off between steps: Check filters for typos and capitalization errors. Review Intelligent Timing, quiet hours, and delivery validations.

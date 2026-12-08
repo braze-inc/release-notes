@@ -319,6 +319,9 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | Custom Events | Delete Custom Events | Permanently delete custom events |
 | Custom Events | Blocklist Custom Events | Add custom events to a blocklist that restricts use in the dashboard |
 | Custom Events | Edit Custom Events | Create and update custom events |
+| Data Objects | View Data Objects | View data objects without making changes |
+| Data Objects | Edit Data Objects | Create and update data objects |
+| Data Objects | Delete Data Objects | Permanently delete data objects |
 | Products | View Products | View products |
 | Products | Blocklist Products | Add products to a blocklist that restricts use in the dashboard |
 | Products | Edit Products | Create and update products |

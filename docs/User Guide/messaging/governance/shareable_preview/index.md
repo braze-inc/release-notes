@@ -30,15 +30,23 @@ The following behavior is consistent across all supported channels.
 
 ### Generating a link
 
-While composing your message or content, select **Copy preview link** to generate a shareable link. Braze automatically copies the link to your clipboard.
+While composing your message or content, select **Copy preview link**. If you already generated a link for this message and it hasn't expired, that link copies to your clipboard. If you haven't, you generate a new link, and it copies to your clipboard.
 
 - The link opens a static, read-only snapshot of your message as it appeared at the moment you generated the link. It doesn't update automatically as you keep editing. Generate a new link to capture your latest changes.
 - If your message includes personalization, such as Liquid or Connected Content that resolves against a test user, a custom user profile, or a random user, the preview reflects that same personalization, matching what you see in **Preview and Test**.
 - Selecting **Regenerate link** creates a new snapshot with its own new expiration date. This doesn't invalidate the previous link. Both links continue to work independently until each expires.
+- You see only the links you generated. If another company user already created a link for the same message, you generate your own separate link.
+
+**Note:**
+
+
+Links generated before December 4, 2026 aren't tied to a company user. The first time you select **Copy preview link** for that message, you generate a new link. URLs you already copied keep working until they expire.
+
+
 
 ### Viewing the link
 
-Anyone with the link can view the preview. No Braze login or dashboard permissions are required.
+Anyone with the link can view the preview, even if they didn't generate it. No Braze login or dashboard permissions are required.
 
 **Important:**
 
@@ -101,5 +109,12 @@ Seven days from when it was generated. If you regenerate the link, the new link 
 
 
 No, you cannot revoke a link. Regenerating the link doesn't invalidate the previous one. All links work until they expire after seven days.
+
+
+
+**Can I see a link another company user generated?**
+
+
+No. You see only the links you generated. Ask them to share the URL with you, or select **Copy preview link** to generate your own.
 
 
