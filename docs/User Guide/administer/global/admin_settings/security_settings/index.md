@@ -71,13 +71,15 @@ Customers with multiple accounts under a dashboard company may experience issues
 
 ### Resetting user authentication
 
-If you're having issues logging in with two-factor authentication, contact your company administrators to reset your two-factor authentication. Administrators can perform the following steps:
+You can't disable two-factor authentication for one dashboard user. Company admins enforce 2FA for the whole company on this page. For an individual user, admins can only reset that user's 2FA so they set it up again on the next sign-in.
+
+If you're having issues signing in with two-factor authentication, contact your company administrators to reset your two-factor authentication. Administrators can perform the following steps:
 
 1. Go to **Settings** > **Company Settings** > **User Management** > **Company Users**.
 2. Select the user from the provided list.
 3. Select **Reset** under **Two Factor Authentication**.
 
-A reset can solve common authentication issues such as trouble with authenticator apps, email verification not sending, login failure due to SMS outages or user error, and more.
+A reset can solve common authentication issues such as trouble with authenticator apps, email verification not sending, sign-in failure due to SMS outages or user error, and more.
 
 ### Requirements for 2FA at the company level
 

@@ -1,10 +1,15 @@
 # Export segment data to CSV
 
-> This page covers how to request a CSV export of user data from a segment, and the data included in the export.
+> This page covers how to request a CSV export of user data from a segment, which permissions control the **User Data** export options, what each file includes, size limits, and how Braze delivers the download.
 
 ## Prerequisites
 
-To export segment data to a CSV, you need the "Export User Data" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your workspace.
+| Requirement | What it allows |
+| --- | --- |
+| "Export User Data" workspace [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) | Shows **CSV Export User Data**, **CSV Export Email Addresses**, and related export actions under **User Data**. Without this permission, those export options are hidden. |
+| "View PII" workspace permission (with email, first name, and last name treated as viewable PII) | Shows **CSV Export Email Addresses**. Without it, that option is hidden. **CSV Export User Data** still appears if you have the "Export User Data" permission, but designated PII fields are omitted from the file.<br><br>For how "View PII" changes export options and redacts fields, see [Viewing personally identifiable information (PII)](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings/#view-pii). |
+| REST API key permission `users.export.segment` | Required for [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment). Dashboard "Export User Data" does not grant API export access. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Segment CSV export permissions" }
 
 ## Request a CSV export
 
@@ -19,32 +24,28 @@ You can also request a CSV export from the main **Segments** page by selecting t
 **Tip:**
 
 
-To export data from all your user profiles, create a segment with no filters, and then request a CSV export.
+To export data from all your user profiles, create a segment with no filters, and then request a CSV export. For a small sample without a full export, use **User Preview** in the **User Data** dropdown.
 
 
 
-The CSV output contains the data from each user profile captured in the segment at the time of export. You can export any segment by selecting the gear icon and CSV export. Braze will generate the report in the background and email it to the user who is currently logged in.
+The CSV output contains the data from each user profile captured in the segment at the time of export. Braze generates the report in the background and emails a download link to the user who is currently logged in.
 
 ## Segment CSV export details
 
-**CSV Export Email Addresses** only includes rows for users in the segment who have an email address. For example, if your segment has 100,000 users but only 50,000 have an email address, **CSV Export Email Addresses** produces about 50,000 rows. **CSV Export User Data** exports all user data for the segment.
+**CSV Export Email Addresses** only includes rows for users in the segment who have an email address. For example, if your segment has 100,000 users but only 50,000 have an email address, **CSV Export Email Addresses** produces about 50,000 rows. **CSV Export User Data** exports one row per user in the segment (subject to permissions and field selection).
 
 **Important:**
 
- 
-Due to file size restrictions, your export may fail if the estimated size of your segment is over 500,000 users. Note that this restriction uses the estimated size of your segment, and not the exact calculation. For more details, refer to [Exporting large segments](#exporting-large-segments).
+
+Dashboard CSV exports enforce estimated-size limits:
+- **CSV Export User Data:** Fails when the estimated segment size is over 500,000 users.
+- **CSV Export Email Addresses:** Fails when the estimated reachable email audience is over 1,000,000 users.
+
+These limits use the estimated size (or reachable email estimate), not a recalculated exact count at export start. For more information, see [Exporting large segments](#exporting-large-segments) and [Export troubleshooting](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/export_troubleshooting#segment-is-too-large-or-export-fails-when-my-segment-looks-under-500000-users).
 
 
 
-If you've linked your [Amazon S3 credentials](https://www.braze.com/docs/partners/data_and_analytics/cloud_storage/amazon_s3#integration) to Braze, the CSV will instead be uploaded in your S3 bucket under the key `segment-export/SEGMENT_ID/YYYY-MM-dd/users-RANDOMSTRING.zip`. You must be logged into the dashboard to access the download link emailed to you.
-
-
-
-
-
-
-
-
+If you've linked your [Amazon S3 credentials](https://www.braze.com/docs/partners/data_and_analytics/cloud_storage/amazon_s3#integration) to Braze, the CSV will instead be uploaded in your S3 bucket under the key `segment-export/SEGMENT_ID/YYYY-MM-dd/users-RANDOMSTRING.zip`. You must be logged in to the Braze dashboard to access the download link emailed to you.
 
 
 
@@ -75,12 +76,33 @@ If you've linked your [Amazon S3 credentials](https://www.braze.com/docs/partner
 
 
 
+
+
+
+
+
+
+
+
+
+### Email delivery
+
+- Braze emails the download link to the currently logged-in dashboard user when the export finishes.
+- You must be logged in to Braze to open default-bucket download links.
+- Download links expire after four hours. After that, re-run the export (or retrieve the copy from your connected cloud storage bucket, if you use one).
+- Check spam for messages from `no-reply@alerts.braze.com`. Larger exports take longer to generate and deliver.
+
+For missing emails or failed download links, see [Export troubleshooting](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/export_troubleshooting).
 
 ## Data included in export
 
-The following is included in your export depending on your selection.
+Columns for attributes that are unset on a user profile appear as blank cells. Users without an email address are omitted from **CSV Export Email Addresses** rather than listed with a blank email.
+
+Dashboard segment CSV exports do not include message engagement timestamps (for example, last email open or click). For recent campaign or Canvas interaction data, use the [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) endpoint with fields such as `campaigns_received` or `canvases_received` (last 90 days). For longer engagement history, use [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents) message engagement events.
 
 ### CSV export user data
+
+When you select **CSV Export User Data**, the export includes:
 
 | Field Name                  | Description                                              |
 | --------------------------- | -------------------------------------------------------- |
@@ -133,6 +155,8 @@ When you export user data from a Canvas step, the CSV includes all users who hav
 
 ### CSV Export Email Addresses
 
+When you select **CSV Export Email Addresses**, the export includes:
+
 | Field Name                  | Description            |
 | --------------------------- | ---------------------- |
 | user_id                     | User's external ID     |
@@ -160,7 +184,7 @@ Subscription group data is not available through segment exports. To identify us
 
 ## Exporting large segments
 
-There are several methods to export a large user segment that contains over 500,000 users.
+There are several methods to export a large user segment that exceeds the dashboard CSV limits (500,000 users for full user data, or 1,000,000 for email-address exports).
 
 
 
@@ -177,7 +201,7 @@ You can also use [random bucket numbers](https://www.braze.com/docs/user_guide/m
 
 
 
-You can also leverage the following endpoints to export user data for a specific segment. Note that these endpoints are subject to data limits and [rate limits](https://www.braze.com/docs/api/basics).
+You can also leverage the following endpoints to export user data for a specific segment. Note that these endpoints are subject to data limits and [rate limits](https://www.braze.com/docs/api/basics). Use a REST API key with `users.export.segment` (or `users.export.global_control_group` for the Global Control Group endpoint).
 - [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment)
 - [`/users/export/global_control_group`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_global_control_group)
 

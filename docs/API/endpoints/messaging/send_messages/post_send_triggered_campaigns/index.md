@@ -1,4 +1,4 @@
-<div id='api_crxtbkpzchcw' class='api_div' data-search-keywords='send campaign messages using api-triggered delivery'>
+<div id='api_pmnlqhvrzewk' class='api_div' data-search-keywords='send campaign messages using api-triggered delivery'>
 <h1 id="send-campaign-messages-using-api-triggered-delivery">Send campaign messages using API-triggered delivery</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/campaigns/trigger/send</p>

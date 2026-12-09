@@ -195,6 +195,7 @@
 - [Limbik](https://www.braze.com/docs/partners/message_personalization/dynamic_content/personalization_engines/limbik)
 - [LinkedIn Audience Sync](https://www.braze.com/docs/partners/canvas_audience_sync/linkedin_audience_sync)
 - [Linkrunner](https://www.braze.com/docs/partners/message_orchestration/attribution/linkrunner)
+- [Litecard](https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/mobile_wallet/litecard)
 - [LiveRamp](https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/advertising/liveramp)
 - [Lob](https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/direct_mail/lob)
 - [Lokalise](https://www.braze.com/docs/partners/message_personalization/localization/lokalise)

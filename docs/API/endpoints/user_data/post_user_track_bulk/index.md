@@ -1,4 +1,4 @@
-<div id='api_repcrexhdilw' class='api_div' data-search-keywords='create and update users (bulk)'>
+<div id='api_dtqhuclfhitf' class='api_div' data-search-keywords='create and update users (bulk)'>
 <h1 id="create-and-update-users-bulk">Create and update users (bulk)</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/track/bulk</p>
@@ -472,7 +472,7 @@
 <p>Like the <a href="/docs/api/endpoints/user_data/post_user_track/"><code class="language-plaintext highlighter-rouge">/users/track</code> endpoint</a>, you can use this endpoint to update user profiles. This endpoint is better suited for bulk updates:</p>
 
 <ul>
-  <li><strong>Larger requests:</strong> Send up to 1,000 users per request, so you can make fewer requests for large backfills and syncs.</li>
+  <li><strong>Larger requests:</strong> Send up to 1,000 objects per request, so you can make fewer requests for large backfills and syncs.</li>
   <li><strong>Prioritization:</strong> During peak traffic conditions, requests to <code class="language-plaintext highlighter-rouge">/users/track</code> are prioritized over requests to <code class="language-plaintext highlighter-rouge">/users/track/bulk</code>.</li>
 </ul>
 
@@ -492,6 +492,10 @@
   <li>For large backfills and syncs, use <code class="language-plaintext highlighter-rouge">/users/track/bulk</code>.</li>
   <li>For real-time use cases, use <code class="language-plaintext highlighter-rouge">/users/track</code>.</li>
 </ul>
+
+<p><strong>Note:</strong></p>
+
+<p>Both <code class="language-plaintext highlighter-rouge">/users/track</code> and <code class="language-plaintext highlighter-rouge">/users/track/bulk</code> requests can trigger Campaign sends and Canvas entries if set up beforehand.</p>
 
 <h3 id="what-identifiers-can-i-use-in-userstrackbulk">What identifiers can I use in <code class="language-plaintext highlighter-rouge">/users/track/bulk</code>?</h3>
 

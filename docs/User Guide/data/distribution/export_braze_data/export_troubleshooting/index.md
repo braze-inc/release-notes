@@ -12,8 +12,10 @@ Find the behavior you're seeing in the table, then go to that section for target
 | API export download URL returns `403 Forbidden` | [Can't download an exported segment ZIP](#cant-download-an-exported-segment-zip-from-a-braze-url) |
 | Segment export fails or says segment is too large | [Segment is too large](#segment-is-too-large-or-export-fails-when-my-segment-looks-under-500000-users) |
 | No segment export email received | [No segment export email](#not-receiving-segment-export-emails) |
+| **User Data** export options are missing | [Missing export options](#user-data-export-options-are-missing) |
 | CSV row count doesn't match campaign analytics | [Campaign and Canvas analytics mismatch](#number-of-users-in-csv-export-doesnt-match-messages-sent-or-unique-recipients) |
 | Expected columns missing from export file | [Missing columns](#expected-columns-are-missing-from-a-segment-export-file) |
+| Cells are blank or engagement timestamps are missing | [Blank cells and engagement fields](#blank-cells-or-missing-engagement-timestamps) |
 | Cloud storage export shows `AccessDenied` or `ExpiredToken` | [Cloud storage connected: API errors](#common-errors-1) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Export symptom" }
 
@@ -24,7 +26,7 @@ Use this workflow for every export incident. Start at step 1.
 1. Confirm whether you're exporting to the default Braze S3 bucket or a connected cloud storage partner. Link expiration and retry behavior differ between the two.
 2. For dashboard CSV exports, confirm you're logged in to Braze when opening the download link. Default-bucket links require an active dashboard session.
 3. Check how long ago the export completed. Emailed dashboard download links expire after four hours, whether you use the default Braze bucket or a connected storage partner. When a storage partner is connected, Braze also delivers a copy to your bucket; that copy follows your retention policies and may remain available after the email link expires.
-4. For large segment exports, confirm the audience is under the 500,000-user dashboard CSV export limit. Segment builder estimates can differ from the export pipeline evaluation.
+4. For large segment exports, confirm the audience is under the dashboard CSV limits (500,000 users for **CSV Export User Data**, or 1,000,000 for **CSV Export Email Addresses**). Segment builder estimates can differ from the export pipeline evaluation.
 5. For API exports, wait for processing to finish before downloading. Use `callback_endpoint` on [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) or poll with exponential backoff instead of requesting the URL immediately.
 6. If you're still blocked, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with the export type (CSV or API), segment or campaign ID, timestamp (with timezone), and the exact error message.
 
@@ -78,7 +80,6 @@ When you connect a storage partner (such as Amazon S3, Google Cloud Storage, or 
 
 Symptom: The emailed CSV link fails but files appear (or don't appear) in your connected bucket.
 
-
 With CSV exports, Braze emails you a download link. That link expires after a short window (typically around four hours). When you have a storage partner connected and marked as your default export destination, Braze also delivers a copy of the export to your connected bucket. That copy lives in your own infrastructure, where expiration and retention follow your storage policies.
 
 In cloud storage, CSV exports are bundled into a ZIP file. Inside the ZIP are multiple smaller CSV files. Large exports are often split into chunks (for example, around 5,000 users each), and chunk size can vary. Smaller files don't indicate missing data. If the emailed link fails but the copy in your storage succeeds, you can always retrieve your data directly from your bucket.
@@ -127,28 +128,38 @@ The CSV export gives a snapshot of existing users who received a given campaign 
 
 ## Dashboard segment export emails
 
+### User Data export options are missing {#user-data-export-options-are-missing}
+
+Symptom: The **User Data** dropdown doesn't show **CSV Export User Data**, **CSV Export Email Addresses**, or both.
+
+- **CSV Export User Data** (and related export actions) requires the "Export User Data" permission for the workspace. Without it, those options are hidden.
+- **CSV Export Email Addresses** also requires "View PII" with access to email, first name, and last name. Without that, the email-address export option is hidden even if you can export user data.
+- REST API segment exports use the API key permission `users.export.segment`, not the dashboard "Export User Data" permission.
+
+For more information, see [Export segment data to CSV](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#prerequisites) and [Viewing personally identifiable information (PII)](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings/#view-pii).
+
 ### Segment is too large or export fails when my segment looks under 500,000 users {#segment-is-too-large-or-export-fails-when-my-segment-looks-under-500000-users}
 
 Symptom: Dashboard segment export fails or shows a size error even though the segment estimate looks acceptable.
 
 
-Dashboard segment **size is an estimate**. CSV export uses that estimate to enforce the [500,000-user export limit](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#segment-csv-export-details); the export pipeline may also evaluate size differently than the segment builder UI. If exports fail for a segment near that threshold, use [random bucket numbers](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers) or split the audience into smaller segments, or use the [`/users/export/segment` endpoint](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) as described in [Exporting large segments](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#exporting-large-segments).
+Dashboard segment size is an estimate. CSV export uses that estimate to enforce the [dashboard CSV export limits](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#segment-csv-export-details) (500,000 users for full user data, 1,000,000 for email-address exports). The export pipeline may also evaluate size differently than the segment builder. If exports fail for a segment near that threshold, use [random bucket numbers](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers) or split the audience into smaller segments, or use the [`/users/export/segment` endpoint](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) as described in [Exporting large segments](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#exporting-large-segments).
 
 ### Why aren't I receiving segment export emails? {#not-receiving-segment-export-emails}
 
 Symptom: A segment CSV export was triggered but no email arrived.
 
-
 First, check your spam folder for an email from `no-reply@alerts.braze.com`. If the email is there, add that address to your safe sender list so future export messages aren't filtered.
 
-If the email isn't in your spam folder, check whether someone else on your team can receive the export. If they can't, consider the size of your export. Delivery time varies with export size, but if the email hasn't arrived after an hour, contact [Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
+Confirm the export was started while you were logged in—Braze emails the download link to the currently logged-in user. Delivery time varies with export size. Download links expire after four hours; if you open an expired link, re-run the export.
+
+If the email isn't in your spam folder, check whether someone else on your team can receive the export. If they can't, and the email hasn't arrived after an hour, contact [Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
 
 ## Segment export API downloads
 
 ### Can't download an exported segment ZIP from a Braze URL {#cant-download-an-exported-segment-zip-from-a-braze-url}
 
 Symptom: A `403 Forbidden` error when downloading from the `/users/export/segment` response URL.
-
 
 If you get a `403 Forbidden` error when using the [`/users/export/segment` endpoint](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment), the file may not be ready yet. Large exports can take a while to process. Wait up to an hour before downloading again.
 
@@ -165,12 +176,22 @@ Exports take time to finish, so immediate access from a script often fails. You 
 
 Symptom: An API or dashboard export is missing fields you expected.
 
+Dashboard **CSV Export User Data** from a segment uses a fixed column set (see [Export segment data to CSV](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#data-included-in-export)). It does not include a `fields_to_export` parameter (that parameter applies to the API endpoint only).
 
-Dashboard **CSV Export User Data** from a segment uses a fixed column set (see [Export segment data to CSV](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv#data-included-in-export)). It does not include a `fields_to_export` column or parameter.
+If you don't have the "View PII" permission, designated PII attributes are omitted from **CSV Export User Data** (they are not exported as blank columns). **CSV Export Email Addresses** is hidden entirely without the required PII view access. For more information, see [Viewing personally identifiable information (PII)](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings/#view-pii).
 
-For API segment exports, you must pass `fields_to_export` in the request body. Some fields pull related data automatically—for example, requesting `canvases_received` also requires journey summary data on the user profile. See the [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) endpoint reference for valid field names and requirements.
+For API segment exports, you must pass `fields_to_export` in the request body. Some fields pull related data automatically—for example, requesting `canvases_received` also requires journey summary data on the user profile. See the [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) endpoint reference for valid field names and requirements. Your API key needs `users.export.segment`.
 
-If columns are missing from an API export ZIP, confirm the `fields_to_export` array in your request includes every field you need and that your workspace uses the required export permissions.
+If columns are missing from an API export ZIP, confirm the `fields_to_export` array in your request includes every field you need and that your API key includes the required export permissions.
+
+### Blank cells or missing engagement timestamps {#blank-cells-or-missing-engagement-timestamps}
+
+Symptom: Many CSV cells are empty, or you expected engagement timestamps that aren't in the file.
+
+- Unset attributes appear as blank cells in dashboard CSV exports. That usually means the value was never set on the profile, not that the export failed.
+- **CSV Export Email Addresses** excludes users who don't have an email address, so those users don't appear as blank-email rows.
+- Dashboard segment CSVs do not include message engagement timestamps (opens, clicks, and similar). For recent interaction data, use [`/users/export/segment`](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment) with fields such as `campaigns_received` or `canvases_received` (last 90 days). For longer history, use [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents) message engagement events.
+- For a quick check of a few profiles without exporting, use **User Preview** under **User Data**.
 
 ## When to contact Support
 

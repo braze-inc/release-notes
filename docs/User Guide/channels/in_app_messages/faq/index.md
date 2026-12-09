@@ -215,6 +215,10 @@ Braze Android SDK version 37.0.0 and later apply window insets to HTML in-app me
 
 On older SDK versions, developers could enable `BrazeConfig.setIsHtmlInAppMessageApplyWindowInsetsEnabled(true)` before this behavior became the default.
 
+## Can an in-app message button use a `mailto:` link?
+
+Yes. For traditional and drag-and-drop in-app messages, enter a `mailto:` URI (for example, `mailto:support@example.com`) in the button URL field for the on-click behavior. In custom HTML messages, use `mailto:` in an `href`. The device opens the email compose screen, so you don't need a custom deep link handler for `mailto:`, `tel:`, or `sms:`. For the full channel matrix, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel).
+
 ## What should I know when customizing drag-and-drop in-app messages?
 
 The [drag-and-drop editor](https://www.braze.com/docs/user_guide/channels/in_app_messages/drag_and_drop) supports modal and full-screen display types. You build content inside those containers with editor blocks.

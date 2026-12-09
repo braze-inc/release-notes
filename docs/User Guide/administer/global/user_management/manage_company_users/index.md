@@ -15,16 +15,16 @@ To add a new user:
 
 ![Workspace-level permissions with a section for custom permissions fields.](https://www.braze.com/docs/assets/img/add_new_user_3.png?ca794c4308af6328b8641cce774f92fb)
 
-### Activation emails
+### Invitation and activation
 
-After you add a user, Braze sends them a welcome (activation) email from `@alerts.braze.com` asking them to confirm their email and log in. For more information, see [Access your account](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account).
+After you add a user, Braze sends them a welcome (activation) email from `@alerts.braze.com` asking them to confirm their email and sign in. Until they confirm, the account stays unconfirmed. On their **Company Users** profile, **Last sign in** shows **Never** until they sign in for the first time—including users who confirmed the email but haven't signed in yet. For more information, see [Access your account](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account).
 
-If the user doesn't receive the email:
+If the user doesn't receive the email or the invitation expires:
 
 - Ask them to check spam or junk folders.
 - Confirm the email address on their **Company Users** profile is correct.
 - Confirm with your IT team that mail from `@alerts.braze.com` isn't blocked, and that `+` aliases are allowed if you used one.
-- Open the user in **Company Users** and select **Resend invitation**. You need the "Edit Dashboard Users" permission. The button appears only while the account is still unconfirmed and isn't suspended.
+- Open the user in **Company Users** and select **Resend invitation**. You need the "Edit Dashboard Users" permission. The button appears only while the account is still unconfirmed and isn't suspended. If the invitation link expired, **Company Users** can also show **Invitation expired** next to **Last sign in**.
 
 If the user still can't activate, delete and re-add them with the same details so Braze sends a new welcome email—see [Troubleshooting as a new user](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account#troubleshooting-as-a-new-user).
 
@@ -39,6 +39,14 @@ To use one account across multiple companies without aliases, see [Use multi-com
 ### Can I change my Braze account's email address?
 
 For security reasons, users cannot change the email address associated with their Braze account. If a user wants to update their email address, a company admin should [create a new account](#adding-company-users) for them with their preferred email address.
+
+### Dashboard user limits
+
+Braze does not enforce a general seat or headcount limit on dashboard users for a company. You can add users as needed, as long as each email address meets the [email address requirements](#email-address-requirements).
+
+## Exporting company users
+
+Company admins can download a roster of dashboard users and their permissions from **Company Users**. Select **Export users**—Braze emails a CSV to your address. The export includes company, workspace, and team permission rows, two-factor authentication status, and last sign-in time. There is no in-dashboard filter that exports only one team or permission set; open the CSV and filter it. For steps, see [Exporting user permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#exporting-user-permissions).
 
 ## Assigning user access and responsibilities
 
@@ -93,6 +101,8 @@ If a new dashboard user is subsequently created with the same email address as t
 ## Troubleshooting
 
 ### Reset a user's two-factor authentication (2FA)
+
+You can't turn off two-factor authentication for a single dashboard user. Enforcement is set at the company level in [Security Settings](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#two-factor-authentication-2fa). For an individual user, a company admin can only **Reset** their 2FA so they set it up again on the next sign-in.
 
 If a user can't sign in because of 2FA issues, a company admin can reset 2FA from **Settings** > **User Management** by selecting the user and choosing **Reset** under **Two Factor Authentication**. Braze Support can't reset 2FA on a user's behalf. For full steps and what happens after a reset, see [Two-factor authentication (2FA) issues](https://www.braze.com/docs/user_guide/administer/personal/accessing_your_account#two-factor-authentication-2fa-issues).
 

@@ -32,6 +32,26 @@ For apps built with wrapper frameworks (for example, Flutter or Cordova), Braze 
 
 
 
+### Link types by channel
+
+Use this matrix to confirm which link types each Braze channel supports. For iOS setup details, see the [iOS deep linking guide](https://www.braze.com/docs/developer_guide/push_notifications/ios_deep_linking_guide). To diagnose a link that doesn't open, see [Deep linking troubleshooting](https://www.braze.com/docs/developer_guide/push_notifications/deep_linking_troubleshooting).
+
+| Link type | Mobile push | In-app messages | Content Cards | Email |
+| --- | --- | --- | --- | --- |
+| Custom scheme (for example, `myapp://products/123`) | Yes — **Deeplink into application** | Yes — **Deeplink into application** on buttons or message body | Yes — **Deep Link Into App** | No — most email clients strip non-`http`/`https` schemes. Use a universal link or App Link instead. |
+| Universal link (iOS) or App Link (Android) (`https://…`) | Yes — **Deeplink into application** with the full `https://` URL. On iOS, set `forwardUniversalLinks = true` in the Braze SDK. | Yes — same iOS `forwardUniversalLinks` requirement | Yes — same iOS `forwardUniversalLinks` requirement | Yes — preferred for email deep links |
+| Open web URL (`http://` or `https://`) | Yes — **Open web URL** (optionally inside the app) | Yes — **Open web URL** | Yes — **Redirect to Web URL** | Yes — standard email links |
+| System URI (`mailto:`, `tel:`, `sms:`) | Yes — enter in the deep link URL field | Yes — enter in the deep link URL field or as an `href` in custom HTML | Yes — enter in the deep link URL field | Yes as a normal `href`, but Braze click tracking only rewrites `http://` and `https://` links |
+| Device OS settings (for example, system update screens) | No dedicated Braze on-click option | No dedicated Braze on-click option | No dedicated Braze on-click option | Not applicable |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 .reset-td-br-5 aria-label="Link types by channel"}
+
+**Note:**
+
+
+Mobile push composers offer **Open app**, **Open web URL**, and **Deeplink into application**. In-app message and Content Card composers offer **Open web URL** and **Deeplink into application** (or **Deep Link Into App**) alongside their own default options, such as **Close message** or **None**. Web push offers **Open site** and **Open web URL** instead of a deep link action. Opening a device OS settings screen isn't a built-in on-click behavior. Some platforms expose private or restricted URI schemes for settings, but those schemes aren't supported or guaranteed by Braze and often fail OS policy checks.
+
+
+
 ### System URI schemes
 
 Standard URI schemes handled natively by iOS and Android (such as `tel:`, `mailto:`, and `sms:`) can be entered directly in the deep link URL field without requiring a custom deep link integration in your app.
@@ -43,22 +63,31 @@ Standard URI schemes handled natively by iOS and Android (such as `tel:`, `mailt
 | `sms:` | `sms:+18005555555` | Opens SMS compose |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="System URI schemes"}
 
-These work for push notification on-click behaviors and in-app message button actions. No additional SDK configuration or app code changes are needed.
+These work for mobile push on-click behaviors, in-app message button or body actions (including custom HTML `href` values), and Content Card deep links. No additional SDK configuration or app code changes are needed.
 
 ### Deep link into application
 
-When composing push notifications, in-app messages, Banners, or Content Cards, select **Deeplink into application** to open a specific screen or action in your app. In some composers, this option appears as **Deep Link Into App**.
+When composing mobile push notifications, in-app messages, Banners, or Content Cards, select **Deeplink into application** to open a specific screen or action in your app. In some composers, this option appears as **Deep Link Into App**.
 
 Before you use this option, work with your developers to define the URI format and configure your app to open it. Custom schemes, such as `myapp://`, open the installed app directly. Universal links (iOS) and App Links (Android) use `https://` URLs that can open the app when installed and fall back to a web page when the app is not installed.
+
+Braze doesn't include a deep link or UTM URL builder in the push composer. Enter the full URI in the on-click URL field. For a universal link or App Link that includes UTM parameters, build the `https://` URL in [Google's campaign URL builder](https://ga-dev-tools.google/ga4/campaign-url-builder/), then select **Deeplink into application** and paste the full HTTPS URL into the URL field. Prefer **Deeplink into application** over **Open web URL** when you want the OS to route to a native screen—**Open web URL** can also open an in-app web view. On iOS, Braze opens that universal link as a native route only when `configuration.forwardUniversalLinks = true` in your Braze SDK configuration. For setup, see the [iOS deep linking guide](https://www.braze.com/docs/developer_guide/push_notifications/ios_deep_linking_guide).
 
 To set this on-click behavior:
 
 1. In your campaign or Canvas composer, locate **On-click behavior**:
-   - For push notifications and Content Cards, go to the **Compose** tab.
+   - For mobile push notifications and Content Cards, go to the **Compose** tab.
    - For in-app messages, go to the **Compose** tab. In the drag-and-drop editor, select a button or image block and open its properties panel.
 2. Select **Deeplink into application** or **Deep Link Into App**.
-3. Enter the link in the URL field—for example, `myapp://products/12345` for a custom scheme or `https://example.com/products/12345` for a universal link or App Link.
+3. Enter the link in the URL field—for example, `myapp://products/12345` for a custom scheme or `https://example.com/products/12345` for a universal link or App Link. Don't add a `deeplink:` prefix; Braze and the SDKs expect the scheme your app registers (`myapp://`) or a standard `https://` universal link or App Link.
 4. Send a test message to a physical device. A successful test opens the app and routes to the intended screen or action. For a universal link or App Link, also test a device without the app installed to confirm the expected web fallback.
+
+**Note:**
+
+
+For email buttons and links, use a universal link or App Link (`https://…`). A `deeplink:` prefix isn't required or recognized. Custom schemes usually fail in email clients such as Gmail. For setup, see [Universal links and App Links](https://www.braze.com/docs/user_guide/channels/email/customize/universal_links_and_app_links).
+
+
 
 ### UTM tags and campaign attribution
 

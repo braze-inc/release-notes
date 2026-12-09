@@ -13,7 +13,7 @@ The drag-and-drop product block feature is in early access and is currently only
 
 | Requirement | Description |
 | --- | --- |
-| eCommerce recommended events | [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) provide standardized data schemas for key behavioral events that occur before and after an order is placed. These events will eventually replace the legacy Braze purchase event and will become the standard for tracking commerce-related behavior. <br><br> eCommerce recommended events are required for dynamic product blocks. |
+| eCommerce recommended events | [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) provide standardized data schemas for key behavioral events that occur before and after an order is placed. These events replace the legacy Braze purchase event and are becoming the standard for tracking commerce-related behavior. <br><br> eCommerce recommended events are required for dynamic product blocks. |
 | eCommerce Canvas templates | The eCommerce recommended events support pre-built templates, including eCommerce Canvas templates designed for essential use cases such as abandoned browsing, abandoned carts, and order confirmations. <br><br>If you plan to implement any of these essential eCommerce use cases using the [eCommerce Canvas templates](https://www.braze.com/docs/ecommerce_use_cases), you must use or follow the provided Canvas template. |
 | Braze catalog | You must create a Braze catalog that includes the following fields, which you use in your product block configuration:{::nomarkdown}<code><ul><li>product_title</li><li>product_url</li><li>variant_image_url</li></ul></code>{:/} |
 | Catalog selection | For static product blocks, you must create a [catalog selection](https://www.braze.com/docs/user_guide/data/activation/catalogs/selections) to specify which products to include in your product block. |
@@ -23,7 +23,7 @@ The drag-and-drop product block feature is in early access and is currently only
 
 | Product block | Purpose | Use cases | Availability |
 | --- | --- | --- | --- |
-| Dynamic | Personalize your messaging with a showcase of products based on customer interactions by using [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and catalogs within our [eCommerce Canvas templates](https://www.braze.com/docs/ecommerce_use_cases). | {::nomarkdown}<ul><li>Abandoned browse</li><li>Abandoned cart</li><li>Abandoned checkout</li><li>Order confirmations</li></ul>{:/} | Available in Canvas only. |
+| Dynamic | Personalize your messaging with a showcase of products based on customer interactions by using [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and catalogs. Choose products from the Canvas trigger event or from the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products). | {::nomarkdown}<ul><li>Abandoned browse</li><li>Abandoned cart</li><li>Abandoned checkout</li><li>Order confirmations</li><li>Other Canvas journeys with recently viewed products</li></ul>{:/} | Available in Canvas only. |
 | Static | Personalize products using data stored in a Braze catalog. You must use a [catalog selection](https://www.braze.com/docs/user_guide/data/activation/catalogs/selections) to specify which products to include. | Perfect for showcasing new product launches or category-specific offerings.| |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Types of drag-and-drop product blocks" }
 
@@ -37,13 +37,38 @@ In the **Product Fields** section, select your product block type, then toggle o
 
 #### Dynamic product block
 
+##### Products from {#products-from}
+
+In **Products from**, choose how the dynamic block selects products:
+
+| Option | Description |
+| --- | --- |
+| **Trigger event** | Existing behavior. Products come from the eCommerce event that triggered the Canvas, such as a product view, cart update, checkout, or order. |
+| **Recently viewed** | Products come from the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products). This source works with any Canvas trigger, not only eCommerce events. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Dynamic product block Products from options" }
+
+When **Products from** is **Recently viewed**:
+
+- You must select a catalog. Title, image, URL, and price come from the matched catalog item, using the catalog's mapped fields when it has them. Products that aren't in the catalog are left out.
+- Each variant is its own product. The title shows the variant, for example `Linen Shirt - Red`.
+- You can leave out products that are currently in the cart. Purchased products are always left out.
+- Quantity isn't shown for this source.
+- **Preview as a User** doesn't show a user's recently viewed products. With a random or existing user, the block is empty. To check the layout, choose **Custom user** and set **Number of items to render**, which fills the block with sample items from the selected catalog. To see a user's actual recently viewed products, send a test.
+
+**Note:**
+
+
+Dynamic product blocks, including **Recently viewed**, are available for email. Support for other channels isn't documented yet.
+
+
+
 | Product field | Source |
 | --- | --- | 
 | Variant image | Catalogs | 
 | Product title | Catalogs | 
 | Button for product URL | Catalogs |
-| Price | eCommerce Recommended event property|
-| Quantity | eCommerce Recommended event property| 
+| Price | eCommerce recommended event property for **Trigger event**; catalog item for **Recently viewed** |
+| Quantity | eCommerce recommended event property for **Trigger event** only |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Dynamic product block" }
 
 ![Product fields for a dynamic product block, which are divided into catalog data and event data](https://www.braze.com/docs/assets/img/product_blocks/dynamic_fields.png?cfbc61d1d35ead8d1103cf60b656c82c){: style="max-width:50%;"}
@@ -76,7 +101,7 @@ Use layout options to customize how your products display within your product bl
 
 ### Global email style settings 
 
-[Global email style settings](https://www.braze.com/docs/user_guide/channels/email/customize/email_global_style_settings) allow you to apply consistent styling to your emails within Braze. This means you can define specific styles—such as fonts, colors, and button designs—that will automatically apply to all your emails.
+[Global email style settings](https://www.braze.com/docs/user_guide/channels/email/customize/email_global_style_settings) allow you to apply consistent styling to your emails within Braze. This means you can define specific styles—such as fonts, colors, and button designs—that automatically apply to all your emails.
 
 #### How global email style settings work with product blocks
 
@@ -130,11 +155,11 @@ This guide will walk you through the steps to create, test, and ensure the funct
 **Note:**
 
 
-Dynamic product blocks require [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and can only be used within [Canvases](https://www.braze.com/docs/ecommerce_use_cases). For Braze Shopify users, these events are automatically included as part of the integration. For non-Shopify users, you need to work with your developers to pass these events into Braze and ensure that the primary product identifier within the events is added as the catalog item ID. 
+Dynamic product blocks require [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and can only be used within Canvas. For **Trigger event**, use a Canvas that receives the relevant eCommerce event. For **Recently viewed**, you can use any Canvas trigger after `ecommerce.product_viewed` events are flowing. For Braze Shopify users, these events are automatically included as part of the integration. For non-Shopify users, you need to work with your developers to pass these events into Braze and ensure that the primary product identifier within the events is added as the catalog item ID.
 
 
 
-Create a new Canvas that uses one of the available Braze templates for your specific use case:
+Create a new Canvas. For common eCommerce journeys, you can start from a Braze template:
 - Abandoned Browse
 - Abandoned Cart
 - Abandoned Checkout
@@ -154,7 +179,8 @@ Create a drag-and-drop email campaign, action-based Canvas, or template that has
 Within the message step, create an email or modify the existing template using the drag-and-drop email composer.
 Drag a product block into your email message.
 Confirm the dynamic block type is selected.
-Select the product catalog you want to use for personalization. Make sure it aligns with the products from the inbound events you are targeting.
+In **Products from**, choose **Trigger event** or **Recently viewed**.
+Select the product catalog you want to use for personalization. For **Trigger event**, make sure it aligns with the products from the inbound events you are targeting. For **Recently viewed**, a catalog is required.
 
 
 

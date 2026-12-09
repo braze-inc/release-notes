@@ -40,7 +40,7 @@ Each week, Braze runs a process to remove Inactive and Dormant Users from the Br
 **Note:**
 
 
-Customers have full control over whether or not a user is Inactive or Dormant. They can prevent archiving of User profiles by making an update to a User Profile or sending a message to the User at regular intervals. Braze Canvas offers the ability to do this automatically, allowing you to effectively turn off this functionality for some or all of your Inactive or Dormant Users. Customers who wish to deactivate archival for a large user base (more than 500 million users) are encouraged to contact Braze directly to implement this request.
+Customers have full control over whether or not a user is Inactive or Dormant. They can prevent archiving of User profiles by making an update to a User Profile or sending a message to the User at regular intervals.
 
 
 

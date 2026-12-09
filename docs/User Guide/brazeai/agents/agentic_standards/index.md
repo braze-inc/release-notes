@@ -213,6 +213,17 @@ You can also evaluate specific steps instead of the entire Canvas. Start a step-
 
 
 
+### Build with BrazeAI Operator
+
+When you ask BrazeAI Operator to build a campaign or Canvas, it follows the rules in the standards selected for it, so the first draft already meets them. Operator uses these standards, in order:
+
+1. The standards you selected in the **Agentic Standards** section
+2. The standards from the last evaluation
+3. The standards recommended for the campaign or Canvas's tags
+4. The only available standard, if there's just one
+
+This applies to campaign types that have an **Agentic Standards** section on the **Review Summary** step, and to Canvases.
+
 ### Review evaluation results
 
 After the evaluation is complete, a summary shows the findings in these categories: **Pass**, **Fail**, **Warning**, and **Ignored**.

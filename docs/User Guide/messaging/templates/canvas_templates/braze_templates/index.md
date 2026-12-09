@@ -154,6 +154,83 @@ Here is an example of how you would add an HTML product block for your Abandoned
 
 
 
+### Recently viewed products
+
+Use the **Recently viewed products** template to remind shoppers of products they recently browsed, leaving out anything they've bought or added to their cart.
+
+**Note:**
+
+
+This template appears in **Braze templates** only when [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products) is enabled for your company. If you don't see it, contact your Braze account manager.
+
+
+
+#### Setup
+
+On the Canvas page, select **Use a Canvas Template** > **Braze templates** and then apply the **Recently viewed products** template. 
+
+In the message step, replace `<add_your_catalog_name>` in the email's `{% recently_viewed_products %}` tag with the name of your product catalog. Until you do, every send aborts with `Catalog <add_your_catalog_name> not found`.
+
+##### Default settings
+
+The following settings are pre-configured in your Canvas:
+- Basics 
+    - Canvas name: **Recently viewed products**
+    - Conversion event: **Place Order** (`ecommerce.order_placed`)
+        - Conversion deadline: 3 days 
+- Entry schedule 
+    - Action-based trigger when a user performs **View product** (`ecommerce.product_viewed`)
+    - Start time is when you create the Canvas template
+- Target audience 
+    - Entry audience 
+        - Email available **is true**
+        - You can also modify the entry audience criteria to meet your business needs
+    - Entry controls
+        - Users are eligible to re-enter this Canvas after the full duration of the Canvas is complete
+    - Exit criteria 
+        - Performs **Update cart**, **Start checkout**, or the Canvas's primary conversion event (**Place Order**)<br><br>Unlike **Abandoned browse**, this template doesn't exit when the user views another product, so later views can still appear in the email at send time.
+- Send settings 
+    - Users who are subscribed or opted in 
+- Delay step
+    - 1 hour delay
+- Message step 
+    - Shows up to four products from [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products)
+    - Leaves out purchased and in-cart products
+    - Doesn't send when none of the user's **Recently Viewed Products** are in the catalog
+    - Review the email template and product personalization in the pre-built template. If you use your own email template, you can also reference [Liquid variables](#message-personalization), as demonstrated in the following section.
+
+#### Recently viewed products personalization for emails 
+
+This template personalizes from **Recently Viewed Products** rather than only the product that triggered the journey. Here is an example that shows up to three recently viewed variants and skips purchased and in-cart products:
+
+
+```liquid
+{% recently_viewed_products :limit 3 :exclude_purchased true :exclude_in_cart true :catalog_name products %}
+{% if recently_viewed_products.products.size > 0 %}
+<table aria-label="Recently viewed products personalization for emails" style="width:100%">
+  {% for product in recently_viewed_products.products %}
+  <tr>
+    <th><img src="{{ product.image_url }}" width="200" height="200" alt="{{ product.product_name }}"></th>
+    <th align="left">
+      <ul style="list-style-type: none">
+        <li>Item: {{ product.product_name }}</li>
+        <li>Price: {{ product.price }}</li>
+      </ul>
+    </th>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+{% abort_message('no recently viewed products') %}
+{% endif %}
+```
+
+
+For more options, see the [`recently_viewed_products`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag) tag.
+
+
+
+
 ### Abandoned cart
 
 Use the **Abandoned cart** template to cover potential lost sales from customers who added products to their cart but did not continue to checkout or place an order.

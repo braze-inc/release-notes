@@ -25,7 +25,8 @@ We require you to delegate your custom domain to Braze so that we can facilitate
 **Important:**
 
 
-If your DNS records aren't updated within 45 days, the setup token expires. Restart domain setup from **SMS/RCS and Messaging Apps Domains** to generate new DNS records.
+You have 45&nbsp;days from starting setup to add the DNS records from Braze to your DNS provider. During that window, Braze refreshes Cloudflare validation so pending setup stays valid. If DNS isn't verified by the deadline, the domain becomes **Expired**. Restart setup from the **SMS/RCS and Messaging Apps Domains** page to generate new records.
+
 
 
 
@@ -57,7 +58,7 @@ Your domain progress is saved automatically. If you need to exit mid-flow, you c
 
 ### Ongoing management and usage
 
-After your domain is verified, your custom domains will appear in the table on the **SMS/RCS and Messaging Apps Domains** page with status indicators. You can immediately use connected domains across multiple subscription groups, workspaces, and across SMS, RCS, and WhatsApp channels.
+After your domain is verified, your custom domains appear in the table on the **SMS/RCS and Messaging Apps Domains** page with status indicators. You can immediately use connected domains across multiple subscription groups, workspaces, and across SMS, RCS, and WhatsApp channels.
 
 ![List of custom domains and statuses.](https://www.braze.com/docs/assets/img/custom_domain_statuses.png?d8b2e50e2c5af7aa7c0533d46112a0c8){: style="max-width:60%;"}
 
@@ -103,7 +104,7 @@ You can only delete a domain if no subscription groups are using it as their **L
 **Important:**
 
 
-All links that use the domain will stop working, including links in messages you've already sent. Update or archive any active messages that use it first.
+All links that use the domain stop working, including links in messages you've already sent. Update or archive any active messages that use it first.
 
 
 
@@ -125,7 +126,8 @@ Domains in **Pending** or **Error** status count toward this limit. Delete them 
 
 ### What happens if I don’t update my DNS records within 45 days?
 
-Though your Cloudflare DNS record details will expire after 45 days, you can restart the setup process with the same domain and Braze generates a set of new DNS records to extend your setup window.
+You have 45&nbsp;days from starting setup to add the DNS records from Braze to your DNS provider. During that window, Braze refreshes Cloudflare validation so pending setup stays valid. If DNS isn't verified by the deadline, the domain becomes **Expired**. Restart setup from the **SMS/RCS and Messaging Apps Domains** page to generate new records.
+
 
 ### Am I notified if there is an error during the DNS update process?
 

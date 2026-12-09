@@ -15,29 +15,50 @@ Braze eCommerce events and their segmentable event properties don't count toward
 
 ## Commerce tab {#commerce-tab}
 
-The **Commerce** tab on each user profile combines two modules: **Order activity** (calculated revenue and order metrics) and **Active cart** (the latest cart from `ecommerce.cart_updated` events).
+The **Commerce** tab on each user profile includes the following modules:
 
-### Order activity
+| Module | What it shows |
+| --- | --- |
+| [**Order Activity**](#order-activity) | Calculated revenue and order metrics |
+| [**Active Cart**](#active-cart) | The latest cart from `ecommerce.cart_updated` events |
+| [**Recently Viewed Products**](#recently-viewed-products) | Product variants from `ecommerce.product_viewed` events |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Commerce tab modules" }
 
-The **Order activity** module surfaces three calculated metrics that update in real time as events are processed. The order-level model of these calculations cleanly separates product prices from total order value.
+### Order Activity {#order-activity}
+
+The **Order Activity** module surfaces three calculated metrics that update in real time as events are processed. The order-level model of these calculations cleanly separates product prices from total order value.
 
 | Metric | Formula |
 | ----- | ----- |
 | Total Revenue | sum (`order_placed.total_value`) − sum (`order_refunded.total_value`) |
 | Total Orders | count (distinct `order_placed`) − count (distinct `order_cancelled`) |
 | Total Refund Value | sum (`order_refunded.total_value`) |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Order activity metrics" }
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Order Activity metrics" }
 
-### Active cart
+### Active Cart {#active-cart}
 
-The **Active cart** module shows the latest cart on the user profile. That view is especially helpful while you test. You can use it to confirm cart contents, validate cart-based journeys, or verify that `ecommerce.cart_updated` events are updating the profile as you expect.
+The **Active Cart** module shows the latest cart on the user profile. That view is especially helpful while you test. You can use it to confirm cart contents, validate cart-based journeys, or verify that `ecommerce.cart_updated` events are updating the profile as you expect.
 
-**Active cart** includes the following:
+**Active Cart** includes the following:
 
 - **Cart ID** — Identifier for the cart that last received an `ecommerce.cart_updated` event.
 - **Last updated** — Timestamp of the most recent cart update.
 - **Total cart value** — Total value of the line items in the current cart.
 - **View products** — A link to open the list of products in the cart (up to 50 products).
+
+### Recently Viewed Products {#recently-viewed-products}
+
+When Braze receives an `ecommerce.product_viewed` event, that product is stored on the user profile in **Recently Viewed Products**. Braze keeps the list only for workspaces that have at least one [catalog](https://www.braze.com/docs/user_guide/data/activation/catalogs). Without a catalog, views aren't stored.
+
+Each entry stores only the product ID, variant ID, SKU (when the event's `metadata.sku` has one), view times, view count, and whether the variant was purchased. Product names, images, URLs, and prices come from your catalog when the list is used in a message, so they always reflect your current catalog. On the user profile, **Recently Viewed Products** shows the product name and image from your catalogs, and shows only the IDs for products that aren't in any catalog.
+
+Each product variant is its own entry. For example, the same product in two colors creates two entries. The list keeps the 10 most recently viewed variants. Entries older than 30 days aren't shown. Maintaining the list doesn't consume [data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points).
+
+When an `ecommerce.order_placed` event includes a product that is on the list, Braze marks that entry as purchased. When an anonymous user is identified, their recently viewed list carries over to the identified profile and combines with any entries already there.
+
+Use the list for near-term messaging such as browse abandonment, cart reminders, order confirmations, and homepage banners. For segmentation and audience building on `ecommerce.product_viewed`, use [Calculated Attributes](https://www.braze.com/docs/user_guide/data/activation/attributes/calculated_attributes) or [Calculated Filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) instead—those recompute on a daily schedule. **Recently Viewed Products** updates as events arrive and is meant for messaging in the same session or soon after.
+
+To personalize messages from the list, use the [`recently_viewed_products`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag) Liquid tag or a [dynamic product block](https://www.braze.com/docs/user_guide/messaging/design_and_edit/product_blocks/#products-from) set to **Recently viewed**.
 
 ## eCommerce orchestration
 
@@ -124,9 +145,18 @@ Moving a behavior to **Place any order** can't be undone. If you still need it, 
 
 ### Liquid personalization
 
-eCommerce events support [Liquid personalization](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/using_liquid) the same way custom events do; you can reference event properties directly in your messaging. To pull product images, pricing, or other catalog data into your messages, join your catalog with the event using `product_id` or `variant_id` as the linking identifier. The `{% shopping_cart %}` Liquid tag lets you loop through a user's current cart contents for abandoned cart reminders, checkout nudges, or order confirmations. For ready-to-use code samples, see [eCommerce use cases](https://www.braze.com/docs/ecommerce_use_cases).
+eCommerce events support [Liquid personalization](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/using_liquid) the same way custom events do. Use these approaches to pull product data into your messages:
 
-For a no-code alternative, [drag-and-drop product blocks](https://www.braze.com/docs/user_guide/messaging/design_and_edit/product_blocks) are available in the early access program.
+| Approach | What it does |
+| --- | --- |
+| Event properties | Reference event properties directly in messaging. To pull catalog fields such as images or live pricing, join your catalog with the event using `product_id` or `variant_id` as the linking identifier. |
+| `{% shopping_cart %}` | Loops through a user's current cart contents for abandoned cart reminders, checkout nudges, or order confirmations. See the [shopping cart tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#shopping-cart-tag). |
+| `{% recently_viewed_products %}` | Loops through the user's [**Recently Viewed Products**](#recently-viewed-products) for browse abandonment and similar messaging. See the [recently viewed products tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag). |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="eCommerce Liquid personalization approaches" }
+
+#### Related articles
+
+<ul class="guide_tiles"><li><a href="/docs/ecommerce_use_cases"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">eCommerce use cases</span><span class="guide_tile_description">Ready-to-use Liquid samples.</span></span></div></a></li><li><a href="/docs/user_guide/messaging/design_and_edit/product_blocks"><div class="guide_tile guide_tile_has_description"><span class="guide_tile_text"><span class="guide_tile_title">Drag-and-drop product blocks</span><span class="guide_tile_description">No-code product showcases. Early access.</span></span></div></a></li></ul>
 
 ### eCommerce Canvas templates
 
