@@ -1,11 +1,11 @@
-<div id='api_ogjgawhlowag' class='api_div' data-search-keywords='export canvas details'>
+<div id='api_ikxntpdbyybz' class='api_div' data-search-keywords='export canvas details'>
 <h1 id="export-canvas-details">Export Canvas details</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/canvas/details</p>
 </div>
 
 <blockquote>
-  <p>Use this endpoint to export metadata about a Canvas, such as the name, time created, current status, and more.</p>
+  <p>Use this endpoint to export metadata about a Canvas, such as the name, time created, current status, entry and exit rules, and more.</p>
 </blockquote>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#5188873c-13a3-4aaf-a54b-9fa1daeac5f8">View in Postman</a></p>

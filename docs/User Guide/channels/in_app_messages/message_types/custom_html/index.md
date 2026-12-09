@@ -301,6 +301,23 @@ This method of button tracking replaces the prior automatic click tracking metho
 
 Use [`brazeBridge.logClick(button_id)`](#button-tracking-improvements) for HTML with preview messages when you need more than two tracked buttons. Button 1 and Button 2 map to `'0'` and `'1'`; additional buttons use custom IDs (up to 100 unique IDs per campaign). For character restrictions on button IDs, see [Button tracking](#button-tracking-improvements).
 
+#### Example: Multiple deep links with click tracking
+
+In a custom-code modal, give each deep link its own `href` and call `brazeBridge.logClick()` on click so analytics stay tied to that control. System schemes such as `mailto:` work the same way as custom schemes when the device can handle them.
+
+```html
+<a href="myapp://products/123"
+   onclick="brazeBridge.logClick('0')">View product</a>
+
+<a href="myapp://cart"
+   onclick="brazeBridge.logClick('1')">Open cart</a>
+
+<a href="mailto:support@example.com"
+   onclick="brazeBridge.logClick('support')">Email support</a>
+```
+
+For which schemes work in in-app messages versus email or push, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel).
+
 ### Troubleshoot custom HTML links and close behavior
 
 #### Button clicks do not open the link

@@ -92,6 +92,8 @@ Refund and cancellation events are typically sent from your server through the B
 
 Trigger when a user views a product detail page. This event is compatible with Braze catalog [back-in-stock notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/back_in_stock_notifications) and [price drop notifications](https://www.braze.com/docs/user_guide/data/activation/catalogs/catalog_triggers/price_drop_notifications).
 
+When Braze receives this event, it also stores the product variant on the user profile in [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products) for messaging, if the workspace has at least one catalog.
+
 #### Client-side implementation
 
 Use SDK eCommerce event APIs where available. For platform-specific implementation examples, refer to [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
@@ -665,7 +667,7 @@ The following table summarizes what Braze automatically does for each event when
 | `ecommerce.order_cancelled`  | Decrements **Total Orders** by 1.                                                                                 |
 | `ecommerce.order_refunded`   | Decrements **Total Revenue** by `total_value` and increments **Total Refund Value**.                              |
 | `ecommerce.cart_updated`     | Creates or updates the carts mapping object on the user profile (full cart payloads, or incremental cart updates with optional `action`: `add`, `remove`, or `replace`). The cart expires after 30 days without an update. Braze keeps the 1,000 most recently updated carts per user profile.|
-| `ecommerce.product_viewed`   | No user profile changes. Available for segmentation, triggering, and BrazeAI<sup>TM</sup> features (like item recommendations).|
+| `ecommerce.product_viewed`   | Updates [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products) on the user profile. Available for segmentation, triggering, messaging personalization, and BrazeAI<sup>TM</sup> features (like item recommendations).|
 | `ecommerce.checkout_started` | No user profile changes. Available for segmentation and triggering (for example, abandoned checkout flows).        |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="eCommerce event post-processing" }
 

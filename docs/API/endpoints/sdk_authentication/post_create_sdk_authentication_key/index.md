@@ -1,4 +1,4 @@
-<div id='api_ovfetnhyoolk' class='api_div' data-search-keywords='create sdk authentication key'>
+<div id='api_wkgwqfsrpymc' class='api_div' data-search-keywords='create sdk authentication key'>
 <h1 id="create-sdk-authentication-key">Create SDK Authentication key</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/app_group/sdk_authentication/create</p>

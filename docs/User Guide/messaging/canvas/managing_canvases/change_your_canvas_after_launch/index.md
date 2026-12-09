@@ -143,7 +143,7 @@ Canvas entry properties aren't templated into steps when sent. This means that w
 
 ## Post-launch edits and Experiment Paths {#post-launch-edits-and-experiment-paths}
 
-You can change many Canvas settings and step contents after launch. [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step) limit what you can change on an existing step. You can't delete a path on a launched Experiment Path step. You can't add, remove, or reorder groups in an existing [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) or [Action Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/action_paths) step.
+You can change many Canvas settings and step contents after launch. [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step) limit what you can change on an existing step. You can't delete a path that is already on the launched Canvas. You can delete a path added in a post-launch draft before you publish that draft. You can't add, remove, or reorder groups in an existing [Audience Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/audience_paths) or [Action Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/action_paths) step.
 
 An in-progress [Winning Path](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step/winning_path) or Personalized Paths experiment keeps running when you select **Update Canvas** and leave that experiment unchanged. The experiment is abandoned when the update changes any of the following:
 
@@ -171,7 +171,7 @@ Use this table to see which edits are allowed after launch and how they affect E
 | Conversion events | No | Experiment Paths require conversion events. Duplicate the Canvas to add conversion events, then add Experiment Paths. |
 | Add, remove, or reorder groups inside Audience Paths or Action Paths | No | Create a new Audience Paths or Action Paths step and connect the paths to that step, or duplicate the Canvas. |
 | Add a path on an Experiment Path step | Yes | You can add a path until the step has four paths besides the control group. Adding a path abandons an in-progress Winning Path or Personalized Paths experiment. |
-| Delete a path or add a control group on a launched Experiment Path step | No | You can still change the audience distribution across the existing paths. |
+| Delete a path that is already on the launched Canvas, or add a control group | No | You can delete a path added in a post-launch draft before you publish that draft. You can still change the audience distribution across the existing paths. |
 | Experiment Path audience distribution percentages | Yes | Re-entering users may be redistributed when percentages change. Changing the percentages abandons an in-progress Winning Path or Personalized Paths experiment. |
 | Canvas control variant percentage | Decrease only | You can't increase the control variant percentage after launch. Decreasing control may redistribute users among variants. |
 | Turn on Winning Path | Yes | After the experiment starts, the conversion event and experiment window can't be changed. Turning **Winning Path** off abandons the experiment. |

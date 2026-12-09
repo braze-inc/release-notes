@@ -391,5 +391,91 @@ The `shopping_cart` tag accesses a user's cart contents in eCommerce [abandoned 
 
 The `abort_if_not_abandoned` parameter controls whether the tag aborts the message when the cart is no longer considered abandoned. For more information about this parameter in an abandoned checkout Canvas (`ecommerce.checkout_started`), see [`abort_if_not_abandoned`](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases?tab=abandoned%20checkout#abort-if-not-abandoned).
 
-[31]:https://docs.shopify.com/themes/liquid/tags/variable-tags
-[32]:https://docs.shopify.com/themes/liquid/tags/iteration-tags
+## eCommerce recently viewed products tag {#recently-viewed-products-tag}
+
+The `recently_viewed_products` tag assigns `recently_viewed_products.products`, an array of the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products) variants, ordered with the most recently viewed first. Use it for browse abandonment emails, cart reminders, order confirmations, and homepage banners.
+
+The tag requires `:catalog_name`. Braze stores only IDs for each viewed product, so product details come from the matching item in that catalog.
+
+
+```liquid
+{% recently_viewed_products :limit 3 :exclude_purchased true :exclude_in_cart true :catalog_name products %}
+```
+
+
+### Options
+
+You can add the following options to the `recently_viewed_products` tag:
+
+| Option | Description |
+| --- | --- |
+| `:limit N` | Maximum number of products to return. Default and maximum is `10`. |
+| `:exclude_purchased true` or `false` | Leaves out variants Braze marked as purchased on the recently viewed list (when an `ecommerce.order_placed` event included that variant after the user viewed it). Matching is by exact variant, so buying the red variant doesn't remove the blue variant. Default is `true`. |
+| `:exclude_in_cart true` or `false` | Leaves out variants currently in an open cart. Carts that were ordered or expired don't count. Default is `false`. |
+| `:catalog_name name` | Required. The catalog that product details come from. Each product is matched to a catalog item by variant ID, then SKU, then product ID. Products with no matching catalog item are left out, and `:limit` counts only the products returned. Examples in this article use `:catalog_name products`—replace `products` with your catalog name. Without `:catalog_name`, the tag aborts the message with `recently_viewed_products requires :catalog_name`. If the catalog doesn't exist, the tag aborts the message with `Catalog <name> not found`. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="recently_viewed_products tag options" }
+
+### Product fields
+
+Each product in `recently_viewed_products.products` includes the following fields:
+
+| Field | Description |
+| --- | --- |
+| `product_id` | Product identifier from the view event. |
+| `variant_id` | Variant identifier from the view event. |
+| `sku` | SKU from the view event's `metadata.sku`, when it has one. |
+| `product_name` | Product title from the catalog item. |
+| `image_url` | Variant image URL from the catalog item. |
+| `product_url` | Product URL from the catalog item. |
+| `price` | Current price from the catalog item. |
+| `first_viewed_at` | When the user first viewed this variant in the current list window. |
+| `last_viewed_at` | When the user most recently viewed this variant. |
+| `view_count` | How many times the user viewed this variant in the current list window. |
+| `purchased_at` | When an `ecommerce.order_placed` event last included this variant, if it did. |
+| `catalog_item` | All fields of the matched catalog item, such as stock or custom fields. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="recently_viewed_products product fields" }
+
+`product_name`, `image_url`, `product_url`, and `price` come from the catalog fields set for those roles in the catalog's settings, or the `product_title`, `variant_image_url`, `product_url`, and `price` columns when none are set.
+
+The tag returns an empty list when the user has no recently viewed products that are in the catalog, so check `recently_viewed_products.products.size` before you render product content.
+
+**Note:**
+
+
+**Recently Viewed Products** updates as events arrive and is meant for messaging in the same session or soon after. For segmentation and audience building on `ecommerce.product_viewed`, use [Calculated Attributes](https://www.braze.com/docs/user_guide/data/activation/attributes/calculated_attributes) or [Calculated Filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters), which recompute on a daily schedule.
+
+
+
+### Example: Browse abandonment email
+
+
+```liquid
+{% recently_viewed_products :limit 3 :exclude_purchased true :exclude_in_cart true :catalog_name products %}
+{% if recently_viewed_products.products.size > 0 %}
+<p>Still thinking it over?</p>
+{% for product in recently_viewed_products.products %}
+  <a href="{{ product.product_url }}">
+    <img src="{{ product.image_url }}" alt="{{ product.product_name }}">
+    {{ product.product_name }}
+    {{ product.price }}
+  </a>
+{% endfor %}
+{% else %}
+{% abort_message('no recently viewed products') %}
+{% endif %}
+```
+
+
+### Use case: Banner
+
+
+```liquid
+{% recently_viewed_products :limit 4 :catalog_name products %}
+{% if recently_viewed_products.products.size > 0 %}
+Pick up where you left off:
+{% for product in recently_viewed_products.products %}
+  <a href="{{ product.product_url }}">{{ product.product_name }}</a>
+{% endfor %}
+{% endif %}
+```
+

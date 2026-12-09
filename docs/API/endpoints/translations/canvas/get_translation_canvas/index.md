@@ -1,4 +1,4 @@
-<div id='api_eyffncfrxtrx' class='api_div' data-search-keywords='view translation for a canvas'>
+<div id='api_plajsgaipdhw' class='api_div' data-search-keywords='view translation for a canvas'>
 <h1 id="view-translation-for-a-canvas">View translation for a Canvas</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/canvas/translations</p>

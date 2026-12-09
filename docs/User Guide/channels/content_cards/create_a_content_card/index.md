@@ -134,7 +134,7 @@ The following actions are available for Content Card links:
 | Action | Description |
 |---|---|
 | Redirect to Web URL | Open a non-native web page. |
-| [Deep Link into App](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#deep-link-to-in-app-content) | Deep link into an existing screen in your app. |
+| [Deep Link Into App](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#deep-link-to-in-app-content) | Deep link into an existing screen in your app. You can also enter system URIs such as `mailto:` or `tel:` in this field. For supported link types by channel, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel). |
 | Log Custom Event | Choose a [custom event](https://www.braze.com/docs/user_guide/data/activation/events/custom_events) to trigger. Can be used to display another Content Card or trigger additional messaging. |
 | Log Custom Attribute | Choose a [custom attribute](https://www.braze.com/docs/user_guide/data/activation/attributes/custom_attributes) to set for the current user. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="On-click behavior" }

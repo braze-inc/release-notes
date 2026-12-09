@@ -16,22 +16,9 @@ Braze automatically addresses an unknown number in one of three ways:
   * Unsubscribes the user from the corresponding subscription group based on what opt-out keyword was received by Braze.<br><br>
 3. If any other message is texted:
   * By default, Braze ignores the message and does nothing.
-  * If [catch-all inbound handling](#catch-all-inbound-handling-for-unknown-numbers) is turned on for your workspace, Braze creates an anonymous, unsubscribed profile and logs the message.<br><br>
+  * If [SMS inbound message handling for unknown numbers](#catch-all-inbound-handling-for-unknown-numbers) is turned on for your workspace, Braze creates an anonymous, unsubscribed profile and logs the message.<br><br>
 
-## Catch-all inbound handling for unknown numbers
-
-
-
-
-
-**Important:**
-
-
- is currently in early access. Contact your Braze account manager if you're interested in participating in the early access.
-
-
-
-
+## SMS inbound message handling for unknown numbers {#catch-all-inbound-handling-for-unknown-numbers}
 
 When a phone number without a Braze profile sends a message that doesn't match an opt-in or opt-out keyword, Braze does the following:
 

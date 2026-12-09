@@ -94,8 +94,12 @@ If an action or setting doesn't appear, check the workspace permission that cont
 
 Keep the following behaviors in mind when you assign dashboard access:
 
-- **Delete Dashboard Users:** This company-level permission is separate from "Edit Dashboard Users". A user who has only "Delete Dashboard Users" can open **Company Users** and delete other limited users, but can't add users or change their details or permissions. Users with this permission can't delete company admins. For steps, see [Deleting company users](https://www.braze.com/docs/user_guide/administer/global/user_management/manage_company_users#deleting-company-users).
-- **Export User Data:** Exporting user data requires workspace-level access in addition to the export permission.
+- **Workspace Admin versus Company Admin:** Workspace Admins manage permissions within assigned workspaces. Company Admins have company-wide authority, including deleting other dashboard users.
+- **Limited users:** Limited users with the "Edit Dashboard Users" permission can manage other limited users but cannot create or manage Company Admin accounts.
+- **Delete Dashboard Users:** This company-level permission is separate from "Edit Dashboard Users". A user who has only "Delete Dashboard Users" can open **Company Users** and delete other limited users, but can't add users or change their details or permissions. Users with this permission can't delete Company Admins. For steps, see [Deleting company users](https://www.braze.com/docs/user_guide/administer/global/user_management/manage_company_users#deleting-company-users).
+- **Edit Dashboard Users scope:** On the user detail page, permissions appear only for workspaces the editor can access. A limited user who can edit users in one workspace may not see another workspace's permission checkboxes.
+- **Assign permissions button:** When you edit a user and they already have workspace-level permissions or permission sets for every workspace you can manage, the **Assign permissions** button disappears. This happens because there are no additional workspaces left to assign at the workspace level.
+- **Export User Data:** Exporting user data requires workspace-level access in addition to the export permission. On segments, campaigns, and Canvases, **CSV Export User Data** and related actions under **User Data** are hidden without this permission. **CSV Export Email Addresses** also requires "View PII" for email, first name, and last name. For field lists, size limits, and delivery, see [Export segment data to CSV](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv).
 - **Composite permissions:** Some areas require multiple permissions. For example, configuring [Technology Partners](https://www.braze.com/docs/partners) typically requires both partner access and a baseline read permission for the related workspace features.
 - **Import and Update User Data:** This permission includes the ability to edit app user profiles through import flows, not only dashboard user records.
 
@@ -175,7 +179,9 @@ When you're finished, select **Update user**.
 
 ## Exporting user permissions
 
-To download a list of your users and their permissions—including permission sets and roles—go to **Settings** > **User Management** > **Company Users**, then select **Export Users**. Braze emails a CSV to your address shortly. Company admins can export; use this export when you need to see which users have a given permission set or role.
+To download a list of your users and their permissions—including permission sets and roles—go to **Settings** > **User Management** > **Company Users**, then select **Export users**. Braze emails a CSV to your address shortly. Only company admins can export.
+
+The CSV includes rows scoped to the company, workspace, or team, along with each user's two-factor authentication status and last sign-in time. There is no separate export for a single team or permission set—filter the CSV after you download it when you need a roster for one team or permission set.
 
 ## List of permissions
 
@@ -247,7 +253,7 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | User Data | View Import Users | View CSV user imports without making changes |
 | User Data | Import Users | Upload users to the dashboard |
 | User Data | Edit User Data | Create and update user data |
-| User Data | Export User Data | Download users from the dashboard |
+| User Data | Export User Data | Download users from the dashboard. Shows segment, campaign, and Canvas **User Data** CSV export options. Does not grant REST API export access—API segment exports need the `users.export.segment` API key permission. For more information, see [Export segment data to CSV](https://www.braze.com/docs/user_guide/data/distribution/export_braze_data/segment_data_to_csv). |
 | Duplicate Users | View User Merge Records | View a list of user merge records |
 | Users | View User Profiles (PII Redacted) | View user profiles in a PII compliant manner. Users with this permission can't save or launch campaigns that reference custom attributes marked as PII unless they also have the "View Custom Attributes Marked as PII" permission.<br><br>The "View User Profiles (PII Redacted)" permission must be enabled before use. Contact your customer success manager to enable it for your workspace. |
 | Users | View User Event Properties | View event properties in the **Event History** tab on user profiles |

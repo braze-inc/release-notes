@@ -97,6 +97,8 @@ Credits are consumed when an invocation times out, even though the agent does no
 
 Go to **Settings** > **Billing** > **Credits Usage** > **Agent Console** to see credit consumption, invocation counts, and per-agent credit ratios. 
 
+To track your contract's included invocations, check the **Free invocation allotment** meter on the **Agents** page. It shows how many free invocations have been used, your total allotment, and when it resets. Everyone on your contract shares the allotment across all companies and workspaces, so the count can include invocations run by other teams. When the allotment runs out, agent invocations use credits until it resets.
+
 Credit ratios come from your contract and appear on the [Credits Usage](https://www.braze.com/docs/user_guide/administer/global/billing/credits_usage) dashboard (**Credit Ratios** tab and **Agent Console** tab). The estimate updates when you change the model or invocation limit.
 
 To manage spend, lower the daily invocation limit. For [bring-your-own (BYO)](#option-2-bring-your-own-api-key) models, you can also choose a lower-cost model or reduce the [thinking level](#thinking-levels) to lower provider token costs. Braze Auto does not support adjusting the thinking level. 

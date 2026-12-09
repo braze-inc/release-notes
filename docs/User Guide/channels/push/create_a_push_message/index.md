@@ -192,6 +192,10 @@ For additional guidance on using images in your push notifications, refer to the
 
 Specify what happens when a user selects the body of a push notification with **On-Click Behavior**. For example, you can prompt customers to open your application, redirect customers to a specified Web URL, or even open a specific page of your application with a [deep link](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls).
 
+Braze doesn't include a deep link or UTM URL builder in the push composer. Enter the full URI directly, or build an `https://` URL with UTM parameters outside Braze and paste it under **Deeplink into application** when you want a native route. On iOS, universal links require `configuration.forwardUniversalLinks = true` in your Braze SDK configuration. For setup, see the [iOS deep linking guide](https://www.braze.com/docs/developer_guide/push_notifications/ios_deep_linking_guide).
+
+For supported link types on mobile push (including `mailto:` and why OS settings aren't a built-in option), see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel). If a custom-scheme deep link doesn't open the app, see [Deep linking troubleshooting](https://www.braze.com/docs/developer_guide/push_notifications/deep_linking_troubleshooting#custom-scheme-deep-link-does-not-open-the-app).
+
 Here, you can also set up button prompts within your push notification, such as:
 
 - Accept/Decline

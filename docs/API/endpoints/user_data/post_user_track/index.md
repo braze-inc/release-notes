@@ -1,4 +1,4 @@
-<div id='api_kwjcnnnprumu' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type'>
+<div id='api_ykwbqeoipxsa' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type'>
 <h1 id="create-and-update-users">Create and update users</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/track</p>
@@ -684,7 +684,7 @@
 
 <h3 id="why-is-my-userstrack-response-slower-than-i-expect">Why is my <code class="language-plaintext highlighter-rouge">/users/track</code> response slower than I expect?</h3>
 
-<p>Successful <code class="language-plaintext highlighter-rouge">/users/track</code> calls are usually accepted quickly, but Braze still processes attribute, event, and purchase updates asynchronously. Perceived latency can increase when payloads are large or when network routing to your <a href="/docs/api/basics#endpoints">REST endpoint</a> is slow. If you need a synchronous acknowledgment per user or stricter ordering between calls, see <a href="/docs/api/endpoints/user_data/post_user_track_synchronous"><code class="language-plaintext highlighter-rouge">/users/track/sync</code></a> (<strong>limited beta</strong>).</p>
+<p>Successful <code class="language-plaintext highlighter-rouge">/users/track</code> calls are usually accepted quickly, but Braze still processes attribute, event, and purchase updates asynchronously. Perceived latency can increase when payloads are large or when network routing to your <a href="/docs/api/basics#endpoints">REST endpoint</a> is slow.</p>
 
 <h3 id="why-does-userstrack-return-429-too-many-requests">Why does <code class="language-plaintext highlighter-rouge">/users/track</code> return <code class="language-plaintext highlighter-rouge">429 Too Many Requests</code>?</h3>
 

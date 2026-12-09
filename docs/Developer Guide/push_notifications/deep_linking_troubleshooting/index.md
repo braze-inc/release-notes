@@ -1,6 +1,6 @@
 # Troubleshoot deep linking
 
-> Use this page to diagnose common deep linking issues on iOS. For help choosing the right link type, see [iOS deep linking guide](https://www.braze.com/docs/developer_guide/push_notifications/ios_deep_linking_guide). For implementation details, see [Deep linking](https://www.braze.com/docs/developer_guide/push_notifications/deep_linking?sdktab=swift).
+> Use this page to diagnose common deep linking issues on iOS and Android. For which link types each channel supports, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel). For help choosing an iOS link type, see the [iOS deep linking guide](https://www.braze.com/docs/developer_guide/push_notifications/ios_deep_linking_guide). For implementation details, see [Deep linking](https://www.braze.com/docs/developer_guide/push_notifications/deep_linking).
 
 ## Start here: Match your symptom
 
@@ -8,6 +8,7 @@ Find the behavior you're seeing in the table, then follow that section's steps. 
 
 | Symptom | Go to |
 | --- | --- |
+| Custom scheme link doesn't open the app at all | [Custom scheme deep link doesn't open the app](#custom-scheme-deep-link-does-not-open-the-app) |
 | Custom scheme link opens app but wrong screen | [Custom scheme deep link doesn't open the correct view](#custom-scheme-deep-link-does-not-open-the-correct-view) |
 | Universal link opens Safari instead of app | [Universal link opens in Safari instead of the app](#universal-link-opens-in-safari-instead-of-the-app) |
 | Email link doesn't open the app | [Deep link from email doesn't open the app](#deep-link-from-email-does-not-open-the-app) |
@@ -22,25 +23,46 @@ Find the behavior you're seeing in the table, then follow that section's steps. 
 
 Use this workflow for every deep linking incident. Start at step 1.
 
-1. Test the link outside Braze. For custom schemes, run `xcrun simctl openurl booted "<URL>"` in Terminal (for example, `xcrun simctl openurl booted "myapp://products/123"`). For universal links, paste the URL into the Notes app on a physical device and tap it.
-2. [Enable verbose logging](https://www.braze.com/docs/developer_guide/sdk_integration/verbose_logging) and reproduce the issue. Look for `Opening '<URL>':` entries with `channel`, `useWebView`, and `isUniversalLink`.
-3. For universal links, validate your AASA file and Associated Domains entitlement.
-4. For email links, confirm the click-tracking domain hosts a valid AASA file.
-5. If you implement `BrazeDelegate.braze(_:shouldOpenURL:)`, verify it handles links consistently across channels.
-6. If the issue persists, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with verbose logs and the link URL.
+1. Confirm the [link type is supported on that channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel). For example, custom schemes usually fail in email clients, and Braze doesn't offer a dedicated OS settings on-click action.
+2. Test the link outside Braze:
+   - **iOS custom scheme:** `xcrun simctl openurl booted "myapp://products/123"`
+   - **Android custom scheme:** `adb shell am start -a android.intent.action.VIEW -d "myapp://products/123"`
+   - **Universal link or App Link:** Paste the URL into the Notes app (iOS) or send it to yourself (Android) on a physical device and tap it.
+3. [Enable verbose logging](https://www.braze.com/docs/developer_guide/sdk_integration/verbose_logging) and reproduce the issue. On iOS, look for `Opening '<URL>':` entries with `channel`, `useWebView`, and `isUniversalLink`.
+4. For universal links, validate your AASA file and Associated Domains entitlement. For Android App Links, validate Digital Asset Links and intent filters.
+5. For email links, confirm the click-tracking domain hosts a valid AASA file (iOS) or asset links file (Android).
+6. If you implement `BrazeDelegate.braze(_:shouldOpenURL:)` (iOS) or a custom `IBrazeDeeplinkHandler` (Android), verify it handles links consistently across channels.
+7. If the issue persists, contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with verbose logs and the link URL.
+
+## Custom scheme deep link doesn't open the app {#custom-scheme-deep-link-does-not-open-the-app}
+
+**Symptom:** Tapping a push notification, in-app message button, or Content Card with a custom scheme URI (for example, `myapp://products/123`) doesn't open your app.
+
+1. In the composer, select **Deeplink into application** (or **Deep Link Into App**) and enter the full URI. Don't add a `deeplink:` prefix. Braze has no separate deep link builder for push—paste the URI your app registers.
+2. Test the URI outside Braze with the commands in the [standard investigation path](#standard-investigation-path). If the OS doesn't open your app from that command, fix scheme registration in the app before debugging Braze.
+3. Verify scheme registration:
+   - iOS: Confirm the scheme is listed under `CFBundleURLTypes` in `Info.plist`.
+   - Android: Confirm an activity intent filter handles the scheme (`<data android:scheme="myapp" />`) and that the filter uses `android.intent.action.VIEW` with the appropriate categories.
+4. Send a Braze test push to a physical device after the OS-level test succeeds. If the OS test works but the Braze test doesn't, check push integration, custom notification click handling, and any delegate or deeplink handler that might swallow the URI.
+5. On Android, check automatic push deep link handling. `com_braze_handle_push_deep_links_automatically` defaults to `false`. When the flag is `false`, tapping a push can log the open and send a broadcast without opening your deep link URI. That can happen even when the `adb` test opens the correct screen. Set the flag to `true` in your `braze.xml` so the SDK routes the URI, or handle the URI yourself in your push-open callback. For more information, see [Clicking a push notification doesn't open the app](https://www.braze.com/docs/user_guide/channels/push/troubleshooting#clicking-a-push-notification-does-not-open-the-app).
+6. Check for typos. Missing path segments, wrong casing, or a different scheme than the app registers are common causes.
 
 ## Custom scheme deep link doesn't open the correct view {#custom-scheme-deep-link-does-not-open-the-correct-view}
 
 **Symptom:** A custom scheme deep link (for example, `myapp://products/123`) opens your app but doesn't navigate to the intended screen.
 
-1. **Verify the scheme is registered.** In Xcode, check that your scheme is listed under `CFBundleURLTypes` in `Info.plist`.
-2. **Check your handler.** Set a breakpoint in `application(_:open:options:)` to confirm it's being called and inspect the `url` parameter.
-3. **Test the link independently.** Run the following command from Terminal to test the deep link outside of Braze:
+1. Verify the scheme is registered. In Xcode, check that your scheme is listed under `CFBundleURLTypes` in `Info.plist`. On Android, confirm the intent filter matches the host and path your campaign uses.
+2. Check your handler. On iOS, set a breakpoint in `application(_:open:options:)` (or the scene equivalent) to confirm it's being called and inspect the `url` parameter. On Android, confirm the activity that receives the `ACTION_VIEW` intent parses the URI as expected.
+3. Test the link independently. Run the following commands to test the deep link outside of Braze:
    ```bash
+   # iOS Simulator
    xcrun simctl openurl booted "myapp://products/123"
+
+   # Android
+   adb shell am start -a android.intent.action.VIEW -d "myapp://products/123"
    ```
-   If the link doesn't work here, the issue is in your app's URL handling—not in Braze.
-4. **Check the URL format.** Verify the URL in your campaign matches what your handler expects. Common mistakes include missing path components or incorrect casing.
+   If the link doesn't open the correct screen here, the issue is in your app's URL handling—not in Braze.
+4. Check the URL format. Verify the URL in your campaign matches what your handler expects. Common mistakes include missing path components or incorrect casing.
 
 ## Universal link opens in Safari instead of the app {#universal-link-opens-in-safari-instead-of-the-app}
 
@@ -250,7 +272,8 @@ For more details on reading these logs, see [Reading verbose logs](https://www.b
 
 Before testing through Braze, verify that your deep link or universal link works on its own:
 
-- **Custom scheme**: Run `xcrun simctl openurl booted "myapp://path"` in Terminal.
+- **iOS custom scheme**: Run `xcrun simctl openurl booted "myapp://path"` in Terminal.
+- **Android custom scheme**: Run `adb shell am start -a android.intent.action.VIEW -d "myapp://path"`.
 - **Universal link**: Paste the URL into the Notes app on a physical device and tap it. Don't test from the Safari address bar, as iOS treats typed URLs differently from tapped links.
 - **Branch link**: Open the Branch link from the Notes app on a device.
 

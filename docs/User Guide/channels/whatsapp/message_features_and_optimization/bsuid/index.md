@@ -54,6 +54,25 @@ When a user with a username sends you an inbound WhatsApp message, Braze:
 2. If no matching user is found, creates a new anonymous user profile with the BSUID stored as a user alias.  
 3. Triggers any Canvas or campaign configured to start on an inbound WhatsApp message.
 
+Braze doesn't look up WhatsApp senders by [`external_id`](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#identified-user-profiles). Matching uses only the identifiers Meta provides on the webhook: BSUID, phone number, or both. For more information, see [Identity mapping with external_id](#identity-mapping-with-external_id).
+
+### Identity mapping with external_id {#identity-mapping-with-external_id}
+
+A BSUID is stored as a user alias. It doesn't replace an `external_id`, and inbound WhatsApp processing doesn't match profiles by `external_id`.
+
+| What Meta sends | How Braze matches | Impact on an existing `external_id` profile |
+| ----- | ----- | ----- |
+| Phone number and BSUID | Matches an existing profile by phone number or by an existing `whats_app_bsuid` alias, then stores the BSUID as a user alias on that profile | The known profile receives the BSUID alias. Message history stays on that profile. |
+| Phone number only | Matches by phone number | No BSUID change. Behavior matches phone-number WhatsApp handling. |
+| BSUID only | Matches a profile that already has that `whats_app_bsuid` alias. If none exists, Braze creates a new anonymous profile with the BSUID alias | An `external_id` alone isn't enough to match. Without a prior BSUID alias (or a phone number on the webhook), Braze can create a separate anonymous profile next to the known `external_id` profile. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Identity mapping with external_id" }
+
+To keep BSUID traffic on known `external_id` profiles:
+
+- Keep [WhatsApp Contact Book](#enable-whatsapp-contact-book) enabled so Meta can continue to include phone numbers for users you already know.
+- Store the BSUID on the known profile ahead of time with the [`/users/track` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_track), CSV upload, or a User Update Canvas step, using `alias_label: "whats_app_bsuid"`.
+- If Braze already created an anonymous BSUID profile, [identify the anonymous profile](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#what-happens-when-you-identify-anonymous-users) with the user's `external_id`, or [merge the duplicate users](https://www.braze.com/docs/user_guide/audience/manage_audience/merge_duplicate_users) into the known profile. Saving a phone number from a contact-info request doesn't merge profiles automatically. For more information, see [Request contact info for WhatsApp BSUID-only users](https://www.braze.com/docs/user_guide/channels/whatsapp/use_cases/request_contact_info_bsuid).
+
 ### User profile
 
 You can see a user's BSUID on their Braze user profile in the WhatsApp section.
@@ -160,6 +179,8 @@ If your WhatsApp Contact Book is enabled and you had a prior conversation with t
 ### What if a user adopts a username and has no prior conversation with my business?
 
 Braze receives the user's BSUID in the inbound webhook and either matches them to an existing user profile (if you previously stored their BSUID) or creates a new anonymous user profile with the BSUID stored as a user alias. That user can then enter Canvases, receive outbound messages, and be identified or merged with other profiles using Braze standard identity resolution tools.
+
+Braze doesn't match that inbound message by `external_id`. If the person already has an identified profile but that profile doesn't yet have the matching `whats_app_bsuid` alias, Braze can create a separate anonymous profile. For more information, see [Identity mapping with external_id](#identity-mapping-with-external_id).
 
 To acquire a phone number from these BSUID-only users, see [Request contact info for WhatsApp BSUID-only users](https://www.braze.com/docs/user_guide/channels/whatsapp/use_cases/request_contact_info_bsuid).
 

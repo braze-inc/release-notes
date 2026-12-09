@@ -11,9 +11,25 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 
 
-<h2 id="710">7.1.0</h2>
+<h2 id="720">7.2.0</h2>
+
+<h5 id="fixed">Fixed</h5>
+<ul>
+  <li>Fixed an issue where refreshing in-app messages in the middle of a session could display in-app messages with a session start trigger. These messages now wait until the next session starts.</li>
+  <li>Fixed a scenario where the SDK could trigger unnecessary Content Card syncs.</li>
+  <li>Fixed an issue where the SDK could fail to load in a webpack 5 production bundle.</li>
+  <li>Fixed more cases where Web Targeting Banners could be inserted where they would never display or would break the page layout, such as before or after <code class="language-plaintext highlighter-rouge">&lt;html&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;body&gt;</code>, or table rows, or inside <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>, <code class="language-plaintext highlighter-rouge">&lt;select&gt;</code>, or <code class="language-plaintext highlighter-rouge">&lt;svg&gt;</code>. The SDK skips inserting these Web Targeting Banners, logs an error once, and does not retry the insertion.</li>
+  <li>Fixed an issue where cached banners stayed in local storage after banners were disabled for the workspace. Calling <code class="language-plaintext highlighter-rouge">getAllBanners()</code> while banners are disabled now clears the cached banners.</li>
+</ul>
 
 <h5 id="added">Added</h5>
+<ul>
+  <li>Added support for the optional <code class="language-plaintext highlighter-rouge">catalog_name</code> property on <code class="language-plaintext highlighter-rouge">ecommerce.product_viewed</code> events logged through <code class="language-plaintext highlighter-rouge">logEcommerceEvent</code>. It tells Braze which catalog a back-in-stock or price-drop subscription belongs to; when omitted, the workspace’s fallback catalog is used.</li>
+</ul>
+
+<h2 id="710">7.1.0</h2>
+
+<h5 id="added-1">Added</h5>
 <ul>
   <li>Added support for Banners Web Targeting
     <ul>
@@ -36,7 +52,7 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
   <li>Feature Flags, Banners, and Content Cards refreshes no longer automatically retry after a client error (an HTTP 4xx response other than 429), instead stopping after the first failure. HTTP 429, 5xx, and network failures are still retried. <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToFeatureFlagsEvents()</code></a>, <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetobannersevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToBannersEvents()</code></a>, and <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetocontentcardsevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToContentCardsEvents()</code></a> report this as an error with a <code class="language-plaintext highlighter-rouge">DO_NOT_RETRY</code> retry state.</li>
 </ul>
 
-<h5 id="added-1">Added</h5>
+<h5 id="added-2">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToFeatureFlagsEvents()</code></a>, which replaces <code class="language-plaintext highlighter-rouge">subscribeToFeatureFlagsUpdates()</code> and also reports refresh reasons, analytics events, and errors.</li>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetobannersevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToBannersEvents()</code></a>, which replaces <code class="language-plaintext highlighter-rouge">subscribeToBannersUpdates()</code> and also reports refresh reasons, analytics events, and errors.</li>
@@ -51,7 +67,7 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
   <li><a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsupdates"><code class="language-plaintext highlighter-rouge">braze.subscribeToFeatureFlagsUpdates()</code></a> is deprecated. Use <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsevents"><code class="language-plaintext highlighter-rouge">braze.subscribeToFeatureFlagsEvents()</code></a> instead.</li>
 </ul>
 
-<h5 id="fixed">Fixed</h5>
+<h5 id="fixed-1">Fixed</h5>
 <ul>
   <li>Fixed an issue where refreshing one Banner placement rebuilt the Banners displayed for other placements, causing them to flicker and lose their height.</li>
   <li>Fixed an issue where a Banner that had been replaced by an update could not be removed from the page.</li>
@@ -60,21 +76,21 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="6130">6.13.0</h2>
 
-<h5 id="added-2">Added</h5>
+<h5 id="added-3">Added</h5>
 <ul>
   <li>Adds support for an upcoming feature.</li>
 </ul>
 
 <h2 id="6121">6.12.1</h2>
 
-<h5 id="fixed-1">Fixed</h5>
+<h5 id="fixed-2">Fixed</h5>
 <ul>
   <li>Fixed an issue where an in-app message with multiple buttons could be displayed even when one of its buttons used a <code class="language-plaintext highlighter-rouge">javascript:</code> or <code class="language-plaintext highlighter-rouge">data:</code> URI and the <code class="language-plaintext highlighter-rouge">allowUserSuppliedJavascript</code> initialization option was disabled.</li>
 </ul>
 
 <h2 id="6120">6.12.0</h2>
 
-<h5 id="added-3">Added</h5>
+<h5 id="added-4">Added</h5>
 <ul>
   <li>Added additional optional metadata fields on <code class="language-plaintext highlighter-rouge">ecommerce.checkout_started</code> and <code class="language-plaintext highlighter-rouge">ecommerce.order_placed</code>, only applicable to Shopify integrations.</li>
 </ul>
@@ -86,12 +102,12 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="6110">6.11.0</h2>
 
-<h5 id="added-4">Added</h5>
+<h5 id="added-5">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#registerpush"><code class="language-plaintext highlighter-rouge">braze.registerPush()</code></a>, which performs the same push registration steps as <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#requestpushpermission"><code class="language-plaintext highlighter-rouge">braze.requestPushPermission()</code></a> but never prompts the user for permission. It no-ops if push permission has not already been granted.</li>
 </ul>
 
-<h5 id="fixed-2">Fixed</h5>
+<h5 id="fixed-3">Fixed</h5>
 <ul>
   <li>Fixed an issue where some SDK data could remain in storage after calling <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logout"><code class="language-plaintext highlighter-rouge">braze.logout()</code></a>.</li>
   <li>Fixed a bug where in-app message click events could be logged twice on iOS under certain circumstances.</li>
@@ -100,40 +116,40 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="6102">6.10.2</h2>
 
-<h5 id="fixed-3">Fixed</h5>
+<h5 id="fixed-4">Fixed</h5>
 <ul>
   <li>Fixed a scenario where rate-limiting would not work as intended for the push unregistration endpoint.</li>
 </ul>
 
 <h2 id="6101">6.10.1</h2>
 
-<h5 id="fixed-4">Fixed</h5>
+<h5 id="fixed-5">Fixed</h5>
 <ul>
   <li>Fixed an issue where subscribing to Banner or Content Card updates after a session had already started could trigger redundant refresh requests.</li>
 </ul>
 
 <h2 id="6100">6.10.0</h2>
 
-<h5 id="added-5">Added</h5>
+<h5 id="added-6">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logout"><code class="language-plaintext highlighter-rouge">braze.logout()</code></a>, which unregisters push for the current browser and, on success, wipes locally stored SDK data and disables the SDK.</li>
 </ul>
 
-<h5 id="fixed-5">Fixed</h5>
+<h5 id="fixed-6">Fixed</h5>
 <ul>
   <li>Fixed an issue where <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#unregisterpush"><code class="language-plaintext highlighter-rouge">unregisterPush()</code></a> invoked the <code class="language-plaintext highlighter-rouge">errorCallback</code> instead of the <code class="language-plaintext highlighter-rouge">successCallback</code> when push notifications are not supported in the browser.</li>
 </ul>
 
 <h2 id="690">6.9.0</h2>
 
-<h5 id="added-6">Added</h5>
+<h5 id="added-7">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#dismissbanner"><code class="language-plaintext highlighter-rouge">braze.dismissBanner()</code></a>, which can be used to programmatically dismiss a banner and log a dismissal event.</li>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.banner.html#subscribetodismissedevent"><code class="language-plaintext highlighter-rouge">Banner.subscribeToDismissedEvent()</code></a>, which can be used to subscribe to dismissal events for a Banner.</li>
   <li>Added optional <code class="language-plaintext highlighter-rouge">subtotal_value</code>, <code class="language-plaintext highlighter-rouge">tax</code>, and <code class="language-plaintext highlighter-rouge">shipping</code> fields on the <code class="language-plaintext highlighter-rouge">ecommerce.order_placed</code>, <code class="language-plaintext highlighter-rouge">ecommerce.cart_updated</code>, and <code class="language-plaintext highlighter-rouge">ecommerce.checkout_started</code> eCommerce events.</li>
 </ul>
 
-<h5 id="fixed-6">Fixed</h5>
+<h5 id="fixed-7">Fixed</h5>
 <ul>
   <li>Fixed an issue where the optional <code class="language-plaintext highlighter-rouge">type</code> field for the <code class="language-plaintext highlighter-rouge">ecommerce.product_viewed</code> eCommerce event was on the <code class="language-plaintext highlighter-rouge">metadata</code> object instead of the root object. The <code class="language-plaintext highlighter-rouge">metadata</code> object still accepts the <code class="language-plaintext highlighter-rouge">type</code> field, but integrators will need to move it to the root object in order for back-in-stock notifications to work properly.</li>
   <li>Fixed an issue where validation for the <code class="language-plaintext highlighter-rouge">discounts</code> field on the <code class="language-plaintext highlighter-rouge">ecommerce.order_placed</code> eCommerce event allowed non-array values.</li>
@@ -142,32 +158,32 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="680">6.8.0</h2>
 
-<h5 id="added-7">Added</h5>
+<h5 id="added-8">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logecommerceevent"><code class="language-plaintext highlighter-rouge">braze.logEcommerceEvent()</code></a> to log eCommerce lifecycle events such as product viewed, cart updated, checkout started, and order placed.</li>
 </ul>
 
-<h5 id="fixed-7">Fixed</h5>
+<h5 id="fixed-8">Fixed</h5>
 <ul>
   <li>Fixed an issue where a new Banner impression would not be logged for a placement ID if the underlying Banner changed mid-session.</li>
 </ul>
 
 <h2 id="671">6.7.1</h2>
 
-<h5 id="fixed-8">Fixed</h5>
+<h5 id="fixed-9">Fixed</h5>
 <ul>
   <li>Fixed an issue where Braze pushes were not displayed properly.</li>
 </ul>
 
 <h2 id="670---deprecated">6.7.0 - DEPRECATED</h2>
 
-<h5 id="added-8">Added</h5>
+<h5 id="added-9">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">brazeBridge.closeMessage()</code> support for Banners. Calling this method will remove the Banner from the page and log a dismissal event.</li>
   <li><a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#requestbannersrefresh"><code class="language-plaintext highlighter-rouge">braze.requestBannersRefresh()</code></a> no longer requires the <code class="language-plaintext highlighter-rouge">allowUserSuppliedJavascript</code> initialization option to be enabled.</li>
 </ul>
 
-<h5 id="fixed-9">Fixed</h5>
+<h5 id="fixed-10">Fixed</h5>
 <ul>
   <li>Fixed an issue with the CDN integration on Safari 26+ that could cause messaging sync requests to fail in certain scenarios.</li>
   <li>Fixed an issue where the Braze SDK would attempt to display push notifications sent from other push providers</li>
@@ -175,45 +191,45 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="660">6.6.0</h2>
 
-<h5 id="added-9">Added</h5>
+<h5 id="added-10">Added</h5>
 <ul>
   <li>Added a <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions"><code class="language-plaintext highlighter-rouge">cookieExpiryInDays</code></a> initialization option to configure cookie duration from the default of 400 days.</li>
 </ul>
 
 <h2 id="650">6.5.0</h2>
 
-<h5 id="added-10">Added</h5>
+<h5 id="added-11">Added</h5>
 <ul>
   <li>Added the <code class="language-plaintext highlighter-rouge">Banner.html</code> property to support manually injecting HTML for cases where <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#insertbanner"><code class="language-plaintext highlighter-rouge">insertBanner</code></a> is not appropriate.</li>
 </ul>
 
-<h5 id="fixed-10">Fixed</h5>
+<h5 id="fixed-11">Fixed</h5>
 <ul>
   <li>Improved request retry timing to prefer server-configurable values for resiliency and consistency with other Braze SDKs</li>
 </ul>
 
 <h2 id="640">6.4.0</h2>
 
-<h5 id="added-11">Added</h5>
+<h5 id="added-12">Added</h5>
 <ul>
   <li>Added methods <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logbannerimpressions"><code class="language-plaintext highlighter-rouge">braze.logBannerImpressions()</code></a> and <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logbannerclick"><code class="language-plaintext highlighter-rouge">braze.logBannerClick()</code></a> to allow integrators to manually log both the banner impression and click events. These methods should only be called if you’re bypassing <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#insertbanner"><code class="language-plaintext highlighter-rouge">insertBanner</code></a> and building custom UI for banners similar to other channels.</li>
 </ul>
 
-<h5 id="fixed-11">Fixed</h5>
+<h5 id="fixed-12">Fixed</h5>
 <ul>
   <li>Fixed an issue where In-App Messages for the previous user were still displayed after changing users.</li>
 </ul>
 
 <h2 id="631">6.3.1</h2>
 
-<h5 id="fixed-12">Fixed</h5>
+<h5 id="fixed-13">Fixed</h5>
 <ul>
   <li>Fixed an issue where banner impressions were not cleared from local storage when a new session was opened.</li>
 </ul>
 
 <h2 id="630">6.3.0</h2>
 
-<h5 id="added-12">Added</h5>
+<h5 id="added-13">Added</h5>
 <ul>
   <li>Exposed <code class="language-plaintext highlighter-rouge">NotificationSubscriptionTypes</code> in <code class="language-plaintext highlighter-rouge">brazeBridge</code>.</li>
   <li>Added support for detection of ChatGPT Atlas browser.</li>
@@ -222,14 +238,14 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
 
 <h2 id="620">6.2.0</h2>
 
-<h5 id="added-13">Added</h5>
+<h5 id="added-14">Added</h5>
 <ul>
   <li>Updated platform detection for the <code class="language-plaintext highlighter-rouge">Coolita</code> and <code class="language-plaintext highlighter-rouge">WhaleTV</code> Smart TV platforms, which are now classified as <code class="language-plaintext highlighter-rouge">Other Smart TV</code>.</li>
 </ul>
 
 <h2 id="610">6.1.0</h2>
 
-<h5 id="added-14">Added</h5>
+<h5 id="added-15">Added</h5>
 <ul>
   <li>Added support for <a href="https://js.appboycdn.com/web-sdk-develop/latest/doc/classes/braze.banner.html"><code class="language-plaintext highlighter-rouge">Banner</code></a> properties.</li>
 </ul>
@@ -239,7 +255,7 @@ You can also find a copy of the [Web Braze SDK changelog on GitHub](https://gith
   <li>The default client-side rate limiting value for Banners refresh has been increased. For more information on SDK rate limiting, please refer to the <a href="https://www.braze.com/docs/developer_guide/sdk_integration/rate_limits#braze-sdk-rate-limits">Braze Developer Guide</a></li>
 </ul>
 
-<h5 id="fixed-13">Fixed</h5>
+<h5 id="fixed-14">Fixed</h5>
 <ul>
   <li>Fixed an issue where Banner serialization keys were inconsistent between SDK versions, which could cause Banners to display incorrectly until the first Banners refresh after a version upgrade.</li>
   <li>Fixed an issue where PetalBot and Meta web crawlers were not properly detected.</li>
@@ -270,7 +286,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The images of In-App Messages with <code class="language-plaintext highlighter-rouge">cropType</code> of <code class="language-plaintext highlighter-rouge">CENTER_CROP</code> (e.g. <code class="language-plaintext highlighter-rouge">FullScreenMessage</code> by default) are now rendered via an <code class="language-plaintext highlighter-rouge">&lt;img&gt;</code> tag instead of <code class="language-plaintext highlighter-rouge">&lt;span&gt;</code> for improved accessibility. This may break existing CSS customizations for the <code class="language-plaintext highlighter-rouge">.ab-center-cropped-img</code> class or its children.</li>
 </ul>
 
-<h5 id="added-15">Added</h5>
+<h5 id="added-16">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">imageAltText</code> and <code class="language-plaintext highlighter-rouge">language</code> fields to the following classes:
     <ul>
@@ -287,7 +303,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Any new session subscriptions now immediately invoke the callback if a new session has already started.</li>
 </ul>
 
-<h5 id="fixed-14">Fixed</h5>
+<h5 id="fixed-15">Fixed</h5>
 <ul>
   <li>Subscription methods now correctly trigger refreshes when <code class="language-plaintext highlighter-rouge">openSession()</code> is called, even if <code class="language-plaintext highlighter-rouge">changeUser()</code> was called first.</li>
   <li>Fixed an issue where Banners could display with a small amount of whitespace at the bottom.</li>
@@ -296,26 +312,26 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="591">5.9.1</h2>
 
-<h5 id="fixed-15">Fixed</h5>
+<h5 id="fixed-16">Fixed</h5>
 <ul>
   <li>Fixed an issue where rate limit state persisted across users and sessions causing requests to be incorrectly rate limited at session start.</li>
 </ul>
 
 <h2 id="590">5.9.0</h2>
 
-<h5 id="added-16">Added</h5>
+<h5 id="added-17">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">brazeBridge.setBannerHeight()</code> to allow Banners to resize dynamically.</li>
 </ul>
 
-<h5 id="fixed-16">Fixed</h5>
+<h5 id="fixed-17">Fixed</h5>
 <ul>
   <li>Fixed an edge case with retry logic for Feature Flags, Content Cards and Banners network requests.</li>
 </ul>
 
 <h2 id="581">5.8.1</h2>
 
-<h5 id="fixed-17">Fixed</h5>
+<h5 id="fixed-18">Fixed</h5>
 <ul>
   <li>Fixed an issue with the npm version of the Web SDK that prevented Banner clicks from being logged.</li>
 </ul>
@@ -328,19 +344,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li><a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#requestbannersrefresh"><code class="language-plaintext highlighter-rouge">requestBannersRefresh</code></a> now waits for the initial response from the backend and tries again if Banners are enabled.</li>
 </ul>
 
-<h5 id="fixed-18">Fixed</h5>
+<h5 id="fixed-19">Fixed</h5>
 <ul>
   <li>Fixed a race condition causing “not enabled” messages to be logged for Banners and Feature Flags methods on the user’s first session.</li>
 </ul>
 
 <h2 id="570">5.7.0</h2>
 
-<h5 id="added-17">Added</h5>
+<h5 id="added-18">Added</h5>
 <ul>
   <li>Added a method <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.user.html#setlineid"><code class="language-plaintext highlighter-rouge">User.setLineId</code></a> used to set the user’s <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/line">LINE</a> User ID.</li>
 </ul>
 
-<h5 id="fixed-19">Fixed</h5>
+<h5 id="fixed-20">Fixed</h5>
 <ul>
   <li>Fixed an issue where the chevron icon pointed in the wrong direction on SlideUp in-app messages when using RTL languages.</li>
 </ul>
@@ -352,19 +368,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="561">5.6.1</h2>
 
-<h5 id="fixed-20">Fixed</h5>
+<h5 id="fixed-21">Fixed</h5>
 <ul>
   <li>Fixed an issue where the Tizen operating system was not accurately reported in device properties.</li>
 </ul>
 
 <h2 id="560">5.6.0</h2>
 
-<h5 id="added-18">Added</h5>
+<h5 id="added-19">Added</h5>
 <ul>
   <li>Added support for the Banners campaign type.</li>
 </ul>
 
-<h5 id="fixed-21">Fixed</h5>
+<h5 id="fixed-22">Fixed</h5>
 <ul>
   <li>Fixed an issue where the SDK could erroneously request a triggers refresh even if no session is started.</li>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">ControlMessage</code> instances would allow multiple impressions.</li>
@@ -379,7 +395,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="540">5.4.0</h2>
 
-<h5 id="added-19">Added</h5>
+<h5 id="added-20">Added</h5>
 <ul>
   <li>Added support for right-to-left languages to the built-in UI for In-App Messages and Content Cards.</li>
   <li>Introduced a new initialization option <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions"><code class="language-plaintext highlighter-rouge">serviceWorkerScope</code></a> that can be used to override the default scope of the service worker.</li>
@@ -389,21 +405,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="532">5.3.2</h2>
 
-<h5 id="fixed-22">Fixed</h5>
+<h5 id="fixed-23">Fixed</h5>
 <ul>
   <li>Fixed a regression introduced in 5.2.0 that could cause HTML In-App Messages to render incorrectly when an external script is loaded synchronously.</li>
 </ul>
 
 <h2 id="531">5.3.1</h2>
 
-<h5 id="fixed-23">Fixed</h5>
+<h5 id="fixed-24">Fixed</h5>
 <ul>
   <li>Fixed an issue where a custom <code class="language-plaintext highlighter-rouge">serviceWorkerLocation</code> was not used when calling <code class="language-plaintext highlighter-rouge">unregisterPush</code>.</li>
 </ul>
 
 <h2 id="530">5.3.0</h2>
 
-<h5 id="added-20">Added</h5>
+<h5 id="added-21">Added</h5>
 <ul>
   <li>Added the following methods to the <code class="language-plaintext highlighter-rouge">FeatureFlag</code> class to support the upcoming expansion of feature flag property types:
     <ul>
@@ -414,14 +430,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   </li>
 </ul>
 
-<h5 id="fixed-24">Fixed</h5>
+<h5 id="fixed-25">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">e.preventDefault()</code> could be called on events that were not cancelable.</li>
 </ul>
 
 <h2 id="520">5.2.0</h2>
 
-<h5 id="added-21">Added</h5>
+<h5 id="added-22">Added</h5>
 <ul>
   <li>Added a <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions"><code class="language-plaintext highlighter-rouge">deviceId</code></a> initialization option. This can be used to set device ID of the user that would be used after initialization.</li>
   <li>Added support for the <code class="language-plaintext highlighter-rouge">message_extras</code> liquid tag for in-app messages.</li>
@@ -433,7 +449,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The SDK will now check for existing permissions before requesting push permissions.</li>
 </ul>
 
-<h5 id="fixed-25">Fixed</h5>
+<h5 id="fixed-26">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">unregisterPush()</code> failed to invoke the <code class="language-plaintext highlighter-rouge">successCallback()</code> function in some cases where the user has already unsubscribed to push.</li>
   <li>Fixed an issue where characters <code class="language-plaintext highlighter-rouge">|</code> and <code class="language-plaintext highlighter-rouge">:</code> were not supported in the <code class="language-plaintext highlighter-rouge">userId</code>.</li>
@@ -442,7 +458,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="511">5.1.1</h2>
 
-<h5 id="fixed-26">Fixed</h5>
+<h5 id="fixed-27">Fixed</h5>
 <ul>
   <li>Fixed an issue where content cards sync request count persisted across users causing requests to be incorrectly rate limited.</li>
 </ul>
@@ -454,7 +470,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsupdates"><code class="language-plaintext highlighter-rouge">subscribeToFeatureFlagsUpdates()</code></a> callback will be triggered first with cached feature flags only if this cache is from the current session.</li>
 </ul>
 
-<h5 id="fixed-27">Fixed</h5>
+<h5 id="fixed-28">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages failed to render a transparent background when using color-scheme.</li>
   <li>Fixed an issue where impressions for a given feature flag ID were limited to once-per-user instead of once-per-session.</li>
@@ -462,7 +478,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="501">5.0.1</h2>
 
-<h5 id="fixed-28">Fixed</h5>
+<h5 id="fixed-29">Fixed</h5>
 <ul>
   <li>Fixed a bug where toggling <code class="language-plaintext highlighter-rouge">noCookies</code> initialization option from true to false did not create all the necessary cookies.</li>
   <li>Fixed an issue where user attributes could not be nulled out by setting a specific null value.</li>
@@ -484,21 +500,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="4102">4.10.2</h2>
 
-<h5 id="fixed-29">Fixed</h5>
+<h5 id="fixed-30">Fixed</h5>
 <ul>
   <li>Fixed a CSS templating issue in the npm version of the SDK introduced in 4.10.1 that caused in-app messages to display without the expected styles when using Braze built-in UI.</li>
 </ul>
 
 <h2 id="4101">4.10.1</h2>
 
-<h5 id="fixed-30">Fixed</h5>
+<h5 id="fixed-31">Fixed</h5>
 <ul>
   <li>Fixed an issue where user attributes could not be nulled out by setting a specific null value.</li>
 </ul>
 
 <h2 id="4100">4.10.0</h2>
 
-<h5 id="added-22">Added</h5>
+<h5 id="added-23">Added</h5>
 <ul>
   <li>Added a new <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions"><code class="language-plaintext highlighter-rouge">appVersionNumber</code></a> initialization option for <a href="https://www.braze.com/docs/user_guide/engagement_tools/campaigns/ideas_and_strategies/new_features/">targeting via numerical comparison</a>.</li>
 </ul>
@@ -511,7 +527,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="490">4.9.0</h2>
 
-<h5 id="added-23">Added</h5>
+<h5 id="added-24">Added</h5>
 <ul>
   <li>Introduced a new <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.imageonly.html"><code class="language-plaintext highlighter-rouge">ImageOnly</code></a> Card subclass, which has the same functionality as the <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.banner.html"><code class="language-plaintext highlighter-rouge">Banner</code></a> class.</li>
   <li>Added a new <code class="language-plaintext highlighter-rouge">ab-image-only</code> CSS class to <code class="language-plaintext highlighter-rouge">Banner</code> and <code class="language-plaintext highlighter-rouge">ImageOnly</code> cards when displayed through the built-in UI. New CSS customizations should target this class. The <code class="language-plaintext highlighter-rouge">ab-banner</code> classname will remain on both card types until the <code class="language-plaintext highlighter-rouge">Banner</code> class is removed in a future release.</li>
@@ -528,7 +544,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Deprecated the <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.banner.html"><code class="language-plaintext highlighter-rouge">Banner</code></a> class.</li>
 </ul>
 
-<h5 id="fixed-31">Fixed</h5>
+<h5 id="fixed-32">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages with images would fail to display when a parent node is supplied to <code class="language-plaintext highlighter-rouge">showInAppMessage()</code> and the parent node has not been attached to the DOM before the display callback is invoked.</li>
   <li>Fixed an issue where the callbacks passed to <code class="language-plaintext highlighter-rouge">requestContentCardsRefresh()</code> were sometimes not triggered when this call was queued behind another <code class="language-plaintext highlighter-rouge">requestContentCardsRefresh()</code> or <code class="language-plaintext highlighter-rouge">subscribeToContentCardsUpdates()</code> request.</li>
@@ -538,14 +554,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="483">4.8.3</h2>
 
-<h5 id="fixed-32">Fixed</h5>
+<h5 id="fixed-33">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">manageServiceWorkerExternally</code> initialization option failed to register service-worker when trying to register from a path higher than the service-worker location.</li>
 </ul>
 
 <h2 id="482">4.8.2</h2>
 
-<h5 id="fixed-33">Fixed</h5>
+<h5 id="fixed-34">Fixed</h5>
 <ul>
   <li>Fixed an issue where slow / failed image loading prevents subsequent in-app messages from displaying.</li>
   <li>Fixed a regression introduced in 4.8.0 where push notifications failed to display in Safari versions &lt;= 15.</li>
@@ -553,7 +569,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="481">4.8.1</h2>
 
-<h5 id="fixed-34">Fixed</h5>
+<h5 id="fixed-35">Fixed</h5>
 <ul>
   <li>Fixed an issue where content cards were sometimes not marked as read upon card impression.</li>
   <li>Improved the typings for the <code class="language-plaintext highlighter-rouge">isControl</code> field on In-App Message and Card classes.</li>
@@ -566,7 +582,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsupdates"><code class="language-plaintext highlighter-rouge">subscribeToFeatureFlagsUpdates</code></a> callback will now always be called first with the currently cached feature flags, and when feature flag updates are available.</li>
 </ul>
 
-<h5 id="fixed-35">Fixed</h5>
+<h5 id="fixed-36">Fixed</h5>
 <ul>
   <li>Fixed the return type for <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetocontentcardsupdates"><code class="language-plaintext highlighter-rouge">subscribeToContentCardsUpdates()</code></a>.</li>
   <li>Fixed the return type for <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#subscribetofeatureflagsupdates"><code class="language-plaintext highlighter-rouge">subscribeToFeatureFlagsUpdates()</code></a>.</li>
@@ -582,14 +598,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="472">4.7.2</h2>
 
-<h5 id="fixed-36">Fixed</h5>
+<h5 id="fixed-37">Fixed</h5>
 <ul>
   <li>Fixed a regression with the noCookies option which caused some localStorage keys to be persisted in cookie storage.</li>
 </ul>
 
 <h2 id="471">4.7.1</h2>
 
-<h5 id="fixed-37">Fixed</h5>
+<h5 id="fixed-38">Fixed</h5>
 <ul>
   <li>Improved the type definition of <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.card.html"><code class="language-plaintext highlighter-rouge">Card.extras</code></a>.</li>
   <li>Fixed a regression introduced in 4.0.0 where the <code class="language-plaintext highlighter-rouge">manageServiceWorkerExternally</code> and <code class="language-plaintext highlighter-rouge">disablePushTokenMaintenance</code> initialization options could not work as expected.</li>
@@ -597,7 +613,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="470">4.7.0</h2>
 
-<h5 id="added-24">Added</h5>
+<h5 id="added-25">Added</h5>
 <ul>
   <li><a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.user.html#setcustomuserattribute"><code class="language-plaintext highlighter-rouge">User.setCustomUserAttribute</code></a> now accepts nested custom attributes and arrays of objects.
     <ul>
@@ -606,7 +622,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   </li>
 </ul>
 
-<h5 id="fixed-38">Fixed</h5>
+<h5 id="fixed-39">Fixed</h5>
 <ul>
   <li>Fixed an issue where <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#requestpushpermission"><code class="language-plaintext highlighter-rouge">requestPushPermission</code></a> did not call the <code class="language-plaintext highlighter-rouge">deniedCallback</code> if the SDK encountered certain errors when registering push.</li>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">requestPushPermission</code> did not log a message if push is not supported on the user’s browser.</li>
@@ -615,7 +631,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="463">4.6.3</h2>
 
-<h5 id="fixed-39">Fixed</h5>
+<h5 id="fixed-40">Fixed</h5>
 <ul>
   <li>Fixed an issue preventing Feature Flags refreshes when SDK Authentication errors occur.</li>
 </ul>
@@ -629,14 +645,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="461">4.6.1</h2>
 
-<h5 id="fixed-40">Fixed</h5>
+<h5 id="fixed-41">Fixed</h5>
 <ul>
   <li>Improved the type definition of <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.featureflag.html"><code class="language-plaintext highlighter-rouge">FeatureFlag.properties</code></a>.</li>
 </ul>
 
 <h2 id="460">4.6.0</h2>
 
-<h5 id="added-25">Added</h5>
+<h5 id="added-26">Added</h5>
 <ul>
   <li>Added a method <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcontentcardclick"><code class="language-plaintext highlighter-rouge">braze.logContentCardClick()</code></a> to log that the user clicked on the given Content Card. This method is equivalent to calling <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcardclick"><code class="language-plaintext highlighter-rouge">braze.logCardClick()</code></a> with parameter <code class="language-plaintext highlighter-rouge">forContentCards = true</code>.</li>
   <li>Added support for the upcoming Braze Feature Flags product.</li>
@@ -649,14 +665,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="451">4.5.1</h2>
 
-<h5 id="fixed-41">Fixed</h5>
+<h5 id="fixed-42">Fixed</h5>
 <ul>
   <li>Fixed an issue where sites with globally-scoped <code class="language-plaintext highlighter-rouge">svg</code> and <code class="language-plaintext highlighter-rouge">img</code> CSS caused certain elements of the built-in UI to display incorrectly.</li>
 </ul>
 
 <h2 id="450">4.5.0</h2>
 
-<h5 id="added-26">Added</h5>
+<h5 id="added-27">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">isControl</code> property to <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.card.html"><code class="language-plaintext highlighter-rouge">ContentCard</code></a> base model, to easily determine whether the card is a control card.</li>
   <li>Added <code class="language-plaintext highlighter-rouge">isControl</code> property to <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/braze.inappmessage.html"><code class="language-plaintext highlighter-rouge">InAppMessage</code></a> base model, to easily determine whether the message is a control in-app-message.</li>
@@ -669,7 +685,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="440">4.4.0</h2>
 
-<h5 id="added-27">Added</h5>
+<h5 id="added-28">Added</h5>
 <ul>
   <li>A message is now logged if an IAM is triggered but not displayed because neither <code class="language-plaintext highlighter-rouge">automaticallyShowInAppMessages()</code> nor <code class="language-plaintext highlighter-rouge">subscribeToInAppMessage()</code> were called.</li>
 </ul>
@@ -679,14 +695,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>IndexedDB connections now close after a transaction has been completed.</li>
 </ul>
 
-<h5 id="fixed-42">Fixed</h5>
+<h5 id="fixed-43">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 where In-App Message closing animations did not work as expected.</li>
 </ul>
 
 <h2 id="430">4.3.0</h2>
 
-<h5 id="added-28">Added</h5>
+<h5 id="added-29">Added</h5>
 <ul>
   <li>Added <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/in-app_messages/customize/html_in-app_messages/#bridge"><code class="language-plaintext highlighter-rouge">brazeBridge.changeUser(id: string, sdkAuthSignature?: string)</code></a> to HTML In-App Messages.</li>
   <li>Added the ability to include a custom pathname in the <code class="language-plaintext highlighter-rouge">baseUrl</code> <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions">initialization option</a>.</li>
@@ -694,40 +710,40 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="421">4.2.1</h2>
 
-<h5 id="fixed-43">Fixed</h5>
+<h5 id="fixed-44">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.3, where IAM displays could sometimes fail due to an internal race condition.</li>
 </ul>
 
 <h2 id="420">4.2.0</h2>
 
-<h5 id="added-29">Added</h5>
+<h5 id="added-30">Added</h5>
 <ul>
   <li>Added support for Content Cards to evaluate Retry-After headers.</li>
 </ul>
 
 <h2 id="410">4.1.0</h2>
 
-<h5 id="added-30">Added</h5>
+<h5 id="added-31">Added</h5>
 <ul>
   <li>Added a method <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcontentcardimpressions"><code class="language-plaintext highlighter-rouge">braze.logContentCardImpressions()</code></a> to log that the user saw the given Content Cards. This method is equivalent to calling <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcardimpressions"><code class="language-plaintext highlighter-rouge">braze.logCardImpressions()</code></a> with parameter <code class="language-plaintext highlighter-rouge">forContentCards = true</code>.</li>
 </ul>
 
-<h5 id="fixed-44">Fixed</h5>
+<h5 id="fixed-45">Fixed</h5>
 <ul>
   <li>Fixed an issue where calling <code class="language-plaintext highlighter-rouge">unregisterPush()</code> when the user is already unregistered would fail to execute the success callback function.</li>
 </ul>
 
 <h2 id="406">4.0.6</h2>
 
-<h5 id="fixed-45">Fixed</h5>
+<h5 id="fixed-46">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 that incorrectly failed to display valid IAMs with an unknown Braze Action type error.</li>
 </ul>
 
 <h2 id="405">4.0.5</h2>
 
-<h5 id="fixed-46">Fixed</h5>
+<h5 id="fixed-47">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 that prevented the SDK from running with certain rollup.js configurations.</li>
 </ul>
@@ -739,14 +755,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Deprecated and changed the obsolete <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcontentcardsdisplayed">logContentCardsDisplayed</a> method to a no-op. Card impressions should be logged using <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#logcardimpressions">logCardImpressions</a>.</li>
 </ul>
 
-<h5 id="fixed-47">Fixed</h5>
+<h5 id="fixed-48">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 that prevented control in-app message impressions from being logged.</li>
 </ul>
 
 <h2 id="403">4.0.3</h2>
 
-<h5 id="fixed-48">Fixed</h5>
+<h5 id="fixed-49">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 where Safari push did not work unless the full <code class="language-plaintext highlighter-rouge">baseUrl</code> (e.g. <code class="language-plaintext highlighter-rouge">https://sdk.iad-01.braze.com/api/v3</code>) was specified in the initialization options.</li>
   <li>The SDK will now ignore In-App Messages containing a push prompt Braze Action for users who have already registered for push or whose browser does not support push.</li>
@@ -759,14 +775,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Cookies set by the Braze Web SDK now expire after 400 days per the recommendation of the <a href="https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html#section-4.1.2.2">HTTP Working Group’s draft RFC 6265</a></li>
 </ul>
 
-<h5 id="fixed-49">Fixed</h5>
+<h5 id="fixed-50">Fixed</h5>
 <ul>
   <li>Removed usages of the nullish coalescing operator for better compatibility with various webpack configurations.</li>
 </ul>
 
 <h2 id="401">4.0.1</h2>
 
-<h5 id="fixed-50">Fixed</h5>
+<h5 id="fixed-51">Fixed</h5>
 <ul>
   <li>The <code class="language-plaintext highlighter-rouge">created</code> field is now set for <code class="language-plaintext highlighter-rouge">Card</code> objects when using Content Cards.</li>
   <li>Added <code class="language-plaintext highlighter-rouge">"type": "module"</code> to the package.json so frameworks like Next.js recognize the SDK as an ES Module.</li>
@@ -791,7 +807,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Updated default z-index of <code class="language-plaintext highlighter-rouge">InAppMessage</code> to 9001. This can be still be overwritten using the <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#initializationoptions">inAppMessageZIndex</a> initialization option.</li>
 </ul>
 
-<h5 id="added-31">Added</h5>
+<h5 id="added-32">Added</h5>
 <ul>
   <li>Introduced support for the new Braze Actions feature. When displaying In-App Messages and Content Cards through our built-in UI, this feature requires no additional code.</li>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/braze.html#handlebrazeaction"><code class="language-plaintext highlighter-rouge">braze.handleBrazeAction()</code></a> to handle Braze Action URLs when using a custom UI.</li>
@@ -806,7 +822,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="350">3.5.0</h2>
 
-<h5 id="added-32">Added</h5>
+<h5 id="added-33">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html#addsdkmetadata"><code class="language-plaintext highlighter-rouge">appboy.addSdkMetadata()</code></a> to allow self reporting of SDK Metadata fields via the <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.brazesdkmetadata.html"><code class="language-plaintext highlighter-rouge">appboy.BrazeSdkMetadata</code></a> enum.</li>
   <li>Deprecated the <a href="https://js.appboycdn.com/web-sdk/latest/doc/module-appboy.html#stopWebTracking"><code class="language-plaintext highlighter-rouge">appboy.stopWebTracking()</code></a> method in favor of using <a href="https://js.appboycdn.com/web-sdk/latest/doc/module-appboy.html#disableSDK"><code class="language-plaintext highlighter-rouge">appboy.disableSDK()</code></a>, which has the same functionality.</li>
@@ -820,21 +836,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Calling <code class="language-plaintext highlighter-rouge">changeUser()</code> with an SDK Authentication signature will now update the signature when it is called with the current user’s ID.</li>
 </ul>
 
-<h5 id="fixed-51">Fixed</h5>
+<h5 id="fixed-52">Fixed</h5>
 <ul>
   <li>Fixed an issue where removing the <code class="language-plaintext highlighter-rouge">ab-pause-scrolling</code> class was not sufficient to allow scrolling on touchscreen devices during the display of an in-app message.</li>
 </ul>
 
 <h2 id="341">3.4.1</h2>
 
-<h5 id="fixed-52">Fixed</h5>
+<h5 id="fixed-53">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 3.3.0 where event timestamps could become incorrect when a network request fails and the event is placed back in the queue.</li>
 </ul>
 
 <h2 id="340">3.4.0</h2>
 
-<h5 id="added-33">Added</h5>
+<h5 id="added-34">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.user.html#addtosubscriptiongroup"><code class="language-plaintext highlighter-rouge">User.addToSubscriptionGroup()</code></a> and <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.user.html#removefromsubscriptiongroup"><code class="language-plaintext highlighter-rouge">User.removeFromSubscriptionGroup()</code></a> to manage SMS/Email Subscription Groups.</li>
 </ul>
@@ -844,7 +860,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Cards with subclass <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.controlcard.html"><code class="language-plaintext highlighter-rouge">ControlCard</code></a> are no longer counted in <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.feed.html#getunreadcardcount"><code class="language-plaintext highlighter-rouge">Feed.getUnreadCardCount</code></a> or <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.contentcards.html#getunviewedcardcount"><code class="language-plaintext highlighter-rouge">ContentCards.getUnviewedCardCount</code></a>.</li>
 </ul>
 
-<h5 id="fixed-53">Fixed</h5>
+<h5 id="fixed-54">Fixed</h5>
 <ul>
   <li>Fixed an issue where globally-scoped CSS could cause the text and close button of In-App Messages to display incorrectly when using the built-in UI.</li>
   <li>Fixed an accessibility issue with Content Cards where some feed children did not have the <code class="language-plaintext highlighter-rouge">article</code> role.</li>
@@ -856,7 +872,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="330">3.3.0</h2>
 
-<h5 id="added-34">Added</h5>
+<h5 id="added-35">Added</h5>
 <ul>
   <li>Introduced support for new SDK Authentication feature.</li>
   <li>Introduced an <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html#initializationoptions.__type.inappmessagezindex"><code class="language-plaintext highlighter-rouge">inAppMessageZIndex</code></a> initialization option that allows you to easily customize the z-index of In-App Messages displayed by the built-in UI.</li>
@@ -874,7 +890,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Deprecated the <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html#initializationoptions.__type.enablehtmlinappmessages"><code class="language-plaintext highlighter-rouge">enableHtmlInAppMessages</code></a> initialization option in favor of <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html#initializationoptions.__type.enablehtmlinappmessages"><code class="language-plaintext highlighter-rouge">allowUserSuppliedJavascript</code></a>. These options are functionally equivalent and no other changes are required.</li>
 </ul>
 
-<h5 id="fixed-54">Fixed</h5>
+<h5 id="fixed-55">Fixed</h5>
 <ul>
   <li>Fixed incorrect typing for <a href="https://js.appboycdn.com/web-sdk/latest/doc/classes/appboy.user.html#setcountry"><code class="language-plaintext highlighter-rouge">User.setCountry</code></a>.</li>
   <li>Added missing <code class="language-plaintext highlighter-rouge">dismissed</code> property to TypeScript definition and docs for <code class="language-plaintext highlighter-rouge">Card</code> subclasses.</li>
@@ -882,7 +898,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="320">3.2.0</h2>
 
-<h5 id="added-35">Added</h5>
+<h5 id="added-36">Added</h5>
 <ul>
   <li>Added an optional <code class="language-plaintext highlighter-rouge">parentNode</code> parameter to <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.display.html#hidecontentcards"><code class="language-plaintext highlighter-rouge">appboy.display.hideContentCards</code></a> that allows you to specify a particular Content Cards feed to hide.</li>
 </ul>
@@ -893,14 +909,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Increased clickable area of all buttons in the built-in UI to be at least 45x45px to comply with mobile accessibility best-practices. This includes some minor changes to the Content Cards and News Feed UI to accommodate the larger buttons.</li>
 </ul>
 
-<h5 id="fixed-55">Fixed</h5>
+<h5 id="fixed-56">Fixed</h5>
 <ul>
   <li>Fixed an issue where some network requests fail on websites using certain libraries that overwrite the native Promise object.</li>
 </ul>
 
 <h2 id="312">3.1.2</h2>
 
-<h5 id="fixed-56">Fixed</h5>
+<h5 id="fixed-57">Fixed</h5>
 <ul>
   <li>Added default <code class="language-plaintext highlighter-rouge">alt</code> text to In-App Message and Content Card images to improve screen-reader experience.</li>
   <li>Improved the display of different aspect ratios for <code class="language-plaintext highlighter-rouge">ClassicCard</code> images when using the built-in UI.</li>
@@ -911,14 +927,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="311">3.1.1</h2>
 
-<h5 id="fixed-57">Fixed</h5>
+<h5 id="fixed-58">Fixed</h5>
 <ul>
   <li>Fixed an issue where a javascript error could be thrown when showing Content Cards or In-App Messages in certain environments where <code class="language-plaintext highlighter-rouge">this</code> is undefined.</li>
 </ul>
 
 <h2 id="310">3.1.0</h2>
 
-<h5 id="added-36">Added</h5>
+<h5 id="added-37">Added</h5>
 <ul>
   <li>Added a <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html#initializationoptions.__type.devicepropertyallowlist"><code class="language-plaintext highlighter-rouge">devicePropertyAllowlist</code></a> initialization option. This new initialization option has the same functionality as <code class="language-plaintext highlighter-rouge">devicePropertyWhitelist</code>, which is now deprecated and will be removed in a future release.</li>
 </ul>
@@ -928,14 +944,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Relaxed the email address validation used by the SDK in favor of the more accurate Braze backend validation. Valid addresses with unusual structures or international characters which were previously rejected will now be accepted.</li>
 </ul>
 
-<h5 id="fixed-58">Fixed</h5>
+<h5 id="fixed-59">Fixed</h5>
 <ul>
   <li>Fixed an issue where the SDK was improperly handling session starts when switching between subdomains, causing a short delay in triggering in-app messages.</li>
 </ul>
 
 <h2 id="301">3.0.1</h2>
 
-<h5 id="fixed-59">Fixed</h5>
+<h5 id="fixed-60">Fixed</h5>
 <ul>
   <li>Fixed incorrect type definitions for the <code class="language-plaintext highlighter-rouge">extras</code> property of Card and In-App Message classes.</li>
   <li>Fixed a regression introduced in 2.5.0 where the functionality of the <code class="language-plaintext highlighter-rouge">manageServiceWorkerExternally</code> and <code class="language-plaintext highlighter-rouge">disablePushTokenMaintenance</code> initialization options were swapped.</li>
@@ -962,21 +978,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The Braze Web SDK has brand new docs, which can be found <a href="https://js.appboycdn.com/web-sdk/latest/doc/modules/appboy.html">here</a>. Any URLs from the previous docs will redirect to the appropriate location.</li>
 </ul>
 
-<h5 id="fixed-60">Fixed</h5>
+<h5 id="fixed-61">Fixed</h5>
 <ul>
   <li>Fixed an issue where browser version was incorrectly reported in Android Webview.</li>
 </ul>
 
 <h2 id="271">2.7.1</h2>
 
-<h5 id="fixed-61">Fixed</h5>
+<h5 id="fixed-62">Fixed</h5>
 <ul>
   <li>Fixed a regression introduced in 2.5.0 where the functionality of the <code class="language-plaintext highlighter-rouge">manageServiceWorkerExternally</code> and <code class="language-plaintext highlighter-rouge">disablePushTokenMaintenance</code> initialization options were swapped.</li>
 </ul>
 
 <h2 id="270">2.7.0</h2>
 
-<h5 id="added-37">Added</h5>
+<h5 id="added-38">Added</h5>
 <ul>
   <li>Added <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/in-app_messages/customize/#javascript-bridge"><code class="language-plaintext highlighter-rouge">appboyBridge.getUser().addAlias(alias, label)</code></a> to HTML In-App Messages.</li>
 </ul>
@@ -987,7 +1003,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Cards received from the Content Cards test send feature of the Braze dashboard are no longer removed when the SDK receives an update to the user’s Content Cards.</li>
 </ul>
 
-<h5 id="fixed-62">Fixed</h5>
+<h5 id="fixed-63">Fixed</h5>
 <ul>
   <li>Removed code that could result in javascript errors in certain webpack configurations where the <code class="language-plaintext highlighter-rouge">global</code> object is not accessible by the SDK.</li>
   <li>Fixed an issue where the <code class="language-plaintext highlighter-rouge">ab.Card</code> methods <code class="language-plaintext highlighter-rouge">removeAllSubscriptions</code>, <code class="language-plaintext highlighter-rouge">removeSubscription</code>, <code class="language-plaintext highlighter-rouge">subscribeToClickedEvent</code>, and <code class="language-plaintext highlighter-rouge">subscribeToDismissedEvent</code> were minified, resulting in <code class="language-plaintext highlighter-rouge">undefined</code> when called.</li>
@@ -995,7 +1011,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="260">2.6.0</h2>
 
-<h5 id="added-38">Added</h5>
+<h5 id="added-39">Added</h5>
 <ul>
   <li>Introduced new NPM packages under the <code class="language-plaintext highlighter-rouge">@braze</code> scope. The core and full versions of the SDK as well as the service worker are now published in their own packages, resulting in a drastically reduced install size compared to the <code class="language-plaintext highlighter-rouge">appboy-web-sdk</code> package. This is not a breaking change for existing NPM integrations and we will continue to publish the <code class="language-plaintext highlighter-rouge">appboy-web-sdk</code> package to maintain backwards compatibility. See the README for integration details.</li>
   <li>Added <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/in-app_messages/customize/#javascript-bridge"><code class="language-plaintext highlighter-rouge">appboyBridge.getUser().setLanguage(language)</code></a> to HTML In-App Messages.</li>
@@ -1006,7 +1022,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The new HTML In-App Message type now allows multiple clicks to be logged for a given message.</li>
 </ul>
 
-<h5 id="fixed-63">Fixed</h5>
+<h5 id="fixed-64">Fixed</h5>
 <ul>
   <li>Made push-related methods more defensive against edge-cases where <code class="language-plaintext highlighter-rouge">Notification</code> is not defined.</li>
   <li>Fixed an issue where unexpected backend responses could result in a javascript error.</li>
@@ -1015,7 +1031,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="252">2.5.2</h2>
 
-<h5 id="fixed-64">Fixed</h5>
+<h5 id="fixed-65">Fixed</h5>
 <ul>
   <li>Fixed an issue that could cause some prerender user agents to fail to be appropriately recognized as a web crawler.</li>
 </ul>
@@ -1027,14 +1043,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="251">2.5.1</h2>
 
-<h5 id="fixed-65">Fixed</h5>
+<h5 id="fixed-66">Fixed</h5>
 <ul>
   <li>Fixed an issue in Content Cards where <code class="language-plaintext highlighter-rouge">getUnviewedCardCount()</code> returns <code class="language-plaintext highlighter-rouge">undefined</code>. This issue was introduced in 2.5.0.</li>
 </ul>
 
 <h2 id="250">2.5.0</h2>
 
-<h5 id="added-39">Added</h5>
+<h5 id="added-40">Added</h5>
 <ul>
   <li>Introduced support for upcoming HTML In-App Message templates.</li>
   <li>Added <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/in-app_messages/customize/#javascript-bridge"><code class="language-plaintext highlighter-rouge">appboyBridge.logClick()</code></a> to HTML In-App Messages.</li>
@@ -1049,7 +1065,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Decreased the size of the service worker by 20%.</li>
 </ul>
 
-<h5 id="fixed-66">Fixed</h5>
+<h5 id="fixed-67">Fixed</h5>
 <ul>
   <li>Fixed an issue where refreshing Content Cards or News Feed while the feed is showing could cause multiple impressions to be logged for the same card.</li>
   <li>Fixed a bug where calling <code class="language-plaintext highlighter-rouge">setEmail</code> with an email address containing capital letters could sometimes be incorrectly rejected.</li>
@@ -1061,7 +1077,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="243">2.4.3</h2>
 
-<h5 id="fixed-67">Fixed</h5>
+<h5 id="fixed-68">Fixed</h5>
 <ul>
   <li>Fixed a bug that would cause <code class="language-plaintext highlighter-rouge">appboy.registerAppboyPushMessages</code> to fail when called immediately on a user’s first session.</li>
   <li>Fixed an issue where using both the <code class="language-plaintext highlighter-rouge">manageServiceWorkerExternally</code> and <code class="language-plaintext highlighter-rouge">serviceWorkerLocation</code> initialization options would cause the SDK to not register for push if the provided service worker location was in a sub-directory.</li>
@@ -1070,7 +1086,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="242">2.4.2</h2>
 
-<h5 id="fixed-68">Fixed</h5>
+<h5 id="fixed-69">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in 2.4.1 that would focus inline feeds, causing the page to scroll when content cards are shown out of view.</li>
 </ul>
@@ -1082,7 +1098,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Accessibility updates in this release have changed headers to use <code class="language-plaintext highlighter-rouge">h1</code> tags and close buttons to use <code class="language-plaintext highlighter-rouge">button</code> tags (instead of <code class="language-plaintext highlighter-rouge">div</code> and <code class="language-plaintext highlighter-rouge">span</code> respectively). As a result, any CSS customizations which rely upon <code class="language-plaintext highlighter-rouge">div</code> or <code class="language-plaintext highlighter-rouge">span</code> elements within <code class="language-plaintext highlighter-rouge">.ab-feed</code> or <code class="language-plaintext highlighter-rouge">.ab-in-app-message</code> should be updated to use classes instead.</li>
 </ul>
 
-<h5 id="added-40">Added</h5>
+<h5 id="added-41">Added</h5>
 <ul>
   <li>Introduced a <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.Card.html#dismissCard"><code class="language-plaintext highlighter-rouge">dismissCard</code></a> method that can be used to dismiss a card programmatically.</li>
   <li>Improved accessibility throughout the SDK:
@@ -1095,7 +1111,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   </li>
 </ul>
 
-<h5 id="fixed-69">Fixed</h5>
+<h5 id="fixed-70">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in 2.4.0 that could cause a javascript error in integrations that only include the core library. This error would occur when a Content Card with a URL is received.</li>
 </ul>
@@ -1107,7 +1123,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Removed the Feedback feature and <code class="language-plaintext highlighter-rouge">appboy.submitFeedback</code> method from the SDK.</li>
 </ul>
 
-<h5 id="added-41">Added</h5>
+<h5 id="added-42">Added</h5>
 <ul>
   <li>Improved browser detection to account for the Smart TV landscape.</li>
   <li>Added logic to automatically renew push subscriptions when they are expired or older than 6 months.</li>
@@ -1117,7 +1133,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Deprecated the <code class="language-plaintext highlighter-rouge">subscribeToNewInAppMessages</code> method in favor of the new <a href="https://js.appboycdn.com/web-sdk/latest/doc/module-appboy.html#.subscribeToInAppMessage"><code class="language-plaintext highlighter-rouge">subscribeToInAppMessage</code></a> method, which has a simpler interface.</li>
 </ul>
 
-<h5 id="fixed-70">Fixed</h5>
+<h5 id="fixed-71">Fixed</h5>
 <ul>
   <li>Improved support for In-App Messages on “notched” devices (for example, iPhone X, Pixel 3XL).</li>
   <li>The logic that prevents the page behind a modal or fullscreen In-App Message from scrolling now functions correctly on iOS.</li>
@@ -1136,14 +1152,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="234">2.3.4</h2>
 
-<h5 id="fixed-71">Fixed</h5>
+<h5 id="fixed-72">Fixed</h5>
 <ul>
   <li>Fix regression introduced in 2.3.3 that could prevent analytics from being logged from the service worker.</li>
 </ul>
 
 <h2 id="233">2.3.3</h2>
 
-<h5 id="fixed-72">Fixed</h5>
+<h5 id="fixed-73">Fixed</h5>
 <ul>
   <li>Improved some In-App Message CSS styles to be more resilient against conflicts with any page-wide CSS.</li>
   <li>Improved the resiliency of the code that allows body content to scroll again when modal or fullscreen in-app messages are dismissed.</li>
@@ -1151,20 +1167,20 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="232">2.3.2</h2>
 
-<h5 id="added-42">Added</h5>
+<h5 id="added-43">Added</h5>
 <ul>
   <li>Added support for an improved integration snippet which is capable of stubbing the interface before the SDK loads in Google Tag Manager.</li>
 </ul>
 
 <h2 id="231">2.3.1</h2>
 
-<h5 id="added-43">Added</h5>
+<h5 id="added-44">Added</h5>
 <ul>
   <li>Introduced new <code class="language-plaintext highlighter-rouge">closeMessage</code> method on <code class="language-plaintext highlighter-rouge">ab.InAppMessage</code> objects to enable integrations to programmatically close messages if desired.</li>
   <li>The Braze Web SDK now automatically enqueues trigger events that occur while triggers are being synced with the Braze backend, and replays them when the sync is complete. This fixes a race condition that could cause users to inadvertantly miss messages when trigger events occur directly after calling <code class="language-plaintext highlighter-rouge">openSession</code> or <code class="language-plaintext highlighter-rouge">changeUser</code>. This change obsoletes usage of the <code class="language-plaintext highlighter-rouge">messagingReadyCallback</code>, which is now deprecated (but will continue to function).</li>
 </ul>
 
-<h5 id="fixed-73">Fixed</h5>
+<h5 id="fixed-74">Fixed</h5>
 <ul>
   <li>Fixed an issue which prevented tall <code class="language-plaintext highlighter-rouge">ab.HtmlMessage</code> objects from scrolling on iOS.</li>
   <li>Fixed “Object doesn’t support this action” error in Internet Explorer 11 or older when showing <code class="language-plaintext highlighter-rouge">ab.HtmlMessage</code> objects.</li>
@@ -1172,19 +1188,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="230">2.3.0</h2>
 
-<h5 id="added-44">Added</h5>
+<h5 id="added-45">Added</h5>
 <ul>
   <li>Improved the look and feel of In-App Messages to adhere to the latest UX and UI best practices. Changes affect font sizes, padding, and responsiveness across all message types. Now supports button border styling.</li>
 </ul>
 
-<h5 id="fixed-74">Fixed</h5>
+<h5 id="fixed-75">Fixed</h5>
 <ul>
   <li>This feature, which regressed in 2.1.0, has been restored: when you call <code class="language-plaintext highlighter-rouge">appboy.openSession</code>, if the user has previously granted the site permission to send push, Braze will now automatically send the user’s push token to Braze backend. This will allow users to continue to receive push messages if they manually remove push permission and then subsequently manually reenable it - and will also cause user push tokens to automatically migrate to Braze over time when moving to Braze from a previously-integrated third-party push provider.</li>
 </ul>
 
 <h2 id="227">2.2.7</h2>
 
-<h5 id="added-45">Added</h5>
+<h5 id="added-46">Added</h5>
 <ul>
   <li>HTML In-App Messages now emit an <code class="language-plaintext highlighter-rouge">ab.BridgeReady</code> event when the <code class="language-plaintext highlighter-rouge">appboyBridge</code> variable is available for use inside your HTML, allowing you to use <code class="language-plaintext highlighter-rouge">appboyBridge</code> immediately when an in-app message is shown. To utilize this event in your HTML In-App Messages, use <code class="language-plaintext highlighter-rouge">window.addEventListener('ab.BridgeReady', function() {/*Use appboyBridge here*/}, false);</code>.</li>
 </ul>
@@ -1196,7 +1212,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="226">2.2.6</h2>
 
-<h5 id="added-46">Added</h5>
+<h5 id="added-47">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">clicked</code> property to Content Cards which returns true if this card has ever been clicked on this device.</li>
 </ul>
@@ -1210,14 +1226,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="225">2.2.5</h2>
 
-<h5 id="added-47">Added</h5>
+<h5 id="added-48">Added</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">devicePropertyWhitelist</code> property to the options for <code class="language-plaintext highlighter-rouge">appboy.initialize()</code>, which can be used to filter what device properties get collected.</li>
 </ul>
 
 <h2 id="224">2.2.4</h2>
 
-<h5 id="added-48">Added</h5>
+<h5 id="added-49">Added</h5>
 <ul>
   <li>Added support for richer custom styling through CSS in in-app messages.</li>
 </ul>
@@ -1229,14 +1245,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="223">2.2.3</h2>
 
-<h5 id="added-49">Added</h5>
+<h5 id="added-50">Added</h5>
 <ul>
   <li>Added support for tracking custom location attributes. See the <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.User.html#setCustomLocationAttribute"><code class="language-plaintext highlighter-rouge">ab.User.setCustomLocationAttribute</code></a> documentation for more information.</li>
   <li>When calling <code class="language-plaintext highlighter-rouge">appboy.registerAppboyPushMessages</code> with a <code class="language-plaintext highlighter-rouge">deniedCallback</code>, that <code class="language-plaintext highlighter-rouge">deniedCallback</code> will now be invoked (with a <code class="language-plaintext highlighter-rouge">temporary</code> parameter of <code class="language-plaintext highlighter-rouge">true</code>) for temporary denials, where the browser has automatically denied permission on behalf of the user after multiple ignored attempts to register for push, but will allow attempts again in the future - probably in about a week.</li>
   <li>Added <code class="language-plaintext highlighter-rouge">appboyBridge.web.trackLocation()</code> in HTML in-app messages. This enables HTML in-app message soft location tracking prompts.</li>
 </ul>
 
-<h5 id="fixed-75">Fixed</h5>
+<h5 id="fixed-76">Fixed</h5>
 <ul>
   <li>News Feed and Content Cards clicks and impressions will now be logged multiple times for a given card (if they in fact occur multiple times). Impressions will still only be logged for a given card once per viewing of the feed (regardless of how many times it scrolls in and out of view).</li>
   <li>Improved logic around IndexedDB to better catch and log errors (prevents security errors with disabled cookies on certain browsers, or from Safari’s “Intelligent Tracking Prevention” when integrated in an iFrame).</li>
@@ -1252,12 +1268,12 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="222">2.2.2</h2>
 
-<h5 id="added-50">Added</h5>
+<h5 id="added-51">Added</h5>
 <ul>
   <li>Updated push token handling to automatically remove blocked users from the pushable audience on session start.</li>
 </ul>
 
-<h5 id="fixed-76">Fixed</h5>
+<h5 id="fixed-77">Fixed</h5>
 <ul>
   <li>Fixed issue in Content Cards where the <code class="language-plaintext highlighter-rouge">getUnviewedCardCount</code> method on <code class="language-plaintext highlighter-rouge">ab.ContentCards</code> could not be invoked properly.</li>
   <li>Fixed a bug where the <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.User.html#addAlias"><code class="language-plaintext highlighter-rouge">addAlias</code> method</a> was returning an object instead of a boolean value.</li>
@@ -1271,20 +1287,20 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="221">2.2.1</h2>
 
-<h5 id="fixed-77">Fixed</h5>
+<h5 id="fixed-78">Fixed</h5>
 <ul>
   <li>Prevent push received/clicked analytics from being sent to the Braze backend when <code class="language-plaintext highlighter-rouge">appboy.stopWebTracking</code> has been called.</li>
 </ul>
 
 <h2 id="220">2.2.0</h2>
 
-<h5 id="added-51">Added</h5>
+<h5 id="added-52">Added</h5>
 <ul>
   <li>Introduced support for Content Cards, which will eventually replace the existing News Feed feature and adds significant capability.</li>
   <li>Added support for web push on Accelerated Mobile Pages (AMP). See https://www.braze.com/documentation/Web/#amp-support for setup information.</li>
 </ul>
 
-<h5 id="fixed-78">Fixed</h5>
+<h5 id="fixed-79">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages triggered on session start could potentially be templated with the old user’s attributes.</li>
 </ul>
@@ -1296,19 +1312,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="211">2.1.1</h2>
 
-<h5 id="fixed-79">Fixed</h5>
+<h5 id="fixed-80">Fixed</h5>
 <ul>
   <li>Prevent push received/clicked analytics from being sent to the Braze backend when <code class="language-plaintext highlighter-rouge">appboy.stopWebTracking</code> has been called.</li>
 </ul>
 
 <h2 id="210">2.1.0</h2>
 
-<h5 id="added-52">Added</h5>
+<h5 id="added-53">Added</h5>
 <ul>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/module-appboy.html#wipeData"><code class="language-plaintext highlighter-rouge">appboy.wipeData()</code></a> to allow deletion of locally stored SDK data. After calling this method, users will appear as a new anonymous user on a new device.</li>
 </ul>
 
-<h5 id="fixed-80">Fixed</h5>
+<h5 id="fixed-81">Fixed</h5>
 <ul>
   <li>Improved push registration and unregistration
     <ul>
@@ -1328,21 +1344,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="209">2.0.9</h2>
 
-<h5 id="fixed-81">Fixed</h5>
+<h5 id="fixed-82">Fixed</h5>
 <ul>
   <li>Prevent push received/clicked analytics from being sent to the Braze backend when <code class="language-plaintext highlighter-rouge">appboy.stopWebTracking</code> has been called.</li>
 </ul>
 
 <h2 id="208">2.0.8</h2>
 
-<h5 id="added-53">Added</h5>
+<h5 id="added-54">Added</h5>
 <ul>
   <li>Added defensive guards against any possibility of sessions expiring in less than 1 second or of creating multiple session events in rapid succession if scripted in parallel across many open tabs.</li>
 </ul>
 
 <h2 id="207">2.0.7</h2>
 
-<h5 id="added-54">Added</h5>
+<h5 id="added-55">Added</h5>
 <ul>
   <li>Added support for <a href="https://tools.ietf.org/html/rfc8292">Voluntary Application Server Identification (VAPID) for Web Push</a>:
     <ul>
@@ -1361,14 +1377,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="206">2.0.6</h2>
 
-<h5 id="fixed-82">Fixed</h5>
+<h5 id="fixed-83">Fixed</h5>
 <ul>
   <li>Fixed a javascript error introduced in 2.0.5 when logging in the service worker.</li>
 </ul>
 
 <h2 id="205">2.0.5</h2>
 
-<h5 id="added-55">Added</h5>
+<h5 id="added-56">Added</h5>
 <ul>
   <li>Added Location Tracking - See <a href="https://js.appboycdn.com/web-sdk/latest/doc/module-appboy.html#trackLocation"><code class="language-plaintext highlighter-rouge">appboy.trackLocation()</code></a> for more information.</li>
   <li><code class="language-plaintext highlighter-rouge">appboy.user.setGender</code> now supports more gender options. See the <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.User.html#toc4"><code class="language-plaintext highlighter-rouge">Genders</code> enum documentation</a> for more information.</li>
@@ -1376,7 +1392,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Improved accessibility for in-app messages and news feed by focusing on elements where appropriate, allowing users to tab through various buttons, and adding labels where appropriate.</li>
 </ul>
 
-<h5 id="fixed-83">Fixed</h5>
+<h5 id="fixed-84">Fixed</h5>
 <ul>
   <li>Fixed a bug that caused <code class="language-plaintext highlighter-rouge">appboy.display.automaticallyShowNewInAppMessages()</code> not to function correctly when called after calling <code class="language-plaintext highlighter-rouge">appboy.destroy()</code> and then calling <code class="language-plaintext highlighter-rouge">appboy.initialize()</code> a second time.</li>
   <li>The <code class="language-plaintext highlighter-rouge">openSession</code> and <code class="language-plaintext highlighter-rouge">changeUser</code> methods now take a <code class="language-plaintext highlighter-rouge">messagingReadyCallback</code> that executes when the Braze Web SDK is ready to show messaging data to this user. This fixes a race condition where custom events could be logged before in-app messages had been fetched from the Braze backend and users would not see intended messaging.</li>
@@ -1396,21 +1412,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="203">2.0.3</h2>
 
-<h5 id="fixed-84">Fixed</h5>
+<h5 id="fixed-85">Fixed</h5>
 <ul>
   <li>Fixed a null reference error when replaying calls made using the new integration snippet on IE 11.</li>
 </ul>
 
 <h2 id="202">2.0.2</h2>
 
-<h5 id="fixed-85">Fixed</h5>
+<h5 id="fixed-86">Fixed</h5>
 <ul>
   <li>Fixed an issue with our minification that would cause the Braze Web SDK to leak polyfill functions into the global namespace.</li>
 </ul>
 
 <h2 id="201">2.0.1</h2>
 
-<h5 id="fixed-86">Fixed</h5>
+<h5 id="fixed-87">Fixed</h5>
 <ul>
   <li>Fixed automatic css loading when used in combination with the doNotLoadFontAwesome initialization option.</li>
 </ul>
@@ -1429,20 +1445,20 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li><a href="https://github.com/Appboy/appboy-web-sdk#getting-started">The default Braze integration snippet</a> has been updated for best-practices compliance, resilience, and performance. Using this new snippet, calls may be made to <code class="language-plaintext highlighter-rouge">appboy</code> before the SDK has fully loaded, and will be replayed automatically when the SDK loads. We recommend that you update your site’s integration to the new snippet for optimal behavior, but this is not a breaking change, and is not required.</li>
 </ul>
 
-<h5 id="added-56">Added</h5>
+<h5 id="added-57">Added</h5>
 <ul>
   <li>If you are using a front-end packager such as <a href="http://browserify.org/">Browserify</a> or <a href="https://webpack.github.io/">Webpack</a>, <a href="https://github.com/Appboy/appboy-web-sdk#Alternative-NPM-installation">the NPM integration instructions</a> have been updated to meet your use-case.</li>
 </ul>
 
 <h2 id="1614">1.6.14</h2>
 
-<h5 id="added-57">Added</h5>
+<h5 id="added-58">Added</h5>
 <ul>
   <li>Added the user agent for the https://prerender.io/ crawler to the list of known web crawlers.</li>
   <li>Added <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.User.html#setLanguage"><code class="language-plaintext highlighter-rouge">ab.User.setLanguage</code></a> method to allow explicit control over the language you use in the Braze dashboard to localize your messaging content.</li>
 </ul>
 
-<h5 id="fixed-87">Fixed</h5>
+<h5 id="fixed-88">Fixed</h5>
 <ul>
   <li>Fixed array validation on pages where the Array type has been modified by other scripts.</li>
 </ul>
@@ -1454,12 +1470,12 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="1613">1.6.13</h2>
 
-<h5 id="added-58">Added</h5>
+<h5 id="added-59">Added</h5>
 <ul>
   <li>Contains service-worker support for Web Push notifications that require user interaction to be dismissed.</li>
 </ul>
 
-<h5 id="fixed-88">Fixed</h5>
+<h5 id="fixed-89">Fixed</h5>
 <ul>
   <li>Improved time zone recognition on modern browsers to prevent possible ambiguity between different zones with similar UTC offsets.</li>
   <li>Broadened detection of the Android OS to better recognize newer hardware and as-of-yet unreleased hardware on an ongoing basis.</li>
@@ -1473,25 +1489,25 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="1612">1.6.12</h2>
 
-<h5 id="added-59">Added</h5>
+<h5 id="added-60">Added</h5>
 <ul>
   <li>Introduced <code class="language-plaintext highlighter-rouge">noCookies</code> option. By default, the Braze SDK will store small amounts of data (user ids, session ids), in cookies. This is done to allow Braze to recognize users and sessions across different subdomains of your site. If this presents a problem for you, pass <code class="language-plaintext highlighter-rouge">true</code> for this option to disable cookie storage and rely entirely on HTML 5 localStorage to identify users and sessions. The downside of this configuration is that you will be unable to recognize users across subdomains of your site.</li>
   <li>Added user aliasing capability. Aliases can be used in the API and dashboard to identify users in addition to their ID.  See the <a href="https://js.appboycdn.com/web-sdk/latest/doc/ab.User.html#addAlias"><code class="language-plaintext highlighter-rouge">addAlias method documentation</code></a> for more information.</li>
 </ul>
 
-<h5 id="fixed-89">Fixed</h5>
+<h5 id="fixed-90">Fixed</h5>
 <ul>
   <li>Fixed issue in which the local cache of seen in-app messages and news feed cards was being cleared when the anonymous user was identified, allowing certain items to be retriggered or appear unread.</li>
 </ul>
 
 <h2 id="1611">1.6.11</h2>
 
-<h5 id="added-60">Added</h5>
+<h5 id="added-61">Added</h5>
 <ul>
   <li>When you call <code class="language-plaintext highlighter-rouge">appboy.openSession</code>, if the user has previously granted the site permission to send push, Braze will now automatically send the user’s push token to Braze backend. This will allow users to continue to receive push messages if they manually remove push permission and then subsequently manually reenable it - and will also cause user push tokens to automatically migrate to Braze over time when moving to Braze from a previously-integrated third-party push provider.</li>
 </ul>
 
-<h5 id="fixed-90">Fixed</h5>
+<h5 id="fixed-91">Fixed</h5>
 <ul>
   <li>IMPORTANT: Due to a behavioral change in Chrome 59, to reliably receive notifications, you must update the service worker from https://js.appboycdn.com/web-sdk/1.6/service-worker.js.</li>
   <li><code class="language-plaintext highlighter-rouge">appboy.display.automaticallyShowNewInAppMessages()</code> may now be safely called multiple times on the same <code class="language-plaintext highlighter-rouge">appboy</code> instance.</li>
@@ -1499,33 +1515,33 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="1610">1.6.10</h2>
 
-<h5 id="fixed-91">Fixed</h5>
+<h5 id="fixed-92">Fixed</h5>
 <ul>
   <li>A bug in our documentation for soft push prompts could cause Control Group stats to fail. If you previously implemented soft push prompts, please refer to the latest version of our documentation: https://www.braze.com/documentation/Web/#soft-push-prompts</li>
 </ul>
 
 <h2 id="169">1.6.9</h2>
 
-<h5 id="added-61">Added</h5>
+<h5 id="added-62">Added</h5>
 <ul>
   <li>Added support for <code class="language-plaintext highlighter-rouge">appboyBridge.web.registerAppboyPushMessages</code> to allow HTML in-app messages to request push permission from the user.</li>
 </ul>
 
 <h2 id="168">1.6.8</h2>
 
-<h5 id="fixed-92">Fixed</h5>
+<h5 id="fixed-93">Fixed</h5>
 <ul>
   <li>Fixed “Notification is not defined” error when calling <code class="language-plaintext highlighter-rouge">appboy.isPushPermissionGranted</code>/<code class="language-plaintext highlighter-rouge">appboy.isPushBlocked</code> on Chrome versions prior to 46.</li>
 </ul>
 
 <h2 id="167">1.6.7</h2>
 
-<h5 id="added-62">Added</h5>
+<h5 id="added-63">Added</h5>
 <ul>
   <li>The Braze Web SDK now supports HTML content in-app messages. For your security, these must be enabled by supplying the <code class="language-plaintext highlighter-rouge">enableHtmlInAppMessages</code> configuration option when calling <code class="language-plaintext highlighter-rouge">appboy.initialize</code>.</li>
 </ul>
 
-<h5 id="fixed-93">Fixed</h5>
+<h5 id="fixed-94">Fixed</h5>
 <ul>
   <li>The News Feed css is now defensive against any global box-sizing css rules that may exist on your site, and handles classic card image styling more gracefully.</li>
   <li>On mobile devices, Fullscreen in-app messages’ close buttons are sized relative to the entire device - this ensures touchable targets on high-resolution phones.</li>
@@ -1534,26 +1550,26 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="166">1.6.6</h2>
 
-<h5 id="fixed-94">Fixed</h5>
+<h5 id="fixed-95">Fixed</h5>
 <ul>
   <li>Fixed a data-storage issue where a small number of users impacted by the issue fixed in 1.6.5 may record a new session on page load after upgrading to 1.6.5.</li>
 </ul>
 
 <h2 id="165">1.6.5</h2>
 
-<h5 id="fixed-95">Fixed</h5>
+<h5 id="fixed-96">Fixed</h5>
 <ul>
   <li>Cookies are now stored with path=/ for sitewide accessibility, ensuring that identification persists sitewide in all situations. This fixes an issue introduced in 1.6.0.</li>
 </ul>
 
 <h2 id="164">1.6.4</h2>
 
-<h5 id="added-63">Added</h5>
+<h5 id="added-64">Added</h5>
 <ul>
   <li>The Braze Web SDK now ignores web crawler activity by default - this saves datapoints, makes analytics more accurate, and may improve page rank (this change can be reversed with the <code class="language-plaintext highlighter-rouge">allowCrawlerActivity</code> initialization option).</li>
 </ul>
 
-<h5 id="fixed-96">Fixed</h5>
+<h5 id="fixed-97">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages triggered off of push clicks wouldn’t fire because the push click happened before the in-app message configuration was synced to the device.</li>
   <li>Increased defensiveness against corrupted localStorage or cookie data.</li>
@@ -1581,7 +1597,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="161">1.6.1</h2>
 
-<h5 id="fixed-97">Fixed</h5>
+<h5 id="fixed-98">Fixed</h5>
 <ul>
   <li>Improved Modal in-app message layout to prevent text-view scrolling until necessary.</li>
 </ul>
@@ -1594,7 +1610,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="160">1.6.0</h2>
 
-<h5 id="fixed-98">Fixed</h5>
+<h5 id="fixed-99">Fixed</h5>
 <ul>
   <li>Fixed an edge-case that could cause SlideUp in-app messages to appear offscreen if many were triggered in rapid succession.</li>
 </ul>
@@ -1606,14 +1622,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="151">1.5.1</h2>
 
-<h5 id="fixed-99">Fixed</h5>
+<h5 id="fixed-100">Fixed</h5>
 <ul>
   <li>Fixed a rendering issue that could cause FullScreen in-app messages to appear partially off-screen on very short browser windows.</li>
 </ul>
 
 <h2 id="150">1.5.0</h2>
 
-<h5 id="added-64">Added</h5>
+<h5 id="added-65">Added</h5>
 <ul>
   <li>Added support for upgraded in-app messages including image-only messages, improved image sizing/cropping, text scrolling, text alignment, configurable orientation, and configurable frame color.</li>
   <li>Added support for in-app messages triggered on custom event properties, purchase properties, and in-app message clicks.</li>
@@ -1624,21 +1640,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="142">1.4.2</h2>
 
-<h5 id="added-65">Added</h5>
+<h5 id="added-66">Added</h5>
 <ul>
   <li>Added additional logging information for Safari push.</li>
 </ul>
 
 <h2 id="141">1.4.1</h2>
 
-<h5 id="added-66">Added</h5>
+<h5 id="added-67">Added</h5>
 <ul>
   <li>Added a more explicit error when attempting to call registerAppboyPushMessages on Safari without supplying a safariWebsitePushID.</li>
 </ul>
 
 <h2 id="140">1.4.0</h2>
 
-<h5 id="added-67">Added</h5>
+<h5 id="added-68">Added</h5>
 <ul>
   <li>Added support for Safari push messages.</li>
   <li>If you version your website, you may now optionally pass the version to Braze via the new <code class="language-plaintext highlighter-rouge">appVersion</code> initialization option.</li>
@@ -1647,7 +1663,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Added ability to specify on a message-by-message basis whether in-app message clicks should open in a new tab or same tab.</li>
 </ul>
 
-<h5 id="fixed-100">Fixed</h5>
+<h5 id="fixed-101">Fixed</h5>
 <ul>
   <li>Fixed an issue which caused emoji in web push messages to be broken on Firefox.</li>
 </ul>
@@ -1659,19 +1675,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="133">1.3.3</h2>
 
-<h5 id="added-68">Added</h5>
+<h5 id="added-69">Added</h5>
 <ul>
   <li>Added a new <code class="language-plaintext highlighter-rouge">serviceWorkerLocation</code> initialization option. See JSDocs for more information.</li>
 </ul>
 
 <h2 id="132">1.3.2</h2>
 
-<h5 id="added-69">Added</h5>
+<h5 id="added-70">Added</h5>
 <ul>
   <li>Added support for Braze Feedback through the new appboy.submitFeedback method.</li>
 </ul>
 
-<h5 id="fixed-101">Fixed</h5>
+<h5 id="fixed-102">Fixed</h5>
 <ul>
   <li>In-App Messages now track click analytics even when the click action is “None.”</li>
   <li>Prevent Mobile Safari in Private Browsing mode from throwing an exception. This issue was introduced in 1.3.0.</li>
@@ -1679,7 +1695,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="131">1.3.1</h2>
 
-<h5 id="fixed-102">Fixed</h5>
+<h5 id="fixed-103">Fixed</h5>
 <ul>
   <li>Prevent Firefox from throwing an exception when in Private Browsing mode. This issue was introduced in 1.3.0.</li>
 </ul>
@@ -1691,12 +1707,12 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>The <code class="language-plaintext highlighter-rouge">inAppMessages</code> parameter to <code class="language-plaintext highlighter-rouge">appboy.subscribeToNewInAppMessages</code> subscribers may now contain <code class="language-plaintext highlighter-rouge">ab.ControlMessage</code> objects.</li>
 </ul>
 
-<h5 id="added-70">Added</h5>
+<h5 id="added-71">Added</h5>
 <ul>
   <li>Adds support for triggered in-app messages.</li>
 </ul>
 
-<h5 id="fixed-103">Fixed</h5>
+<h5 id="fixed-104">Fixed</h5>
 <ul>
   <li>Fixed a bug where news feed cards weren’t always immediately being marked as read during scrolling.</li>
 </ul>
@@ -1708,7 +1724,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="122">1.2.2</h2>
 
-<h5 id="fixed-104">Fixed</h5>
+<h5 id="fixed-105">Fixed</h5>
 <ul>
   <li>Fixed a javascript error that could occur when attempting to showFeed before the body has loaded.</li>
   <li>Made in-app message buttons explicitly display:inline-block so that they still display correctly if the site is styling buttons as display:block.</li>
@@ -1716,7 +1732,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="121">1.2.1</h2>
 
-<h5 id="fixed-105">Fixed</h5>
+<h5 id="fixed-106">Fixed</h5>
 <ul>
   <li>The service worker now reads Braze’s backend URL from IndexedDB, which allows web push to function for clients with custom Braze endpoints.</li>
   <li>isPushBlocked now returns false when isPushSupported is false instead of erroring.</li>
@@ -1729,13 +1745,13 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
   <li>Restyled the news feed for improved legibility with a wider variety of card content. If you have existing news feed css customization this may be a breaking change.</li>
 </ul>
 
-<h5 id="added-71">Added</h5>
+<h5 id="added-72">Added</h5>
 <ul>
   <li>Supports web push (on browsers implementing the w3c spec, with or without payloads - i.e. Chrome, Firefox).</li>
   <li>Introduced appboy.toggleFeed as a convenience method - it simply calls appboy.showFeed or appboy.destroyFeed based on whether there’s currently a feed showing.</li>
 </ul>
 
-<h5 id="fixed-106">Fixed</h5>
+<h5 id="fixed-107">Fixed</h5>
 <ul>
   <li>Buttonless FullScreen and Modal messages now respect body click actions from the dashboard.</li>
 </ul>
@@ -1748,24 +1764,24 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="111">1.1.1</h2>
 
-<h5 id="added-72">Added</h5>
+<h5 id="added-73">Added</h5>
 <ul>
   <li>Expanded browser detection to recognize more niche browsers.</li>
 </ul>
 
-<h5 id="fixed-107">Fixed</h5>
+<h5 id="fixed-108">Fixed</h5>
 <ul>
   <li>Fixed an issue which would cause some Android devices to be detected as Linux.</li>
 </ul>
 
 <h2 id="110">1.1.0</h2>
 
-<h5 id="added-73">Added</h5>
+<h5 id="added-74">Added</h5>
 <ul>
   <li>Introduced <code class="language-plaintext highlighter-rouge">appboy.logFeedDisplayed</code>, which is called automatically when using <code class="language-plaintext highlighter-rouge">appboy.display.showFeed</code>.</li>
 </ul>
 
-<h5 id="fixed-108">Fixed</h5>
+<h5 id="fixed-109">Fixed</h5>
 <ul>
   <li>Fixed a race condition which could cause events to be double-counted if the user had the site open in very many tabs at once.</li>
 </ul>
@@ -1777,14 +1793,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="101">1.0.1</h2>
 
-<h5 id="fixed-109">Fixed</h5>
+<h5 id="fixed-110">Fixed</h5>
 <ul>
   <li>The SDK now logs correctly to the console when enableLogging is true (or toggleAppboyLogging has been called) and no custom logger has been specified.</li>
 </ul>
 
 <h2 id="100">1.0.0</h2>
 
-<h5 id="added-74">Added</h5>
+<h5 id="added-75">Added</h5>
 <ul>
   <li>Respect blacklisted custom events, attributes, and purchases.</li>
 </ul>
@@ -1796,19 +1812,19 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="024">0.2.4</h2>
 
-<h5 id="fixed-110">Fixed</h5>
+<h5 id="fixed-111">Fixed</h5>
 <ul>
   <li>Fixed an issue which was causing the in-app message refresh throttle not to persist beyond a single page load.</li>
 </ul>
 
 <h2 id="023">0.2.3</h2>
 
-<h5 id="added-75">Added</h5>
+<h5 id="added-76">Added</h5>
 <ul>
   <li>Introduce <code class="language-plaintext highlighter-rouge">appboy.display.destroyFeed</code> method to allow integrators to implement a toggle feed button or otherwise hide the feed from code.</li>
 </ul>
 
-<h5 id="fixed-111">Fixed</h5>
+<h5 id="fixed-112">Fixed</h5>
 <ul>
   <li>Prevent potential race condition which could cause news feed cards to not be marked as read for a short amount of time.</li>
 </ul>
@@ -1820,7 +1836,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="022">0.2.2</h2>
 
-<h5 id="fixed-112">Fixed</h5>
+<h5 id="fixed-113">Fixed</h5>
 <ul>
   <li>Fix issue where already-cached news feed cards were not properly having impressions logged when the news feed was first shown.</li>
 </ul>
@@ -1832,12 +1848,12 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="021">0.2.1</h2>
 
-<h5 id="added-76">Added</h5>
+<h5 id="added-77">Added</h5>
 <ul>
   <li>Give the news feed a z-index just below bootstrap modal backdrops.</li>
 </ul>
 
-<h5 id="fixed-113">Fixed</h5>
+<h5 id="fixed-114">Fixed</h5>
 <ul>
   <li>Support legacy Internet Explorer (complete IE9 support, generally functional IE8 support).</li>
 </ul>
@@ -1849,21 +1865,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="020">0.2.0</h2>
 
-<h5 id="added-77">Added</h5>
+<h5 id="added-78">Added</h5>
 <ul>
   <li>Added Braze news feed support.</li>
 </ul>
 
 <h2 id="015">0.1.5</h2>
 
-<h5 id="fixed-114">Fixed</h5>
+<h5 id="fixed-115">Fixed</h5>
 <ul>
   <li>Correctly identify IE11.</li>
 </ul>
 
 <h2 id="014">0.1.4</h2>
 
-<h5 id="fixed-115">Fixed</h5>
+<h5 id="fixed-116">Fixed</h5>
 <ul>
   <li>Fixed issue where SlideUp message clicks with a clickAction of URI were not being respected.</li>
   <li>Fixed issue where Date custom attributes, custom event properties, and purchase properties were not being recognized as Dates by the Braze platform.</li>
@@ -1871,7 +1887,7 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="013">0.1.3</h2>
 
-<h5 id="added-78">Added</h5>
+<h5 id="added-79">Added</h5>
 <ul>
   <li>Add support for more purchase currencies, allow lowercase currencies.</li>
 </ul>
@@ -1898,21 +1914,21 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="010">0.1.0</h2>
 
-<h5 id="added-79">Added</h5>
+<h5 id="added-80">Added</h5>
 <ul>
   <li>Support in-app messages.</li>
 </ul>
 
 <h2 id="005">0.0.5</h2>
 
-<h5 id="fixed-116">Fixed</h5>
+<h5 id="fixed-117">Fixed</h5>
 <ul>
   <li>Fixed critical issue which caused browser tabs to become unresponsive with no network connection.</li>
 </ul>
 
 <h2 id="004">0.0.4</h2>
 
-<h5 id="fixed-117">Fixed</h5>
+<h5 id="fixed-118">Fixed</h5>
 <ul>
   <li>Defend against NS_ERROR_FILE_CORRUPTED (corrupted browser SQLite database) and more generally against inability to use localStorage.</li>
 </ul>
@@ -1926,14 +1942,14 @@ This includes removal of the <code class="language-plaintext highlighter-rouge">
 
 <h2 id="002">0.0.2</h2>
 
-<h5 id="fixed-118">Fixed</h5>
+<h5 id="fixed-119">Fixed</h5>
 <ul>
   <li>Fixed a bug where due to minification, locally stored data was version-specific.</li>
 </ul>
 
 <h2 id="001">0.0.1</h2>
 
-<h5 id="fixed-119">Fixed</h5>
+<h5 id="fixed-120">Fixed</h5>
 <ul>
   <li>Fixed bug where multibyte UTF-8 characters were being rejected for various attributes.</li>
   <li>Harden usage of localStorage slightly.</li>
@@ -1960,11 +1976,20 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 
 
+<h2 id="4511">45.1.1</h2>
+
+<p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.1">Release Date</a></p>
+
+<h5 id="fixed">Fixed</h5>
+<ul>
+  <li>Fixed an issue where push registration was missed, and later sends were recorded as uninstalls, when an app’s own <code class="language-plaintext highlighter-rouge">FirebaseMessagingService</code> did not forward the Firebase Installation ID from <code class="language-plaintext highlighter-rouge">onRegistered</code>.</li>
+</ul>
+
 <h2 id="4510">45.1.0</h2>
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v45.1.0">Release Date</a></p>
 
-<h5 id="fixed">Fixed</h5>
+<h5 id="fixed-1">Fixed</h5>
 <ul>
   <li>Fixed an issue where a failed push image download delayed the notification. The notification is now posted after one attempt, without the image when that attempt fails.</li>
   <li>Fixed an issue where a Full in-app message with text and an image could show no image, with the text at the top of the screen, after the app resumes from the background.</li>
@@ -1995,7 +2020,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li>Updated Kotlin from 2.2.20 to 2.4.21.</li>
 </ul>
 
-<h5 id="fixed-1">Fixed</h5>
+<h5 id="fixed-2">Fixed</h5>
 <ul>
   <li>Fixed a freeze when the SDK blocked the shared IO thread pool. Content Card <code class="language-plaintext highlighter-rouge">logImpression()</code> and <code class="language-plaintext highlighter-rouge">logClick()</code>, banner impression logging, banner loading, and SDK network requests that wait on storage now use their own threads, so a burst of that work cannot stall the app’s other background work.</li>
   <li>Fixed an issue where a slideup in-app message could stay on screen if it was dismissed without animation while its closing animation was running. See <a href="https://github.com/braze-inc/braze-android-sdk/issues/118">#118</a>.</li>
@@ -2031,7 +2056,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li><code class="language-plaintext highlighter-rouge">com.braze:android-sdk-jetpack-compose</code> no longer depends on <code class="language-plaintext highlighter-rouge">androidx.compose.material:material</code> (Material 2) and now depends on <code class="language-plaintext highlighter-rouge">androidx.compose.material3:material3</code>. If your app imports <code class="language-plaintext highlighter-rouge">androidx.compose.material</code> and relied on the SDK to provide it, add <code class="language-plaintext highlighter-rouge">androidx.compose.material:material</code> to your own dependencies.</li>
 </ul>
 
-<h5 id="fixed-2">Fixed</h5>
+<h5 id="fixed-3">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">BrazeWebViewActivity</code> showed a blank screen while web content loaded. An indeterminate spinner is now shown until the page finishes loading or the main frame fails. Host apps that override the <code class="language-plaintext highlighter-rouge">com_braze_webview_activity</code> layout should include a <code class="language-plaintext highlighter-rouge">ProgressBar</code> with id <code class="language-plaintext highlighter-rouge">com_braze_webview_activity_progress_bar</code> to keep the spinner. Subclasses can show and hide that spinner with <code class="language-plaintext highlighter-rouge">onMainFrameLoadStarted</code>, <code class="language-plaintext highlighter-rouge">onMainFrameLoadEnded</code>, and <code class="language-plaintext highlighter-rouge">hideWebViewLoadingIndicator</code>. See <a href="https://github.com/braze-inc/braze-android-sdk/issues/117">#117</a>.</li>
   <li>Fixed <code class="language-plaintext highlighter-rouge">BrazeLogger.e()</code> so it is written at Android log priority ERROR instead of DEBUG, and error logs with no exception so they are written at ERROR instead of WARN.</li>
@@ -2079,7 +2104,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li>Banner storage supports a server-configurable content cache limit (default 50 MB). When enabled, over-cap refreshes evict the largest existing banners first and log an internal error event with banner id and placement id. Config changes apply on the next refresh or cache load.</li>
 </ul>
 
-<h5 id="fixed-3">Fixed</h5>
+<h5 id="fixed-4">Fixed</h5>
 <ul>
   <li>Fixed a crash involving the Firebase Performance Monitoring Gradle plugin on Android 11 (API 30) and higher where manual connection disconnects could cause a host app crash. The SDK now handles such failures when it closes the connection and when it processes network connectivity callbacks.</li>
   <li>Fixed an issue where refreshing banners while a test send was displayed could evict unrelated cached banners.</li>
@@ -2101,7 +2126,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v43.2.0">Release Date</a></p>
 
-<h5 id="fixed-4">Fixed</h5>
+<h5 id="fixed-5">Fixed</h5>
 <ul>
   <li>Fixed an issue where calling <code class="language-plaintext highlighter-rouge">wipeData()</code>, <code class="language-plaintext highlighter-rouge">disableSdk()</code>, or <code class="language-plaintext highlighter-rouge">logout()</code> while the SDK was still initializing could crash the host app with an uncaught <code class="language-plaintext highlighter-rouge">CancellationException</code>.</li>
   <li>Fixed an issue where the Content Cards feed rendered underneath the status bar and navigation bar on apps targeting API 35 and higher, where the system enforces edge-to-edge display. <code class="language-plaintext highlighter-rouge">ContentCardsFragment</code> now applies the system bar and display cutout insets as padding on its <code class="language-plaintext highlighter-rouge">RecyclerView</code> and offsets the pull-to-refresh indicator by the same top inset.
@@ -2123,7 +2148,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v43.1.1">Release Date</a></p>
 
-<h5 id="fixed-5">Fixed</h5>
+<h5 id="fixed-6">Fixed</h5>
 <ul>
   <li>Fixed published AAR metadata requiring consuming apps to compile against API 37. Consuming projects may use compileSdk 21 or later.</li>
 </ul>
@@ -2132,7 +2157,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v43.1.0">Release Date</a></p>
 
-<h5 id="fixed-6">Fixed</h5>
+<h5 id="fixed-7">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">BannerView</code> could call <code class="language-plaintext highlighter-rouge">WebView</code> APIs after <code class="language-plaintext highlighter-rouge">destroy()</code> when async banner HTML loading ran after an embedder tore down the view (e.g. Flutter or React Native platform views).</li>
   <li>Fixed a potential ANR when setting <code class="language-plaintext highlighter-rouge">BannerView.placementId</code> (including during Compose <code class="language-plaintext highlighter-rouge">AndroidView</code> composition). Banner resolution via <code class="language-plaintext highlighter-rouge">Braze.getBanner</code> now runs off the main thread; WebView updates still apply on the main thread.</li>
@@ -2167,7 +2192,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   </li>
 </ul>
 
-<h5 id="fixed-7">Fixed</h5>
+<h5 id="fixed-8">Fixed</h5>
 <ul>
   <li>Fixed an issue where setting a custom attribute with an array of JSON objects via the HTML In-App Message or Banner JS bridge would incorrectly store the elements as strings instead of structured objects. Arrays of objects passed to <code class="language-plaintext highlighter-rouge">brazeBridge.getUser().setCustomUserAttribute()</code> are now routed to the native <code class="language-plaintext highlighter-rouge">setCustomUserAttribute(key, JSONArray)</code> API, matching the behavior of the iOS SDK.</li>
   <li>Fixed a potential ANR in <code class="language-plaintext highlighter-rouge">Card.logImpression()</code> and <code class="language-plaintext highlighter-rouge">Card.logClick()</code> where synchronous disk I/O on the calling thread could block the main thread. Both operations are now dispatched asynchronously via <code class="language-plaintext highlighter-rouge">BrazeCoroutineScope</code>.</li>
@@ -2206,7 +2231,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v42.3.1">Release Date</a></p>
 
-<h5 id="fixed-8">Fixed</h5>
+<h5 id="fixed-9">Fixed</h5>
 <ul>
   <li>Fixed an issue where HTML In-App Messages displayed during an Activity transition could remain visible but not dismissable after carryover.</li>
 </ul>
@@ -2220,7 +2245,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li><strong>BannerView</strong>: <code class="language-plaintext highlighter-rouge">BannerDismissSnapshot</code> fields passed to <code class="language-plaintext highlighter-rouge">onDismissCallback</code> are now non-null. If the SDK cannot resolve <code class="language-plaintext highlighter-rouge">placementId</code>, <code class="language-plaintext highlighter-rouge">stableKey</code>, or <code class="language-plaintext highlighter-rouge">trackingId</code>, the callback is skipped and a warning is logged.</li>
 </ul>
 
-<h5 id="fixed-9">Fixed</h5>
+<h5 id="fixed-10">Fixed</h5>
 <ul>
   <li>Fixed the <code class="language-plaintext highlighter-rouge">android-sdk-jetpack-compose</code> Maven metadata to publish BOM-managed Compose dependencies, including <code class="language-plaintext highlighter-rouge">androidx.compose.material:material</code>, so <code class="language-plaintext highlighter-rouge">ContentCardsList</code> can resolve Material pull refresh classes without requiring apps to add Material 2 manually.</li>
   <li>Fixed a potential ANR when backgrounding the app while a default HTML In-App Message WebView is visible (for example when using <code class="language-plaintext highlighter-rouge">BrazeActivityLifecycleCallbackListener</code> with the default persist-WebView-on-background behavior). <code class="language-plaintext highlighter-rouge">WebView.onPause()</code> is now deferred until after <code class="language-plaintext highlighter-rouge">onActivityPaused</code> returns.</li>
@@ -2267,7 +2292,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   </li>
 </ul>
 
-<h5 id="fixed-10">Fixed</h5>
+<h5 id="fixed-11">Fixed</h5>
 <ul>
   <li>Fixed an issue where non-HTML In-App Message view creation was dispatched to a background thread, causing an <code class="language-plaintext highlighter-rouge">IllegalArgumentException</code> when image loaders like Glide require the main thread. See <a href="https://github.com/braze-inc/braze-android-sdk/issues/102">#102</a> for details.</li>
   <li>Fixed an issue where in-app messages from a previous user session could be presented after <code class="language-plaintext highlighter-rouge">changeUser()</code> is called. On user change, the in-app message stack, event map, and any carryover or unregistered messages are now unconditionally cleared.</li>
@@ -2292,7 +2317,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v41.1.1">Release Date</a></p>
 
-<h5 id="fixed-11">Fixed</h5>
+<h5 id="fixed-12">Fixed</h5>
 <ul>
   <li>Fixed an issue where calling <code class="language-plaintext highlighter-rouge">wipeData()</code> could result in SDK read/writes not working until the app was restarted.
     <ul>
@@ -2322,7 +2347,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li>Renamed <code class="language-plaintext highlighter-rouge">BrazeConfigurationProvider.isLocationCollectionEnabled</code> to <code class="language-plaintext highlighter-rouge">isAutomaticLocationCollectionEnabled</code>.</li>
 </ul>
 
-<h5 id="fixed-12">Fixed</h5>
+<h5 id="fixed-13">Fixed</h5>
 <ul>
   <li>Fixed an issue where manual location tracking was being blocked by automatic location tracking.
     <ul>
@@ -2341,7 +2366,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v40.2.0">Release Date</a></p>
 
-<h5 id="fixed-13">Fixed</h5>
+<h5 id="fixed-14">Fixed</h5>
 <ul>
   <li>Fixed a potential memory leak in the activity lifecycle. See <a href="https://github.com/braze-inc/braze-android-sdk/issues/86">#86</a> for details.</li>
   <li>Fixed an issue when pressing the Back button from the Accessibility menu to dismiss an in-app message, occurring on Samsung devices running on Android 16 or higher.</li>
@@ -2351,7 +2376,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v40.1.1">Release Date</a></p>
 
-<h5 id="fixed-14">Fixed</h5>
+<h5 id="fixed-15">Fixed</h5>
 <ul>
   <li>Fixed a potential memory leak in session management. See <a href="https://github.com/braze-inc/braze-android-sdk/issues/86">#86</a> for details.</li>
   <li>Fixed an issue with multiple sessions being opened when transparent activities are present.</li>
@@ -2361,7 +2386,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v40.1.0">Release Date</a></p>
 
-<h5 id="fixed-15">Fixed</h5>
+<h5 id="fixed-16">Fixed</h5>
 <ul>
   <li>Fixed an error that could occur when a WebView failed to render correctly.</li>
   <li>Fixed an issue with location collection on pre-Android 11 devices.</li>
@@ -2377,7 +2402,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v40.0.2">Release Date</a></p>
 
-<h5 id="fixed-16">Fixed</h5>
+<h5 id="fixed-17">Fixed</h5>
 <ul>
   <li>Fixed an issue with <code class="language-plaintext highlighter-rouge">com.braze.Braze.Companion#disableDelayedInitialization</code> on low end devices.</li>
 </ul>
@@ -2404,7 +2429,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   </li>
 </ul>
 
-<h5 id="fixed-17">Fixed</h5>
+<h5 id="fixed-18">Fixed</h5>
 <ul>
   <li>Fixed an issue where calls to <code class="language-plaintext highlighter-rouge">wipeData()</code> followed by <code class="language-plaintext highlighter-rouge">enableSdk()</code> could result in certain SDK data being unusable until the app was restarted.
     <ul>
@@ -2436,7 +2461,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li>Changed the behavior of <code class="language-plaintext highlighter-rouge">Braze.subscribeToContentCardsUpdates()</code> to immediately return cached Content Cards after registering the subscriber.</li>
 </ul>
 
-<h5 id="fixed-18">Fixed</h5>
+<h5 id="fixed-19">Fixed</h5>
 <ul>
   <li>Fixed a race condition in <code class="language-plaintext highlighter-rouge">BrazeBootReceiver</code> which could cause a crash upon SDK initialization.</li>
 </ul>
@@ -2507,7 +2532,7 @@ You can also find a copy of the [Android Braze SDK changelog on GitHub](https://
   <li>Removed <code class="language-plaintext highlighter-rouge">IBraze.getInstallTrackingId()</code>. Please use <code class="language-plaintext highlighter-rouge">IBraze.deviceId</code> instead.</li>
 </ul>
 
-<h5 id="fixed-19">Fixed</h5>
+<h5 id="fixed-20">Fixed</h5>
 <ul>
   <li>Fixed an issue where a <code class="language-plaintext highlighter-rouge">LeakedClosableViolation</code> would occur when disabling and re-enabling the SDK.</li>
   <li>Fixed an issue with Android TalkBack announcing “double tap to activate” on header and body text in In-App Messages.</li>
@@ -2556,7 +2581,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>AndroidX Compose BOM updated to 2025.04.01 to handle updates in the Jetpack Compose APIs.</li>
 </ul>
 
-<h5 id="fixed-20">Fixed</h5>
+<h5 id="fixed-21">Fixed</h5>
 <ul>
   <li>Fixed a potential issue where the SDK could incorrectly calculate in-flight In-App Message requests and prevent new In-App Messages from being triggered.</li>
   <li>Ensured that Content Cards, In-App Messages, Feature Flags, and Banners are cleared when calling <code class="language-plaintext highlighter-rouge">Braze.wipeData()</code>.</li>
@@ -2607,7 +2632,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-21">Fixed</h5>
+<h5 id="fixed-22">Fixed</h5>
 <ul>
   <li>Control banners will invoke <code class="language-plaintext highlighter-rouge">bannerView.heightCallback</code> with a value of 0.0. Previously it was not being called for control banners.</li>
   <li>Fixed an issue where sending a test banner from the dashboard would not update immediately.</li>
@@ -2646,7 +2671,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Added a callback in <code class="language-plaintext highlighter-rouge">BannerJavascriptInterface</code> for dynamically setting the height of a Banner.</li>
 </ul>
 
-<h4 id="fixed-22">Fixed</h4>
+<h4 id="fixed-23">Fixed</h4>
 <ul>
   <li>Fixed an issue where automatic location collection being disabled would also disable Geofences.</li>
 </ul>
@@ -2655,7 +2680,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v33.1.0">Release Date</a></p>
 
-<h5 id="fixed-23">Fixed</h5>
+<h5 id="fixed-24">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">ContentCardsFragment</code> would not show the empty state if the user had only control cards.</li>
 </ul>
@@ -2698,7 +2723,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Updated Kotlin from 1.8 to Kotlin 2.0.</li>
 </ul>
 
-<h5 id="fixed-24">Fixed</h5>
+<h5 id="fixed-25">Fixed</h5>
 <ul>
   <li>Braze HTML In-App Message bridge method <code class="language-plaintext highlighter-rouge">incrementCustomUserAttribute()</code> will use the provided value as the increment amount instead of always incrementing by 1.</li>
   <li>Fixed an issue where In-App Message text alignments would not match what was set in the dashboard in some cases.
@@ -2720,7 +2745,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v32.1.0">Release Date</a></p>
 
-<h5 id="fixed-25">Fixed</h5>
+<h5 id="fixed-26">Fixed</h5>
 <ul>
   <li>Fixed an issue where geofence events could not be sent when the app is in the background.</li>
   <li>Fixed an issue where In-App Messages would fail to be dismissed when the host app is using the predictive back gesture.</li>
@@ -2756,7 +2781,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-26">Fixed</h5>
+<h5 id="fixed-27">Fixed</h5>
 <ul>
   <li>Fixed an issue where closing an In-App Message could throw an error if the previously focused <code class="language-plaintext highlighter-rouge">View</code> was removed.</li>
   <li>Fixed an issue where some In-App Messages could display after their expiration time.</li>
@@ -2782,7 +2807,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v31.1.0">Release Date</a></p>
 
-<h5 id="fixed-27">Fixed</h5>
+<h5 id="fixed-28">Fixed</h5>
 <ul>
   <li>Added <code class="language-plaintext highlighter-rouge">getTimestampProperty(key)</code> to <code class="language-plaintext highlighter-rouge">FeatureFlag</code> and deprecated <code class="language-plaintext highlighter-rouge">getTimestamp(key)</code> for consistency.</li>
 </ul>
@@ -2805,7 +2830,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-28">Fixed</h5>
+<h5 id="fixed-29">Fixed</h5>
 <ul>
   <li>Fixed the potential for <code class="language-plaintext highlighter-rouge">ViewUtils.removeViewFromParent</code> to cause a crash.</li>
   <li>Fixed an issue where an HTML In-App Message could crash if a bad external link had a query parameter of <code class="language-plaintext highlighter-rouge">target="_blank"</code>. Thanks to <code class="language-plaintext highlighter-rouge">@chenxiangcxc</code> for finding the issue.</li>
@@ -2827,7 +2852,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v30.4.0">Release Date</a></p>
 
-<h5 id="fixed-29">Fixed</h5>
+<h5 id="fixed-30">Fixed</h5>
 <ul>
   <li>Fixed an issue with <code class="language-plaintext highlighter-rouge">com.braze.support.DateTimeUtils.nowInMilliseconds()</code> where, in the event of the device network time clock not being available, the SDK would continually log about the error.</li>
 </ul>
@@ -2859,7 +2884,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v30.1.1">Release Date</a></p>
 
-<h5 id="fixed-30">Fixed</h5>
+<h5 id="fixed-31">Fixed</h5>
 <ul>
   <li>Fixed an issue where the SDK would fail to unregister session seal broadcast receivers.
     <ul>
@@ -2899,7 +2924,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-31">Fixed</h5>
+<h5 id="fixed-32">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">ImageView.setBitmap</code> was being called on a non-UI thread, causing <code class="language-plaintext highlighter-rouge">CalledFromWrongThreadException</code>.</li>
   <li>Fixed an issue where a StrictMode <code class="language-plaintext highlighter-rouge">DiskReadViolation</code> would occur when displaying an In-app Message. Thanks to @auxDK for finding the issue.</li>
@@ -2925,7 +2950,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v29.0.1">Release Date</a></p>
 
-<h5 id="fixed-32">Fixed</h5>
+<h5 id="fixed-33">Fixed</h5>
 <ul>
   <li>Fixed an issue where Content Cards saved directly to storage via API triggered campaigns could be purged after syncs.</li>
   <li>Fixed an issue with the default Content Card feed where images provided without default aspect ratios would display with the wrong dynamic aspect ratio.</li>
@@ -2942,7 +2967,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Device brand information is now sent. If you want to block this, see <a href="https://www.braze.com/docs/developer_guide/platform_integration_guides/sdk_primer#blocking-data-collection">Blocking data collection</a>.</li>
 </ul>
 
-<h5 id="fixed-33">Fixed</h5>
+<h5 id="fixed-34">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">NotificationTrampolineActivity</code> would sometimes appear in the list of recent tasks.</li>
 </ul>
@@ -2982,7 +3007,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Refactored <code class="language-plaintext highlighter-rouge">DefaultInAppMessageViewWrapper.createButtonClickListener()</code> into <code class="language-plaintext highlighter-rouge">DefaultInAppMessageViewWrapper.createButtonClickListeners()</code>.</li>
 </ul>
 
-<h5 id="fixed-34">Fixed</h5>
+<h5 id="fixed-35">Fixed</h5>
 <ul>
   <li>Fixed an issue where Firebase fallback service had a null <code class="language-plaintext highlighter-rouge">Context</code>.</li>
   <li>Fixed an issue where calling <code class="language-plaintext highlighter-rouge">requestPushPermission()</code> before <code class="language-plaintext highlighter-rouge">closeMessage()</code> in the HTML bridge could result in the HTML IAM remaining in the view hierarchy.</li>
@@ -2996,7 +3021,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <h2 id="2701">27.0.1</h2>
 
-<h5 id="fixed-35">Fixed</h5>
+<h5 id="fixed-36">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in version 26.1.0 where additional empty network requests were sent on <code class="language-plaintext highlighter-rouge">openSession</code> calls. Customers on v27.0.0 are strongly encouraged to upgrade.</li>
 </ul>
@@ -3012,14 +3037,14 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Removed <code class="language-plaintext highlighter-rouge">IInAppMessage.logDisplayFailure()</code>.</li>
 </ul>
 
-<h5 id="fixed-36">Fixed</h5>
+<h5 id="fixed-37">Fixed</h5>
 <ul>
   <li>Fixed the behavior of HTML In-App messages to restrict remote navigation inputs to their display WebView during message display on non touch-mode devices.</li>
 </ul>
 
 <h2 id="2632">26.3.2</h2>
 
-<h5 id="fixed-37">Fixed</h5>
+<h5 id="fixed-38">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in version 26.1.0 where additional empty network requests were sent on <code class="language-plaintext highlighter-rouge">openSession</code> calls. Customers on v26.3.0 and v26.3.1 are strongly encouraged to upgrade.</li>
 </ul>
@@ -3030,7 +3055,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p>⚠️ This version has a known issue. Please upgrade to v33.0.0.</p>
 
-<h5 id="fixed-38">Fixed</h5>
+<h5 id="fixed-39">Fixed</h5>
 <ul>
   <li>Internal bug fixes for an upcoming Braze push feature.</li>
 </ul>
@@ -3056,7 +3081,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p>⚠️ This version has a known issue. Please upgrade to v33.0.0.</p>
 
-<h5 id="fixed-39">Fixed</h5>
+<h5 id="fixed-40">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in version 26.1.0 where additional empty network requests were sent on <code class="language-plaintext highlighter-rouge">openSession</code> calls. Customers on v26.2.0 are strongly encouraged to upgrade.</li>
 </ul>
@@ -3067,7 +3092,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p>⚠️ This version has a known issue. Please upgrade to v33.0.0.</p>
 
-<h5 id="fixed-40">Fixed</h5>
+<h5 id="fixed-41">Fixed</h5>
 <ul>
   <li>Fixed an issue with Unity not properly forwarding messages to the Braze Unity internal layer for In-App Message events.</li>
   <li>Fixed an issue on Android 13+ devices where push subscriptions would be set to <code class="language-plaintext highlighter-rouge">OPTED_IN</code> on every session after the user granted push permissions. Now, the SDK sets the user to <code class="language-plaintext highlighter-rouge">OPTED_IN</code> only once immediately after the user grants push permissions.</li>
@@ -3082,7 +3107,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p>⚠️ This version has a known issue. Please upgrade to v33.0.0.</p>
 
-<h5 id="fixed-41">Fixed</h5>
+<h5 id="fixed-42">Fixed</h5>
 <ul>
   <li>Fixed a bug introduced in version 26.1.0 where additional empty network requests were sent on <code class="language-plaintext highlighter-rouge">openSession</code> calls. Customers on v26.1.0 are strongly encouraged to upgrade.</li>
 </ul>
@@ -3126,7 +3151,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-42">Fixed</h5>
+<h5 id="fixed-43">Fixed</h5>
 <ul>
   <li>Fixed an issue where a slideup In-App Message would not be auto-dismissed if the user interacted with it.</li>
   <li>Fixed an issue where a user’s push subscription state changed to “subscribed” instead of “opted in” upon accepting the Android 13+ push prompt.</li>
@@ -3160,7 +3185,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v24.3.0">Release Date</a></p>
 
-<h5 id="fixed-43">Fixed</h5>
+<h5 id="fixed-44">Fixed</h5>
 <ul>
   <li>Fixed an issue where the SDK would attempt to to access the visual service WindowManager from non-visual contexts, resulting in benign StrictMode errors.</li>
   <li>Added <code class="language-plaintext highlighter-rouge">@JvmStatic</code> to <code class="language-plaintext highlighter-rouge">com.braze.push.BrazeHuaweiPushHandler.handleHmsRemoteMessageData()</code>.</li>
@@ -3259,7 +3284,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v23.3.0">Release Date</a></p>
 
-<h5 id="fixed-44">Fixed</h5>
+<h5 id="fixed-45">Fixed</h5>
 <ul>
   <li>Fixed the behavior of the Braze HTML In-App Message bridge method <code class="language-plaintext highlighter-rouge">requestPushPermission()</code> to not cause the in-app message to reload.</li>
   <li>Fixed <code class="language-plaintext highlighter-rouge">com.braze.ui.inappmessage.views.InAppMessageImageView</code> to guard against null values of <code class="language-plaintext highlighter-rouge">InAppMessageImageView.inAppRadii</code>.</li>
@@ -3275,7 +3300,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v23.2.1">Release Date</a></p>
 
-<h5 id="fixed-45">Fixed</h5>
+<h5 id="fixed-46">Fixed</h5>
 <ul>
   <li>Fixed the fields of <code class="language-plaintext highlighter-rouge">DefaultInAppMessageViewWrapper</code> to be <code class="language-plaintext highlighter-rouge">open</code>, allowing them to be subclassed in Kotlin properly.</li>
 </ul>
@@ -3284,7 +3309,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v23.2.0">Release Date</a></p>
 
-<h5 id="fixed-46">Fixed</h5>
+<h5 id="fixed-47">Fixed</h5>
 <ul>
   <li>Fixed the fields of <code class="language-plaintext highlighter-rouge">DefaultInAppMessageViewWrapper</code> to be <code class="language-plaintext highlighter-rouge">protected</code>, allowing them to be subclassed.</li>
   <li>Fixed <code class="language-plaintext highlighter-rouge">BrazeNotificationPayload</code> and <code class="language-plaintext highlighter-rouge">BrazePushReceiver</code> to not hold onto an Activity context for longer than needed.</li>
@@ -3319,7 +3344,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v23.1.1">Release Date</a></p>
 
-<h5 id="fixed-47">Fixed</h5>
+<h5 id="fixed-48">Fixed</h5>
 <ul>
   <li>Fixed the <code class="language-plaintext highlighter-rouge">DefaultInAppMessageViewWrapper</code> to be Kotlin open, allowing it to be subclassed.</li>
 </ul>
@@ -3339,7 +3364,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v23.0.1">Release Date</a></p>
 
-<h5 id="fixed-48">Fixed</h5>
+<h5 id="fixed-49">Fixed</h5>
 <ul>
   <li>Fixed an issue where <code class="language-plaintext highlighter-rouge">BaseCardView</code> would sometimes have the wrong size for a given image.</li>
 </ul>
@@ -3358,7 +3383,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li><code class="language-plaintext highlighter-rouge">BaseContentCardView.bindViewHolder()</code> now takes <code class="language-plaintext highlighter-rouge">Card</code> instead of generic type.</li>
 </ul>
 
-<h5 id="fixed-49">Fixed</h5>
+<h5 id="fixed-50">Fixed</h5>
 <ul>
   <li>Fixed an issue where apps with a target of Android 12 running on Android 13 devices would not automatically create a default notification channel upon a push notification being received.</li>
 </ul>
@@ -3390,7 +3415,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Replaced <code class="language-plaintext highlighter-rouge">IAppboyNotificationFactory</code> with <code class="language-plaintext highlighter-rouge">IBrazeNotificationFactory</code>.</li>
 </ul>
 
-<h5 id="fixed-50">Fixed</h5>
+<h5 id="fixed-51">Fixed</h5>
 <ul>
   <li>Fixed an issue in <code class="language-plaintext highlighter-rouge">BrazePushReceiver</code> where eager In-App Message test displays and Content Card serializations from push notifications wouldn’t work unless notifications were enabled on the device.</li>
   <li>Fixed an issue where devices between the API 19 up to API 29 would not perform automatic data syncs in some cases.</li>
@@ -3458,7 +3483,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li><code class="language-plaintext highlighter-rouge">UriAction.channel</code> is now <code class="language-plaintext highlighter-rouge">Channel.CONTENT_CARD</code> for actions that originate from a Content Card instead of <code class="language-plaintext highlighter-rouge">Channel.NEWS_FEED</code>.</li>
 </ul>
 
-<h5 id="fixed-51">Fixed</h5>
+<h5 id="fixed-52">Fixed</h5>
 <ul>
   <li>Fixed an issue that would prevent SDK Authentication errors from being retried.</li>
 </ul>
@@ -3536,7 +3561,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Removed <code class="language-plaintext highlighter-rouge">BrazeUser.setAvatarImageUrl(String)</code>.</li>
 </ul>
 
-<h5 id="fixed-52">Fixed</h5>
+<h5 id="fixed-53">Fixed</h5>
 <ul>
   <li>Fixed the startup behavior of the SDK to not perform caller thread blocking operations when setting up SharedPreferences and other disk reading I/O.</li>
   <li>Fixed a potential issue where the default implementation of <code class="language-plaintext highlighter-rouge">Webview.onRenderProcessGone()</code> could lead to app crashes. Thanks to @ankitsingh08 for finding the issue.</li>
@@ -3560,7 +3585,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v18.0.1">Release Date</a></p>
 
-<h5 id="fixed-53">Fixed</h5>
+<h5 id="fixed-54">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 17.0.0 where some HTML In-App Message zip asset files containing hidden <code class="language-plaintext highlighter-rouge">__MACOSX</code> folders without a corresponding entry for that folder would cause the in-app message to fail to display.</li>
 </ul>
@@ -3608,7 +3633,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-54">Fixed</h5>
+<h5 id="fixed-55">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 15.0.0 where Full in-app messages on tablets may have had an incorrect background color.</li>
 </ul>
@@ -3688,7 +3713,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-55">Fixed</h5>
+<h5 id="fixed-56">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 13.1.0 where session start location updates would fail to update on pre API 30 devices.</li>
   <li>Fixed an issue introduced in 13.1.0 where geofence update events would fail to update properly.</li>
@@ -3815,7 +3840,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v14.0.1">Release Date</a></p>
 
-<h5 id="fixed-56">Fixed</h5>
+<h5 id="fixed-57">Fixed</h5>
 <ul>
   <li>Fixed an issue with <code class="language-plaintext highlighter-rouge">BrazeProperties</code> not being kept via proguard rules.</li>
   <li>Fixed an issue on TV integrations where in app messages wouldn’t properly be given focus when visible.</li>
@@ -3887,7 +3912,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   <li>Added support for new SDK Authentication feature.</li>
 </ul>
 
-<h5 id="fixed-57">Fixed</h5>
+<h5 id="fixed-58">Fixed</h5>
 <ul>
   <li>Fixed an issue with <code class="language-plaintext highlighter-rouge">setIsInAppMessageAccessibilityExclusiveModeEnabled()</code> not being respected if set via runtime configuration. Setting this value via XML was unaffected.</li>
   <li>Fixed an issue with the SDK repeatedly failing to initialize when not properly setting a Braze API key.</li>
@@ -3906,7 +3931,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v13.1.1">Release Date</a></p>
 
-<h5 id="fixed-58">Fixed</h5>
+<h5 id="fixed-59">Fixed</h5>
 <ul>
   <li>Fixed an issue with the <code class="language-plaintext highlighter-rouge">NotificationTrampolineActivity</code> being opened on notification delete intents.</li>
 </ul>
@@ -3954,7 +3979,7 @@ This release reverts the increase to the minimum Android SDK version of the Braz
   </li>
 </ul>
 
-<h5 id="fixed-59">Fixed</h5>
+<h5 id="fixed-60">Fixed</h5>
 <ul>
   <li>Changed the <code class="language-plaintext highlighter-rouge">AppboyContentCardsFragment.ContentCardsUpdateRunnable</code> to determine network unavailability and feed emptiness based on the filtered list of cards and not the original input list of cards.</li>
   <li>Fixed an issue with IAM display where a deleted local image would result in a failed image display.</li>
@@ -3984,7 +4009,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   <li>Renamed <code class="language-plaintext highlighter-rouge">firebase_messaging_service_automatically_register_on_new_token</code> to <code class="language-plaintext highlighter-rouge">com_appboy_firebase_messaging_service_automatically_register_on_new_token</code> in <code class="language-plaintext highlighter-rouge">appboy.xml</code> configuration.</li>
 </ul>
 
-<h5 id="fixed-60">Fixed</h5>
+<h5 id="fixed-61">Fixed</h5>
 <ul>
   <li>Fixed an issue with the default image loader not properly setting image bitmaps on API 23 and below devices.</li>
   <li>Fixed an issue where the <code class="language-plaintext highlighter-rouge">AppboyInAppMessageManager.ensureSubscribedToInAppMessageEvents()</code> method wouldn’t properly resubscribe after disabling and re-enabling the SDK.</li>
@@ -4034,7 +4059,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   <li>Deprecated <code class="language-plaintext highlighter-rouge">AppboyConfig.Builder.setDeviceObjectWhitelistEnabled()</code> in favor of <code class="language-plaintext highlighter-rouge">AppboyConfig.Builder.setDeviceObjectAllowlistEnabled()</code>.</li>
 </ul>
 
-<h5 id="fixed-61">Fixed</h5>
+<h5 id="fixed-62">Fixed</h5>
 <ul>
   <li>Fixed an issue where the <code class="language-plaintext highlighter-rouge">AppboyContentCardsFragment</code> would not transition a custom <code class="language-plaintext highlighter-rouge">IContentCardsUpdateHandler</code> or <code class="language-plaintext highlighter-rouge">IContentCardsViewBindingHandler</code> implementation in <code class="language-plaintext highlighter-rouge">onSaveInstanceState()</code>, which caused the defaults for both to be used instead.</li>
   <li>Fixed an issue with deeplink handling where push action button deeplinks would only work once throughout the lifetime of the application.</li>
@@ -4060,7 +4085,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   <li>Added support for receiving messages via the Huawei Messaging Service.</li>
 </ul>
 
-<h5 id="fixed-62">Fixed</h5>
+<h5 id="fixed-63">Fixed</h5>
 <ul>
   <li>Fixed minor display issues with Inline Image Push.</li>
 </ul>
@@ -4091,7 +4116,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   <li>Added support for <code class="language-plaintext highlighter-rouge">com_appboy_inapp_show_inapp_messages_automatically</code> boolean configuration for Unity.</li>
 </ul>
 
-<h5 id="fixed-63">Fixed</h5>
+<h5 id="fixed-64">Fixed</h5>
 <ul>
   <li>Fixed support for dark mode in HTML in-app messages and remote urls opened in <code class="language-plaintext highlighter-rouge">AppboyWebViewActivity</code> for deeplinks via the <code class="language-plaintext highlighter-rouge">prefers-color-scheme: dark</code> css style.
     <ul>
@@ -4128,7 +4153,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   </li>
 </ul>
 
-<h5 id="fixed-64">Fixed</h5>
+<h5 id="fixed-65">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app message icon TextViews could throw a <code class="language-plaintext highlighter-rouge">ClassCastException</code> on certain devices and prevent display.</li>
 </ul>
@@ -4219,7 +4244,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   </li>
 </ul>
 
-<h5 id="fixed-65">Fixed</h5>
+<h5 id="fixed-66">Fixed</h5>
 <ul>
   <li>Fixed behavior of the <code class="language-plaintext highlighter-rouge">com.appboy.ui.AppboyContentCardsFragment</code> to not assign margin of the first card in the feed from the top of the feed.</li>
   <li>Fixed an issue with Content Card test sends where the test send wouldn’t be visible in some conditions.</li>
@@ -4239,7 +4264,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v8.0.1">Release Date</a></p>
 
-<h5 id="fixed-66">Fixed</h5>
+<h5 id="fixed-67">Fixed</h5>
 <ul>
   <li>Fixed an Activity resolution issue in <code class="language-plaintext highlighter-rouge">com.appboy.ui.AppboyWebViewActivity</code> by removing a call to <code class="language-plaintext highlighter-rouge">setDownloadListener()</code>.</li>
   <li>Fixed an implementation issue in 8.0.0 related to setting runtime configuration after stopping the SDK.</li>
@@ -4320,7 +4345,7 @@ public int getIntentFlags(IntentFlagPurpose intentFlagPurpose) {
   </li>
 </ul>
 
-<h5 id="fixed-67">Fixed</h5>
+<h5 id="fixed-68">Fixed</h5>
 <ul>
   <li>Fixed an issue where the pending intent flags on a push story only allowed for the main deeplink to be fired once.</li>
   <li>Fixed behavior of the <code class="language-plaintext highlighter-rouge">com.appboy.ui.AppboyContentCardsFragment</code> to not double the margin of the first card in the feed from the top of the feed.</li>
@@ -4374,7 +4399,7 @@ implementation "com.appboy:android-sdk-ui-jetified:${BRAZE_SDK_VERSION}"
   </li>
 </ul>
 
-<h5 id="fixed-68">Fixed</h5>
+<h5 id="fixed-69">Fixed</h5>
 <ul>
   <li>Fixed issue in <code class="language-plaintext highlighter-rouge">AppboyCardAdapter</code> where a card index could be out of bounds when marking a card as seen.</li>
 </ul>
@@ -4426,7 +4451,7 @@ implementation "com.appboy:android-sdk-ui-jetified:${BRAZE_SDK_VERSION}"
   </li>
 </ul>
 
-<h5 id="fixed-69">Fixed</h5>
+<h5 id="fixed-70">Fixed</h5>
 <ul>
   <li>Fixed an issue where Content Cards syncs were suppressed too often.</li>
   <li>Fixed an issue where in-app messages could not be closed on TVs or other devices without touch interactions.</li>
@@ -4462,7 +4487,7 @@ implementation "com.appboy:android-sdk-ui-jetified:${BRAZE_SDK_VERSION}"
   </li>
 </ul>
 
-<h5 id="fixed-70">Fixed</h5>
+<h5 id="fixed-71">Fixed</h5>
 <ul>
   <li>Fixed an issue where multiple calls to <code class="language-plaintext highlighter-rouge">ViewCompat.setOnApplyWindowInsetsListener()</code> could result in in-app messages margins getting applied multiple times instead of exactly once.</li>
   <li>Fixed an issue where pure white <code class="language-plaintext highlighter-rouge">#ffffffff</code> in a dark theme in-app message would not be used when the device was in dark mode.
@@ -4476,7 +4501,7 @@ implementation "com.appboy:android-sdk-ui-jetified:${BRAZE_SDK_VERSION}"
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v4.0.2">Release Date</a></p>
 
-<h5 id="fixed-71">Fixed</h5>
+<h5 id="fixed-72">Fixed</h5>
 <ul>
   <li>Fixed an issue introduced in 4.0.0 where Content Card clicks wouldn’t get forwarded to the parent RecyclerView based on its View’s <code class="language-plaintext highlighter-rouge">clickable</code> status.
     <ul>
@@ -4489,7 +4514,7 @@ implementation "com.appboy:android-sdk-ui-jetified:${BRAZE_SDK_VERSION}"
 
 <p><a href="https://github.com/braze-inc/braze-android-sdk/releases/tag/v4.0.1">Release Date</a></p>
 
-<h5 id="fixed-72">Fixed</h5>
+<h5 id="fixed-73">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages could display behind translucent status and navigation bars.</li>
 </ul>
@@ -4555,7 +4580,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h5 id="fixed-73">Fixed</h5>
+<h5 id="fixed-74">Fixed</h5>
 <ul>
   <li>Fixed the inability to scroll through Content Cards when not using standard input mechanisms, aiding accessibility.
     <ul>
@@ -4636,7 +4661,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h5 id="fixed-74">Fixed</h5>
+<h5 id="fixed-75">Fixed</h5>
 <ul>
   <li>Fixed an edge case where the <code class="language-plaintext highlighter-rouge">AppboyInAppMessageManager</code> could throw an <code class="language-plaintext highlighter-rouge">NullPointerException</code> if an in-app message was in the process of animating out while <code class="language-plaintext highlighter-rouge">AppboyInAppMessageManager.unregisterInAppMessageManager()</code> was called.</li>
   <li>Fixed an issue where multiple subscribers to Content Cards updates could cause a <code class="language-plaintext highlighter-rouge">ConcurrentModificationException</code> if they simultaneously attempted to mutate the list returned in <code class="language-plaintext highlighter-rouge">ContentCardsUpdatedEvent.getAllCards()</code>.
@@ -4657,7 +4682,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Added <code class="language-plaintext highlighter-rouge">IInAppMessage.setExtras()</code> to set extras on In-App Messages.</li>
 </ul>
 
-<h5 id="fixed-75">Fixed</h5>
+<h5 id="fixed-76">Fixed</h5>
 <ul>
   <li>Fixed an issue where a slow loading HTML In-App Message could throw an exception if the Activity changed before <code class="language-plaintext highlighter-rouge">onPageFinished()</code> was called.</li>
   <li>Removed <code class="language-plaintext highlighter-rouge">FEATURE_INDETERMINATE_PROGRESS</code> and <code class="language-plaintext highlighter-rouge">FEATURE_PROGRESS</code> from <code class="language-plaintext highlighter-rouge">AppboyWebViewActivity</code>.</li>
@@ -4679,7 +4704,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Removes the Feedback feature from the SDK. All Feedback methods on the SDK, including <code class="language-plaintext highlighter-rouge">Appboy.submitFeedback()</code> and <code class="language-plaintext highlighter-rouge">Appboy.logFeedbackDisplayed()</code>, are removed.</li>
 </ul>
 
-<h5 id="fixed-76">Fixed</h5>
+<h5 id="fixed-77">Fixed</h5>
 <ul>
   <li>Changed the behavior of In-App Messages to allow analytics to be logged again when the same In-App Message is displaying a new time.</li>
 </ul>
@@ -4753,7 +4778,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Deprecated <code class="language-plaintext highlighter-rouge">Card.isEqualTo()</code> in favor of using <code class="language-plaintext highlighter-rouge">Card.equals()</code>.</li>
 </ul>
 
-<h5 id="fixed-77">Fixed</h5>
+<h5 id="fixed-78">Fixed</h5>
 <ul>
   <li>Fixed behavior in Content Cards and News Feed where cards without a click action wouldn’t have their client click listeners called.</li>
 </ul>
@@ -4776,7 +4801,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Added <code class="language-plaintext highlighter-rouge">Appboy.setGoogleAdvertisingId()</code> to pass a Google Advertising ID and Ad Tracking Limiting enabled flag back to Braze. Note that the SDK will not automatically collect either field.</li>
 </ul>
 
-<h5 id="fixed-78">Fixed</h5>
+<h5 id="fixed-79">Fixed</h5>
 <ul>
   <li>Fixed in-app message buttons not properly respecting colors when using a Material Design style theme.</li>
 </ul>
@@ -4811,7 +4836,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Added support for <code class="language-plaintext highlighter-rouge">long</code> type event properties.</li>
 </ul>
 
-<h5 id="fixed-79">Fixed</h5>
+<h5 id="fixed-80">Fixed</h5>
 <ul>
   <li>Fixed fullscreen in-app messages on notched devices rendering with a gap at the top of the in-app message.</li>
   <li>Fixed behavior of in-app messages where modal display would take up the entire screen after successive rotations on older devices.</li>
@@ -4825,7 +4850,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Changed the in-app message trigger behavior to not perform custom event triggering until any pending server trigger requests have finished.</li>
 </ul>
 
-<h5 id="fixed-80">Fixed</h5>
+<h5 id="fixed-81">Fixed</h5>
 <ul>
   <li>Fixed a bug in <code class="language-plaintext highlighter-rouge">AppboyInAppMessageImageView</code> that made images loaded with Glide appear blurry or not appear when setting an aspect ratio.</li>
 </ul>
@@ -4842,7 +4867,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h4 id="fixed-81">Fixed</h4>
+<h4 id="fixed-82">Fixed</h4>
 <ul>
   <li>Fixed an issue with <code class="language-plaintext highlighter-rouge">AppboyInAppMessageBoundedLayout</code> having a custom styleable attribute that collided with a preset Android attribute.</li>
 </ul>
@@ -4854,7 +4879,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Please note the breaking push changes in release 3.1.1 regarding the <code class="language-plaintext highlighter-rouge">AppboyFirebaseMessagingService</code> before upgrading to this version.</li>
 </ul>
 
-<h5 id="fixed-82">Fixed</h5>
+<h5 id="fixed-83">Fixed</h5>
 <ul>
   <li>Fixed an issue where a filename’s canonical path was not validated during zip file extraction.</li>
   <li>Fixed an issue where the SDK setup verification would erroneously always log a warning that the <code class="language-plaintext highlighter-rouge">AppboyFcmReceiver</code> was registered using the old <code class="language-plaintext highlighter-rouge">com.google.android.c2dm.intent.RECEIVE</code> intent-filter.</li>
@@ -4905,7 +4930,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h5 id="fixed-83">Fixed</h5>
+<h5 id="fixed-84">Fixed</h5>
 <ul>
   <li>Fixed behavior where the app would be reopened after clicking notification action buttons with a “close” button.</li>
   <li>Fixed behavior where in-app messages would not apply proper margins on devices with notched displays and would appear obscured by the notch.</li>
@@ -4995,7 +5020,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h5 id="fixed-84">Fixed</h5>
+<h5 id="fixed-85">Fixed</h5>
 <ul>
   <li>Fixed a NPE issue with the RecyclerView while saving the instance state in the <code class="language-plaintext highlighter-rouge">AppboyContentCardsFragment</code>.</li>
 </ul>
@@ -5087,7 +5112,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   </li>
 </ul>
 
-<h5 id="fixed-85">Fixed</h5>
+<h5 id="fixed-86">Fixed</h5>
 <ul>
   <li>Fixed an issue where, when the lock screen was present, notification action button and push story body clicks would not open the application immediately. Added <code class="language-plaintext highlighter-rouge">AppboyNotificationRoutingActivity</code> for handling notification action button and push story body clicks.</li>
   <li>Fixed an issue where, for non fullscreen activities targeting API 27, requesting an orientation on activities would throw an exception.</li>
@@ -5109,7 +5134,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Removed <code class="language-plaintext highlighter-rouge">AppboyConfigurationProvider.getIsUilImageCacheDisabled()</code> and <code class="language-plaintext highlighter-rouge">AppboyConfig.Builder.setDisableUilImageCache()</code>.</li>
 </ul>
 
-<h5 id="fixed-86">Fixed</h5>
+<h5 id="fixed-87">Fixed</h5>
 <ul>
   <li>Fixed the issue where in-app messages triggered on session start could potentially be templated with the old user’s attributes.</li>
   <li>Fixed a bug where calling <code class="language-plaintext highlighter-rouge">Appboy.wipeData()</code> or <code class="language-plaintext highlighter-rouge">Appboy.disableSdk()</code> could potentially lead to null instances being returned from <code class="language-plaintext highlighter-rouge">Appboy.getInstance()</code>.</li>
@@ -5119,7 +5144,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
 
 <h2 id="240">2.4.0</h2>
 
-<h5 id="fixed-87">Fixed</h5>
+<h5 id="fixed-88">Fixed</h5>
 <ul>
   <li>Fixed a bug where calling <code class="language-plaintext highlighter-rouge">Appboy.wipeData()</code> would throw an uncaught exception when the Google Play location services library was not present.</li>
 </ul>
@@ -5161,7 +5186,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Renamed <code class="language-plaintext highlighter-rouge">AppboyUnityPlayerNativeActivityWrapper</code> to <code class="language-plaintext highlighter-rouge">AppboyUnityActivityWrapper</code>.</li>
 </ul>
 
-<h5 id="fixed-88">Fixed</h5>
+<h5 id="fixed-89">Fixed</h5>
 <ul>
   <li>Fixed a bug where sessions could be opened and closed with a null activity.</li>
 </ul>
@@ -5193,7 +5218,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Changed <code class="language-plaintext highlighter-rouge">AppboyInAppMessageWebViewClientListener</code> to call <code class="language-plaintext highlighter-rouge">onDismissed()</code> when <code class="language-plaintext highlighter-rouge">onCloseAction()</code> gets called for HTML in-app messages.</li>
 </ul>
 
-<h5 id="fixed-89">Fixed</h5>
+<h5 id="fixed-90">Fixed</h5>
 <ul>
   <li>Fixed an issue where internal thread pool executors could get blocked on a long running task and throw <code class="language-plaintext highlighter-rouge">RejectedExecutionException</code>.</li>
 </ul>
@@ -5283,7 +5308,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>The Braze singleton now internally performs most actions on a background thread, giving a very substantial performance boost to all actions on the <code class="language-plaintext highlighter-rouge">Appboy</code> singleton.</li>
 </ul>
 
-<h4 id="fixed-90">Fixed</h4>
+<h4 id="fixed-91">Fixed</h4>
 <ul>
   <li>Reduced the number of connections made when the Braze SDK downloads files and images. Note that the amount of data downloaded has not changed.</li>
 </ul>
@@ -5313,7 +5338,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
 
 <h2 id="213">2.1.3</h2>
 
-<h5 id="fixed-91">Fixed</h5>
+<h5 id="fixed-92">Fixed</h5>
 <ul>
   <li>Fixed a bug where implicit intents for custom push broadcast receivers would be suppressed in devices running Android O.</li>
   <li>Updated the Braze ProGuard configuration to ensure Google Play Services classes required by Geofencing aren’t renamed.</li>
@@ -5321,7 +5346,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
 
 <h2 id="212">2.1.2</h2>
 
-<h5 id="fixed-92">Fixed</h5>
+<h5 id="fixed-93">Fixed</h5>
 <ul>
   <li>Fixed a bug where sealed session flushes would not be sent on apps with long session timeouts due to Android O background service limitations.</li>
 </ul>
@@ -5333,7 +5358,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
   <li>Added the ability to set a custom API endpoint via <code class="language-plaintext highlighter-rouge">appboy.xml</code> using the <code class="language-plaintext highlighter-rouge">com_appboy_custom_endpoint</code> string attribute or via <code class="language-plaintext highlighter-rouge">AppboyConfig.Builder.setCustomEndpoint()</code>.</li>
 </ul>
 
-<h5 id="fixed-93">Fixed</h5>
+<h5 id="fixed-94">Fixed</h5>
 <ul>
   <li>Fixed a bug where date custom attributes were formatted in the device’s locale, which could result in incorrectly formatted dates. Date custom attributes are now always formatted in <code class="language-plaintext highlighter-rouge">Locale.US</code>.</li>
 </ul>
@@ -5377,7 +5402,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
 
 <h2 id="205">2.0.5</h2>
 
-<h5 id="fixed-94">Fixed</h5>
+<h5 id="fixed-95">Fixed</h5>
 <ul>
   <li>Fixed a bug where relative links in <code class="language-plaintext highlighter-rouge">href</code> tags in HTML in-app messages would get passed as file Uris to the <code class="language-plaintext highlighter-rouge">AppboyNavigator</code>.</li>
 </ul>
@@ -5405,7 +5430,7 @@ String url = extras.getString(Constants.APPBOY_WEBVIEW_URL_EXTRA);
 
 <h2 id="202">2.0.2</h2>
 
-<h5 id="fixed-95">Fixed</h5>
+<h5 id="fixed-96">Fixed</h5>
 <ul>
   <li>Fixed a bug where identifying a user while a request was in flight could cause newly written attributes on the old user to be orphaned in local storage.</li>
 </ul>
@@ -5551,7 +5576,7 @@ Appboy.configure(this, appboyConfig);
   </li>
 </ul>
 
-<h5 id="fixed-96">Fixed</h5>
+<h5 id="fixed-97">Fixed</h5>
 <ul>
   <li>Fixed an issue where in-app messages triggered off of push clicks wouldn’t fire because the push click happened before the in-app message configuration was synced to the device.</li>
 </ul>
@@ -5569,7 +5594,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added the ability to toggle outbound network requests from the Braze SDK online/offline. See <code class="language-plaintext highlighter-rouge">Appboy.setOutboundNetworkRequestsOffline()</code> for more details.</li>
 </ul>
 
-<h5 id="fixed-97">Fixed</h5>
+<h5 id="fixed-98">Fixed</h5>
 <ul>
   <li>Fixed a bug that caused session sealed automatic data flushes to not occur.</li>
 </ul>
@@ -5581,14 +5606,14 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="1153">1.15.3</h2>
 
-<h5 id="fixed-98">Fixed</h5>
+<h5 id="fixed-99">Fixed</h5>
 <ul>
   <li>Fixed a bug where in-app messages triggered while no activity was registered with <code class="language-plaintext highlighter-rouge">AppboyInAppMessageManager</code> would be dropped.</li>
 </ul>
 
 <h2 id="1152">1.15.2</h2>
 
-<h5 id="fixed-99">Fixed</h5>
+<h5 id="fixed-100">Fixed</h5>
 <ul>
   <li>Fixed a bug where in-app messages triggered while no activity was registered with <code class="language-plaintext highlighter-rouge">AppboyInAppMessageManager</code> would be displayed without assets.</li>
 </ul>
@@ -5628,7 +5653,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="1141">1.14.1</h2>
 
-<h5 id="fixed-100">Fixed</h5>
+<h5 id="fixed-101">Fixed</h5>
 <ul>
   <li>Fixed a bug where images in short news and cross promotion News Feed cards would appear too small on high resolution devices. This bug did not affect Fresco users.</li>
 </ul>
@@ -5676,7 +5701,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added a convenience method to <code class="language-plaintext highlighter-rouge">Month</code> to allow direct instantiation from a month integer.</li>
 </ul>
 
-<h5 id="fixed-101">Fixed</h5>
+<h5 id="fixed-102">Fixed</h5>
 <ul>
   <li>Fixed a database access race condition in changeUser code.
     <ul>
@@ -5710,7 +5735,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added <code class="language-plaintext highlighter-rouge">consumerProguardFiles</code> automatic Proguard configuration.</li>
 </ul>
 
-<h5 id="fixed-102">Fixed</h5>
+<h5 id="fixed-103">Fixed</h5>
 <ul>
   <li>Fixed a bug where triggered HTML in-app messages would not always send button analytics.</li>
 </ul>
@@ -5725,14 +5750,14 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="1132">1.13.2</h2>
 
-<h5 id="fixed-103">Fixed</h5>
+<h5 id="fixed-104">Fixed</h5>
 <ul>
   <li>Fixed bug where passing a <code class="language-plaintext highlighter-rouge">JSONObject</code> with multiple invalid keys or values to the <code class="language-plaintext highlighter-rouge">AppboyProperties</code> constructor would cause a <code class="language-plaintext highlighter-rouge">ConcurrentModificationException</code>.</li>
 </ul>
 
 <h2 id="1131">1.13.1</h2>
 
-<h5 id="fixed-104">Fixed</h5>
+<h5 id="fixed-105">Fixed</h5>
 <ul>
   <li>Added handling to a case where certain devices were returning null Resources for GCM BroadcastReceiver onReceive contexts.</li>
 </ul>
@@ -5778,7 +5803,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="1112">1.11.2</h2>
 
-<h5 id="fixed-105">Fixed</h5>
+<h5 id="fixed-106">Fixed</h5>
 <ul>
   <li>Fixed bug where large and small icons both rendered at full size in notification remoteviews for Honeycomb/ICS.  Now, if a large icon is available, only the large icon is shown.  Otherwise, the small icon is used.</li>
   <li>Fixed bug where push open logs were under-reported under certain device conditions.</li>
@@ -5833,7 +5858,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="1100-1">1.10.0</h2>
 
-<h5 id="fixed-106">Fixed</h5>
+<h5 id="fixed-107">Fixed</h5>
 <ul>
   <li>Fixed an issue where applications in extremely resource starved environments were seeing ANRs from the periodic dispatch <code class="language-plaintext highlighter-rouge">BroadcastReceiver</code>.  This was not a bug in the Braze code, but a symptom of a failing application.  This updates our periodic dispatch mechanism so it won’t have this symptomatic behavior, which in some cases should help developers track down the source of the actual issue (depending on the bug).  Apps that only use the Braze jar file will now have to register <code class="language-plaintext highlighter-rouge">&lt;service android:name="com.appboy.services.AppboyDataSyncService"/&gt;</code> in their <code class="language-plaintext highlighter-rouge">AndroidManifest.xml</code> to enable Braze to periodically flush data.</li>
   <li>Fixed a very rare issue where calling <code class="language-plaintext highlighter-rouge">Context.checkCallingOrSelfPermission()</code> would cause an exception to be thrown on certain custom Android builds.</li>
@@ -5846,7 +5871,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="192">1.9.2</h2>
 
-<h5 id="fixed-107">Fixed</h5>
+<h5 id="fixed-108">Fixed</h5>
 <ul>
   <li>Fixed bug triggered when <code class="language-plaintext highlighter-rouge">AppboyWearableListenerService</code> was not registered.</li>
 </ul>
@@ -5910,7 +5935,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added an opt-in location service that logs background location events.</li>
 </ul>
 
-<h5 id="fixed-108">Fixed</h5>
+<h5 id="fixed-109">Fixed</h5>
 <ul>
   <li>Fixed an in-app message lifecycle listener bug where certain lifecycle events could be fired twice.</li>
 </ul>
@@ -6000,7 +6025,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="161">1.6.1</h2>
 
-<h5 id="fixed-109">Fixed</h5>
+<h5 id="fixed-110">Fixed</h5>
 <ul>
   <li>Fixed a timezone bug where short names were used for lookup, causing the default timezone (GMT) to be set in cases where the short name was not equal to the time zone Id.</li>
   <li>Fixed a bug where multiple pending push intents could override each other in the notification center.</li>
@@ -6008,7 +6033,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="160">1.6.0</h2>
 
-<h5 id="fixed-110">Fixed</h5>
+<h5 id="fixed-111">Fixed</h5>
 <ul>
   <li>Fixed News Feed swipe-refresh <code class="language-plaintext highlighter-rouge">CalledFromWrongThreadException</code>.</li>
 </ul>
@@ -6168,14 +6193,14 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="133">1.3.3</h2>
 
-<h5 id="fixed-111">Fixed</h5>
+<h5 id="fixed-112">Fixed</h5>
 <ul>
   <li>Minor bug fix for a crash that occurred in certain conditions where the News Feed cards were replaced with a smaller set of cards.</li>
 </ul>
 
 <h2 id="132">1.3.2</h2>
 
-<h5 id="fixed-112">Fixed</h5>
+<h5 id="fixed-113">Fixed</h5>
 <ul>
   <li>Fixed a few minor style issues to be closer in line with Eclipse’s preferences.</li>
   <li>Fixed a potential synchronization issue with the AppboyListAdapter.</li>
@@ -6253,7 +6278,7 @@ Appboy.configure(this, appboyConfig);
 
 <h2 id="121">1.2.1</h2>
 
-<h5 id="fixed-113">Fixed</h5>
+<h5 id="fixed-114">Fixed</h5>
 <ul>
   <li>Fixed a ProGuard issue.</li>
 </ul>
@@ -6266,7 +6291,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added support for sending down key/value pairs as part of a GCM message.</li>
 </ul>
 
-<h5 id="fixed-114">Fixed</h5>
+<h5 id="fixed-115">Fixed</h5>
 <ul>
   <li>Minor bug fixes.</li>
 </ul>
@@ -6278,7 +6303,7 @@ Appboy.configure(this, appboyConfig);
   <li>Added support for reporting purchases in multiple currencies.</li>
 </ul>
 
-<h5 id="fixed-115">Fixed</h5>
+<h5 id="fixed-116">Fixed</h5>
 <ul>
   <li>Fixed a bug in caching custom events to a SQLite database.</li>
   <li>Fixed a validation bug when logging custom events.</li>
@@ -6304,14 +6329,141 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 
 
-<h2 id="1920">19.2.0</h2>
+<h2 id="2000">20.0.0</h2>
+
+<h5 id="breaking">Breaking</h5>
+<ul>
+  <li>Removes the deprecated <code class="language-plaintext highlighter-rouge">BrazeKitCompat</code> and <code class="language-plaintext highlighter-rouge">BrazeUICompat</code> libraries. Use <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit"><code class="language-plaintext highlighter-rouge">BrazeKit</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui"><code class="language-plaintext highlighter-rouge">BrazeUI</code></a> instead.
+    <ul>
+      <li>The SDK no longer includes <code class="language-plaintext highlighter-rouge">SDWebImage</code>. To keep GIF support in <code class="language-plaintext highlighter-rouge">BrazeUI</code>, add <code class="language-plaintext highlighter-rouge">SDWebImage</code> (or another GIF library) to your app and provide a <code class="language-plaintext highlighter-rouge">GIFViewProvider</code>, as described in the <a href="https://braze-inc.github.io/braze-swift-sdk/tutorials/braze/c3-gif-support">GIF support guide</a>.</li>
+    </ul>
+  </li>
+  <li>Discontinues support for CocoaPods. New releases, including this one, are no longer published to the CocoaPods trunk registry.
+    <ul>
+      <li>Migrate to <a href="https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift">Swift Package Manager or manual integration</a> to continue receiving the latest versions for this SDK.</li>
+      <li>Existing CocoaPods releases are unaffected and remain available.</li>
+    </ul>
+  </li>
+  <li><a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/changeuser(userid:sdkauthsignature:fileid:line:)"><code class="language-plaintext highlighter-rouge">changeUser(userId:)</code></a> now rejects user IDs longer than 987 bytes and does not change users.
+    <ul>
+      <li>Previously, user IDs longer than 997 bytes were truncated to 997 bytes, and the SDK changed to the truncated user ID.</li>
+      <li>This updated behavior matches the Android and Web SDKs.</li>
+      <li>User IDs already stored on the device are not affected.</li>
+    </ul>
+  </li>
+  <li>Removes the following deprecated APIs:
+    <ul>
+      <li>Resources:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.acknowledgments</code>. Use <code class="language-plaintext highlighter-rouge">Braze.Resources.acknowledgments</code> (<code class="language-plaintext highlighter-rouge">BRZResources.acknowledgments</code>) instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.license</code>. Use <code class="language-plaintext highlighter-rouge">Braze.Resources.license</code> (<code class="language-plaintext highlighter-rouge">BRZResources.license</code>) instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">BrazeKit.overrideResourceBundle</code> and <code class="language-plaintext highlighter-rouge">BrazeUI.overrideResourceBundle</code>. Use <code class="language-plaintext highlighter-rouge">overrideResourcesBundle</code> instead.</li>
+        </ul>
+      </li>
+      <li>Feature Flags:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.FeatureFlag.jsonObjectProperty(key:)</code>. Use <code class="language-plaintext highlighter-rouge">jsonProperty(key:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.FeatureFlag.jsonStringProperty(key:)</code>. Use <code class="language-plaintext highlighter-rouge">jsonProperty(key:type:decoder:)</code> to decode into a custom type.</li>
+        </ul>
+      </li>
+      <li>User:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.User.id(queue:completion:)</code> and <code class="language-plaintext highlighter-rouge">Braze.User.id() async</code>. Use <code class="language-plaintext highlighter-rouge">Braze.User.id</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.User.setCustomAttributeArray(key:array:)</code>. Use <code class="language-plaintext highlighter-rouge">setCustomAttribute(key:array:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.User.addToCustomAttributeArray(key:value:)</code>. Use <code class="language-plaintext highlighter-rouge">addToCustomAttributeStringArray(key:value:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.User.removeFromCustomAttributeArray(key:value:)</code>. Use <code class="language-plaintext highlighter-rouge">removeFromCustomAttributeStringArray(key:value:)</code> instead.</li>
+        </ul>
+      </li>
+      <li>Delayed initialization:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze._prepareForDelayedInitialization(pushAutomation:)</code>. Use <code class="language-plaintext highlighter-rouge">Braze.prepareForDelayedInitialization()</code> instead.</li>
+        </ul>
+      </li>
+      <li>Content Cards and In-App Messages:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.ContentCardRaw.from(json:)</code>. Use <code class="language-plaintext highlighter-rouge">decoding(json:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.WebViewBridge.QueryHandler.process(url:logBodyClick:)</code>. Use <code class="language-plaintext highlighter-rouge">processInAppMessageURL(_:logBodyClick:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">uri</code> on <code class="language-plaintext highlighter-rouge">Braze.ContentCard.ClickAction</code> and <code class="language-plaintext highlighter-rouge">Braze.InAppMessage.ClickAction</code>. Use <code class="language-plaintext highlighter-rouge">url</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">imageUri</code> on <code class="language-plaintext highlighter-rouge">Braze.InAppMessage.ModalImage</code>, <code class="language-plaintext highlighter-rouge">Full</code> and <code class="language-plaintext highlighter-rouge">FullImage</code>. Use <code class="language-plaintext highlighter-rouge">imageURL</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.InAppMessage.Themes.default</code>. Use <code class="language-plaintext highlighter-rouge">defaults</code> instead.</li>
+        </ul>
+      </li>
+      <li>Configuration:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.Configuration.Api.SdkMetadata</code> and <code class="language-plaintext highlighter-rouge">addSdkMetadata(_:)</code>. Use <code class="language-plaintext highlighter-rouge">SDKMetadata</code> and <code class="language-plaintext highlighter-rouge">addSDKMetadata(_:)</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.Configuration.Api.Flavor</code> and <code class="language-plaintext highlighter-rouge">flavor</code>. Use <code class="language-plaintext highlighter-rouge">SDKFlavor</code> and <code class="language-plaintext highlighter-rouge">sdkFlavor</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.Configuration.Location.brazeLocation</code>. Use <code class="language-plaintext highlighter-rouge">brazeLocationProvider</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.Configuration.DeviceProperty.resolution</code> and its Objective-C equivalent <code class="language-plaintext highlighter-rouge">BRZDeviceProperty.resolution</code>.</li>
+        </ul>
+      </li>
+      <li>Device ID:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">Braze.Configuration.useUUIDAsDeviceId</code>. The SDK now always uses a randomly generated UUID as the device ID.
+            <ul>
+              <li>Device IDs previously persisted from the <code class="language-plaintext highlighter-rouge">identifierForVendor</code> (IDFV) continue to be respected until local persistence is cleared.</li>
+            </ul>
+          </li>
+          <li><code class="language-plaintext highlighter-rouge">Braze.deviceId(queue:completion:)</code> and <code class="language-plaintext highlighter-rouge">Braze.deviceId() async</code>. Use <code class="language-plaintext highlighter-rouge">Braze.deviceId</code> instead.</li>
+        </ul>
+      </li>
+      <li>Live Activities:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">braze.liveActivities.optOutPushToStart(type:)</code>. Use <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/liveactivities-swift.class/unregisterpushtostart(types:completion:)"><code class="language-plaintext highlighter-rouge">braze.liveActivities.unregisterPushToStart(types:completion:)</code></a> instead.</li>
+        </ul>
+      </li>
+      <li>GIF support in BrazeUI:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">gifViewProvider</code>. Use <code class="language-plaintext highlighter-rouge">GIFViewProvider.shared</code> instead.</li>
+          <li><code class="language-plaintext highlighter-rouge">GIFViewProvider.default</code>. Use <code class="language-plaintext highlighter-rouge">GIFViewProvider.nonAnimating</code> instead.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
 
 <h5 id="fixed">Fixed</h5>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">subscribeToEvents</code> for Content Cards, Banners, and Feature Flags no longer reports the feature as disabled before the saved server configuration has loaded. The subscription waits for that configuration, then replays the current cache when the feature is enabled, or reports one feature-disabled error when it is not.</li>
+</ul>
+
+<h5 id="added">Added</h5>
+<ul>
+  <li>SDK logs now use one OSLog category per feature instead of a single <code class="language-plaintext highlighter-rouge">braze</code> category. Messages not tied to a feature use the <code class="language-plaintext highlighter-rouge">Braze</code> category. The categories are:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">User</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Session</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Events</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Network (API)</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Network (Realtime)</code></li>
+      <li><code class="language-plaintext highlighter-rouge">InAppMessages</code></li>
+      <li><code class="language-plaintext highlighter-rouge">ContentCards</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Banners</code></li>
+      <li><code class="language-plaintext highlighter-rouge">FeatureFlags</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Push</code></li>
+      <li><code class="language-plaintext highlighter-rouge">Location</code></li>
+      <li><code class="language-plaintext highlighter-rouge">LiveActivities</code></li>
+    </ul>
+  </li>
+  <li>Adds tvOS support for in-app messages.
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">BrazeUI</code> is now built and distributed for tvOS: the framework target and the xcframework (<code class="language-plaintext highlighter-rouge">appletvos</code>, <code class="language-plaintext highlighter-rouge">appletvsimulator</code>) cover it.</li>
+      <li>tvOS supports modal and modal image in-app messages, presented with <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui/brazeinappmessageui/tvmodalview"><code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.TVModalView</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui/brazeinappmessageui/tvmodalimageview"><code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.TVModalImageView</code></a>; other message types are not displayed and report <code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.Error.unsupportedMessageType</code>.
+        <ul>
+          <li>Modals on tvOS are not scrollable; headers will be truncated at one line and long body text will be truncated.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="1920">19.2.0</h2>
+
+<h5 id="fixed-1">Fixed</h5>
 <ul>
   <li>Fixes a race condition that would result in new event subscriptions not being registered. This could occur when the SDK was disabled and re-enabled in quick succession.</li>
 </ul>
 
-<h5 id="added">Added</h5>
+<h5 id="added-1">Added</h5>
 <ul>
   <li>Adds an optional <code class="language-plaintext highlighter-rouge">catalogName</code> parameter to <code class="language-plaintext highlighter-rouge">Braze.Ecommerce.ProductViewedEvent</code> to specify the catalog for back-in-stock and price-drop subscriptions.
     <ul>
@@ -6341,7 +6493,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1910">19.1.0</h2>
 
-<h5 id="fixed-1">Fixed</h5>
+<h5 id="fixed-2">Fixed</h5>
 <ul>
   <li>Fixes missing dashboard key-value pairs on iOS push notifications without deep links.</li>
   <li>Fixes the behavior in <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/notifications-swift.class/unregisterpush(completion:)"><code class="language-plaintext highlighter-rouge">braze.notifications.unregisterPush(completion:)</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/logout(completion:)"><code class="language-plaintext highlighter-rouge">braze.logout(completion:)</code></a> where the unregistration would fail if the app had been restarted since the token was registered.</li>
@@ -6356,7 +6508,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-1">Added</h5>
+<h5 id="added-2">Added</h5>
 <ul>
   <li>Adds a public <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/notifications-swift.class/payload/extras"><code class="language-plaintext highlighter-rouge">extras</code></a> property on <code class="language-plaintext highlighter-rouge">Braze.Notifications.Payload</code> containing key-value pairs.</li>
 </ul>
@@ -6368,7 +6520,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1900">19.0.0</h2>
 
-<h5 id="breaking">Breaking</h5>
+<h5 id="breaking-1">Breaking</h5>
 <ul>
   <li>Raises the minimum platform OS versions to allow SDK compatibility with Xcode 27, which enforces the following new minimum versions:
     <ul>
@@ -6380,7 +6532,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li><a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/banners-swift.class/requestbannersrefresh(placementids:_:fileid:line:)"><code class="language-plaintext highlighter-rouge">requestBannersRefresh</code></a> now merges into the existing banner cache instead of replacing it entirely. Only the requested placement IDs are affected; other cached banners are untouched, and a requested placement with no banner in the response is removed from the cache.</li>
 </ul>
 
-<h5 id="added-2">Added</h5>
+<h5 id="added-3">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">featureDisabled</code> and <code class="language-plaintext highlighter-rouge">cacheEvicted</code> to <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/banner/removalreason"><code class="language-plaintext highlighter-rouge">Braze.Banner.RemovalReason</code></a>.
     <ul>
@@ -6405,7 +6557,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1821">18.2.1</h2>
 
-<h5 id="fixed-2">Fixed</h5>
+<h5 id="fixed-3">Fixed</h5>
 <ul>
   <li>Fixes a bug on HTML in-app messages without asset URLs that would present an error modal when clicking the close button.
     <ul>
@@ -6424,7 +6576,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1820">18.2.0</h2>
 
-<h5 id="added-3">Added</h5>
+<h5 id="added-4">Added</h5>
 <ul>
   <li>Adds the following public protocols that mirror each module’s public API:
     <ul>
@@ -6447,7 +6599,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1810">18.1.0</h2>
 
-<h5 id="fixed-3">Fixed</h5>
+<h5 id="fixed-4">Fixed</h5>
 <ul>
   <li>Fixes an issue where <code class="language-plaintext highlighter-rouge">ImageOnly</code> Content Cards with a blank (but present) image url would be discarded as invalid.
     <ul>
@@ -6458,7 +6610,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Fixes an issue where device info (timezone, locale, model, OS version) could be missing on new profiles if it was sent before a session started. The SDK now waits and sends that info with the session.</li>
 </ul>
 
-<h5 id="added-4">Added</h5>
+<h5 id="added-5">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">@MainActor</code> annotation to <code class="language-plaintext highlighter-rouge">Braze.Notifications.subscribeToUpdates(_:)</code> closure parameter to properly enforce Swift 6 strict concurrency checking.</li>
   <li>Adds <code class="language-plaintext highlighter-rouge">Braze.Banner.RemovalReason.expired</code>, passed to <code class="language-plaintext highlighter-rouge">BrazeBannerPlacement.removeBannerContent(reason:)</code> when a banner is removed from the local cache after expiring.</li>
@@ -6476,7 +6628,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1800">18.0.0</h2>
 
-<h5 id="breaking-1">Breaking</h5>
+<h5 id="breaking-2">Breaking</h5>
 <ul>
   <li>Renames <code class="language-plaintext highlighter-rouge">Braze.Ecommerce.ProductViewedEvent.typeIdentifiers</code> to <code class="language-plaintext highlighter-rouge">type</code> on Swift and Objective-C API surfaces.</li>
   <li>Renames Live Activities push-to-start update events on <code class="language-plaintext highlighter-rouge">Braze.LiveActivities.UpdateEvent.ActivityType</code>, which are emitted when using <code class="language-plaintext highlighter-rouge">Braze.LiveActivities.subscribeToStateUpdates(_:)</code>:
@@ -6487,13 +6639,13 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-4">Fixed</h5>
+<h5 id="fixed-5">Fixed</h5>
 <ul>
   <li>Fixes the touch target size on in-app message close buttons to match the minimum recommended size in the Apple Human Interface Guidelines.</li>
   <li>Fixes a bug that prevented geofences from being registered with <code class="language-plaintext highlighter-rouge">CLLocationManager</code> when <code class="language-plaintext highlighter-rouge">automaticLocationCollection</code> was disabled.</li>
 </ul>
 
-<h5 id="added-5">Added</h5>
+<h5 id="added-6">Added</h5>
 <ul>
   <li>Adds two new APIs to unregister the device’s push token or push-to-start tokens from the current user’s profile.
     <ul>
@@ -6515,7 +6667,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1700">17.0.0</h2>
 
-<h5 id="breaking-2">Breaking</h5>
+<h5 id="breaking-3">Breaking</h5>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Braze.init</code> and <code class="language-plaintext highlighter-rouge">changeUser(userId:)</code> no longer block the calling thread.</li>
   <li>The following properties now block the calling thread until the SDK has settled, ensuring they reflect the latest user state immediately after <code class="language-plaintext highlighter-rouge">changeUser</code> or <code class="language-plaintext highlighter-rouge">Braze.init</code>:
@@ -6549,7 +6701,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-6">Added</h5>
+<h5 id="added-7">Added</h5>
 <ul>
   <li>Adds non-blocking asynchronous accessors for user and device identifiers:
     <ul>
@@ -6564,7 +6716,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1600">16.0.0</h2>
 
-<h5 id="breaking-3">Breaking</h5>
+<h5 id="breaking-4">Breaking</h5>
 <ul>
   <li>Updates to Content Cards behavior and reliability
     <ul>
@@ -6582,14 +6734,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-7">Added</h5>
+<h5 id="added-8">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">Braze.FeatureFlags.getAllFeatureFlags(_:)</code> — an asynchronous, callback-based getter that delivers cached feature flags on the main thread without blocking the calling thread.</li>
 </ul>
 
 <h2 id="1520">15.2.0</h2>
 
-<h5 id="added-8">Added</h5>
+<h5 id="added-9">Added</h5>
 <ul>
   <li>Adds optional <code class="language-plaintext highlighter-rouge">subtotalValue</code>, <code class="language-plaintext highlighter-rouge">tax</code>, and <code class="language-plaintext highlighter-rouge">shipping</code> fields to <code class="language-plaintext highlighter-rouge">Braze.Ecommerce.OrderPlacedEvent</code>, all <code class="language-plaintext highlighter-rouge">Braze.Ecommerce.CartUpdated</code> variants (Replace / Add / Remove), and <code class="language-plaintext highlighter-rouge">Braze.Ecommerce.CheckoutStartedEvent</code>.
     <ul>
@@ -6598,14 +6750,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-5">Fixed</h5>
+<h5 id="fixed-6">Fixed</h5>
 <ul>
   <li>Fixes a video player configuration error for embedded YouTube videos in HTML in-app messages.</li>
 </ul>
 
 <h2 id="1510">15.1.0</h2>
 
-<h5 id="added-9">Added</h5>
+<h5 id="added-10">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">dismiss()</code> to <code class="language-plaintext highlighter-rouge">Braze.Banner.Context</code> and <code class="language-plaintext highlighter-rouge">dismiss(using:)</code> to <code class="language-plaintext highlighter-rouge">Braze.Banner</code> to dismiss a banner when using a custom UI.
     <ul>
@@ -6624,7 +6776,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Adds <code class="language-plaintext highlighter-rouge">Braze.ContentCards.getCachedContentCards(_:)</code>, <code class="language-plaintext highlighter-rouge">Braze.ContentCards.getUnviewedCards(_:)</code>, and <code class="language-plaintext highlighter-rouge">Braze.ContentCards.getLastUpdate(_:)</code> — asynchronous, callback-based getters that deliver on the main thread.</li>
 </ul>
 
-<h5 id="fixed-6">Fixed</h5>
+<h5 id="fixed-7">Fixed</h5>
 <ul>
   <li>Fixes a bug in the default Content Cards UI that would prevent image loading if multiple cards contained the same remote image URL. (<a href="https://github.com/braze-inc/braze-swift-sdk/issues/176">#176</a>)
     <ul>
@@ -6635,7 +6787,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1501">15.0.1</h2>
 
-<h5 id="fixed-7">Fixed</h5>
+<h5 id="fixed-8">Fixed</h5>
 <ul>
   <li>Improves the stability of the SDK’s internal state management, resolving a crash that would occur under low memory conditions.</li>
   <li><a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/banners-swift.class/getbanner(for:_:)"><code class="language-plaintext highlighter-rouge">getBanner</code></a> now returns the cached banner immediately even when the SDK is rate limited.</li>
@@ -6643,7 +6795,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1500">15.0.0</h2>
 
-<h5 id="breaking-4">Breaking</h5>
+<h5 id="breaking-5">Breaking</h5>
 <ul>
   <li><strong>Banners</strong>: <code class="language-plaintext highlighter-rouge">onDismiss</code> now receives <code class="language-plaintext highlighter-rouge">Braze/BannerDismissalEvent</code> instead of <code class="language-plaintext highlighter-rouge">Braze/Banner</code>.</li>
   <li>Raises the Xcode version to 26.0 (17A324).</li>
@@ -6661,7 +6813,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Updates the <code class="language-plaintext highlighter-rouge">Braze.WebViewBridge.ScriptMessageHandler</code> and <code class="language-plaintext highlighter-rouge">Braze.WebViewBridge.SchemeHandler</code> init to have non-optional <code class="language-plaintext highlighter-rouge">channel</code> parameter.</li>
 </ul>
 
-<h5 id="added-10">Added</h5>
+<h5 id="added-11">Added</h5>
 <ul>
   <li>Logs configuration validation messages when <code class="language-plaintext highlighter-rouge">Braze.Configuration.devicePropertyAllowList</code> omits <code class="language-plaintext highlighter-rouge">pushEnabled</code> or <code class="language-plaintext highlighter-rouge">pushAuthStatus</code>.
     <ul>
@@ -6693,14 +6845,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-8">Fixed</h5>
+<h5 id="fixed-9">Fixed</h5>
 <ul>
   <li>Fixes a rare race condition where the app would become unresponsive when calling <code class="language-plaintext highlighter-rouge">changeUser</code> or <code class="language-plaintext highlighter-rouge">wipeData</code> while an HTML in-app message or banner was in the middle of displaying.</li>
 </ul>
 
 <h2 id="1421">14.2.1</h2>
 
-<h5 id="fixed-9">Fixed</h5>
+<h5 id="fixed-10">Fixed</h5>
 <ul>
   <li>Improves the reliability of resuming the SDK’s tracking of Live Activities when there are multiple active activity types.
     <ul>
@@ -6712,7 +6864,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1420">14.2.0</h2>
 
-<h5 id="added-11">Added</h5>
+<h5 id="added-12">Added</h5>
 <ul>
   <li>Adds methods to observe all key events and errors in the ActivityKit API, enabling observation of real-time state and error events from the SDK’s Live Activity lifecycle.
     <ul>
@@ -6734,7 +6886,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-10">Fixed</h5>
+<h5 id="fixed-11">Fixed</h5>
 <ul>
   <li>Improves reliability of Live Activity push token updates during app background and foreground transitions, including cold start scenarios where push-to-start activities may not have received token updates.</li>
   <li>Content cards now filter out invalid cards so users can still view remaining valid cards.
@@ -6747,7 +6899,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1410">14.1.0</h2>
 
-<h5 id="added-12">Added</h5>
+<h5 id="added-13">Added</h5>
 <ul>
   <li>Adds support for Banner dismissal events.
     <ul>
@@ -6766,7 +6918,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Adds error logging for Banners operations, providing actionable diagnostics for persistence failures and invalid banner states.</li>
 </ul>
 
-<h5 id="fixed-11">Fixed</h5>
+<h5 id="fixed-12">Fixed</h5>
 <ul>
   <li>Improves robustness around push notification and deep link handling during delayed SDK initialization.</li>
   <li>Fixes an issue where <code class="language-plaintext highlighter-rouge">Braze.FeatureFlags.subscribeToUpdates</code> would not trigger the update closure upon all refresh completions.
@@ -6779,21 +6931,21 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1404">14.0.4</h2>
 
-<h5 id="fixed-12">Fixed</h5>
+<h5 id="fixed-13">Fixed</h5>
 <ul>
   <li>Fixes an issue where the configuration of push notification automation would be dropped upon every other re-initialization of the Braze instance.</li>
 </ul>
 
 <h2 id="1403">14.0.3</h2>
 
-<h5 id="fixed-13">Fixed</h5>
+<h5 id="fixed-14">Fixed</h5>
 <ul>
   <li>Push Stories now filter out invalid pages so users can still navigate through remaining valid pages.</li>
 </ul>
 
 <h2 id="1402">14.0.2</h2>
 
-<h5 id="fixed-14">Fixed</h5>
+<h5 id="fixed-15">Fixed</h5>
 <ul>
   <li>Fixes the SwiftUI implementation of <code class="language-plaintext highlighter-rouge">BannerView</code> to update Banner contents in-place whenever a refresh has succeeded.</li>
   <li>Re-exposes the public initializer of <code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.HtmlView</code> as a designated <code class="language-plaintext highlighter-rouge">init</code> instead of a <code class="language-plaintext highlighter-rouge">convenience init</code>, which was introduced in version <code class="language-plaintext highlighter-rouge">14.0.0</code>
@@ -6806,7 +6958,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1401">14.0.1</h2>
 
-<h5 id="fixed-15">Fixed</h5>
+<h5 id="fixed-16">Fixed</h5>
 <ul>
   <li>Resolves an issue where the handling of universal links defaulted to the <code class="language-plaintext highlighter-rouge">UIApplicationDelegate</code> implementation instead of the <code class="language-plaintext highlighter-rouge">UISceneDelegate</code> implementation when the app was not in foreground.
     <ul>
@@ -6823,7 +6975,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1400">14.0.0</h2>
 
-<h5 id="breaking-5">Breaking</h5>
+<h5 id="breaking-6">Breaking</h5>
 <ul>
   <li>Removes News Feed.
     <ul>
@@ -6832,12 +6984,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-13">Added</h5>
+<h5 id="added-14">Added</h5>
 <ul>
   <li>Remote configuration now automatically refetches after SDK upgrades, keeping server defaults in sync and improving reliability after version changes.</li>
 </ul>
 
-<h5 id="fixed-16">Fixed</h5>
+<h5 id="fixed-17">Fixed</h5>
 <ul>
   <li>Resolves an issue where long text in in-app message buttons would wrap to multiple lines.
     <ul>
@@ -6862,7 +7014,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1330">13.3.0</h2>
 
-<h5 id="added-14">Added</h5>
+<h5 id="added-15">Added</h5>
 <ul>
   <li>Improves reliability when sending the push token and push authorization status to the backend.
     <ul>
@@ -6873,7 +7025,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1321">13.2.1</h2>
 
-<h5 id="fixed-17">Fixed</h5>
+<h5 id="fixed-18">Fixed</h5>
 <ul>
   <li>Resolves an issue where an accumulation of Banners pending requests could cause the host application to hang at app startup.
     <ul>
@@ -6884,14 +7036,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1320">13.2.0</h2>
 
-<h5 id="added-15">Added</h5>
+<h5 id="added-16">Added</h5>
 <ul>
   <li>Adds support for compilation with Xcode 26.0 and its corresponding operating system runtimes on all platforms supported by the Braze Swift SDK.</li>
 </ul>
 
 <h2 id="1310">13.1.0</h2>
 
-<h5 id="added-16">Added</h5>
+<h5 id="added-17">Added</h5>
 <ul>
   <li>Adds support for Banner properties via new public methods on <code class="language-plaintext highlighter-rouge">Braze.Banner</code> instances.
     <ul>
@@ -6907,7 +7059,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>The default client-side rate limiting values for Banners refresh has been increased. For more information on SDK rate limiting, please refer to the <a href="https://www.braze.com/docs/developer_guide/sdk_integration/rate_limits#braze-sdk-rate-limits">Braze Developer Guide</a></li>
 </ul>
 
-<h5 id="fixed-18">Fixed</h5>
+<h5 id="fixed-19">Fixed</h5>
 <ul>
   <li>Improves the behavior of VoiceOver for assets that are missing an <code class="language-plaintext highlighter-rouge">imageAltText</code> for Content Card and In-App Message campaigns created via the Traditional editor.
     <ul>
@@ -6920,7 +7072,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1300">13.0.0</h2>
 
-<h5 id="breaking-6">Breaking</h5>
+<h5 id="breaking-7">Breaking</h5>
 <ul>
   <li>Extends the functionality of <code class="language-plaintext highlighter-rouge">BrazeSDKAuthDelegate.braze(_:sdkAuthenticationFailedWithError:)</code> to be triggered for “Optional” authentication errors.
     <ul>
@@ -6942,14 +7094,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-17">Added</h5>
+<h5 id="added-18">Added</h5>
 <ul>
   <li>Adds the boolean field <code class="language-plaintext highlighter-rouge">optional</code> to <code class="language-plaintext highlighter-rouge">BrazeSDKAuthError</code> to indicate if it is an optional authentication error.</li>
 </ul>
 
 <h2 id="1210">12.1.0</h2>
 
-<h5 id="added-18">Added</h5>
+<h5 id="added-19">Added</h5>
 <ul>
   <li>Adds optional <code class="language-plaintext highlighter-rouge">imageAltText</code> and <code class="language-plaintext highlighter-rouge">language</code> fields to UI classes and structs associated with Content Card and In-App Message campaigns for improved accessibility.
     <ul>
@@ -6982,7 +7134,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1203">12.0.3</h2>
 
-<h5 id="fixed-19">Fixed</h5>
+<h5 id="fixed-20">Fixed</h5>
 <ul>
   <li>Fixes the Banner rendering incompatibility with iOS 18.5+ while maintaining the correct URL redirect behavior.
     <ul>
@@ -6996,7 +7148,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <p>⚠️ Important: This version has a known issue preventing Banners from rendering on iOS 18.5+.</p>
 
-<h5 id="fixed-20">Fixed</h5>
+<h5 id="fixed-21">Fixed</h5>
 <ul>
   <li>Reverts Banners to the behavior found in versions <code class="language-plaintext highlighter-rouge">12.0.0</code> and prior.
     <ul>
@@ -7009,7 +7161,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <p>⚠️ Important: This version has a known issue in Drag-and-Drop in-app messages and Banners, preventing certain URLs from redirecting properly. Update to a newer version if you are using this feature.</p>
 
-<h5 id="fixed-21">Fixed</h5>
+<h5 id="fixed-22">Fixed</h5>
 <ul>
   <li>Fixes an issue where setting <code class="language-plaintext highlighter-rouge">configuration.forwardUniversalLinks = true</code> would not properly forward universal links to the system APIs in some cases.
     <ul>
@@ -7033,7 +7185,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1200">12.0.0</h2>
 
-<h5 id="breaking-7">Breaking</h5>
+<h5 id="breaking-8">Breaking</h5>
 <ul>
   <li>The distributed static XCFrameworks now include their resources directly instead of relying on external resources bundles.
     <ul>
@@ -7043,7 +7195,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-22">Fixed</h5>
+<h5 id="fixed-23">Fixed</h5>
 <ul>
   <li>Fixes an App Store validation issue where Braze’s libraries privacy manifests would fail to be detected when integrating the SDK as static XCFrameworks.</li>
   <li>Fixes <code class="language-plaintext highlighter-rouge">BrazeKitCompat</code> <code class="language-plaintext highlighter-rouge">ABKContentCard.expiresAt</code> to return the correct expiration date.
@@ -7076,7 +7228,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-19">Added</h5>
+<h5 id="added-20">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">BrazeInAppMessagePresenter.dismiss(reason:)</code> optional protocol method.
     <ul>
@@ -7089,7 +7241,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1190">11.9.0</h2>
 
-<h5 id="added-20">Added</h5>
+<h5 id="added-21">Added</h5>
 <ul>
   <li>Adds <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/liveactivities-swift.class/pushtostarttokenupdatesstream"><code class="language-plaintext highlighter-rouge">Braze.LiveActivities.pushToStartTokenUpdatesStream: AsyncStream&lt;Braze.LiveActivities.PushToStartTokenUpdate&gt;</code></a>, an asynchronous stream which publishes updates pertaining to the Live Activities push-to-start token lifecycle.
     <ul>
@@ -7103,7 +7255,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-23">Fixed</h5>
+<h5 id="fixed-24">Fixed</h5>
 <ul>
   <li>The SDK Debugger tool will now capture logs even when <code class="language-plaintext highlighter-rouge">Braze.configuration.logger.level</code> is <code class="language-plaintext highlighter-rouge">.disabled</code> and no SDK logging occurs locally.
     <ul>
@@ -7116,7 +7268,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1180">11.8.0</h2>
 
-<h5 id="added-21">Added</h5>
+<h5 id="added-22">Added</h5>
 <ul>
   <li>Network requests made by the SDK to the Braze Live Activities <code class="language-plaintext highlighter-rouge">/push_token_tag</code> endpoint will now be retried in the case of a request failure.</li>
   <li>Expands customizability options of custom endpoints passed when initializing a <code class="language-plaintext highlighter-rouge">Braze</code> instance.
@@ -7127,7 +7279,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-24">Fixed</h5>
+<h5 id="fixed-25">Fixed</h5>
 <ul>
   <li>Fixes an issue where in-app messages would not always be triggered when sending Braze requests to the tracking endpoint. This occurred when both of the following conditions are true:
     <ul>
@@ -7142,14 +7294,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1170">11.7.0</h2>
 
-<h5 id="added-22">Added</h5>
+<h5 id="added-23">Added</h5>
 <ul>
   <li>Adds the ability for a banner container to resize when the banner content changes height.</li>
 </ul>
 
 <h2 id="1161">11.6.1</h2>
 
-<h5 id="fixed-25">Fixed</h5>
+<h5 id="fixed-26">Fixed</h5>
 <ul>
   <li>Improves the reliability of collecting Live Activity push-to-start tokens on calling <code class="language-plaintext highlighter-rouge">registerPushToStart</code>:
     <ul>
@@ -7168,7 +7320,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1160">11.6.0</h2>
 
-<h5 id="fixed-26">Fixed</h5>
+<h5 id="fixed-27">Fixed</h5>
 <ul>
   <li>Fixes the behavior in the Braze-provided UI for Banner Cards where content would not automatically be cleared from the UI when changing to a user that was not eligible for that campaign.</li>
   <li>Changes the behavior of <code class="language-plaintext highlighter-rouge">Braze.Banners.subscribeToUpdates(_:)</code> to match behavior of the corresponding API on the Braze Android SDK.
@@ -7198,7 +7350,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-23">Added</h5>
+<h5 id="added-24">Added</h5>
 <ul>
   <li>Adds an optional method <code class="language-plaintext highlighter-rouge">removeBannerContent</code> to the <code class="language-plaintext highlighter-rouge">BrazeBannerPlacement</code> protocol.</li>
   <li>Locally persisted Braze SDK data will no longer transfer during OS backups. This resolves an issue introduced in <code class="language-plaintext highlighter-rouge">6.2.0</code>.</li>
@@ -7206,7 +7358,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1150">11.5.0</h2>
 
-<h5 id="fixed-27">Fixed</h5>
+<h5 id="fixed-28">Fixed</h5>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Braze.banners.getBanner(for:_:)</code> now successfully returns a cached <code class="language-plaintext highlighter-rouge">Banner</code> object for the requested placement ID as long as a Banner Cards sync has ever succeeded for the current user.
     <ul>
@@ -7222,7 +7374,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-24">Added</h5>
+<h5 id="added-25">Added</h5>
 <ul>
   <li>Adds <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/user/id"><code class="language-plaintext highlighter-rouge">Braze.User.id</code></a> to access the current user identifier synchronously.
     <ul>
@@ -7243,14 +7395,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1140">11.4.0</h2>
 
-<h5 id="fixed-28">Fixed</h5>
+<h5 id="fixed-29">Fixed</h5>
 <ul>
   <li>Fixes an issue where the SDK could hang during initialization if previous sessions generated a large number of geofence refreshes. This hang could sometimes lead to a crash by blocking the main thread for an extended period.</li>
   <li>Fixes an issue where the triggering of in-app messages could be delayed in cases where requests for updated in-app message triggers are also delayed due to rate limiting.</li>
   <li>Adds additional safeguards to ensure that ongoing network requests are dropped when changing users mid-flight.</li>
 </ul>
 
-<h5 id="added-25">Added</h5>
+<h5 id="added-26">Added</h5>
 <ul>
   <li>When Content Cards, Feature Flags, or Banner Cards go from enabled to disabled, the stored data is removed from cache.</li>
   <li>Adds <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/banner/trackingid"><code class="language-plaintext highlighter-rouge">banner.trackingId</code></a> to distinguish between banner objects.
@@ -7262,7 +7414,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1130">11.3.0</h2>
 
-<h5 id="fixed-29">Fixed</h5>
+<h5 id="fixed-30">Fixed</h5>
 <ul>
   <li>Fixes a behavior where calling the <code class="language-plaintext highlighter-rouge">logClick</code> bridge method in HTML in-app messages with <code class="language-plaintext highlighter-rouge">""</code> as the button ID would log an error.
     <ul>
@@ -7271,7 +7423,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-26">Added</h5>
+<h5 id="added-27">Added</h5>
 <ul>
   <li>Adds support for the Braze Banner Cards product.
     <ul>
@@ -7282,12 +7434,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1120">11.2.0</h2>
 
-<h5 id="fixed-30">Fixed</h5>
+<h5 id="fixed-31">Fixed</h5>
 <ul>
   <li>Fixes the Objective-C <code class="language-plaintext highlighter-rouge">Braze.delegate</code> declaration to be <code class="language-plaintext highlighter-rouge">weak</code> like the Swift variant.</li>
 </ul>
 
-<h5 id="added-27">Added</h5>
+<h5 id="added-28">Added</h5>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">Braze.prepareForDelayedInitialization</code> now takes an optional parameter <code class="language-plaintext highlighter-rouge">analyticsBehavior: PushEnqueueBehavior</code>.
     <ul>
@@ -7302,7 +7454,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1111">11.1.1</h2>
 
-<h5 id="fixed-31">Fixed</h5>
+<h5 id="fixed-32">Fixed</h5>
 <ul>
   <li>Fixes an issue introduced in <code class="language-plaintext highlighter-rouge">11.0.0</code> where the push subscription status would be sent to the backend with an inaccurate value at startup, causing an unexpected subscription state. The SDK now sends up the accurate subscription status at each startup.</li>
 </ul>
@@ -7311,21 +7463,21 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <p>⚠️ <strong>Important:</strong> This version has a known issue related to push subscription status. Upgrade to version <code class="language-plaintext highlighter-rouge">11.1.1</code> instead.</p>
 
-<h5 id="fixed-32">Fixed</h5>
+<h5 id="fixed-33">Fixed</h5>
 <ul>
   <li>Fixes an issue introduced in <code class="language-plaintext highlighter-rouge">11.0.0</code> where the push token status would not always be reported in all circumstances.</li>
   <li>Fixes a display bug where an in-app message would appear truncated after certain keyboard dismissal scenarios.</li>
   <li>Fixes a reference cycle in <code class="language-plaintext highlighter-rouge">Braze.NewsFeedCard.Context</code> that could prevent the card from being deallocated.</li>
 </ul>
 
-<h5 id="added-28">Added</h5>
+<h5 id="added-29">Added</h5>
 <ul>
   <li>Adds a public initializer for <code class="language-plaintext highlighter-rouge">Braze.Notifications.Payload</code>.</li>
 </ul>
 
 <h2 id="1101">11.0.1</h2>
 
-<h5 id="fixed-33">Fixed</h5>
+<h5 id="fixed-34">Fixed</h5>
 <ul>
   <li>Fixes an issue introduced in <code class="language-plaintext highlighter-rouge">11.0.0</code> where the push subscription status would be sent to the backend with an inaccurate value at startup, causing an unexpected subscription state. The SDK now sends up the accurate subscription status at each startup.</li>
 </ul>
@@ -7334,7 +7486,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <p>⚠️ <strong>Important:</strong> This version has a known issue related to push subscription status. Upgrade to version <code class="language-plaintext highlighter-rouge">11.1.1</code> instead.</p>
 
-<h5 id="breaking-8">Breaking</h5>
+<h5 id="breaking-9">Breaking</h5>
 <ul>
   <li>Adds support for <a href="https://developer.apple.com/documentation/swift/adoptingswift6">Swift 6 strict concurrency checking</a>.
     <ul>
@@ -7360,21 +7512,21 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Updates the <code class="language-plaintext highlighter-rouge">SDWebImage</code> dependency in <code class="language-plaintext highlighter-rouge">BrazeUICompat</code> and sample apps to <code class="language-plaintext highlighter-rouge">5.19.7+</code> to support Swift 6 strict concurrency checking.</li>
 </ul>
 
-<h4 id="fixed-34">Fixed</h4>
+<h4 id="fixed-35">Fixed</h4>
 <ul>
   <li>Fixes the push authorization status reporting to display the proper push token status on the Dashboard when a user has not explicitly accepted or declined push permissions.</li>
 </ul>
 
 <h2 id="1031">10.3.1</h2>
 
-<h5 id="fixed-35">Fixed</h5>
+<h5 id="fixed-36">Fixed</h5>
 <ul>
   <li>Improves the reliability of sending updates to Live Activities that were launched via a push-to-start notification to an app in the terminated state.</li>
 </ul>
 
 <h2 id="1030">10.3.0</h2>
 
-<h5 id="fixed-36">Fixed</h5>
+<h5 id="fixed-37">Fixed</h5>
 <ul>
   <li>Fixes the in-app message orientation validation logic, which prevented certain device classes from displaying messages under certain orientation configurations.</li>
   <li>Fixes the default behavior on full-screen in-app messages to display as modals only on tablet screen sizes.
@@ -7387,7 +7539,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Updates custom attribute value, custom event, and purchase string validation to use a 255 character maximum instead of a 255 byte maximum.</li>
 </ul>
 
-<h5 id="added-29">Added</h5>
+<h5 id="added-30">Added</h5>
 <ul>
   <li>The <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/set(identifierforadvertiser:)"><code class="language-plaintext highlighter-rouge">Braze.set(identifierForAdvertiser:)</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/set(identifierforvendor:)"><code class="language-plaintext highlighter-rouge">Braze.set(identifierForVendor:)</code></a> methods now accept a <code class="language-plaintext highlighter-rouge">nil</code> parameter value to remove the identifiers from the user profile.</li>
   <li>Adds additional safeguards to <code class="language-plaintext highlighter-rouge">Braze.Notifications.subscribeToUpdates</code> to ensure the same Push notification can’t trigger the update closure multiple times.</li>
@@ -7395,19 +7547,19 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1020">10.2.0</h2>
 
-<h5 id="fixed-37">Fixed</h5>
+<h5 id="fixed-38">Fixed</h5>
 <ul>
   <li>Updates the content card image background color to be clear.</li>
 </ul>
 
-<h5 id="added-30">Added</h5>
+<h5 id="added-31">Added</h5>
 <ul>
   <li>Adds support for an upcoming Braze SDK Debugging tool.</li>
 </ul>
 
 <h2 id="1010">10.1.0</h2>
 
-<h5 id="fixed-38">Fixed</h5>
+<h5 id="fixed-39">Fixed</h5>
 <ul>
   <li>Fixes an issue affecting the Objective-C variants of <code class="language-plaintext highlighter-rouge">BrazeDelegate</code>, <code class="language-plaintext highlighter-rouge">BrazeContentCardUIViewControllerDelegate</code> and <code class="language-plaintext highlighter-rouge">BrazeInAppMessageUIDelegate</code>.
     <ul>
@@ -7417,7 +7569,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-31">Added</h5>
+<h5 id="added-32">Added</h5>
 <ul>
   <li>Adds support for delayed SDK initialization, allowing you to create the Braze instance outside of <code class="language-plaintext highlighter-rouge">application(_:didFinishLaunchingWithOptions:)</code>.
     <ul>
@@ -7436,7 +7588,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="1000">10.0.0</h2>
 
-<h5 id="breaking-9">Breaking</h5>
+<h5 id="breaking-10">Breaking</h5>
 <ul>
   <li>The following changes have been made when subscribing to Push events with <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/notifications-swift.class/subscribetoupdates(payloadtypes:_:)"><code class="language-plaintext highlighter-rouge">Braze.Notifications.subscribeToUpdates(payloadTypes:_:)</code></a>:
     <ul>
@@ -7483,12 +7635,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Removes the deprecated <code class="language-plaintext highlighter-rouge">BrazeLocation</code> class in favor of <code class="language-plaintext highlighter-rouge">BrazeLocationProvider</code>.</li>
 </ul>
 
-<h5 id="fixed-39">Fixed</h5>
+<h5 id="fixed-40">Fixed</h5>
 <ul>
   <li>Fixes a crash when handling a scheme-based deep link containing a registered <code class="language-plaintext highlighter-rouge">applink</code> domain (e.g. <code class="language-plaintext highlighter-rouge">applinks:example.com</code> with a deep link to <code class="language-plaintext highlighter-rouge">app://example.com/path</code>).</li>
 </ul>
 
-<h5 id="added-32">Added</h5>
+<h5 id="added-33">Added</h5>
 <ul>
   <li>Adds support to subscribe to “Push Received” events via <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/notifications-swift.class/subscribetoupdates(payloadtypes:_:)"><code class="language-plaintext highlighter-rouge">Braze.Notifications.subscribeToUpdates(payloadTypes:_:)</code></a>.
     <ul>
@@ -7514,7 +7666,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="931">9.3.1</h2>
 
-<h5 id="fixed-40">Fixed</h5>
+<h5 id="fixed-41">Fixed</h5>
 <ul>
   <li>Fixes an issue where the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/featureflags-swift.class/subscribetoupdates(_:)"><code class="language-plaintext highlighter-rouge">Braze.FeatureFlag.subscribeToUpdates(_:)</code></a> callback was not triggered at app launch when the cached feature flags matched the remote feature flags.</li>
   <li>Fixes an issue in Objective-C projects where the return value of <code class="language-plaintext highlighter-rouge">Braze.FeatureFlag.jsonProperty(key:)</code> would incorrectly encode any entry value equal to <code class="language-plaintext highlighter-rouge">null</code> under certain conditions.
@@ -7527,7 +7679,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="930">9.3.0</h2>
 
-<h5 id="added-33">Added</h5>
+<h5 id="added-34">Added</h5>
 <ul>
   <li>Adds Objective-C support for the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui/brazeinappmessageuidelegate/inappmessage(_:preparewith:)-11fog"><code class="language-plaintext highlighter-rouge">BrazeInAppMessageUIDelegate.inAppMessage(_:prepareWith:)</code></a> method.
     <ul>
@@ -7543,14 +7695,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-41">Fixed</h5>
+<h5 id="fixed-42">Fixed</h5>
 <ul>
   <li>Fixes an issue where the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui/brazeinappmessageui/presentationcontext/preferredorientation"><code class="language-plaintext highlighter-rouge">preferredOrientation</code></a> on the presentation context of an in-app message would not be respected.</li>
 </ul>
 
 <h2 id="920">9.2.0</h2>
 
-<h5 id="added-34">Added</h5>
+<h5 id="added-35">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">openNewWindowLinksInBrowser</code> configuration (default: <code class="language-plaintext highlighter-rouge">false</code>) to <code class="language-plaintext highlighter-rouge">Braze.ModalContext</code>.
     <ul>
@@ -7559,7 +7711,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-42">Fixed</h5>
+<h5 id="fixed-43">Fixed</h5>
 <ul>
   <li>Fixes an issue with the automatic push integration feature that could cause the SDK not to send the device token to Braze.</li>
   <li>Fixes an issue that prevented external links, which open in a new tab, from being activated in presented web views.</li>
@@ -7567,7 +7719,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="910">9.1.0</h2>
 
-<h5 id="added-35">Added</h5>
+<h5 id="added-36">Added</h5>
 <ul>
   <li>Adds support for 3 new Feature Flag property types and various APIs for accessing them:
     <ul>
@@ -7580,14 +7732,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Adds safeguards when reading the device model.</li>
 </ul>
 
-<h5 id="fixed-43">Fixed</h5>
+<h5 id="fixed-44">Fixed</h5>
 <ul>
   <li>Fixes the duplicate symbols compilation errors and runtime warnings that may occur under specific conditions when integrating <code class="language-plaintext highlighter-rouge">BrazeKit</code> and either <code class="language-plaintext highlighter-rouge">BrazeNotificationService</code> or <code class="language-plaintext highlighter-rouge">BrazePushStory</code> via CocoaPods.</li>
 </ul>
 
 <h2 id="900">9.0.0</h2>
 
-<h5 id="breaking-10">Breaking</h5>
+<h5 id="breaking-11">Breaking</h5>
 <ul>
   <li>Removes the default privacy tracking domains from the <code class="language-plaintext highlighter-rouge">BrazeKit</code> privacy manifest.
     <ul>
@@ -7603,14 +7755,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-44">Fixed</h5>
+<h5 id="fixed-45">Fixed</h5>
 <ul>
   <li>Adds the missing <code class="language-plaintext highlighter-rouge">NSPrivacyCollectedDataTypes</code> key to the <code class="language-plaintext highlighter-rouge">BrazePushStory</code> privacy manifest.</li>
 </ul>
 
 <h2 id="840">8.4.0</h2>
 
-<h5 id="added-36">Added</h5>
+<h5 id="added-37">Added</h5>
 <ul>
   <li>Expands Geofences behavior in the background while “When In Use” authorization is selected:
     <ul>
@@ -7627,7 +7779,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="830">8.3.0</h2>
 
-<h5 id="added-37">Added</h5>
+<h5 id="added-38">Added</h5>
 <ul>
   <li>Adds early access for a third alternative repository which provides all Braze modules as mergeable XCFrameworks. For instructions on how to leverage it, refer to the repository README:
     <ul>
@@ -7636,7 +7788,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-45">Fixed</h5>
+<h5 id="fixed-46">Fixed</h5>
 <ul>
   <li>Adds a missing privacy manifest for <code class="language-plaintext highlighter-rouge">BrazePushStory</code>.</li>
   <li>Fixes an invalid privacy manifest warning in <code class="language-plaintext highlighter-rouge">BrazeLocation</code> when submitting to the App Store as a dynamic XCFramework.</li>
@@ -7652,14 +7804,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="821">8.2.1</h2>
 
-<h5 id="fixed-46">Fixed</h5>
+<h5 id="fixed-47">Fixed</h5>
 <ul>
   <li>Fixes App Store validation issues when archiving with Xcode 15.3.</li>
 </ul>
 
 <h2 id="820">8.2.0</h2>
 
-<h5 id="added-38">Added</h5>
+<h5 id="added-39">Added</h5>
 <ul>
   <li>Adds support for remotely starting Live Activities via push notifications.
     <ul>
@@ -7683,7 +7835,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="810">8.1.0</h2>
 
-<h5 id="added-39">Added</h5>
+<h5 id="added-40">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">is_test_send</code> boolean value in the in-app message JSON representation.</li>
   <li>Adds the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/subscribetosessionupdates(_:)"><code class="language-plaintext highlighter-rouge">Braze.subscribeToSessionUpdates(_:)</code></a> method and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/sessionupdatesstream"><code class="language-plaintext highlighter-rouge">Braze.sessionUpdatesStream</code></a> property to subscribe to the session updates events generated by the SDK.</li>
@@ -7699,7 +7851,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Updated SDWebImage dependency in <code class="language-plaintext highlighter-rouge">BrazeUICompat</code> to <code class="language-plaintext highlighter-rouge">5.19.0+</code>.</li>
 </ul>
 
-<h5 id="fixed-47">Fixed</h5>
+<h5 id="fixed-48">Fixed</h5>
 <ul>
   <li>Fixes multiple issues on visionOS:
     <ul>
@@ -7716,7 +7868,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="801">8.0.1</h2>
 
-<h5 id="fixed-48">Fixed</h5>
+<h5 id="fixed-49">Fixed</h5>
 <ul>
   <li>Fixes the reported SDK version, see <a href="#800">8.0.0</a>.</li>
   <li>Removes crash data from the <code class="language-plaintext highlighter-rouge">BrazeKit</code> privacy manifest. This data type is not collected by Braze.</li>
@@ -7729,7 +7881,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>This release reports the SDK version as <code class="language-plaintext highlighter-rouge">7.7.0</code> instead of <code class="language-plaintext highlighter-rouge">8.0.0</code>.</li>
 </ul>
 
-<h5 id="breaking-11">Breaking</h5>
+<h5 id="breaking-12">Breaking</h5>
 <ul>
   <li>Compiles the SDK using Xcode version 15.2 (15C500b).
     <ul>
@@ -7739,7 +7891,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>The <code class="language-plaintext highlighter-rouge">BrazeLocation</code> class is now marked as unavailable. It was previously deprecated in favor of <code class="language-plaintext highlighter-rouge">BrazeLocationProvider</code> in 5.8.1.</li>
 </ul>
 
-<h5 id="added-40">Added</h5>
+<h5 id="added-41">Added</h5>
 <ul>
   <li>Adds support for visionOS 1.0.
     <ul>
@@ -7751,7 +7903,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="770">7.7.0</h2>
 
-<h5 id="added-41">Added</h5>
+<h5 id="added-42">Added</h5>
 <ul>
   <li>Updates the prebuilt release assets to include the privacy manifest for manual integrations of SDWebImage.
     <ul>
@@ -7766,7 +7918,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-49">Fixed</h5>
+<h5 id="fixed-50">Fixed</h5>
 <ul>
   <li>Fixes the default button placement for full in-app message views.</li>
   <li>Fixes an issue where setting <code class="language-plaintext highlighter-rouge">Braze.Configuration.Api.endpoint</code> to a URL with invalid characters could cause a crash.
@@ -7779,7 +7931,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="760">7.6.0</h2>
 
-<h5 id="added-42">Added</h5>
+<h5 id="added-43">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">Braze.InAppMessage.Data.isTestSend</code> property, which indicates whether an in-app message was triggered as part of a test send.</li>
   <li>Adds logic to separate Braze data into tracking and non-tracking requests.
@@ -7795,7 +7947,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-50">Fixed</h5>
+<h5 id="fixed-51">Fixed</h5>
 <ul>
   <li>Adds safeguards to prevent a rare race condition occuring in the SDK network layer.</li>
   <li>Prevents in-app message test sends from attempting re-display after being discarded by a custom in-app message UI delegate.</li>
@@ -7809,7 +7961,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="750">7.5.0</h2>
 
-<h5 id="added-43">Added</h5>
+<h5 id="added-44">Added</h5>
 <ul>
   <li>Adds privacy manifests for <code class="language-plaintext highlighter-rouge">BrazeKit</code> and <code class="language-plaintext highlighter-rouge">BrazeLocation</code> to describe Braze’s data collection policies. For more details, refer to <a href="https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests">Apple’s documentation</a> on privacy manifests.
     <ul>
@@ -7820,7 +7972,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>The WebKit Inspector developer tool is now enabled by default for all instances of <code class="language-plaintext highlighter-rouge">BrazeInAppMessagesUI.HtmlView</code>. It can be disabled by setting <code class="language-plaintext highlighter-rouge">BrazeInAppMessagesUI.HtmlView.Attributes.allowInspector</code> to <code class="language-plaintext highlighter-rouge">false</code>.</li>
 </ul>
 
-<h5 id="fixed-51">Fixed</h5>
+<h5 id="fixed-52">Fixed</h5>
 <ul>
   <li>Fixes an issue with the code signatures of XCFrameworks introduced in <code class="language-plaintext highlighter-rouge">7.1.0</code>.</li>
   <li>Fixes a crash on tvOS devices running versions below 16.0, caused by the absence of the <code class="language-plaintext highlighter-rouge">UIApplication.openNotificationSettingsURLString</code> symbol in those OS versions.</li>
@@ -7834,7 +7986,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="740">7.4.0</h2>
 
-<h5 id="added-44">Added</h5>
+<h5 id="added-45">Added</h5>
 <ul>
   <li>Adds two alternative repositories to support specialized integration options. For instructions on how to leverage them, refer to their respective READMEs:
     <ul>
@@ -7849,7 +8001,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-52">Fixed</h5>
+<h5 id="fixed-53">Fixed</h5>
 <ul>
   <li>Fixes XCFrameworks headers to use the <code class="language-plaintext highlighter-rouge">#import</code> syntax instead of <code class="language-plaintext highlighter-rouge">@import</code> for compatibility with Objective-C++ contexts.</li>
   <li>Fixes the push token tag validation during Live Activity registration, accepting strings up to 256 bytes instead of 255 bytes.</li>
@@ -7859,12 +8011,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="730">7.3.0</h2>
 
-<h5 id="added-45">Added</h5>
+<h5 id="added-46">Added</h5>
 <ul>
   <li>Adds support for Expo Notifications <a href="https://docs.expo.dev/versions/latest/sdk/notifications/#notification-events-listeners">event listeners</a> when using the automatic push integration.</li>
 </ul>
 
-<h5 id="fixed-53">Fixed</h5>
+<h5 id="fixed-54">Fixed</h5>
 <ul>
   <li>Fixes a rare concurrency issue that might result in duplicated events when logging large amount of events.</li>
   <li>Fixes an issue where <code class="language-plaintext highlighter-rouge">user.set(dateOfBirth:)</code> was not setting the date of birth accurately due to variations in the device’s timezone.</li>
@@ -7872,12 +8024,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="720">7.2.0</h2>
 
-<h5 id="added-46">Added</h5>
+<h5 id="added-47">Added</h5>
 <ul>
   <li>Exposes the <code class="language-plaintext highlighter-rouge">BrazePushStory.NotificationViewController.didReceive</code> methods for custom handling of push story notification events.</li>
 </ul>
 
-<h5 id="fixed-54">Fixed</h5>
+<h5 id="fixed-55">Fixed</h5>
 <ul>
   <li>Resolves an issue for in-app messages with buttons where tapping on the body would incorrectly execute the button’s click action.
     <ul>
@@ -7901,7 +8053,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="710">7.1.0</h2>
 
-<h5 id="fixed-55">Fixed</h5>
+<h5 id="fixed-56">Fixed</h5>
 <ul>
   <li>Resolves an issue preventing templated in-app messages from triggering if a previous attempt to display the message failed within the same session.</li>
   <li>Fixes an issue that prevented custom events and nested custom attributes from logging if had a property with a value that was prefixed with a <code class="language-plaintext highlighter-rouge">$</code>.</li>
@@ -7909,7 +8061,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Adds additional safeguards when reading the device model.</li>
 </ul>
 
-<h5 id="added-47">Added</h5>
+<h5 id="added-48">Added</h5>
 <ul>
   <li>Adds a code signature to all XCFrameworks in the Braze Swift SDK, signed by <code class="language-plaintext highlighter-rouge">Braze, Inc.</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.DisplayChoice.later</code> has been deprecated in favor of <code class="language-plaintext highlighter-rouge">BrazeInAppMessageUI.DisplayChoice.reenqueue</code>.</li>
@@ -7917,7 +8069,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="700">7.0.0</h2>
 
-<h5 id="breaking-12">Breaking</h5>
+<h5 id="breaking-13">Breaking</h5>
 <ul>
   <li>The <code class="language-plaintext highlighter-rouge">useUUIDAsDeviceId</code> configuration is now enabled by default.
     <ul>
@@ -7943,7 +8095,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="fixed-56">Fixed</h5>
+<h5 id="fixed-57">Fixed</h5>
 <ul>
   <li>Fixes compiler warnings about Swift 6 when compiling <code class="language-plaintext highlighter-rouge">BrazeUI</code> while using Xcode 15.</li>
   <li>Exposes public imports for <code class="language-plaintext highlighter-rouge">ABKClassicImageContentCardCell.h</code> and <code class="language-plaintext highlighter-rouge">ABKControlTableViewCell.h</code> for use in the BrazeUICompat layer.</li>
@@ -7951,7 +8103,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Resolves a Content Cards feed UI issue displaying a placeholder image in Classic cards without an attached image.</li>
 </ul>
 
-<h5 id="added-48">Added</h5>
+<h5 id="added-49">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">enableDarkTheme</code> property to <code class="language-plaintext highlighter-rouge">BrazeContentCardUI.ViewController.Attributes</code>.
     <ul>
@@ -7963,7 +8115,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="662">6.6.2</h2>
 
-<h5 id="fixed-57">Fixed</h5>
+<h5 id="fixed-58">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing purchase events from being logged when the product identifier has a leading dollar sign ($).</li>
   <li>Fixes an issue preventing custom attributes from being logged when the attribute key has a leading dollar sign ($).</li>
@@ -7971,7 +8123,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="661">6.6.1</h2>
 
-<h5 id="fixed-58">Fixed</h5>
+<h5 id="fixed-59">Fixed</h5>
 <ul>
   <li>Fixes a crash in the geofences feature that could occur when the number of monitored regions exceeded the maximum count.</li>
   <li>Fixes an issue introduced in <code class="language-plaintext highlighter-rouge">6.3.1</code> that would always update a user’s push subscription status to <code class="language-plaintext highlighter-rouge">optedIn</code> on app launch if push permissions were authorized on the device settings.
@@ -7988,7 +8140,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="660">6.6.0</h2>
 
-<h5 id="fixed-59">Fixed</h5>
+<h5 id="fixed-60">Fixed</h5>
 <ul>
   <li>Fixes an issue in HTML in-app messages where custom event and purchase properties would always convert values for <code class="language-plaintext highlighter-rouge">1</code> and <code class="language-plaintext highlighter-rouge">0</code> to become <code class="language-plaintext highlighter-rouge">true</code> and <code class="language-plaintext highlighter-rouge">false</code>, respectively.
     <ul>
@@ -7998,7 +8150,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Prevents the default Braze UI from displaying in-app messages underneath the keyboard when Stage Manager is in use.</li>
 </ul>
 
-<h5 id="added-49">Added</h5>
+<h5 id="added-50">Added</h5>
 <ul>
   <li>Adds the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/featureflags-swift.class/logfeatureflagimpression(id:)"><code class="language-plaintext highlighter-rouge">Braze.FeatureFlags.logFeatureFlagImpression(id: String)</code></a> method.</li>
   <li>Adds the optional <code class="language-plaintext highlighter-rouge">merge</code> parameter to the Objective-C representation of the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/user-swift.class/setcustomattribute(key:dictionary:merge:fileid:line:)"><code class="language-plaintext highlighter-rouge">setCustomAttribute(key:dictionary:merge:)</code></a> method.</li>
@@ -8006,7 +8158,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="650">6.5.0</h2>
 
-<h5 id="fixed-60">Fixed</h5>
+<h5 id="fixed-61">Fixed</h5>
 <ul>
   <li>Content card impressions can now be logged any number of times on a single card, bringing parity with Android and Web.
     <ul>
@@ -8016,7 +8168,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-50">Added</h5>
+<h5 id="added-51">Added</h5>
 <ul>
   <li>Adds a simplified method for integrating push notification support into your application:
     <ul>
@@ -8048,7 +8200,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="640">6.4.0</h2>
 
-<h5 id="fixed-61">Fixed</h5>
+<h5 id="fixed-62">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing text fields from being selected in HTML IAMs for iOS 15.</li>
   <li>Fixes an issue where the device model was inaccurately reported as iPad on macOS (<em>Mac Catalyst</em> and <em>Designed for iPad</em> configurations).</li>
@@ -8057,14 +8209,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Fixes an issue introduced in 6.0.0 where images in in-app messages would appear smaller than expected when using the compatibility UI (<code class="language-plaintext highlighter-rouge">BrazeUICompat</code>).</li>
 </ul>
 
-<h5 id="added-51">Added</h5>
+<h5 id="added-52">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">unviewedCards</code> convenience property to the <code class="language-plaintext highlighter-rouge">Braze.ContentCards</code> class to get the unviewed content cards for the current user.</li>
 </ul>
 
 <h2 id="631">6.3.1</h2>
 
-<h5 id="fixed-62">Fixed</h5>
+<h5 id="fixed-63">Fixed</h5>
 <ul>
   <li>Fixes an issue where the previous user’s data would not be flushed after calling <code class="language-plaintext highlighter-rouge">changeUser(userId:sdkAuthSignature:)</code> when the SDK authentication feature is enabled.</li>
   <li>A content card impression can now be logged once per session. Previously, the Braze-provided Content Cards UI would limit to a single impression per card at maximum, irrespective of sessions.</li>
@@ -8074,19 +8226,19 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Fixes a rare crash occurring when deinitializing the Braze instance.</li>
 </ul>
 
-<h5 id="added-52">Added</h5>
+<h5 id="added-53">Added</h5>
 <ul>
   <li>Adds additional logging for network-related decoding errors.</li>
 </ul>
 
 <h2 id="630">6.3.0</h2>
 
-<h5 id="fixed-63">Fixed</h5>
+<h5 id="fixed-64">Fixed</h5>
 <ul>
   <li>“Confirm” and “Cancel” notification categories now show the correct titles on the action buttons.</li>
 </ul>
 
-<h5 id="added-53">Added</h5>
+<h5 id="added-54">Added</h5>
 <ul>
   <li>Adds a new <code class="language-plaintext highlighter-rouge">SDKMetadata</code> option <code class="language-plaintext highlighter-rouge">.reactnativenewarch</code> for the React Native New Architecture.</li>
   <li>Adds public initializers for <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/urlcontext/"><code class="language-plaintext highlighter-rouge">Braze.URLContext</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/modalcontext/"><code class="language-plaintext highlighter-rouge">Braze.ModalContext</code></a>.</li>
@@ -8094,13 +8246,13 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="620">6.2.0</h2>
 
-<h5 id="fixed-64">Fixed</h5>
+<h5 id="fixed-65">Fixed</h5>
 <ul>
   <li>Fixes a crash introduced in 6.0.0 when displaying an HTML in-app message using the <code class="language-plaintext highlighter-rouge">BrazeUICompat</code> module.</li>
   <li>Removed a system call that is known to be slow on older versions of macOS. This resolves the SDK hanging during initialization on Mac Catalyst when running on affected macOS versions.</li>
 </ul>
 
-<h5 id="added-54">Added</h5>
+<h5 id="added-55">Added</h5>
 <ul>
   <li>Adds support for <code class="language-plaintext highlighter-rouge">target</code> attributes on anchor tags in HTML in-app messages (e.g. <code class="language-plaintext highlighter-rouge">&lt;a href="..." target="_blank"&gt;&lt;/a&gt;</code>).
     <ul>
@@ -8113,7 +8265,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="610">6.1.0</h2>
 
-<h5 id="fixed-65">Fixed</h5>
+<h5 id="fixed-66">Fixed</h5>
 <ul>
   <li>Fixes an issue that led to disproportionately large close buttons on in-app messages when the user has set a large font size in the device settings.</li>
   <li>Fixes an issue that would lock the screen in a specific orientation after the dismissal of an in-app message customized to be presented in that orientation.
@@ -8123,7 +8275,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-55">Added</h5>
+<h5 id="added-56">Added</h5>
 <ul>
   <li>Adds new versions of <code class="language-plaintext highlighter-rouge">setCustomAttribute</code> to the User object to support <a href="https://www.braze.com/docs/user_guide/data_and_analytics/custom_data/custom_attributes/nested_custom_attribute_support">nested custom attributes</a>.
     <ul>
@@ -8134,7 +8286,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="600">6.0.0</h2>
 
-<h5 id="breaking-13">Breaking</h5>
+<h5 id="breaking-14">Breaking</h5>
 <ul>
   <li>The in-app message data models sent to <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/brazeinappmessagepresenter/present(message:)"><code class="language-plaintext highlighter-rouge">BrazeInAppMessagePresenter.present(message:)</code></a> now contain remote asset URLs. Previously, these data models would contain local asset URLs.
     <ul>
@@ -8149,7 +8301,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-56">Added</h5>
+<h5 id="added-57">Added</h5>
 <ul>
   <li>The in-app message context now provides two additional methods:
     <ul>
@@ -8161,7 +8313,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="5140">5.14.0</h2>
 
-<h5 id="fixed-66">Fixed</h5>
+<h5 id="fixed-67">Fixed</h5>
 <ul>
   <li>VoiceOver now correctly focuses on in-app message views when they are presented.</li>
   <li>Fixes an issue causing in-app messages with re-eligibility disabled to display multiple times under certain conditions.</li>
@@ -8169,7 +8321,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>The dynamic variant of <code class="language-plaintext highlighter-rouge">BrazeUI.framework</code> in the release artifact <code class="language-plaintext highlighter-rouge">braze-swift-sdk-prebuilt.zip</code> is now an actual dynamic framework. Previously, this specific framework was mistakenly distributed as a static framework.</li>
 </ul>
 
-<h5 id="added-57">Added</h5>
+<h5 id="added-58">Added</h5>
 <ul>
   <li>Adds the <code class="language-plaintext highlighter-rouge">BrazeSDKAuthDelegate</code> protocol as a separate protocol from <code class="language-plaintext highlighter-rouge">BrazeDelegate</code>, allowing for more flexible integrations.
     <ul>
@@ -8180,12 +8332,12 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="5130">5.13.0</h2>
 
-<h5 id="fixed-67">Fixed</h5>
+<h5 id="fixed-68">Fixed</h5>
 <ul>
   <li>Fixes an issue where the SDK would automatically track body clicks on non-legacy HTML in-app messages.</li>
 </ul>
 
-<h5 id="added-58">Added</h5>
+<h5 id="added-59">Added</h5>
 <ul>
   <li>Adds the synchronous <code class="language-plaintext highlighter-rouge">deviceId</code> property on the Braze instance.
     <ul>
@@ -8207,21 +8359,21 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <p>Starting with this release, this SDK will use <a href="https://semver.org/">Semantic Versioning</a>.</p>
 </blockquote>
 
-<h5 id="added-59">Added</h5>
+<h5 id="added-60">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">json()</code> and <code class="language-plaintext highlighter-rouge">decoding(json:)</code> public methods to the Feature Flag model object for JSON encoding/decoding.</li>
 </ul>
 
 <h2 id="5112">5.11.2</h2>
 
-<h5 id="fixed-68">Fixed</h5>
+<h5 id="fixed-69">Fixed</h5>
 <ul>
   <li>Fixes a crash occurring when the SDK is configured with a flush interval of <code class="language-plaintext highlighter-rouge">0</code> and network connectivity is poor.</li>
 </ul>
 
 <h2 id="5111">5.11.1</h2>
 
-<h5 id="fixed-69">Fixed</h5>
+<h5 id="fixed-70">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing the correct calculation of the delay when retrying failed requests. This led to a more aggressive retry schedule than intended.</li>
   <li>Improves the performance of Live Activity tracking by de-duping push token tag requests.</li>
@@ -8233,7 +8385,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-60">Added</h5>
+<h5 id="added-61">Added</h5>
 <ul>
   <li>Adds <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/overrideresourcebundle"><code class="language-plaintext highlighter-rouge">BrazeKit.overrideResourceBundle</code></a> and <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazeui/overrideresourcebundle/"><code class="language-plaintext highlighter-rouge">BrazeUI.overrideResourceBundle</code></a> to allow for custom resource bundles to be used by the SDK.
     <ul>
@@ -8244,7 +8396,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="5110">5.11.0</h2>
 
-<h5 id="added-61">Added</h5>
+<h5 id="added-62">Added</h5>
 <ul>
   <li>Adds support for <a href="https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities">Live Activities</a> via the <code class="language-plaintext highlighter-rouge">liveActivities</code> module on the Braze instance.
     <ul>
@@ -8271,7 +8423,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="5100">5.10.0</h2>
 
-<h5 id="fixed-70">Fixed</h5>
+<h5 id="fixed-71">Fixed</h5>
 <ul>
   <li>Fixes an issue where test content cards were removed before their expiration date.</li>
   <li>Fixes an issue in <code class="language-plaintext highlighter-rouge">BrazeUICompat</code> where the status bar appearance wasn’t restored to its original state after dismissing a full in-app message.</li>
@@ -8285,26 +8437,26 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="591">5.9.1</h2>
 
-<h5 id="fixed-71">Fixed</h5>
+<h5 id="fixed-72">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing local expired content cards from being removed.</li>
   <li>Fixes a behavior that could lead to background tasks extending beyond the expected time limit with inconsistent network connectivity.</li>
 </ul>
 
-<h5 id="added-62">Added</h5>
+<h5 id="added-63">Added</h5>
 <ul>
   <li>Adds <code class="language-plaintext highlighter-rouge">logImpression(using:)</code> and <code class="language-plaintext highlighter-rouge">logClick(buttonId:using:)</code> to news feed cards.</li>
 </ul>
 
 <h2 id="590">5.9.0</h2>
 
-<h5 id="breaking-14">Breaking</h5>
+<h5 id="breaking-15">Breaking</h5>
 <ul>
   <li>Raises the minimum deployment target to iOS 11.0 and tvOS 11.0.</li>
   <li>Raises the Xcode version to 14.1 (14B47b).</li>
 </ul>
 
-<h5 id="fixed-72">Fixed</h5>
+<h5 id="fixed-73">Fixed</h5>
 <ul>
   <li>Fixes an issue where the post-click webview would close automatically in some cases.</li>
   <li>Fixes a behavior where the current user messaging data would not be directly available after initializing the SDK or calling <code class="language-plaintext highlighter-rouge">changeUser(userId:)</code>.</li>
@@ -8317,7 +8469,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>SwiftPM and CocoaPods now use the same release assets.</li>
 </ul>
 
-<h5 id="added-63">Added</h5>
+<h5 id="added-64">Added</h5>
 <ul>
   <li>Adds support for the upcoming Braze Feature Flags product.</li>
   <li>Adds the <code class="language-plaintext highlighter-rouge">braze-swift-sdk-prebuilt.zip</code> archive to the release assets.
@@ -8333,7 +8485,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="581">5.8.1</h2>
 
-<h5 id="fixed-73">Fixed</h5>
+<h5 id="fixed-74">Fixed</h5>
 <ul>
   <li>Fixes a conflict with the shared instance of <a href="https://developer.apple.com/documentation/foundation/processinfo"><code class="language-plaintext highlighter-rouge">ProcessInfo</code></a>, allowing low power mode notifications to trigger correctly.</li>
 </ul>
@@ -8351,7 +8503,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Includes instructions for a minimal migration scenario via our compatibility libraries.</li>
 </ul>
 
-<h5 id="added-64">Added</h5>
+<h5 id="added-65">Added</h5>
 <ul>
   <li>Adds compatibility libraries <code class="language-plaintext highlighter-rouge">BrazeKitCompat</code> and <code class="language-plaintext highlighter-rouge">BrazeUICompat</code>:
     <ul>
@@ -8368,7 +8520,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="570">5.7.0</h2>
 
-<h5 id="fixed-74">Fixed</h5>
+<h5 id="fixed-75">Fixed</h5>
 <ul>
   <li>Fixes an issue where modal image in-app messages would not respect the aspect ratio of the image when the height of the image is larger than its width.</li>
 </ul>
@@ -8382,7 +8534,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   </li>
 </ul>
 
-<h5 id="added-65">Added</h5>
+<h5 id="added-66">Added</h5>
 <ul>
   <li>Adds a configuration to use a randomly generated UUID instead of IDFV as the device ID: <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/configuration-swift.class/useuuidasdeviceid"><code class="language-plaintext highlighter-rouge">useUUIDAsDeviceId</code></a>.
     <ul>
@@ -8394,13 +8546,13 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="564">5.6.4</h2>
 
-<h5 id="fixed-75">Fixed</h5>
+<h5 id="fixed-76">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing the execution of <code class="language-plaintext highlighter-rouge">BrazeDelegate</code> methods when setting the delegate using Objective-C.</li>
   <li>Fixes an issue where triggering an in-app message twice with the same event did not place the message on the in-app message stack under certain conditions.</li>
 </ul>
 
-<h5 id="added-66">Added</h5>
+<h5 id="added-67">Added</h5>
 <ul>
   <li>Adds the public <code class="language-plaintext highlighter-rouge">id</code> field to <code class="language-plaintext highlighter-rouge">Braze.InAppMessage.Data</code>.</li>
   <li>Adds <code class="language-plaintext highlighter-rouge">logImpression(using:)</code> and <code class="language-plaintext highlighter-rouge">logClick(buttonId:using:)</code> to both in-app messages and content cards, and adds <code class="language-plaintext highlighter-rouge">logDismissed(using:)</code> to content cards.
@@ -8420,7 +8572,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="563">5.6.3</h2>
 
-<h5 id="fixed-76">Fixed</h5>
+<h5 id="fixed-77">Fixed</h5>
 <ul>
   <li>Fixes the <code class="language-plaintext highlighter-rouge">InAppMessageRaw</code> to <code class="language-plaintext highlighter-rouge">InAppMessage</code> conversion to properly take into account the <code class="language-plaintext highlighter-rouge">extras</code> dictionary and the <code class="language-plaintext highlighter-rouge">duration</code>.</li>
   <li>Fixes an issue preventing the execution of the <a href="https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/brazedelegate/braze(_:sdkauthenticationfailedwitherror:)-505pz"><code class="language-plaintext highlighter-rouge">braze(_:sdkAuthenticationFailedWithError:)</code></a> delegate method in case of an authentication error.</li>
@@ -8440,20 +8592,20 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="561">5.6.1</h2>
 
-<h5 id="added-67">Added</h5>
+<h5 id="added-68">Added</h5>
 <ul>
   <li>Adds the public initializers <code class="language-plaintext highlighter-rouge">Braze.ContentCard.Context(card:using:)</code> and <code class="language-plaintext highlighter-rouge">Braze.InAppMessage.Context(message:using:)</code>.</li>
 </ul>
 
 <h2 id="560">5.6.0</h2>
 
-<h5 id="fixed-77">Fixed</h5>
+<h5 id="fixed-78">Fixed</h5>
 <ul>
   <li>The modal webview controller presented after a click now correctly handles non-HTTP(S) URLs (e.g. App Store URLs).</li>
   <li>Fixes an issue preventing some test HTML in-app messages from displaying images.</li>
 </ul>
 
-<h5 id="added-68">Added</h5>
+<h5 id="added-69">Added</h5>
 <ul>
   <li>Learn how to easily customize <code class="language-plaintext highlighter-rouge">BrazeUI</code> in-app message and content cards UI components with the following documentation and example code:
     <ul>
@@ -8490,14 +8642,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="551">5.5.1</h2>
 
-<h5 id="fixed-78">Fixed</h5>
+<h5 id="fixed-79">Fixed</h5>
 <ul>
   <li>Fixes an issue where content cards would not be properly removed when stopping a content card campaign on the dashboard and selecting the option <em>Remove card after the next sync (e.g. session start)</em>.</li>
 </ul>
 
 <h2 id="550">5.5.0</h2>
 
-<h5 id="added-69">Added</h5>
+<h5 id="added-70">Added</h5>
 <ul>
   <li>Adds support for host apps written in Objective-C.
     <ul>
@@ -8533,19 +8685,19 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="540">5.4.0</h2>
 
-<h5 id="fixed-79">Fixed</h5>
+<h5 id="fixed-80">Fixed</h5>
 <ul>
   <li>Fixes an issue where <code class="language-plaintext highlighter-rouge">brazeBridge.logClick(button_id)</code> would incorrectly accept invalid <code class="language-plaintext highlighter-rouge">button_id</code> values like <code class="language-plaintext highlighter-rouge">""</code>, <code class="language-plaintext highlighter-rouge">[]</code>, or <code class="language-plaintext highlighter-rouge">{}</code>.</li>
 </ul>
 
-<h5 id="added-70">Added</h5>
+<h5 id="added-71">Added</h5>
 <ul>
   <li>Adds support for Braze Action Deeplink Click Actions.</li>
 </ul>
 
 <h2 id="532">5.3.2</h2>
 
-<h5 id="fixed-80">Fixed</h5>
+<h5 id="fixed-81">Fixed</h5>
 <ul>
   <li>Fixes an issue preventing compilation when importing <code class="language-plaintext highlighter-rouge">BrazeUI</code> via SwiftPM in specific cases.</li>
   <li>Lowers <code class="language-plaintext highlighter-rouge">BrazeUI</code> minimum deployment target to iOS 10.0.</li>
@@ -8553,14 +8705,14 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="531">5.3.1</h2>
 
-<h5 id="fixed-81">Fixed</h5>
+<h5 id="fixed-82">Fixed</h5>
 <ul>
   <li>Fixes an HTML in-app message issue where clicking a link in an iFrame would launch a separate webview and close the message, instead of redirecting within the iFrame.</li>
   <li>Fixes the rounding of In-App Message modal view top corners.</li>
   <li>Fixes the display of modals and full screen in-app messages on iPads in landscape mode.</li>
 </ul>
 
-<h5 id="added-71">Added</h5>
+<h5 id="added-72">Added</h5>
 <ul>
   <li>Adds two Example schemes:
     <ul>
@@ -8585,7 +8737,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="530">5.3.0</h2>
 
-<h5 id="added-72">Added</h5>
+<h5 id="added-73">Added</h5>
 <ul>
   <li>Adds support for tvOS.
     <ul>
@@ -8596,7 +8748,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="520">5.2.0</h2>
 
-<h5 id="added-73">Added</h5>
+<h5 id="added-74">Added</h5>
 <ul>
   <li>Adds <a href="https://www.braze.com/docs/user_guide/message_building_by_channel/content_cards">Content Cards</a> support.
     <ul>
@@ -8612,7 +8764,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="510">5.1.0</h2>
 
-<h5 id="fixed-82">Fixed</h5>
+<h5 id="fixed-83">Fixed</h5>
 <ul>
   <li>Fixes an issue where the SDK would be unable to present a webview when the application was already presenting a modal view controller.</li>
   <li>Fixes an issue preventing a full device data update after changing the identified user.</li>
@@ -8620,7 +8772,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
   <li>Fixes an issue delaying updates to push notifications settings.</li>
 </ul>
 
-<h5 id="added-74">Added</h5>
+<h5 id="added-75">Added</h5>
 <ul>
   <li>Adds CocoaPods support.
     <ul>
@@ -8641,7 +8793,7 @@ You can also find a copy of the [Swift Braze SDK changelog on GitHub](https://gi
 
 <h2 id="501">5.0.1</h2>
 
-<h5 id="fixed-83">Fixed</h5>
+<h5 id="fixed-84">Fixed</h5>
 <ul>
   <li>Fixes a race condition when retrieving the user’s notification settings.</li>
   <li>Fixes an issue where duplicate data could be recorded after force quitting the application.</li>

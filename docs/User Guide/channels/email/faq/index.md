@@ -249,6 +249,8 @@ Machine open percentages are not a reliable measure of actual engagement. For a 
 
 Gmail strips all non-HTTP/HTTPS links from email messages. If your deep link uses a custom scheme (such as `myapp://path/to/content`), Gmail removes it, and the link doesn't function for recipients reading the email in Gmail. This is a Gmail limitation, not a Braze limitation.
 
+You don't need a `deeplink:` prefix on email button or link URLs. Use a standard `https://` universal link or App Link. For which link types email supports compared with push and in-app messages, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel).
+
 To work around this:
 
 - **Use Universal Links (iOS) or App Links (Android).** These use standard `https://` URLs that open your app when installed and fall back to a web page otherwise. Refer to [Universal Links and App Links](https://www.braze.com/docs/user_guide/channels/email/customize/universal_links_and_app_links) for setup instructions.

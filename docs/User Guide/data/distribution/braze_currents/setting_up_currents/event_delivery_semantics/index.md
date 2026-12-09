@@ -109,7 +109,17 @@ File naming conventions may change. Braze recommends searching all keys in your 
 
 ### Avro write threshold
 
-Under normal circumstances, Braze will write data files to your storage bucket every 5 minutes or 15,000 events, whichever is sooner. Under heavy load, we may write larger data files with as many as 100,000 events per file.
+Under normal circumstances, Braze will write data files to your storage bucket every 5 minutes or 15,000 events, whichever is sooner. Under heavy load, we may write larger data files with as many as 30,000 events per file.
+
+#### File sizes
+
+Each file contains at most 30,000 events of a single event type. In practice, most files are much smaller than the theoretical maximum:
+
+- **Typical event size:** Events average about 0.5 KB each.
+- **Largest observed:** The integration with the largest events averages about 5 KB per event.
+- **Typical file size:** Files are about 15 MB at typical event sizes, and about 150 MB at the largest observed event sizes.
+
+Higher event volumes result in more files written, not larger individual files.
 
 Currents is designed to buffer large bursts of events internally, such as the events from a message sent to millions of users. You don't need to plan extra write throughput or I/O capacity on your storage bucket for these bursts.
 

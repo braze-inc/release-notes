@@ -20,7 +20,7 @@ Any third party wishing to independently verify the status of Braze's certificat
 
 ![SOC 2 examination graphic](https://www.braze.com/docs/assets/img/SOC2.png?e0027acce799f912a71e3927791a114f){: height="25%" width="25%" style="border:0px;"}
 
-_Last Review Date/Period: July 1, 2024 to June 30, 2025_
+_Last Review Date/Period: July 1, 2025 to June 30, 2026_
 
 Braze has successfully completed the Type 2 SOC 2 examination for _Security_ and _Availability_, performed by independent CPA firm [Schellman & Company, LLC](https://www.schellman.com/).
 
