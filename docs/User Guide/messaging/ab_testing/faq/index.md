@@ -24,6 +24,12 @@ This is a separate test from the confidence score, which only describes the perf
 
 Variant assignment is randomized on each send, so the actual split may not match your configured percentages exactly—especially with smaller sample sizes. For more information, see [Variant distribution](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/variant_distribution).
 
+### Is a conversion event required for a multivariate campaign?
+
+Not always. You must add at least one conversion event when the campaign includes a control group with a positive audience percentage. Without a control group, or with a 0% control group, a conversion event is optional for launch.
+
+For multi-send campaigns that use **Optimize with BrazeAI™**, you must define at least one conversion event. For setup details, see [Create tests](https://www.braze.com/docs/user_guide/messaging/ab_testing/create_tests#step-5-designate-a-conversion-event) and [Optimize A/B tests with BrazeAI](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection).
+
 ## Running and concluding tests
 
 ### When is the initial test over?

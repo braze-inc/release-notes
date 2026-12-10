@@ -85,12 +85,16 @@ You can find your integration ID in the URL when viewing an integration in the B
 
 ## Data point usage
 
-For customers on data points-based billing, data point billing for Cloud Data Ingestion is equivalent to billing for updates through the [`/users/track` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_track). Refer to [Data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points) for more information. 
+For customers on data points-based billing, user data synced through Cloud Data Ingestion (attributes, custom events, and purchases) is billed the same way as updates through the [`/users/track` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_track). Refer to [Data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points) for more information.
+
+Catalog syncs don't log data points; synced catalog data counts toward your catalog usage instead. [Connected Sources](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/connected_sources) also don't log data points.
+
+For answers about multiple integrations, delete handling, S3 event-triggered syncs, and billing, see the [Cloud Data Ingestion FAQ](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/faqs).
 
 **Important:**
 
 
-Braze Cloud Data Ingestion counts toward the available rate limit, so if you're sending data using another method, the rate limit is combined between the Braze API and Cloud Data Ingestion.
+By default, Cloud Data Ingestion counts toward the available rate limit, so if you're sending data using another method, the rate limit is combined between the Braze API and Cloud Data Ingestion.
 
 
 

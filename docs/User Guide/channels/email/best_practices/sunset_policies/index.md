@@ -8,7 +8,7 @@ For emails, your sending IP and domain reputation factor in engagement, spam rep
 
 Use the [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center/) to track how mailbox providers see your sending:
 
-- **Google Postmaster Tools** (after you connect your account): IP reputation, domain reputation, delivery errors, authentication (SPF, DKIM, DMARC), and encryption metrics for Gmail-related visibility.
+- **Google Postmaster Tools** (after you connect your account, or automatically for sending domains under verified domains): IP reputation, domain reputation, delivery errors, authentication (SPF, DKIM, DMARC), and encryption metrics for Gmail-related visibility.
 - **Microsoft Smart Network Data Services (SNDS)** (when configured for your IPs): Outlook and Microsoft mailbox IP health, including filter results, complaint rates, and spam trap hits.
 
 For broader sending hygiene, see [Improve email deliverability](https://www.braze.com/docs/user_guide/channels/email/best_practices/improve_deliverability/) and [Deliverability pitfalls and spam traps](https://www.braze.com/docs/user_guide/channels/email/email_setup/deliverability_pitfalls_and_spam_traps/).

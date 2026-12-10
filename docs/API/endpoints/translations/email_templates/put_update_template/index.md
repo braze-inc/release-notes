@@ -1,4 +1,4 @@
-<div id='api_yaevmxiywqmb' class='api_div' data-search-keywords='update translations for an email template'>
+<div id='api_grfakqmxwmdd' class='api_div' data-search-keywords='update translations for an email template'>
 <h1 id="update-translations-for-an-email-template">Update translations for an email template</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/templates/email/translations/</p>

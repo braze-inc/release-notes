@@ -19,7 +19,7 @@
 
 This integration runs on [Sunshine Conversations](https://docs.smooch.io/), Zendesk's messaging platform. You configure a few settings in Zendesk, then connect in Braze. Braze creates the messaging integration and webhook in your Zendesk account, so you don't need to build those on the Zendesk side beyond creating an API key.
 
-Handoff is channel-agnostic. It works with all [Conversational Agents](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agents) channels—Web, SMS, RCS, and WhatsApp. After a handoff, agent replies return on the same channel the session started on.
+Handoff is channel-agnostic. It works with all [Conversational Agent](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent) channels—Web, SMS, RCS, and WhatsApp. After a handoff, agent replies return on the same channel the session started on.
 
 Each workspace supports one Zendesk Support Handoff integration. Reconnecting with a different subdomain replaces the existing integration.
 
@@ -84,11 +84,11 @@ To confirm the connection:
 
 ### Step 3: Turn on handoff in Braze
 
-Connecting Zendesk doesn't make the agent hand off on its own. In your Conversational Agents settings, set your handoff guidance—the plain-language rules for when the agent should escalate to a human.
+Connecting Zendesk doesn't make the agent hand off on its own. In your Conversational Agent settings, set your handoff guidance—the plain-language rules for when the agent should escalate to a human.
 
 Without handoff guidance, the agent isn't offered the escalate-to-support tool, so it won't hand off on its own. A workflow step that explicitly includes a route-to-support action can still offer escalation.
 
-For Conversational Agents setup, see [Conversational Agents](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agents).
+For Conversational Agent setup, see [Conversational Agent](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent).
 
 ## How user identity works
 

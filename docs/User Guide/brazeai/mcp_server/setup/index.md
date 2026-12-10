@@ -32,6 +32,14 @@ Your agent's access mirrors your dashboard permissions. If your dashboard access
 
 ## Managing access (for admins)
 
+Connecting to the Braze MCP server requires two separate controls. Turning on only one of them isn't enough.
+
+| Control | Who configures it | What it does |
+| --- | --- | --- |
+| **MCP OAuth access** | Company admin in **Settings** > **Admin Settings** > **External Connections** | Company-wide switch. When this is off (the default), no one in the company can complete MCP OAuth—even users who have "Use MCP Server". |
+| "Use MCP Server" permission | Granted per workspace in **Settings** > **User Management** | Lets a limited user authorize an approved MCP client for that workspace. Company admins and workspace admins already have this access. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="MCP access controls" }
+
 **Note:**
 
 
@@ -39,13 +47,19 @@ Before users can connect, a company admin must turn on **MCP OAuth access** in *
 
 
 
+These controls are separate from the company-level "View MCP Servers", "Edit MCP Servers", and "Archive MCP Servers" permissions, which manage [external MCP servers](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities/mcp_servers) for BrazeAI Operator—not the remote Braze MCP server.
+
 ### Grant access
 
-Admins control access to the MCP server through the "Use MCP Server" permission. By default, users do not have this permission and it must be explicitly granted.
+For limited users, grant the "Use MCP Server" permission in each workspace they should access through an MCP client. By default, limited users don't have this permission.
+
+Company admins and workspace admins already have full feature access, so Braze doesn't show "Use MCP Server" as a separate checkbox for them. If you're a company admin and don't see the permission checkbox, MCP access is still available—confirm that **MCP OAuth access** is on and that your MCP client is approved.
+
+Users with the "Edit Dashboard Users" permission can assign "Use MCP Server" to other limited users. You can't assign workspace-level permissions to a company admin, because company admin already includes every workspace feature.
 
 ### Revoke access
 
-To revoke access, remove the "Use MCP Server" permission from the user. Removing dashboard permissions from a user also removes those capabilities from any connected agent on the next request.
+To revoke access for a limited user, remove the "Use MCP Server" permission from that user. Removing dashboard permissions from a user also removes those capabilities from any connected agent on the next request.
 
 If you think a token has been leaked or misused, a company admin can revoke every MCP OAuth token for the company at once in **Settings** > **Admin Settings** > **External Connections**. Every connected client loses access and all users must reconnect. For more information, see [Revoke MCP OAuth tokens](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin#revoke-mcp-oauth-tokens).
 
@@ -57,8 +71,8 @@ When a user successfully connects through OAuth, an event is logged to the [secu
 
 ### Step 1: Confirm permissions and workspace access
 
-1. Confirm you have the "Use MCP Server" permission, or ask your company admin to verify it for you.
-2. If you need access to multiple workspaces, make sure the permission is enabled for all relevant workspaces.
+1. Confirm a company admin has turned on **MCP OAuth access**.
+2. Confirm you have the "Use MCP Server" permission for each workspace you need, or that you're a company or workspace admin (admin already includes this access). If you're a company admin and don't see the permission checkbox, that's expected.
 3. Ask your company admin to confirm that your MCP client is approved in [MCP Clients](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin#manage-mcp-clients)—either as a verified MCP client or through an approved custom redirect URI. If it isn't, you can't finish signing in to Braze in [Step 3](#step-3-sign-in-to-braze-through-oauth).
 
 ### Step 2: Add Braze as a remote MCP connector
@@ -145,16 +159,29 @@ After you confirm your workflows and skills are working on the remote server, di
 
 ## Troubleshooting
 
+Use this table for common connection and permission errors. For more detail, see the troubleshooting sections that follow.
+
+| Symptom or error | Likely cause | What to do |
+| --- | --- | --- |
+| Consent fails with `OAUTH_MCP_SERVER_DISABLED`, or a message that remote MCP access isn't turned on | **MCP OAuth access** is off for the company | Ask a company admin to turn on **MCP OAuth access** in [OAuth settings](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin). |
+| Consent fails with `OAUTH_MCP_PERMISSION_DENIED`, or a message that you need "Use MCP Server" | Your user doesn't have "Use MCP Server" in any workspace | Ask an admin to grant "Use MCP Server" for each workspace you need, or confirm you're a company or workspace admin (admin already includes this access). |
+| Consent fails with `OAUTH_INSUFFICIENT_PERMISSIONS` | None of the requested OAuth scopes can be approved for your user | Confirm **MCP OAuth access** is on, you have "Use MCP Server" (or admin access), and retry. If it still fails, contact your company admin. |
+| "This app needs approval", `OAUTH_MCP_REDIRECT_URI_NOT_ALLOWED`, or "An unexpected error occurred" on consent | The MCP client or its redirect URI isn't approved | Ask a company admin to approve the verified client or redirect URI in [MCP Clients](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin#troubleshoot-blocked-connections). |
+| Client shows a missing bearer token, `401`, or keeps asking you to sign in | The client has no valid access token yet, or the token was revoked | Complete the OAuth sign-in again. If a company admin revoked MCP OAuth tokens, every user must reconnect. |
+| Browser keeps returning to the Braze sign-in or consent page (redirect loop) | Incomplete login, a blocked client, or a stale authorize session | Finish SSO or password login in the same browser, confirm the client is approved, disconnect the connector in your MCP client, then connect again. |
+| Read tools work, but write tools return `403` | Your dashboard user lacks the underlying feature permission, or the token doesn't include write scope | Grant yourself the matching dashboard permission (for example, "Edit Campaigns"), reconnect if needed, and retry. Agents can't exceed your dashboard access. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="MCP connection troubleshooting" }
+
 ### Authentication to MCP fails
 
 1. Confirm your company admin has turned on **MCP OAuth access** in [OAuth settings](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin).
-2. Confirm your user has the "Use MCP Server" permission.
+2. Confirm your user has the "Use MCP Server" permission, or that you're a company or workspace admin.
 3. Confirm your MCP client is approved. If you see "This app needs approval" or a generic error such as "An unexpected error occurred" on the consent step, ask your company admin to approve the verified client or its redirect URI in [MCP Clients](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin#troubleshoot-blocked-connections).
 4. Retry sign-in and authorization.
 
 ### A working connection stops authenticating
 
-If your client was connected and now fails to authenticate, your company admin may have revoked your company's MCP OAuth tokens. Sign in to Braze through your client again to create a new connection. If sign-in still fails, confirm that **MCP OAuth access** is on and that you still have the "Use MCP Server" permission.
+If your client was connected and now fails to authenticate, your company admin may have revoked your company's MCP OAuth tokens. Sign in to Braze through your client again to create a new connection. If sign-in still fails, confirm that **MCP OAuth access** is on and that you still have the "Use MCP Server" permission or admin access.
 
 ### Tools don't appear in your client
 
@@ -162,7 +189,7 @@ If your agent can't list the Braze tools, wait a few minutes and try again. Thes
 
 ### Agent cannot access expected tools
 
-1. Confirm your dashboard user has the required permissions. Your agent can only use tools that match your own dashboard access.
+1. Confirm your dashboard user has the required permissions. Your agent can only use tools that match your own dashboard access. Write tools also require the matching edit or create permission for that feature.
 2. Confirm you selected the expected workspace in your prompt.
 3. Ask your agent to call `get_workspaces` and verify the available workspace IDs.
 
@@ -179,7 +206,7 @@ Before your agent starts work, always confirm which workspace it is using. In so
 
 ### Switching to a different company
 
-Your company is set when you first authorize. To work in a different company on the same cluster, disconnect the Braze connector in your client, re-authorize, and select the other company during sign-in.
+One OAuth connection is tied to a single company, set when you first authorize. To work in a different company on the same cluster, disconnect the Braze connector in your client, re-authorize, and select the other company during sign-in.
 
 ## Legal disclaimer
 <!-- Braze Legal must approve any changes to this content. -->

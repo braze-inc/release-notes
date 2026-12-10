@@ -101,7 +101,7 @@ You can do the following in the [Agent Console](https://www.braze.com/docs/user_
 - [Copy Canvas Step Agents and Agentic Standards](https://www.braze.com/docs/user_guide/brazeai/agents/reference#copy-to-workspace) to another workspace in the same company.
 - Format agent instructions with Markdown, and switch between **Edit** and **Preview** while you write them.
 - On the paid tier, [evaluation logs](https://www.braze.com/docs/user_guide/brazeai/agents/agentic_standards#review-evaluation-logs) show each run's share of the monthly usage limit and who ran it.
-- [Conversational Agents](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agents) remains in beta. You can run simulations, and workflow attributes can use allowed values.
+- [Conversational Agent](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent) remains in beta. You can run simulations, and workflow attributes can use allowed values.
 
 ### Brand guidelines
 

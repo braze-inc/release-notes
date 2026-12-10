@@ -1,4 +1,4 @@
-<div id='api_ihksthouxivk' class='api_div' data-search-keywords='delete data objects in bulk'>
+<div id='api_gqhznambdokg' class='api_div' data-search-keywords='delete data objects in bulk'>
 <h1 id="delete-data-objects-in-bulk">Delete data objects in bulk</h1>
 <div class="api_type"><div class="method delete ">delete</div>
 <p>/data_objects/objects</p>

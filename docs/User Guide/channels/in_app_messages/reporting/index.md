@@ -2,6 +2,8 @@
 
 > This reference article covers in-app message reporting and analytics including campaign details, message performance, and historical performance.
 
+For how body clicks, Button 1 and Button 2 clicks, close control and dismiss behavior, surveys, and `brazeBridge.logClick` map to metrics—including **Identifier for Reporting**—see [Click tracking](#click-tracking) (in the in-app messages tab under [Channel-specific reporting](#channel-specific-reporting)).
+
 ## Viewing analytics
 
 Once you've launched your campaign, you can return to the details page for that campaign to view key metrics. Navigate to the **Campaigns** page and select your campaign to open the details page. For messages sent in Canvas, refer to [Canvas analytics](https://www.braze.com/docs/user_guide/analytics/reports/canvas_analytics).
@@ -414,4 +416,3 @@ Retention reports show you the rates at which your users have performed a select
 Funnel reporting offers a visual report that allows you to analyze the journeys your customers take after receiving a campaign or Canvas. If your campaign or Canvas uses a control group or multiple variants, you will be able to understand how the different variants have impacted the conversion funnel at a more granular level and optimize based on this data.
 
 For more information, refer to [Funnel reports](https://www.braze.com/docs/user_guide/analytics/reports/funnel_reports).
-

@@ -1,4 +1,4 @@
-# Conversational Agents
+# Conversational Agent
 
 > Use a Conversational Agent to continue the conversations you start on SMS, RCS, and WhatsApp. When a user replies to an outbound message, the agent responds and continues the conversation using your brand context, Braze data, catalogs, and tools. Create conversational playbooks that define the tasks to complete. For example, a playbook can help a user purchase items based on their preferences.
 
@@ -19,7 +19,7 @@ After you create playbooks, see [Settings](#settings) for brand guidelines and c
 
 ## Set up the web chat widget
 
-To show the Conversational Agents chat widget on your site, complete the following steps in the Braze Web SDK.
+To show the Conversational Agent chat widget on your site, complete the following steps in the Braze Web SDK.
 
 ### Step 1: Set up SDK authentication
 

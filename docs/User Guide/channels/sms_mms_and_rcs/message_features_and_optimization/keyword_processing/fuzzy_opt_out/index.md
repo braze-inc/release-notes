@@ -1,70 +1,109 @@
-# Fuzzy opt-out
+# Opt-out detection
 
-> Users that send SMS, MMS, and RCS with Braze must adhere to the applicable laws, regulations, and industry standards that are defined. For opt-out, laws such as the TCPA dictate that when a user sends any message that constitutes a reasonable revocation of consent (including recognized opt-out keywords such as "STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", or "QUIT"), all subsequent messaging related to that messaging program must be stopped. Braze automatically processes recognized opt-out keywords and unsubscribes the user.<br><br> Fuzzy opt-out extends this capability by attempting to recognize inbound messages that don't match any configured **opt-out keyword** for the subscription group's **Opt-out** category (that is, any [default opt-out keyword](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/optin_optout) or [custom opt-out keyword](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/keyword_handling)) but still indicate opt-out intent—for example, a typo like "Stpo" or a message that contains an opt-out keyword, such as "Please stopppp".
+> Users that send SMS, MMS, and RCS with Braze must adhere to the applicable laws, regulations, and industry standards that are defined. For opt-out, laws such as the TCPA dictate that when a user sends any message that constitutes a reasonable revocation of consent (including recognized opt-out keywords such as "STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", or "QUIT"), all subsequent messaging related to that messaging program must be stopped. Braze automatically processes recognized opt-out keywords and unsubscribes the user.<br><br> Fuzzy opt-out and intelligent opt-out control how Braze handles inbound replies that don't exactly match an [opt-out keyword](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/optin_optout) for the subscription group's **Opt-Out** category. Exact keyword matches still opt users out regardless of which option you select under **Opt-out detection**.
+
+On each SMS, MMS, or RCS subscription group, open the English (primary) keyword category for **Opt-Out** and choose one **Opt-out detection** option:
+
+| Option | What it does |
+| --- | --- |
+| **Keywords only** | Opts out users only on exact keyword matches. |
+| **Fuzzy opt-out** | Detects replies that closely match an English opt-out keyword, such as "Stpo" or "Stoppp". |
+| **Intelligent opt-out** | Uses AI to detect opt-out intent in any language, even when the reply isn't similar to a keyword, such as "Please take me off". When it unsubscribes a user, Braze sends the opt-out confirmation message from the English keyword category. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Opt-out detection options" }
+
+**Keywords only** is the default. Exact opt-out keywords (default and custom) always apply with every option. For US brands, automatically unsubscribing when opt-out intent is detected is strongly recommended to comply with TCPA requirements.
+
+## Fuzzy opt-out
+
+Fuzzy opt-out recognizes inbound messages that don't match a configured opt-out keyword but still look like opt-out intent through typos or substrings.
 
 ![iOS message chat that shows outbound opt-out messages in response to the inbound fuzzy opt-out "Please stopppp".](https://www.braze.com/docs/assets/img/sms/fuzzy1.jpg?07695e2227980555a87321f4d04589da){: style="float:right;max-width:30%;margin-left:15px;"}
 
-Fuzzy opt-out is disabled by default. If fuzzy opt-out is enabled and an inbound message is deemed "fuzzy," you can configure Braze to either automatically unsubscribe the user or send a message instructing them how to opt out manually. For US brands, automatically unsubscribing the user is strongly recommended to comply with TCPA requirements.
+### What is deemed as fuzzy?
 
-**Note:**
+The criteria for an inbound response to be deemed as "fuzzy" are as follows (comparisons use every keyword in the **Opt-Out** category, including defaults and custom keywords):
 
-
-Currently, only opt-out keywords (default and custom) created using English as the [local language](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/keyword_handling#multi-language-support) are supported.
-
-
-
-## What is deemed as fuzzy?
-
-The criteria for an inbound response to be deemed as "fuzzy" are as follows (comparisons use every keyword in the **Opt-out** category, including defaults and custom keywords):
 - If replacing a letter with an adjacent key on a QWERTY keyboard yields a matching opt-out keyword.
 - A substring of the message matches an opt-out keyword.
 
-For example, "Stpo" or "Please stopppp" will be deemed fuzzy, and a fuzzy opt-out response will be sent. If the user then responds with an opt-out keyword, an unsubscribe event will trigger.
+For example, "Stpo" or "Please stopppp" will be deemed fuzzy. What happens next depends on your setting:
 
-## Configure fuzzy opt-out
+| Setting | What Braze does |
+| --- | --- |
+| **Automatically unsubscribe** | Unsubscribes the user and sends the opt-out confirmation message. |
+| **Send opt-out instructions** | Sends your instruction message without unsubscribing. If the user then replies with an exact opt-out keyword, an unsubscribe event triggers. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Fuzzy opt-out response settings" }
 
-To configure fuzzy opt-out, navigate to the subscription group keyword management page.
+## Intelligent opt-out
+
+Intelligent opt-out uses a Braze-managed AI model to classify whether an unmatched inbound reply is asking to stop messages. It works for SMS and RCS subscription groups.
+
+### Prerequisites
+
+Before you can use Intelligent opt-out, make sure you have the following:
+
+| Requirement | Description |
+| --- | --- |
+| Intelligent opt-out | The Intelligent opt-out feature is enabled for your company. |
+| Generative AI | Generative AI is turned on for your company. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Intelligent opt-out prerequisites" }
+
+Until these prerequisites are met, the subscription group shows the earlier **Fuzzy Opt-Out** toggle instead of the **Opt-out detection** options.
+
+When a reply is classified as an opt-out request, Braze applies your setting:
+
+| Setting | What Braze does |
+| --- | --- |
+| **Automatically unsubscribe** | Unsubscribes the user immediately, then sends the **Opt-out confirmation message** for the English keyword category. |
+| **Send opt-out instructions** | Sends your custom **Opt-out instruction message** without unsubscribing yet. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Intelligent opt-out response settings" }
+
+If the model provider is unavailable, Braze falls back to the same fuzzy keyword matching used for **Fuzzy opt-out**, so inbound processing isn't blocked.
+
+<a id="configure-fuzzy-opt-out"></a>
+## Configure Opt-out detection
 
 1. Go to **Audience** > **Subscription Group Management** and select an **SMS/MMS/RCS** subscription group.
-2. In **Global Keywords**, find the **Opt-out** category and select the pencil icon.
-3. Toggle **Fuzzy Opt-Out** to **On**.
-4. Select your preferred **Fuzzy Opt-Out Logic** option:
-   - **Automatically unsubscribe:** When a user sends a message similar to an opt-out keyword, they are immediately unsubscribed without being prompted. The standard opt-out confirmation message is then sent.
-   - **Send opt-out instructions:** When a user sends a message similar to an opt-out keyword, Braze sends a custom reply (the **Opt-out instruction message**) explaining how to unsubscribe.
-5. If you selected **Send opt-out instructions**, enter your custom text in the **Opt-out instruction message** field. This field is required for this setting.
+2. In **Global Keywords**, open the English (primary) language, find the **Opt-Out** category, and select the pencil icon.
+3. Under **Opt-out detection**, choose **Keywords only**, **Fuzzy opt-out**, or **Intelligent opt-out**.
+4. If you selected **Fuzzy opt-out** or **Intelligent opt-out**, choose what happens when a reply matches that method:
+   - **Automatically unsubscribe:** Unsubscribe the user immediately, then send the opt-out confirmation message.
+   - **Send opt-out instructions:** Send a custom **Opt-out instruction message** explaining how to unsubscribe.
+5. If you selected **Send opt-out instructions**, enter your custom text in the **Opt-out instruction message** field. This field is required for that setting.
 6. Select **Save**.
 
-![Section to edit opt-out keywords and provide an opt-out instruction message.](https://www.braze.com/docs/assets/img/sms/fuzzy2.png?ad5f6818d80066795863f669be593891)
+You can switch between **Keywords only**, **Fuzzy opt-out**, and **Intelligent opt-out** at any time. Only one method is active per subscription group.
 
-## Best practices for fuzzy opt-out messages
+<a id="best-practices-for-fuzzy-opt-out-messages"></a>
+## Best practices for opt-out instruction messages
 
-To ensure a clear, compliant, and positive experience for your subscribers, it's crucial to configure your fuzzy opt-out message thoughtfully. The main purpose of the fuzzy opt-out message is to **guide users who send a message similar to, but not exactly, your designated opt-out keyword**. The message prompts users on how to successfully unsubscribe.
+To create a clear, compliant, and positive experience for your subscribers, configure the **Opt-out instruction message** thoughtfully. That message guides users who sent a reply that looked like an opt-out but hasn't completed an unsubscribe yet.
 
 ### Critical considerations
 
 **Warning:**
 
 
-If you selected **Send opt-out instructions**, **do not** configure your fuzzy opt-out message to confirm an unsubscribe. Your fuzzy opt-out message must not contain language that implies a user has already successfully unsubscribed. For example, **do not** use "You have been unsubscribed," "You will not receive any more messages from this number," or "You are now opted out".
+If you selected **Send opt-out instructions**, do not configure your instruction message to confirm an unsubscribe. The message must not contain language that implies a user has already successfully unsubscribed. For example, do not use "You have been unsubscribed," "You will not receive any more messages from this number," or "You are now opted out".
 
 
 
-The fuzzy opt-out message is sent before the user has successfully opted out. Using confirmation language (such as "You have been unsubscribed") misleads the subscriber into believing they are unsubscribed when they are not, leading to continued unwanted messages, subscriber frustration, and significant compliance risks.
+The instruction message is sent before the user has successfully opted out. Using confirmation language misleads the subscriber into believing they are unsubscribed when they are not, leading to continued unwanted messages, subscriber frustration, and significant compliance risks.
 
-To unsubscribe users immediately upon a fuzzy match, use the **Automatically unsubscribe setting** instead.
+To unsubscribe users immediately when opt-out intent is detected, use **Automatically unsubscribe** instead.
 
 **Warning:**
 
 
-**DO NOT** configure your fuzzy opt-out message to be identical or similar to your exact opt-out keyword.
+Do not configure your opt-out instruction message to be identical or similar to your exact opt-out keyword or your opt-out confirmation message.
 
 
 
-If your fuzzy message is the same as, or too close to, your exact opt-out keyword (for example, if "STOP" is your exact keyword and your fuzzy message is "Text STOP to unsubscribe"), it can create confusion about whether the user's initial message actually resulted in an unsubscribe or if they need to take another action. The fuzzy message should always clarify what action the user needs to take.
+If your instruction message is the same as, or too close to, your exact opt-out keyword (for example, if "STOP" is your exact keyword and your instruction message is "Text STOP to unsubscribe"), it can create confusion about whether the user's initial message actually resulted in an unsubscribe or if they need to take another action. The instruction message should always clarify what action the user needs to take.
 
-### Examples of fuzzy opt-out messages
+### Examples of opt-out instruction messages
 
-If you choose **Send opt-out instructions**, focus your message on guiding the user. For example, if your opt-out keyword is "STOP", these are good and poor examples of fuzzy opt-out messages you could create:
+If you choose **Send opt-out instructions**, focus your message on guiding the user. For example, if your opt-out keyword is "STOP", these are good and poor examples:
 
 <table role="presentation" class="reset-td-br-1 reset-td-br-2">
   <thead>
@@ -80,7 +119,7 @@ If you choose **Send opt-out instructions**, focus your message on guiding the u
   <tbody>
     <tr>
       <td>"To unsubscribe from all messages, please reply with the word STOP."</td>
-      <td>"You have successfully been unsubscribed. You will not receive any more messages from this number. Reply START to resubscribe." (This is a direct confirmation of unsubscribe, which is misleading in a fuzzy opt-out scenario.)</td>
+      <td>"You have successfully been unsubscribed. You will not receive any more messages from this number. Reply START to resubscribe." (This is a direct confirmation of unsubscribe, which is misleading before the user has opted out.)</td>
     </tr>
     <tr>
       <td>"We received your message. If you'd like to stop receiving texts, please text STOP."</td>
@@ -88,7 +127,7 @@ If you choose **Send opt-out instructions**, focus your message on guiding the u
     </tr>
     <tr>
       <td>"Did you mean to unsubscribe? Reply STOP to opt out of all future messages."</td>
-      <td>"Text STOP to unsubscribe." (If "STOP" is also your exact keyword, this is redundant and doesn't clarify the action if the initial message was fuzzy.)</td>
+      <td>"Text STOP to unsubscribe." (If "STOP" is also your exact keyword, this is redundant and doesn't clarify the action if the initial message was unclear.)</td>
     </tr>
   </tbody>
 </table>

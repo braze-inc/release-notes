@@ -110,6 +110,26 @@ If your agent works correctly during testing but does not receive user-specific 
 - If you have important data in Canvas context, use the **Add all Canvas context** option in the agent configuration to ensure the agent receives the entire Canvas context.
 - Make sure any Canvas context you want the agent to access is stored as Canvas context. Use a context step before the agent step to store this data.
 
+## Data access and privacy
+
+### What user data can an agent access?
+
+Agents receive only the data you explicitly pass in. They don't have open access to user profiles.
+
+You pass that data with Liquid in the instructions, **+ Agent context** (including knowledge sources), upstream Context steps, or additional context on the Agent step. For the full list, see [What data agents receive](https://www.braze.com/docs/user_guide/brazeai/agents/reference#what-data-agents-receive).
+
+### Are inputs to Braze Auto used to train the underlying LLM?
+
+No. Data sent to that model isn't used to train or improve it. For more information, see [How is my data used and sent to Braze-provided LLMs](https://www.braze.com/docs/user_guide/brazeai/agents#how-is-my-data-used-and-sent-to-braze-provided-llms).
+
+### How is data handled if I bring my own API key?
+
+Your provider is a Third-Party Provider under your agreement with Braze. Processing is governed by your agreement with that provider, including any data processing addendum or business associate agreement you have with them. The agreements between Braze and Google apply only when you use Braze Auto. For more information, see [Bring your own API key](https://www.braze.com/docs/user_guide/brazeai/agents/reference#option-2-bring-your-own-api-key) and [Is Agent Console HIPAA compliant?](#is-agent-console-hipaa-compliant).
+
+### How long does the model provider keep agent inputs and outputs?
+
+Retention is set by the model provider and isn't configurable in Braze. For Braze Auto, see [How is my data used and sent to Braze-provided LLMs](https://www.braze.com/docs/user_guide/brazeai/agents#how-is-my-data-used-and-sent-to-braze-provided-llms).
+
 ## Compliance
 
 ### Is Agent Console GDPR/CCPA compliant?

@@ -410,6 +410,7 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | Messaging Rate Limits | View Messaging Rate Limits | View workspace-level messaging rate limits |
 | Messaging Rate Limits | Edit Messaging Rate Limits | Configure and edit workspace-level messaging rate limits |
 | Operator | Use BrazeAI Operator<sup>TM</sup> | Access and use Braze Operator to answer questions, navigate setup, troubleshoot issues, and brainstorm ideas |
+| MCP Server | Use MCP Server | Lets limited users connect approved MCP clients to the [remote Braze MCP server](https://www.braze.com/docs/user_guide/brazeai/mcp_server) in that workspace. Company admins and workspace admins already have this access, so the permission may not appear as a separate checkbox for them.<br><br> This permission is different from the company-level "View MCP Servers", "Edit MCP Servers", and "Archive MCP Servers" permissions, which manage Operator's [external MCP servers](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities/mcp_servers). A company admin must also turn on **MCP OAuth access** before anyone can connect. |
 | Placements | View Placements | View Banner placement |
 | Placements | Archive Placements | Move Banner placements to archive |
 | Placements | Edit Placements | Create and update Banner placements |

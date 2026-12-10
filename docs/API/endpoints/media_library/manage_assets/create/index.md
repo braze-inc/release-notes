@@ -1,4 +1,4 @@
-<div id='api_irckndlqbcoa' class='api_div' data-search-keywords='upload an asset to the media library'>
+<div id='api_ujcazopfzsbw' class='api_div' data-search-keywords='upload an asset to the media library'>
 <h1 id="upload-an-asset-to-the-media-library">Upload an asset to the media library</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/media_library/create</p>

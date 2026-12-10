@@ -61,7 +61,11 @@ MCP clients can access tools that do not return user-level PII.
 
 ### Can my MCP client change Braze data?
 
-Yes, if your dashboard user has those permissions.
+Yes, if your dashboard user has those permissions. Write tools need the matching dashboard permission for that feature—for example, creating a campaign through an MCP client requires "Edit Campaigns". If a write tool returns `403`, check your dashboard permissions for that feature, not only "Use MCP Server".
+
+### Who has to enable the Braze MCP server?
+
+A company admin must turn on **MCP OAuth access** under **Settings** > **Admin Settings** > **External Connections**. That company-wide switch is off by default. Limited users also need the workspace-level "Use MCP Server" permission. Company admins and workspace admins already have that access, so the permission checkbox may not appear on their user record. For the full enablement flow, see [Setting up the Braze MCP server].
 
 ### Do I still need a Braze API key?
 
@@ -82,7 +86,7 @@ Yes, if your client can register itself through Dynamic Client Registration or a
 
 ### Does the remote server support multiple workspaces?
 
-Yes. Specify the workspace per conversation or per request. One connection covers all workspaces you are authorized to access.
+Yes. Specify the workspace per conversation or per request. One connection covers all workspaces you are authorized to access in the company you selected during OAuth. To use a different company, disconnect and reconnect, then select that company during sign-in.
 
 ### Can my agent access user-level PII?
 

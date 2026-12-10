@@ -78,7 +78,7 @@ The following table summarizes messaging channel support for common TV and OTT p
         <tr>
             <td>Apple TV OS (tvOS)</td>
             <td><a href="https://github.com/braze-inc/braze-swift-sdk">Swift SDK</a></td>
-            <td><span aria-hidden="true">🔧</span><span class="sr-only">Headless only</span></td>
+            <td><span aria-hidden="true">✅</span><span class="sr-only">Supported</span></td>
             <td><span aria-hidden="true">🔧</span><span class="sr-only">Headless only</span></td>
             <td><span aria-hidden="true">❌</span><span class="sr-only">Not supported by Braze</span></td>
             <td><span aria-hidden="true">🔧</span><span class="sr-only">Headless only</span></td>
@@ -198,26 +198,26 @@ For more information, visit the [Roku SDK integration guide](https://www.braze.c
 
 ### Apple TV OS {#tvos}
 
-Use the Braze Swift SDK to integrate with tvOS. Keep in mind, the Swift SDK doesn't include any default UI or views for tvOS, so you will need to implement your own.
+Use the Braze Swift SDK to integrate with tvOS. The Swift SDK includes a default UI for modal and modal image in-app messages on tvOS. For other channels, the SDK doesn't include a default UI or views, so you need to implement your own.
 
 Features include:
 
 - Data and analytics collection for cross-channel engagement
 - Content Cards (via [Headless UI](#custom-ui))
 - Feature Flags
-- In-app messages (via [Headless UI](#custom-ui))
-  - Webviews are not supported by the tvOS platform, so HTML in-app messages are therefore not supported.
-  - See our [sample app](https://github.com/braze-inc/braze-swift-sdk/tree/main/Examples#inappmessages-custom-ui) to learn more about how to use a Headless UI for customized messaging on tvOS.
+- In-app messages
+  - Modal and modal image messages are supported with the default UI. See [tvOS in-app messages](https://www.braze.com/docs/developer_guide/platforms/swift/tvos/in_app_messages).
+  - To build your own UI for in-app messages, use [Headless UI](#custom-ui). See our [sample app](https://github.com/braze-inc/braze-swift-sdk/tree/main/Examples#inappmessages-custom-ui) to learn more.
 - Silent push notifications and update badging
 - Banners
   - Use [Banner placements](https://www.braze.com/docs/developer_guide/banners/placements) to embed messages directly in your tvOS app.
 
-For more information, visit the [iOS Swift SDK integration guide](https://github.com/braze-inc/braze-swift-sdk).
+For more information, see [tvOS support](https://www.braze.com/docs/developer_guide/platforms/swift/tvos).
 
 **Note:**
 
 
-To avoid showing mobile in-app messages to your TV users, be sure to set up either [App Targeting](#app-targeting) or use key-value pairs to filter out messages. For example, only displaying tvOS messages if they contain a special `tv = true` key-value pair.
+To avoid showing mobile in-app messages to your TV users, set up [app targeting](#app-targeting), or use key-value pairs to filter out messages. For example, only displaying tvOS messages if they contain a special `tv = true` key-value pair.
 
 
 

@@ -282,24 +282,24 @@ You can select <i class="fa-solid fa-magnifying-glass"></i> **Search** within th
 
 ### Button tracking {#button-tracking-improvements}
 
-You can track performance within your custom code in-app message using the [`brazeBridge.logClick(button_id)`](https://www.braze.com/docs/user_guide/channels/in_app_messages/message_types) JavaScript method. This allows you to programmatically track "Button 1", "Button 2", and "Body Clicks" using `brazeBridge.logClick('0')`, `brazeBridge.logClick('1')`, or `brazeBridge.logClick()`, respectively.
+You can track performance within your custom code in-app message using the [`brazeBridge.logClick(button_id)`](#javascript-bridge) JavaScript method. Use `brazeBridge.logClick('0')`, `brazeBridge.logClick('1')`, or `brazeBridge.logClick()` to increment _Button 1 Clicks_, _Button 2 Clicks_, or _Body Clicks_, respectively.
 
-| Clicks     | Method                       |
-| ---------- | ---------------------------- |
-| Button 1   | `brazeBridge.logClick('0')` |
-| Button 2   | `brazeBridge.logClick('1')` |
-| Body click | `brazeBridge.logClick()`    |
-| Custom button tracking |`brazeBridge.logClick('your custom name here')`|
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Button tracking #button-tracking-improvements" }
+| Clicks     | Method                       | Appears as |
+| ---------- | ---------------------------- | ---------- |
+| Button 1   | `brazeBridge.logClick('0')` | _Button 1 Clicks_ (same as **Identifier for Reporting** `0`) |
+| Button 2   | `brazeBridge.logClick('1')` | _Button 2 Clicks_ (same as **Identifier for Reporting** `1`) |
+| Body click | `brazeBridge.logClick()`    | _Body Clicks_ |
+| Custom button tracking |`brazeBridge.logClick('your custom name here')`| The `button_id` field on the Currents [in-app message click event](https://www.braze.com/docs/user_guide/data/distribution/braze_currents/event_glossary/message_engagement_events#in-app-message-click-events) |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Button tracking #button-tracking-improvements" }
 
 **Note:**
 
 
-This method of button tracking replaces the prior automatic click tracking methods (such as `?abButtonId=0`), which have been removed.
+This method of button tracking replaces the prior automatic click tracking methods (such as `?abButtonId=0`), which have been removed. Register an `ab.BridgeReady` listener before calling `brazeBridge` methods. For a full example and supported methods, see [JavaScript bridge](#javascript-bridge).
 
 
 
-Use [`brazeBridge.logClick(button_id)`](#button-tracking-improvements) for HTML with preview messages when you need more than two tracked buttons. Button 1 and Button 2 map to `'0'` and `'1'`; additional buttons use custom IDs (up to 100 unique IDs per campaign). For character restrictions on button IDs, see [Button tracking](#button-tracking-improvements).
+Use [`brazeBridge.logClick(button_id)`](#button-tracking-improvements) for HTML with preview messages when you need more than two tracked buttons. Button 1 and Button 2 map to `'0'` and `'1'`. Additional buttons use custom IDs—up to 100 unique IDs per campaign and 255 characters each. IDs can include letters, numbers, spaces, dashes, and underscores only.
 
 #### Example: Multiple deep links with click tracking
 
@@ -317,6 +317,8 @@ In a custom-code modal, give each deep link its own `href` and call `brazeBridge
 ```
 
 For which schemes work in in-app messages versus email or push, see [Link types by channel](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/actions_and_media_urls#link-types-by-channel).
+
+For how these map in campaign, Canvas, and Report Builder analytics—and how close control and dismiss behavior differ—see [Click tracking](https://www.braze.com/docs/user_guide/channels/in_app_messages/reporting#click-tracking).
 
 ### Troubleshoot custom HTML links and close behavior
 

@@ -6,6 +6,79 @@
 
 Recurring syncs can run as often as every 5 minutes or as rarely as once per month. By default, the shortest interval you can set in the dashboard is 15 minutes, which helps manage your warehouse compute costs and request volume. To sync as often as every 5 minutes, contact Braze Support or your customer success manager. To sync as soon as your data changes, call the [Trigger a sync](https://www.braze.com/docs/api/endpoints/cdi/post_job_sync) endpoint. For more information, see [How it works](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion#how-it-works).
 
+File storage syncs (Amazon S3, Google Cloud Storage, and Azure Blob Storage) don't use a recurring schedule. They ingest new files when your storage provider notifies Braze. For more information, see [How do Amazon S3 and other file storage syncs work?](#how-do-amazon-s3-and-other-file-storage-syncs-work).
+
+## Can I set up multiple CDI sources or integrations?
+
+Yes. There is no limit on how many CDI integrations you can create in a workspace. Each sync can use a different source, data type, table or folder, and schedule (for warehouse syncs).
+
+When you create additional syncs, you can reuse existing credentials if you're connecting to the same warehouse or cloud account. For warehouse sources such as Snowflake and Redshift, source pages describe credential reuse when you add another sync.
+
+For file storage, these uniqueness rules apply:
+
+- Each sync needs its own notification target: an Amazon SQS URL, a Google Pub/Sub subscription, or an Azure queue. The dashboard blocks creating another sync that reuses the same notification target on an equivalent source.
+- An S3 bucket can be shared across syncs when each sync has its own SQS queue. The optional folder path doesn't make two syncs unique if they share the same SQS URL.
+- If two workspaces have integrations pointing to the same cloud storage bucket or folder, notification preference updates can fail with an "Incorrect Integration Object" error. For more information, see [Why am I seeing an "Incorrect Integration Object" error?](#why-am-i-seeing-an-incorrect-integration-object-error).
+
+For product limits such as rows per run and payload size, see [Product limitations](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion#product-limitations).
+
+## How do deletes work in CDI?
+
+CDI supports three delete patterns, depending on the data type:
+
+| What you want to remove | How to do it |
+| --- | --- |
+| User profiles | Create a sync with **Data Type** set to **Delete Users**. Each row identifies one user to delete. |
+| Catalog items | Include a `DELETED` column in a catalog sync and set it to `true` for items to remove. |
+| Data object records or relationships | Include a `DELETED` column and set it to `true` for the record or relationship to remove. Deleting a record or relationship doesn't delete related users. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="CDI delete patterns" }
+
+For **Delete Users** syncs:
+
+- Supported identifiers are `EXTERNAL_ID`, `BRAZE_ID`, or the combination of `ALIAS_NAME` and `ALIAS_LABEL`. Email and phone aren't supported for CDI user deletes. To delete by email or phone, use the [`/users/delete` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete).
+- Don't include a `PAYLOAD` column. If a payload column is present, the sync fails.
+- Deletion is permanent and can't be undone.
+
+For setup details, see [Delete users with Cloud Data Ingestion](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/delete_users), [Sync and delete catalog data](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/sync_catalogs_data), and [Sync data objects](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/sync_data_objects#delete-records-and-relationships).
+
+## How do Amazon S3 and other file storage syncs work?
+
+Amazon S3, Google Cloud Storage, and Azure Blob Storage integrations are event-driven (reactive), not scheduled.
+
+For Amazon S3:
+
+1. You upload a new file to the configured bucket or folder.
+2. S3 publishes an event notification to an SQS queue.
+3. Braze consumes the SQS message and ingests the file.
+
+GCS and Azure Blob Storage follow the same pattern with Pub/Sub subscriptions and Azure queues, respectively.
+
+Keep these behaviors in mind:
+
+- Braze processes only files added after the sync is created. Existing files used for **Preview and validate** aren't ingested unless you re-upload them.
+- The [Trigger a sync](https://www.braze.com/docs/api/endpoints/cdi/post_job_sync) endpoint isn't supported for file storage partner types. Upload a new file (or re-upload) to start ingestion.
+- `UPDATED_AT` doesn't control which files are ingested. For monitoring guidance, see [How do `UPDATED_AT` and `last_timestamp_synced` work for file storage syncs?](#updated-at-file-storage).
+
+For S3 setup, including the SQS queue and event notification, see [Cloud Data Ingestion for Amazon S3](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/sources/amazon_s3).
+
+## How do data points and billing work for CDI?
+
+For customers on data points-based billing, user data synced through CDI (attributes, custom events, and purchases) is billed the same way as updates through the [`/users/track` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_track). Each synced attribute, event, or purchase follows the same data point rules as other ingestion methods.
+
+These CDI capabilities don't log data points:
+
+- Catalog syncs count toward catalog usage (total stored catalog data), not data points.
+- Connected Sources don't log data points.
+
+To reduce unnecessary data point use, sync only new or updated attributes, and avoid re-syncing rows that share duplicate `UPDATED_AT` timestamps. For more information, see [Data point usage](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion#data-point-usage), [Data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points), and [Cloud Data Ingestion best practices](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/best_practices).
+
+**Important:**
+
+
+By default, Cloud Data Ingestion counts toward the available rate limit, so if you're sending data using another method, the rate limit is combined between the Braze API and Cloud Data Ingestion.
+
+
+
 ## Why was I emailed: "Error in CDI Sync"?
 
 This type of email usually means there's an issue with your CDI setup. Here are some common issues and how to fix them:

@@ -1352,7 +1352,7 @@ Alternatively, you could implement the in-app message and style it within your R
 **Important:**
 
 
-Keep in mind, you'll need to implement your own custom UI since in-app messaging is supported via headless UI using the Swift SDK&#8212;which does not include any default UI or views for tvOS.
+The Swift SDK includes a default UI for modal and modal image in-app messages on tvOS. Other message types aren't supported by the default UI, so you'll need to implement your own custom UI for them using headless UI.
 
 
 
@@ -1362,32 +1362,45 @@ Before you can use this feature, you'll need to [integrate the Swift Braze SDK](
 
 ## Enabling in-app messages
 
-### Step 1: Create a new iOS app
+### Step 1: Get your iOS app's API key
 
-In Braze, select **Settings** > **App Settings**, then select **Add App**. Enter a name for your tvOS app, select **iOS**&#8212;_not tvOS_&#8212;then select **Add App**.
-
-![ALT_TEXT.](https://www.braze.com/docs/assets/img/tvos.png?d1c5036d5b83f425591adb03556ca684){: style="width:70%"}
+Your tvOS app uses the API key of an iOS app in Braze. If your iOS app already uses Braze, reuse its API key. Otherwise, create a new iOS app.
 
 **Warning:**
 
 
-If you select the **tvOS** checkbox, you will not be able to customize in-app messages for tvOS.
+When you add your app in **Settings** > **App Settings**, select **iOS** as the platform. If you select **tvOS**, you can't customize in-app messages for tvOS.
 
 
 
-### Step 2: Get your app's API key
+1. In Braze, go to **Settings** > **App Settings**.
+2. If your iOS app already uses Braze, select that app. Otherwise, create a new app:
+   1. Select **Add App**.
+   2. Enter a name for your app.
+   3. Select **iOS** as the platform.
+   4. Select **Add App**.
+3. Take note of your app's API key. You'll use this key to configure your app in Xcode.
 
-In your app settings, select your new tvOS app then take note of your app's API key. You'll use this key to configure your app in Xcode.
+To avoid showing mobile in-app messages to your TV users, see [App targeting](https://www.braze.com/docs/developer_guide/platforms/tv_and_ott#app-targeting).
 
-![ALT_TEXT](https://www.braze.com/docs/assets/img/tvos1.png?9851deb799c1c88a248f97bd284c91cb){: style="width:70%"}
+### Step 2: Install the SDK
 
-### Step 3: Integrate BrazeKit
+Use your app's API key to integrate the [Braze Swift SDK](https://github.com/braze-inc/braze-swift-sdk) into your tvOS project in Xcode. Integrate both BrazeKit and BrazeUI. BrazeUI provides the default in-app message views for tvOS. For full steps, see [tvOS support](https://www.braze.com/docs/developer_guide/platforms/swift/tvos#step-2-install-the-sdk).
 
-Use your app's API key to integrate the [Braze Swift SDK](https://github.com/braze-inc/braze-swift-sdk) into your tvOS project in Xcode. You only need to integrate BrazeKit from the Braze Swift SDK.
+### Step 3: Set the in-app message presenter
 
-### Step 4: Create your custom UI
+Create a `BrazeInAppMessageUI` and set it as your Braze instance's `inAppMessagePresenter`:
 
-Because Braze doesn't provide a default UI for in-app messages on tvOS, you'll need to customize it yourself. For a full walkthrough, see our step-by-step tutorial: [Customizing in-app messages for tvOS](https://braze-inc.github.io/braze-swift-sdk/documentation/braze/in-app-message-customization). For a sample project, see [Braze Swift SDK samples](https://github.com/braze-inc/braze-swift-sdk/tree/main/Examples#inappmessages-custom-ui).
+```swift
+let inAppMessageUI = BrazeInAppMessageUI()
+braze.inAppMessagePresenter = inAppMessageUI
+```
+
+For a full walkthrough, see [tvOS in-app messages](https://www.braze.com/docs/developer_guide/platforms/swift/tvos/in_app_messages).
+
+### Step 4: (Optional) Create your custom UI
+
+To display other message types, or to replace the default UI, create your own UI using headless UI. For a full walkthrough, see our step-by-step tutorial: [Customizing in-app messages for tvOS](https://braze-inc.github.io/braze-swift-sdk/documentation/braze/in-app-message-customization). For a sample project, see [Braze Swift SDK samples](https://github.com/braze-inc/braze-swift-sdk/tree/main/Examples#inappmessages-custom-ui).
 
 
 
