@@ -162,6 +162,10 @@ For filter setup, comparison logic, and advanced examples, see [Context variable
 
 
 
+## Content Blocks
+
+Reference a context variable inside a Content Block with `{{context.${variable_name}}}`. Insert a Content Block in a Context step variable with `{{content_blocks.${block_name}}}`. See [Things to know](https://www.braze.com/docs/user_guide/messaging/design_and_edit/content_blocks#things-to-know) for more details on Content Blocks.
+
 ## Previewing user paths
 
 We recommend testing and [previewing your user paths](https://www.braze.com/docs/user_guide/messaging/canvas/testing_canvases/preview_user_paths) to make sure your messages are sent to the right audience and context variables are evaluated to the expected outcomes.
@@ -194,7 +198,7 @@ When making a [Connected Content call](https://www.braze.com/docs/user_guide/mes
 
 A context variable is considered invalid when:
 
-- A call to an embedded Connected Content fails.
+- A Connected Content call fails without a retry when it doesn't include `:retry`, or when the response is a `404` or a redirect. The variable isn't updated. The user keeps any earlier value of that name.
 - The Liquid expression at runtime returns a value that doesn't match the data type or is empty (null).
 - The Liquid expression calls `{% abort_message() %}`.
 
@@ -203,6 +207,8 @@ For example, if the context variable data type is **Number** but the Liquid expr
 In these circumstances:
 - The user advances to the next step.
 - The Canvas step analytics counts this as _Not Updated_.
+
+For other failures on a call that includes `:retry`, see [Retry behavior](#retry-behavior).
 
 When troubleshooting, monitor the _Not Updated_ metric to check that your context variable is updating correctly. If the context variable is invalid, your users can continue in your Canvas past the Context step, but may not qualify for later steps.
 
@@ -271,6 +277,8 @@ If your Connected Content endpoint has rate limits, consider that Context steps 
 ## Time zone consistency
 
 For workspaces with Canvas Context, all default timestamp event properties in action-based Canvases are in UTC. This behavior applies whether or not the Canvas uses a Context step.
+
+Liquid filters, including `time_zone`, apply to `{{context.${variable_name}}}` the same way as other Liquid. For an example, see [Timestamps](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/context_and_event_properties#timestamps).
 
 **Important:**
 

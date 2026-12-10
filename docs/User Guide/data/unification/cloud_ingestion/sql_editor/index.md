@@ -159,8 +159,8 @@ To successfully validate, your SQL query must return various required columns:
 | Sync data type | Required columns |
 |---|---|
 | Attributes | - A user identifier, one of `external_id`, `braze_id`, `alias_name` and `alias_label`, email or phone number.<br>- `UPDATED_AT`.<br>- At least one additional column (attribute) to sync. |
-| Delete Users | - A user identifier, one of `external_id`, `braze_id`, `alias_name` and `alias_label`, email or phone number.<br>- `UPDATED_AT`. |
-| Canvas Triggers | - A user identifier, one of `external_id`, `braze_id`, `alias_name` and `alias_label`, email or phone number.<br>- `UPDATED_AT`. |
+| Delete Users | - A user identifier, one of `external_id`, `braze_id`, or `alias_name` and `alias_label`. Email and phone aren't supported for delete syncs.<br>- `UPDATED_AT`.<br>- Don't include a `PAYLOAD` column. |
+| Canvas Triggers | - A user identifier, one of `external_id`, or `alias_name` and `alias_label`. Email, phone, and `braze_id` aren't supported for Canvas triggers.<br>- `UPDATED_AT`. |
 | Custom Events | - A user identifier, one of `external_id`, `braze_id`, `alias_name` and `alias_label`, email or phone number.<br>- `UPDATED_AT`.<br>- `NAME` to represent the event name.<br>- `TIME` to represent the event time. If unavailable, CDI uses `UPDATED_AT` as a substitute. |
 | Purchase Events | - A user identifier, one of `external_id`, `braze_id`, `alias_name` and `alias_label`, email or phone number.<br>- `UPDATED_AT`.<br>- `PRODUCT_ID`.<br>- `CURRENCY`.<br>- `PRICE`.<br>- `TIME` to represent the purchase event time. If unavailable, CDI uses `UPDATED_AT` as a substitute. |
 | Catalog | - `ID` to represent the catalog item identifier.<br>- `UPDATED_AT`.<br>- At least one additional column (catalog field) to sync. |

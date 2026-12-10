@@ -13,7 +13,7 @@ SMS, MMS, and RCS with Braze gives you the option to create keyword triggers, cu
 **Note:**
 
 
-Braze uses your full set of opt-out keywords ([default keywords](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/optin_optout) and [custom keywords](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/keyword_handling)) for exact opt-out handling and [fuzzy opt-out](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/fuzzy_opt_out).
+Braze uses your full set of opt-out keywords ([default keywords](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/optin_optout) and [custom keywords](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/keyword_handling)) for exact opt-out handling and [opt-out detection](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/fuzzy_opt_out) (fuzzy and intelligent).
 
 
 
@@ -75,7 +75,7 @@ If an action-based Canvas is triggered by an inbound SMS, MMS, or RCS message, y
 
 ## Multi-language support
 
-When sending to certain countries, a sender may be required to support inbound keywords and outbound replies with a local language. To support this, Braze allows you to create a language-specific keyword setting. When created, language-specific keyword settings will apply to all sending numbers within the subscription group. 
+When sending to certain countries, a sender may be required to support inbound keywords and outbound replies with a local language. To support this, Braze allows you to create a language-specific keyword setting. When created, language-specific keyword settings apply to all sending numbers within the subscription group. 
 ![Dropdown displaying languages to add as a keyword setting.](https://www.braze.com/docs/assets/img/sms/multi-language.png?f395bf45ec22dfe9925e5bb0538b5c47){: style="float:right;max-width:50%;margin-left:10px;"}
 
 ### Creating language-specific keywords
@@ -85,7 +85,7 @@ Select **Add a Language** and select your target language or search for a langua
 **Important:**
 
 
-Non-English languages do not come with preset keywords and responses, so senders will need to work with their marketing and legal teams to add any required keywords to this set. Otherwise, Braze will not handle localized incoming messages for those languages. 
+Non-English languages do not come with preset keywords and responses, so senders need to work with their marketing and legal teams to add any required keywords to this set. Otherwise, Braze does not handle localized incoming messages for those languages. 
 
 
 
@@ -109,7 +109,7 @@ To create a custom keyword category, do the following:
 2. Select **Add custom keyword**. ![Fields to add new keywords.](https://www.braze.com/docs/assets/img/sms/sms_custom_step.png?a8ec7b1a61a447e862a38e3c3a6653f2){: style="max-width:90%;"}
 3. Provide a keyword category name and define which keywords a user can text in to receive the reply message.
 
-After this keyword category is created, it will be available to [filter and trigger](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/user_retargeting) against in your campaigns and Canvases.
+After this keyword category is created, it is available to [filter and trigger](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/user_retargeting) against in your campaigns and Canvases.
 
 Keywords created in custom keyword categories adhere to all of the rules and validations for the creation of new keywords. 
 

@@ -1,4 +1,4 @@
-<div id='api_bgkxfzcomxax' class='api_div' data-search-keywords='update object relationship'>
+<div id='api_ruqqjrchypco' class='api_div' data-search-keywords='update object relationship'>
 <h1 id="update-object-relationship">Update object relationship</h1>
 <div class="api_type"><div class="method patch ">patch</div>
 <p>/data_objects/objects/{type_name}/{object_id}/object_relationships</p>

@@ -121,7 +121,7 @@ If you don't select any conversion events during campaign creation, the time def
 
 
 
-Additionally, for multivariate messages, you can see the number of conversions and conversion percentages for your control group and each variant.
+Additionally, for multivariate messages, you can see the number of conversions and conversion percentages for your control group and each variant. Multivariate campaigns that include a control group with a positive audience percentage require at least one conversion event to launch. For more information, see [Create tests](https://www.braze.com/docs/user_guide/messaging/ab_testing/create_tests#step-5-designate-a-conversion-event).
 
 ![Four conversion events that track conversions based on when a purchase was made within three hours, made a purchase within two hours, started a session within 30 minutes, and started a session within 25 minutes.](https://www.braze.com/docs/assets/img_archive/conversion_event_details.png?8cdf01c0afbac99e7ad0c28d54aca409)
 

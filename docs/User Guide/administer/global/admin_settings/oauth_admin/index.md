@@ -9,7 +9,7 @@ OAuth settings apply to your entire company. The permissions assigned to each us
 | Requirement | Description |
 | --- | --- |
 | "Admin" permission | You must have the company-level "Admin" permission to view OAuth settings, manage OAuth Partner Apps, turn MCP OAuth access on or off, approve or remove MCP clients, manage redirect URIs, or revoke MCP OAuth tokens. |
-| "Use MCP Server" permission | Users must have this permission for each workspace they want to access through the MCP server. This permission is separate from the "Admin" permission used to manage OAuth settings. |
+| "Use MCP Server" permission | Limited users must have this permission for each workspace they want to access through the MCP server. Company admins and workspace admins already have this access, so the permission may not appear as a separate checkbox for them. This permission is separate from the company-level "Admin" permission used to manage OAuth settings. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Requirements for managing OAuth settings" }
 
 For more information about assigning permissions, see [User permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions/).
@@ -20,9 +20,9 @@ OAuth settings and user permissions work together:
 
 - Company-wide OAuth settings determine whether users can connect partner apps and MCP clients to Braze.
 - OAuth Partner Apps policies determine which partner apps are approved or blocked in each workspace.
-- The "Use MCP Server" permission determines whether an individual user can use the MCP server in a workspace.
-- The user's existing dashboard permissions determine which Braze data and features an MCP client or partner app can access.
-- One OAuth connection can access only the workspaces that the user is authorized to access.
+- The "Use MCP Server" permission determines whether a limited user can use the MCP server in a workspace. Company admins and workspace admins already have this access.
+- The user's existing dashboard permissions determine which Braze data and features an MCP client or partner app can access, including which write tools succeed.
+- One OAuth connection can access only the workspaces that the user is authorized to access in the company selected during sign-in.
 
 Turning on MCP OAuth access or **Partner apps OAuth access** doesn't grant users new workspace permissions. Similarly, removing a dashboard permission removes that capability from the user's connected client or partner app.
 

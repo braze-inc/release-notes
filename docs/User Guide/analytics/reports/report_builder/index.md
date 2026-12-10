@@ -103,7 +103,15 @@ Report Builder includes metrics for these Braze messaging channels:
 - Banner
 - Feature Flag Experiment
 
-For SMS, MMS, and RCS, you can report on RCS metrics alongside SMS—including sends, deliveries, rejections, clicks, and related rates. For how RCS and SMS fallback appear in reporting, see [RCS and SMS fallback metrics](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/reporting#rcs-and-sms-fallback-metrics).
+### SMS, MMS, and RCS considerations
+
+For SMS, MMS, and RCS, you can report on RCS metrics alongside SMS—including sends, deliveries, rejections, clicks, and related rates.
+
+| Detail | In Report Builder |
+| --- | --- |
+| Click metrics | Count short-link redirects for SMS, MMS, and RCS. For Card RCS messages, clicks also include card button and suggestion interactions, which aren't short-link click events. For more information, see [RCS Card message reporting](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/reporting#rcs-card-message-reporting). |
+| SMS fallback | For how RCS and SMS fallback appear in reporting, see [RCS and SMS fallback metrics](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/reporting#rcs-and-sms-fallback-metrics). |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="SMS, MMS, and RCS metrics in Report Builder" }
 
 LINE isn't available in Report Builder (as a channel filter, row, or metric set). For LINE performance, use [LINE reporting](https://www.braze.com/docs/user_guide/channels/line/reporting) on the campaign or Canvas analytics page.
 

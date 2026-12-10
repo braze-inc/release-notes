@@ -10,8 +10,18 @@ Email deliverability is the core of campaign success. Using the Deliverability C
 | --- | --- |
 | "View Usage Data" or "View Dashboard Reports" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) | Open the Deliverability Center and view deliverability data |
 | "Edit Technology Partners" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) | Connect or disconnect Google Postmaster |
-| Google Postmaster Tools account | A Google Postmaster Tools account for the domains you want to monitor. Set this up before you [integrate Google Postmaster](#integrating-google-postmaster). |
+| Google Postmaster Tools account | A Google Postmaster Tools account for the domains you want to monitor. Set this up before you [integrate Google Postmaster](#integrating-google-postmaster). Sending domains under [verified domains](#google-postmaster-data-for-verified-domains) don't need one. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Deliverability Center prerequisites" }
+
+## Google Postmaster data for verified domains
+
+If you use [verified domains](https://www.braze.com/docs/user_guide/channels/email/email_setup/setting_up_ips_and_domains/verified_domains), Braze registers each sending domain under your verified domains with Google Postmaster Tools when the sending domain becomes active. Braze publishes the verification record in the delegated zone and syncs the domain's Gmail data to the Deliverability Center daily. You don't need a Google Postmaster Tools account or a Google Postmaster connection for these domains.
+
+- Data appears in the Deliverability Center of each workspace that the sending domain is assigned to.
+- Google reports data for a domain only after it receives enough Gmail traffic. A new sending domain can take a day or more to show data, and a low-volume domain may show none.
+- Data for these domains appears whether or not the workspace also connects its own Google Postmaster account.
+
+To also see a sending domain in your own Google Postmaster Tools account, add the domain there and contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) with the verification record that Google gives you. Braze manages DNS for the delegated zone, so you can't add the record in your own DNS.
 
 ## Set up your Google Postmaster account
 
@@ -46,7 +56,7 @@ LABEL.mail.example.com CNAME gv-VERIFICATION_STRING.dv.googlehosted.com
 
 Replace `LABEL` with the label Google assigns for the verification record. Replace `VERIFICATION_STRING` with the unique string Google assigns for your domain. This record doesn't conflict with the existing CNAME at `mail.example.com`.
 
-If you use [verified domains](https://www.braze.com/docs/user_guide/channels/email/email_setup/setting_up_ips_and_domains/verified_domains), Braze manages DNS for the delegated zone, including your sending subdomains. You can't add a TXT or CNAME record for those names in your own DNS. Contact [Braze Support](https://www.braze.com/docs/user_guide/administer/personal/braze_support) so Braze can publish the verification record.
+If you use [verified domains](https://www.braze.com/docs/user_guide/channels/email/email_setup/setting_up_ips_and_domains/verified_domains), Braze manages DNS for the delegated zone, including your sending subdomains, and shows their Gmail data without this setup. For details, see [Google Postmaster data for verified domains](#google-postmaster-data-for-verified-domains).
 
 ## Integrate Google Postmaster {#integrating-google-postmaster}
 

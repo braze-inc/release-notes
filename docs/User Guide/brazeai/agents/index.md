@@ -74,7 +74,7 @@ Agents are configured with instructions (system prompts) that define how they be
 | [Invocation](#what-happens-in-an-invocation) | A single run of the agent. This counts against your daily limits. |
 | [Output format](https://www.braze.com/docs/user_guide/brazeai/agents/creating_agents#select-output) | The predefined data structure of the agent's response. |
 | [Knowledge sources](https://www.braze.com/docs/user_guide/brazeai/agents/knowledge_sources) | A type of agent context used to retrieve data from a catalog more accurately than if the catalog is referenced directly in the agent's instructions. |
-| [Conversational Agents](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agents) | A channel for multi-turn user conversations. You define conversational workflows with tools so users can complete tasks over SMS, RCS, WhatsApp, or web chat. |
+| [Conversational Agent](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent) | A channel for multi-turn user conversations. You define conversational workflows with tools so users can complete tasks over SMS, RCS, WhatsApp, or web chat. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Key concepts" }
 
 ### What happens in an invocation {#what-happens-in-an-invocation}
@@ -147,10 +147,12 @@ When many users enter an Agent step at once, processing may take longer because 
 
 In order to generate AI output through Braze AI features that Braze identifies as leveraging Braze-provided LLMs (“Output”), Braze will send your system prompt or any other input, as applicable (“Input”) to the Braze-provided LLM. Data sent to the applicable Braze-provided LLM is not used to train or improve the Braze-provided LLM. Between you and Braze, Output is your intellectual property. Braze will not assert any claims of copyright ownership on such Output. Braze makes no warranty of any kind with respect to any AI-generated content generally, including Output.
 
-The Braze-provided LLM for Braze Agents, identified as "Auto", uses Google Gemini models. Google may retain Inputs and Outputs submitted through Braze for up to 90 days, after which the data is permanently deleted.
+The Braze-provided LLM for Braze Agents, identified as "Auto", uses Google Gemini models. Google may retain Inputs and Outputs submitted through Braze for up to 90 days for abuse monitoring, after which the data is permanently deleted.
+
+For a summary of data access, model retention, and compliance, see [Data access and privacy](https://www.braze.com/docs/user_guide/brazeai/agents/faq#data-access-and-privacy).
 
 ## Next steps
 
 Now that you know about Braze Agents, you’re ready for the next steps:
 
-<ul class="guide_tiles"><li><a href="/docs/user_guide/brazeai/agents/creating_agents"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Create custom agents</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/deploying_agents"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Deploy custom agents</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/agentic_standards"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Agentic Standards</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/conversational_agents"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Conversational Agents</span></span></div></a></li></ul>
+<ul class="guide_tiles"><li><a href="/docs/user_guide/brazeai/agents/creating_agents"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Create custom agents</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/deploying_agents"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Deploy custom agents</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/agentic_standards"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Agentic Standards</span></span></div></a></li><li><a href="/docs/user_guide/brazeai/agents/conversational_agent"><div class="guide_tile"><span class="guide_tile_text"><span class="guide_tile_title">Conversational Agent</span></span></div></a></li></ul>

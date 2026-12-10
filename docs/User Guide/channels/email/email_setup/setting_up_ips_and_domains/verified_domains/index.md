@@ -18,6 +18,7 @@ Verified domains is supported for email only.
 - Automated SSL management: Braze handles SSL certificate creation and renewal, which removes a common point of failure and manual overhead. Securing your links with SSL is a standard best practice—recipients are more likely to trust secured links, and the additional layer of authentication helps protect your data.
 - Fewer configuration errors: Guided onboarding flows and automated validation replace error-prone manual DNS setup, so you have fewer chances to misconfigure records and break email setup.
 - Proactive monitoring: Braze monitors your DNS records and notifies you when it detects issues, instead of waiting for failures to surface.
+- Gmail deliverability data: Braze registers your sending domains with Google Postmaster Tools, so their Gmail data appears in the [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center#google-postmaster-data-for-verified-domains) without a Google Postmaster connection.
 
 ## Considerations
 

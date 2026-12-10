@@ -6,6 +6,8 @@
 
 Follow the standard setup process for the source you want to connect to, and make sure the credentials Braze uses can access the delete table. On the **Create import sync** page, set the **Data Type** to **Delete Users** so that the proper actions are taken during the integration run to delete users.
 
+User delete syncs support `EXTERNAL_ID`, `BRAZE_ID`, or the combination of `ALIAS_NAME` and `ALIAS_LABEL`. Email and phone aren't supported identifiers for CDI user deletes. To delete by email or phone, use the [`/users/delete` endpoint](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete).
+
 ![Follow the standard process to create a new integration in the Braze dashboard for the data warehouse you want to connect to. Ensure that you include a role that can access the delete table. On the Create import sync page, set the Data Type to Delete Users so that the proper actions are taken during the integration run to delete users.](https://www.braze.com/docs/assets/img/cloud_ingestion/deletion_1.png?7e204a477811793793217523cd23d869)
 
 ## Configure source data

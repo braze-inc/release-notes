@@ -182,11 +182,13 @@ Consider the following questions as you test your in-app message:
 
 ### Why are body clicks not appearing on my analytics page?
 
-Body clicks are not automatically collected for in-app messages created with the drag-and-drop editor. For more details, refer to the SDK changelogs for [iOS](https://www.braze.com/docs/developer_guide/changelogs?sdktab=swift) and [Android](https://www.braze.com/docs/developer_guide/changelogs?sdktab=android).
+Body clicks are not automatically collected for in-app messages created with the drag-and-drop editor. To log a body click, add a **Custom code** block and call `brazeBridge.logClick()` from a click event handler on the message body—leave the parentheses empty, without a button ID such as `'0'` or `'1'`. Wait for the `ab.BridgeReady` event before calling `brazeBridge` methods.
+
+For more information, see [Click tracking](https://www.braze.com/docs/user_guide/channels/in_app_messages/reporting#click-tracking) and the SDK changelogs for [iOS](https://www.braze.com/docs/developer_guide/changelogs?sdktab=swift) and [Android](https://www.braze.com/docs/developer_guide/changelogs?sdktab=android).
 
 ### Can I segment based on button clicks?
 
-Yes, you can segment based on button clicks for up to two buttons in your message. To do so, set the **Identifier for Reporting** for your buttons to "0" and "1", which will correspond to the segmentation filters "Clicked in-app message button 1" and "Clicked in-app message button 2" respectively.
+Yes, you can segment based on button clicks for up to two buttons in your message. Set the **Identifier for Reporting** for your buttons to `0` and `1`, which correspond to the segmentation filters **Clicked in-app message button 1** and **Clicked in-app message button 2**, and to the _Button 1 Clicks_ or _Button 2 Clicks_ metrics in campaign, Canvas, and Report Builder analytics. For the full mapping (including close control and dismiss behavior, and custom HTML), see [Click tracking](https://www.braze.com/docs/user_guide/channels/in_app_messages/reporting#click-tracking).
 
 ![The "Identifier for Reporting" field with a value of "0".](https://www.braze.com/docs/assets/img/identifier_for_reporting.png?51d06e8db1256c6168c5a1fde8e828ac){: style="max-width:50%;"}
 

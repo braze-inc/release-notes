@@ -37,6 +37,8 @@ For a single-send campaign, Braze reserves part of the audience for an optimized
 
 You can reserve a percentage of your target audience for a randomized control group. Users in the control group don't receive the test, but Braze monitors their conversion rate for the duration of the campaign.
 
+When your control group has a positive audience percentage, you must add at least one [conversion event](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events) before you can launch the campaign. A 0% control group doesn't hold users out of the send, so it doesn't require a conversion event.
+
 When viewing your results, you can compare the conversion rates of your variants against a baseline conversion rate provided by your control group. This lets you compare both the effects of your variants and the effects of your variants against the conversion rate that would result if you didn't send a message at all.
 
 ![A/B Testing panel that shows the percentage breakdown of the Control Group, Variant 1, Variant 2, and Variant 3 with 25% for each group.](https://www.braze.com/docs/assets/img/ab_create_4.png?0e55d193ddbdb9048242330bd5fc54bc)
@@ -65,11 +67,13 @@ In a single-send campaign with **Optimize with BrazeAI™** turned on, the holdo
 
 For example, with 25% Variant A, 25% Variant B, and 50% Holdout Group, the entire audience receives a message when a winning variant is sent. If you add a 10% control group, no more than 90% of the audience receives a message.
 
-## Step 5: Designate a conversion event (optional)
+## Step 5: Designate a conversion event {#step-5-designate-a-conversion-event}
 
-Setting a conversion event for a campaign allows you to see how many recipients of that campaign performed a particular action after receiving it.
+Setting a conversion event for a campaign lets you see how many recipients performed a particular action after receiving it.
 
-This only affects the test if you chose **Primary Conversion Rate** in the previous steps. For more information, refer to [Conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events). 
+A conversion event is optional for launch when your multivariate campaign doesn't include a control group, or when the control group is set to 0%. If the control group has a positive audience percentage, you must add at least one conversion event before you can launch.
+
+For multi-send campaigns that use **Optimize with BrazeAI™**, you must also define at least one conversion event. For more information, see [Conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events) and [Optimize A/B tests with BrazeAI](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/variant_selection).
 
 ## Step 6: Review and launch
 

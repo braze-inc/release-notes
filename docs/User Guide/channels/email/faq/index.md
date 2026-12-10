@@ -341,7 +341,7 @@ For more information, see [Bounces and invalid emails](https://www.braze.com/doc
 **Tip:**
 
 
-If authentication may be the cause, confirm [SPF, DKIM, and DMARC](https://www.braze.com/docs/user_guide/channels/email/email_setup/authentication) for your sending domain. After you connect Google Postmaster, use the [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center) for Gmail user-reported spam and delivery errors.
+If authentication may be the cause, confirm [SPF, DKIM, and DMARC](https://www.braze.com/docs/user_guide/channels/email/email_setup/authentication) for your sending domain. Use the [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center) for Gmail user-reported spam and delivery errors. It shows this data after you connect Google Postmaster, and automatically for sending domains under [verified domains](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center#google-postmaster-data-for-verified-domains).
 
 
 
@@ -384,7 +384,7 @@ If you receive this error:
 
 1. Pause non-essential sends immediately for 24 to 48 hours. Continuing to send while throttled escalates the issue and can lead to permanent 550 rejections.
 2. Confirm that SPF, DKIM, and DMARC are correctly configured and that your From: header aligns with your authentication.
-3. Check [Google Postmaster Tools](https://postmaster.google.com/) and the Braze [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center/) (after connecting Google Postmaster) for your domain's compliance status and spam complaint rates. Your user-reported spam rate must stay below 0.1% (the hard ceiling is 0.3%).
+3. Check [Google Postmaster Tools](https://postmaster.google.com/) and the Braze [Deliverability Center](https://www.braze.com/docs/user_guide/analytics/dashboards/deliverability_center/) (after connecting Google Postmaster, or automatically for verified domains) for your domain's compliance status and spam complaint rates. Your user-reported spam rate must stay below 0.1% (the hard ceiling is 0.3%).
 4. After the pause, resume sending at 10 to 20% of previous volume to your most engaged recipients only. Increase volume slowly over several weeks only if no further 4xx errors occur.
 
 For additional guidance, see [Google's Bulk Email Senders Guidelines](https://support.google.com/mail/answer/81126).

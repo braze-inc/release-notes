@@ -1,4 +1,4 @@
-<div id='api_lpvynekdowsh' class='api_div' data-search-keywords='list sdk authentication keys'>
+<div id='api_axbzqyrvvdzn' class='api_div' data-search-keywords='list sdk authentication keys'>
 <h1 id="list-sdk-authentication-keys">List SDK Authentication keys</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/app_group/sdk_authentication/keys</p>
