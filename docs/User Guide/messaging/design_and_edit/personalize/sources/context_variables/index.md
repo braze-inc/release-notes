@@ -165,6 +165,13 @@ The exit criteria state that at any point in a user’s journey in the Canvas, t
 
 
 
+**Note:**
+
+
+Exit criteria property filters can compare an event property to a context variable. For operators, data types, and examples, see [Comparing event properties to context variables](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/exit_criteria#comparing-event-properties-to-context-variables).
+
+
+
 ### Set an expiration
 
 For [Banners](https://www.braze.com/docs/user_guide/channels/banners) and [in-app messages](https://www.braze.com/docs/user_guide/channels/in_app_messages) in a Canvas [Message](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step) step, select **A duration after the step is available** for expiration, then turn on **Personalize duration** to drive the availability window from a context variable—for example, to match a promotion or booking duration from a Context step.

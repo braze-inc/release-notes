@@ -1,4 +1,4 @@
-<div id='api_dlkdjehnfkfo' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type'>
+<div id='api_alszwiekensd' class='api_div' data-search-keywords='create and update users message request_id attributes_processed events_processed purchases_processed errors type events email prioritization name time'>
 <h1 id="create-and-update-users">Create and update users</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/users/track</p>
@@ -620,7 +620,69 @@
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 
 <h3 id="what-happens-when-multiple-profiles-with-the-same-email-address-are-found">What happens when multiple profiles with the same email address are found?</h3>
-<p>If the <code class="language-plaintext highlighter-rouge">external_id</code> exists, Braze prioritizes the most recently updated profile with an external ID for updates. If the <code class="language-plaintext highlighter-rouge">external_id</code> doesn’t exist, Braze prioritizes the most recently updated profile for updates.</p>
+
+<p>If you omit <code class="language-plaintext highlighter-rouge">prioritization</code> and the <code class="language-plaintext highlighter-rouge">external_id</code> exists, Braze prioritizes the most recently updated profile with an external ID for updates. If the <code class="language-plaintext highlighter-rouge">external_id</code> doesn’t exist, Braze prioritizes the most recently updated profile for updates. That ordering uses each profile’s last update time, so the profile Braze selects can change between requests.</p>
+
+<p>To choose which profile is updated, pass <code class="language-plaintext highlighter-rouge">email</code> as an object with a <code class="language-plaintext highlighter-rouge">prioritization</code> array. Braze applies the values in order and updates the profile when one profile remains.</p>
+
+<p>When <code class="language-plaintext highlighter-rouge">prioritization</code> is set, Braze updates a profile only if one profile remains. If more than one profile remains, or the values exclude every profile with that email address, Braze can create a profile instead of updating one of the existing profiles. That happens when <code class="language-plaintext highlighter-rouge">_update_existing_only</code> isn’t <code class="language-plaintext highlighter-rouge">true</code>. When <code class="language-plaintext highlighter-rouge">_update_existing_only</code> is <code class="language-plaintext highlighter-rouge">true</code>, Braze skips the update. If no profile has that email address, see <a href="#what-happens-if-no-profile-with-the-email-address-exists">What happens if no profile with the email address exists?</a>.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+</pre></td><td class="rouge-code"><pre><span class="p">{</span><span class="w">
+  </span><span class="nl">"events"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user@example.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"prioritization"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"identified"</span><span class="p">,</span><span class="w"> </span><span class="s2">"most_recently_updated"</span><span class="p">]</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"purchase_started"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-04T10:00:00Z"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></pre></td></tr></tbody></table></code></pre></div></div>
+
+<table class="reset-td-br-1 reset-td-br-2" aria-label="Email prioritization values">
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Keeps</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">identified</code></td>
+      <td>Profiles with an <code class="language-plaintext highlighter-rouge">external_id</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unidentified</code></td>
+      <td>Profiles without an <code class="language-plaintext highlighter-rouge">external_id</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">most_recently_updated</code></td>
+      <td>The most recently updated profile</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">least_recently_updated</code></td>
+      <td>The least recently updated profile</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Don’t combine <code class="language-plaintext highlighter-rouge">identified</code> with <code class="language-plaintext highlighter-rouge">unidentified</code>, or <code class="language-plaintext highlighter-rouge">most_recently_updated</code> with <code class="language-plaintext highlighter-rouge">least_recently_updated</code>.</p>
+
+<p>Each attribute, event, or purchase object updates at most one profile. To update several profiles that share an email address, identify each profile with its own <code class="language-plaintext highlighter-rouge">external_id</code>, <code class="language-plaintext highlighter-rouge">braze_id</code>, or <code class="language-plaintext highlighter-rouge">user_alias</code>.</p>
 
 <h3 id="what-happens-if-no-profile-with-the-email-address-exists">What happens if no profile with the email address exists?</h3>
 <p>Braze creates a profile and an email-only user and sets the email field to test@example.com, as noted in the example request for updating a user profile by email address. Braze does not create an alias.</p>

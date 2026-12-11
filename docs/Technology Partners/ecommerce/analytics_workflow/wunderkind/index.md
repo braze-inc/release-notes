@@ -71,7 +71,7 @@ For each Signals Canvas, build your email templates using Braze's drag-and-drop 
 
 For each Signals Canvas, go to the **Target Audience** settings to review Wunderkind's default entry audience and exit criteria.
 
-- To ensure that you are not messaging your users too often, see [User-centric rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#user-centric-rate-limiting).
+- To ensure that you are not messaging your users too often, see [User-centric rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#user-centric-rate-limiting).
 - Adjust settings to prevent users from continuing to receive Canvas messages after they make a purchase. For example, add the exception **Make Purchase**.
 - Certain Signals Canvases are pre-configured with custom attribute filters for users to receive the highest-intent message possible.
 - See [Review Canvas eligibility](https://support.wunderkind.co/hc/en-us/articles/47156586245787-Review-Canvas-Eligibility) in the Wunderkind Help Center for details on Canvas eligibility and priority.

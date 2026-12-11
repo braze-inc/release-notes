@@ -86,7 +86,7 @@ On the campaign **Analytics** page, check for a frequency capping banner showing
 
 ### Rate limits
 
-If you have a rate limit set for your campaign or Canvas, you might stop receiving messages after you exceed that limit. For more information, see [Rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#about-rate-limiting).
+If you have a rate limit set for your campaign or Canvas, you might stop receiving messages after you exceed that limit. For more information, see [Rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting).
 
 ### Control group status
 
@@ -173,7 +173,7 @@ Send speed also depends on how you configure the campaign or Canvas. A push-only
 
 - [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing)
 - [Local time zone delivery](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/scheduled_delivery#local-time-zone-campaigns)
-- [Delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting)
+- [Delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#delivery-speed-rate-limiting)
 - [Quiet hours](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours)
 - [Frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping)
 - [Message Prioritization](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization)

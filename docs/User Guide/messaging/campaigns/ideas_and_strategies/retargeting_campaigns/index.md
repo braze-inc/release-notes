@@ -38,6 +38,8 @@ Use this filter to find users who have or have not interacted with campaigns or 
 - Opened an email
 - Viewed an in-app message
 
+This filter evaluates at most 200 campaigns and Canvas steps that use the tag. For details, see [Segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
+
 ![Clicked or opened Campaign or Canvas with tag filter.](https://www.braze.com/docs/assets/img_archive/retarget_tag_filter.png?1b1bbd9beabb4ab61aac00ea434756b6)
 
 ### Converted From Campaign 
@@ -80,11 +82,23 @@ Use this filter to find users who last received a specific campaign before or af
 
 
 
+
+
 ![Last received message from specific campaign filter with date options.](https://www.braze.com/docs/assets/img_archive/last_received_specific_campaign.png?0a0da03b8b03466c13edecd82211a941)
 
 ### Last received message from campaign or Canvas with tag 
 
 Use this filter to find users who last received a campaign or Canvas with a given tag before or after a specified date or number of days. This filter doesn't consider when users received other campaigns or Canvases.
+
+
+
+
+
+
+
+
+
+
 
 Users in a campaign control group don't count as having received that campaign. For Canvases, an earlier control entry doesn't keep users excluded; if a user later re-enters the Canvas and receives a message, they match.
 
@@ -93,6 +107,8 @@ Users in a campaign control group don't count as having received that campaign. 
 ### Received message from Canvas step
 
 Use this filter to find users who have or have not received a specific Canvas message step. Non-message steps do not appear. This filter is not live "currently in this step" membership. For live membership approximation, see [Currently in a Canvas or at a step](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics#currently-in-canvas).
+
+
 
 
 
@@ -118,11 +134,23 @@ Use this filter to find users who have or have not received your target campaign
 
 
 
+
+
 ![Received message from campaign filter with campaign selection.](https://www.braze.com/docs/assets/img_archive/receivedcamp.png?478edbbea8d971bcda2cc7d270d24e51)
 
 ### Received message from campaign or Canvas with tag 
 
 Use this filter to find users who have or have not received a campaign or Canvas that has your target tag.
+
+
+
+
+
+
+
+
+
+
 
 Users in a campaign control group don't count as having received that campaign. For Canvases, an earlier control entry doesn't keep users excluded; if a user later re-enters the Canvas and receives a message, they match.
 

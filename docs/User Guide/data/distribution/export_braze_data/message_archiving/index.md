@@ -65,10 +65,8 @@ The **Message Archiving** settings page controls which channels will save a copy
 To select channels:
 
 1. Go to **Settings** > **Message Archiving**.
-2. Select your channels.
+2. Select your channels: **Email**, **Push**, **In-App Message**, or **SMS**.
 3. Select **Save changes**.
-
-![The Message Archiving page has three channels to select: Email, Push, and SMS.](https://www.braze.com/docs/assets/img/message_archiving_settings.png?c2c313b4ce4b8d9bf938362a581f3762)
 
 **Note:**
 

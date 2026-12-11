@@ -86,7 +86,7 @@ Every synced segment has a sync status.
 | **Queued** | The segment is waiting for an open sync slot. |
 | **Active** | The segment is synced and membership updates in near real-time. |
 | **Paused** | Membership updates for this segment are paused. |
-| **Error** | The last sync attempt failed. Select **Retry sync** to try again. |
+| **Error** | The last sync attempt failed. Select **Retry sync** to try again. If the segment is very large, retrying doesn't resolve the failure. For details, see [Limitations](#limitations). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Sync statuses" }
 
 ### Syncing segments in bulk
@@ -145,3 +145,4 @@ Braze matches synced users against existing Braze user profiles regardless of ho
 - **No profile creation.** Only Shopify customers who already have a Braze user profile are added to the cohort.
 - **No way to stop syncing from Braze.** To stop syncing a segment, delete it in Shopify. The cohort and its members remain in Braze and stop updating.
 - **Re-sync only adds members.** Re-syncing a segment adds newly matching users to the cohort but doesn't remove users who are no longer in the Shopify segment.
+- **Very large segments may not sync.** Shopify only returns the members of very large segments through an asynchronous export, which the segments sync doesn't support yet. These segments fail with an error, and retrying the sync doesn't help. To sync the audience, split it into smaller Shopify segments (for example, by signup date or location) and sync each one. You can then combine the resulting cohorts in a single Braze segment.

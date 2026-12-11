@@ -288,6 +288,24 @@ Use this tool to hand the conversation to a human support agent at a specific po
 
 This tool requires a connected support integration. For setup, see [Zendesk Support Handoff](https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/instant_chat/zendesk_support_handoff). To let the agent hand off in any playbook, set [handoff guidance](#handoff-to-a-human) instead.
 
+## Images and PDFs from users
+
+On WhatsApp, the agent can read images and PDFs that users send, with or without a caption. For example, a user can send a photo of a receipt, and the agent can answer questions about it or pass its details to a [webhook](#call-a-webhook).
+
+| What the user sends | What the agent does |
+| --- | --- |
+| Image (PNG, JPEG, or WebP) | Reads the image, including any text in it. |
+| PDF, up to 10&nbsp;MB | Reads the PDF's text. |
+| Voice note, video, or other file | Can't open it, but knows what the user sent, so it can ask them to type the message instead. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Media the agent can read" }
+
+Consider the following:
+
+- If a file is too large or the agent can't read it, the agent asks the user to send it again.
+- Later turns use a text description of the file, so the agent can still answer questions about it.
+- A message with only an image, PDF, or voice note counts toward the [daily turn limit](#sms-rcs-and-whatsapp-settings), like any other message.
+- The agent doesn't receive images or files sent over SMS, RCS, or web chat.
+
 ## Settings
 
 Configure brand guidelines and channel behavior for Conversational Agent. Go to **Agents** > **Conversational Agent**, then select **Settings**.
@@ -308,7 +326,7 @@ If you leave this field blank, the agent hands off only at steps that use the [R
 
 ### Conversation history retention
 
-Set **Conversation history retention (days)** to choose how long Braze keeps a conversation after it ends. The default is 180 days, and you can set a whole number from 7 to 365. After that, the conversation is permanently deleted.
+Set **Conversation history retention (days)** to choose how long Braze keeps a conversation after it ends. The default is 180 days, and you can set a whole number from 7 to 365. After that, the conversation is permanently deleted, including any images and PDFs the user sent.
 
 The retention period is set when a conversation ends. Changing the setting applies to conversations that end after you save.
 
@@ -405,6 +423,8 @@ For SMS, RCS, and WhatsApp, the transcript also shows recent messages from befor
 - **User (earlier message):** A message the user sent before the conversation started.
 
 The agent sees these messages too, so it has context when a user replies to a campaign or Canvas message.
+
+When a user sends an image or PDF, the transcript shows `[Image]` or `[PDF]` followed by the agent's description of it.
 
 ![The Conversation history page, showing a user conversation and the agent's tool calls.](https://www.braze.com/docs/assets/img/conversational_agents/conversation_history.png?80246489bc9e5eaa5887aff7183bdcbc){: width="717" height="1452" style="max-width:60%;height:auto;"}
 

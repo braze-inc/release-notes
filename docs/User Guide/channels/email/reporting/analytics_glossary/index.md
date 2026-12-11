@@ -7,7 +7,7 @@
   }
 </style>
 
-<div id='api_mndvrdlwseqz' class='api_div' data-search-keywords='count'>
+<div id='api_fdcsmrcgaxbi' class='api_div' data-search-keywords='count'>
 <h3 id="variation">Variation</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -20,7 +20,7 @@
 
 </div>
 
-<div id='api_htyghgqjyoht' class='api_div' data-search-keywords='count'>
+<div id='api_eraozdekxupa' class='api_div' data-search-keywords='count'>
 <h3 id="emailable">Emailable</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -33,7 +33,7 @@
 
 </div>
 
-<div id='api_akfuccpfgrtt' class='api_div' data-search-keywords='percentage'>
+<div id='api_vufuveffsetu' class='api_div' data-search-keywords='percentage'>
 <h3 id="audience-">Audience %</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -46,7 +46,7 @@
 
 </div>
 
-<div id='api_gkeypdzxuqlg' class='api_div' data-search-keywords='count'>
+<div id='api_vhqhbiqhnhur' class='api_div' data-search-keywords='count'>
 <h3 id="unique-recipients">Unique Recipients</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -61,7 +61,7 @@
 
 </div>
 
-<div id='api_svesdaucchli' class='api_div' data-search-keywords='count'>
+<div id='api_eboytmlixgpn' class='api_div' data-search-keywords='count'>
 <h3 id="sends">Sends</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -76,7 +76,7 @@
 
 </div>
 
-<div id='api_ovaxkzaalqas' class='api_div' data-search-keywords='count'>
+<div id='api_hrotpbtbvlet' class='api_div' data-search-keywords='count'>
 <h3 id="messages-sent">Messages Sent</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -91,7 +91,7 @@
 
 </div>
 
-<div id='api_vwfygvcriqva' class='api_div' data-search-keywords='count'>
+<div id='api_dvqajndmfvng' class='api_div' data-search-keywords='count'>
 <h3 id="deliveries">Deliveries</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -114,7 +114,7 @@
 
 </div>
 
-<div id='api_gsxaujumzkmp' class='api_div' data-search-keywords='percentage'>
+<div id='api_ubcgjvekrmwl' class='api_div' data-search-keywords='percentage'>
 <h3 id="deliveries-">Deliveries %</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -127,7 +127,7 @@
 
 </div>
 
-<div id='api_bstiguawjowt' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_rpwjenoqipwx' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="bounces">Bounces</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -154,7 +154,7 @@
 
 </div>
 
-<div id='api_jdtbkacmbnvz' class='api_div' data-search-keywords='count'>
+<div id='api_smgvqmnmvpyj' class='api_div' data-search-keywords='count'>
 <h3 id="hard-bounce">Hard Bounce</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -169,7 +169,7 @@
 
 </div>
 
-<div id='api_duotxipwisox' class='api_div' data-search-keywords='count'>
+<div id='api_zuzgvjbesstg' class='api_div' data-search-keywords='count'>
 <h3 id="soft-bounce">Soft Bounce</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -200,7 +200,7 @@
 
 </div>
 
-<div id='api_lofuelpprigg' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_yaffkxrgxtsx' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="spam">Spam</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -219,7 +219,7 @@
 
 </div>
 
-<div id='api_bndmettrjgkm' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_dnonysqypgje' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="unique-opens">Unique Opens</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -240,7 +240,7 @@
 
 </div>
 
-<div id='api_vtxzzgshvesa' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_pjidcnyssrmg' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="unique-clicks">Unique Clicks</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -267,7 +267,7 @@
 
 </div>
 
-<div id='api_vzfstzylxusa' class='api_div' data-search-keywords='count, percentage total clicks is the total number of times users clicked links in the delivered email, including multiple clicks by the same user. this includes clicks on braze unsubscribe links and tracked custom unsubscribe urls.'>
+<div id='api_ixvrpteqmwlb' class='api_div' data-search-keywords='count, percentage total clicks is the total number of times users clicked links in the delivered email, including multiple clicks by the same user. this includes clicks on braze unsubscribe links and tracked custom unsubscribe urls.'>
 <h3 id="total-clicks">Total Clicks</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -278,7 +278,7 @@
 
 </div>
 
-<div id='api_pswbihpigght' class='api_div' data-search-keywords='count, percentage unsubscribes reflect the standard unsubscribe link for braze. custom unsubscribe pages won’t increment this metric unless you update users using the api. subscription group timeseries still reflects api-driven changes.'>
+<div id='api_gpqozrppayrb' class='api_div' data-search-keywords='count, percentage unsubscribes reflect the standard unsubscribe link for braze. custom unsubscribe pages won’t increment this metric unless you update users using the api. subscription group timeseries still reflects api-driven changes.'>
 <h3 id="unsubscribers-or-unsub">Unsubscribers or Unsub</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -310,7 +310,7 @@
 
 </div>
 
-<div id='api_dsmuoglgnota' class='api_div' data-search-keywords='count'>
+<div id='api_dwggovryjlzl' class='api_div' data-search-keywords='count'>
 <h3 id="revenue">Revenue</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -323,7 +323,7 @@
 
 </div>
 
-<div id='api_zipjjppvtfgu' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_lmdvqbkcqvvb' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="primary-conversions-a-or-primary-conversion-event">Primary Conversions (A) or Primary Conversion Event</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -344,7 +344,7 @@
 
 </div>
 
-<div id='api_rmwemwolebaa' class='api_div' data-search-keywords='count'>
+<div id='api_ztiqbofyzmmd' class='api_div' data-search-keywords='count'>
 <h3 id="confidence">Confidence</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -355,7 +355,7 @@
 
 </div>
 
-<div id='api_dzynsmxqalon' class='api_div' data-search-keywords=''>
+<div id='api_gdduamxxgxrr' class='api_div' data-search-keywords=''>
 <h3 id="machine-opens">Machine Opens</h3>
 
 <!-- Pull channels like Banners that don't have a Dispatch ID-->
@@ -372,7 +372,7 @@
 
 </div>
 
-<div id='api_cvjkohcirxkx' class='api_div' data-search-keywords='count'>
+<div id='api_hpmnwsoyxmyt' class='api_div' data-search-keywords='count'>
 <h3 id="other-opens">Other Opens</h3>
 
 <div class="api_tags" data-tags="Count" data-tags-lower="count"></div>
@@ -387,7 +387,7 @@
 
 </div>
 
-<div id='api_vsavcmlgyyiy' class='api_div' data-search-keywords='count, percentage'>
+<div id='api_tsnxysiflpbg' class='api_div' data-search-keywords='count, percentage'>
 <h3 id="estimated-real-opens">Estimated Real Opens</h3>
 
 <div class="api_tags" data-tags="Count, Percentage" data-tags-lower="count, percentage"></div>
@@ -404,7 +404,7 @@
 
 </div>
 
-<div id='api_fwpdawgeqega' class='api_div' data-search-keywords='percentage'>
+<div id='api_rhvxddtpkrzc' class='api_div' data-search-keywords='percentage'>
 <h3 id="click-to-open-rate">Click-to-Open Rate</h3>
 
 <div class="api_tags" data-tags="Percentage" data-tags-lower="percentage"></div>
@@ -440,7 +440,7 @@ How to find pending or undelivered recipients:
 2. Use the [Soft Bounced segment filter](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#soft-bounced) to find users who recently soft bounced.
 3. Export or query Currents soft bounce and deferral events for user-level detail. Currents email events are append-only—a logged soft bounce is not removed later if the message eventually delivers.
 
-Approximate unresolved soft bounces with *Sends* − (*Deliveries* + *Hard Bounces*). Wait until the ESP retry window finishes before judging final delivery performance. For pacing large sends, see [delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting). For more scenarios, see [Email reporting](https://www.braze.com/docs/user_guide/channels/email/reporting#deliveries-and-bounces).
+Approximate unresolved soft bounces with *Sends* − (*Deliveries* + *Hard Bounces*). Wait until the ESP retry window finishes before judging final delivery performance. For pacing large sends, see [delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#delivery-speed-rate-limiting). For more scenarios, see [Email reporting](https://www.braze.com/docs/user_guide/channels/email/reporting#deliveries-and-bounces).
 
 **Note:**
 

@@ -47,7 +47,6 @@ Use the following attribute pairings:
 
 - `givenname` = `user.givenname`
 - `surname`= `user.surname`
-- `emailaddress` = `user.mail`
 - `name` = `user.userprincipalname`
 - `email` = `user.userprincipalname`
 - `first_name` = `user.givenname`
@@ -70,7 +69,7 @@ Use the following claim name pairings:
 
 - `claims/givenname` = `user.givenname`
 - `claims/surname` = `user.surname`
-- `claims/emailaddress` = `user.userprincipalname`
+- `claims/email` = `user.userprincipalname`
 - `claims/name` = `user.userprincipalname`
 - `claims/nameidentifier` = `user.userprincipalname`
 

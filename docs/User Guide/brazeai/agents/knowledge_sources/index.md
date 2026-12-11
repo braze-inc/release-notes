@@ -47,13 +47,45 @@ To use a knowledge source in your AI agent:
 1. Go to the **Instructions** section of your agent. 
 2. Select **+ Agent context** > **Add knowledge**. 
 3. From the dropdown, select the knowledge source.
-4. Select **Configure fields** for the knowledge source, then uncheck any catalog fields the agent shouldn't use when searching.
+4. Select the <i class="fas fa-cog"></i>&nbsp;gear icon next to the knowledge source, then clear any catalog fields the agent shouldn't use when searching.
+5. (optional) Add [automatic filters](#filter-knowledge-source-results) to limit which rows the agent can retrieve.
+6. Select **Apply**.
 
-Including every catalog field can add unnecessary context and may reduce output quality. Unchecking fields that aren't relevant to your use case helps the agent focus on the data that matters.
+Including every catalog field can add unnecessary context and may reduce output quality. Clearing fields that aren't relevant to your use case helps the agent focus on the data that matters.
 
 Now, your agent can reference the knowledge source and retrieve the relevant catalog data.
 
 For [Conversational Agent](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent), add a knowledge source as a tool in a workflow step instead of **+ Agent context**. See [Search knowledge sources](https://www.braze.com/docs/user_guide/brazeai/agents/conversational_agent#search-knowledge-sources).
+
+### Filter knowledge source results
+
+Automatic filters limit which catalog rows an agent can retrieve from a knowledge source. Braze applies them to every search before results reach the agent, so the agent can't return rows outside the filter. Use them when a rule must always hold, such as only recommending active products, instead of relying on the agent's instructions.
+
+To add an automatic filter:
+
+1. Select the <i class="fas fa-cog"></i>&nbsp;gear icon next to the knowledge source.
+2. Under **Automatic filters**, select **Add automatic filter**.
+3. For **Knowledge source field**, select a string, number, or boolean field. The field must be selected in the field list.
+4. For **Compare against**, select one of the following:
+   - **Fixed value:** The same value for every user, such as rows where `in_stock` is `true`.
+   - **User attributes:** A custom attribute from each user's profile, such as rows where `cuisine` matches the user's `favorite_cuisine`.
+5. Select a **Comparison**, then enter a **Value** or select a **User attribute**.
+6. Select **Apply**.
+
+![An automatic filter that compares the "in_stock" knowledge source field against the fixed value "True" using the "Equals" comparison.](https://www.braze.com/docs/assets/img/ai_agent/knowledge_source_automatic_filters.png?0533f4bcbf60568eb3904dff79d1733c){: style="max-width:80%;"}
+
+| Comparison | Fixed value | User attributes |
+| --- | --- | --- |
+| `Equals`, `Does not equal` | Supported | Custom attribute with the same data type as the field |
+| `Is one of`, `Is not one of` | Not supported | Array custom attribute, compared with a string field |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Supported comparisons for automatic filters" }
+
+Note the following details:
+
+- You can add up to 10 automatic filters to each knowledge source. A row must match all filters.
+- If a user's attribute value is missing or doesn't match the field's data type, the agent skips that knowledge source for that user. `Does not equal` and `Is not one of` filters are the exception: they exclude nothing, and the agent searches the knowledge source without them.
+- Custom attributes that are blocklisted, deleted, or marked as PII aren't available for filters.
+- Catalog Agents don't run for a specific user, so use fixed-value filters with them. A **User attributes** filter in a Catalog Agent always has a missing value, so it skips the knowledge source or excludes nothing.
 
 ## Frequently asked questions
 

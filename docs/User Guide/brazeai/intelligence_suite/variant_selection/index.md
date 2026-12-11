@@ -56,6 +56,19 @@ Under **When to stop optimizing**, select one of the following. You can't change
 - **Send the top variant once it reaches 95% confidence** (default): At least three days after the first send, Braze stops optimizing when it is at least 95% confident that one variant is best and further optimization is unlikely to improve results. Braze then sends that variant to all users outside the control group, and Optimize with BrazeAI™ turns off for that campaign. You can't turn it on again.
 - **Keep optimizing**: Braze keeps adjusting the split between variants until you turn off optimization.
 
+## Optimization versus A/B testing
+
+A/B testing and multi-send optimization share the similarity that they both compare variants. However, they're built for different goals:
+
+- The goal of A/B testing is statistical inference. Each variant keeps a fixed share of a randomly assigned audience, so the comparison between variants is unbiased. That lets you estimate how much better one variant performs and test whether the difference is statistically significant.
+- The goal of multi-send optimization is maximization of a target metric, such as click rate. BrazeAI™ dynamically allocates sends: as results accumulate, it keeps shifting more users toward the variants that are performing better.
+
+In a single-send campaign, the initial test sends each variant to the share of the audience you set, and those shares don't change until the experiment ends. You can read the initial test results the same way you'd read a standard A/B test. In a multi-send campaign, Braze keeps changing how many users receive each variant based on earlier results, so variant results from the optimized period can't be read the same way as results from a standard A/B test.
+
+The 95% used to decide when to stop optimizing is also a different measure from the [confidence score](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#understanding-confidence) reported for A/B tests with a control group: it's the estimated probability that the top variant is the best one, not a comparison against the control.
+
+If your goal is to measure the difference between variants, run a standard A/B test with **Optimize with BrazeAI™** turned off. If your goal is to dynamically allocate more users to the best-performing variant, with the split updating continuously as data accumulates, use optimization.
+
 ## Reporting
 
 After a single-send experiment completes, or after a multi-send campaign has collected enough data, the **Campaign Analytics** page shows the uplift produced by the optimization.

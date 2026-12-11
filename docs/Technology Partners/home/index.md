@@ -77,6 +77,7 @@
 - [Databricks Mosaic](https://www.braze.com/docs/partners/ai_model_providers/databricks_mosaic)
 - [Datadog](https://www.braze.com/docs/partners/data_and_analytics/business_intelligence/datadog)
 - [DataGrail](https://www.braze.com/docs/partners/data_and_analytics/data_privacy/datagrail)
+- [Dataships](https://www.braze.com/docs/partners/data_and_analytics/data_privacy/dataships)
 - [Denada](https://www.braze.com/docs/partners/message_orchestration/templates/denada)
 - [Digioh](https://www.braze.com/docs/partners/additional_channels_and_extensions/extensions/landing_pages/digioh)
 - [DinMo](https://www.braze.com/docs/partners/data_and_analytics/reverse_etl/dinmo)

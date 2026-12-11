@@ -91,6 +91,34 @@ To target users who haven't placed an order at a backpack supply company yet, se
 4. For **Filters**, select **Purchase behavior** > **Number of purchases** > **Purchased product**.
 5. Set the filter group to `backpack-example exactly 1`. This means that users who have purchased the backpack product exit the Canvas.
 
+### Comparing event properties to context variables
+
+Exit criteria property filters can compare an event property to a [context variable](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/sources/context_variables). The available operators depend on the property's data type:
+
+- Number properties support **more than** and **less than** comparisons against a context variable.
+- Time properties support **after** and **before** comparisons against a context variable.
+
+#### Number property example
+
+Use this filter to exit when an `order_updated` event's `version` property is **more than** the context variable `version`.
+
+The entry and exit event use these values:
+
+- Context variable `version` is `3`
+- Exit event `order_updated`, property `version`, is `4`
+
+Set the filter so the property `version` is **more than** the context variable `version`. If a user is in the Canvas more than once, Braze checks each entry against the context from that entry. For example, if a user entered with `version` 3 and again with `version` 4, an `order_updated` event with `version` 4 exits only the first entry. In a Delay step, the user fully leaves the Canvas when the delay ends. For more information, see [How users exit](#how-users-exit).
+
+#### Time property example
+
+Use this filter when a cancellation occurs after the Canvas entry time. Set the filter so the property `cancelled_at` is **after** the context variable `entry_at`.
+
+#### Considerations
+
+- Braze converts the context value to the event property's data type before comparing. A numeric string can match a number property, and an ISO-8601 string can match a time property.
+- To compare epoch timestamps with **more than** or **less than**, send the epoch as a number.
+- Braze checks each Canvas entry against that entry's context. For **more than**, **less than**, **after**, and **before**, the filter doesn't match when the context value is missing or Braze can't convert it.
+
 **Tip:**
 
 

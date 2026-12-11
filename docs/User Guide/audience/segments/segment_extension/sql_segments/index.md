@@ -241,6 +241,8 @@ Select a SQL Segment Extension to view where the extension is being used, archiv
 
 
 
+
+
 ## Snowflake credits {#credits}
 
 Each Braze workspace has 5 Snowflake credits available per month. If you need more credits, contact your account manager. Credits are used whenever you refresh, or save and refresh, a SQL Segment’s membership. Credits are not used when you run previews within a SQL Segment or save or refresh a classic Segment Extension.

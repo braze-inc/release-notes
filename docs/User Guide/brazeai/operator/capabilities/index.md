@@ -54,7 +54,26 @@ For certain actions, Operator always pauses for your approval, even with your [a
 
 ## Usage limits {#usage-limits}
 
-Operator has a company-wide daily usage limit that resets at midnight in your company's time zone. All Operator actions count toward this limit, and usage scales with how much Operator has to read and produce. Asking questions, looking up information, and [filing a support ticket](https://www.braze.com/docs/user_guide/brazeai/operator/support_tickets) are lighter usage. Creating or editing items such as campaigns and Canvases is heavier usage. [Image generations](#generate-images) also count toward this limit. If the limit is reached, a "Daily limit reached" message appears and Operator doesn't process further requests until the limit resets.
+Operator has two company-wide usage limits. All workspaces and users in your company share them.
+
+### Daily usage limit
+
+The daily usage limit resets at midnight in your company's time zone. Limit amounts aren't published, and they can differ between companies. Usage is based on how much Operator has to read and produce to complete each request, rather than on the number of messages you send. Asking questions, looking up information, and [filing a support ticket](https://www.braze.com/docs/user_guide/brazeai/operator/support_tickets) are lighter usage. Creating or editing items such as campaigns and Canvases is heavier usage. [Image generations](#generate-images) and requests through [Operator Connect](https://www.braze.com/docs/user_guide/brazeai/mcp_server/operator_connect) also count toward this limit.
+
+**Note:**
+
+
+Through January 2, 2027, the daily usage limit is temporarily higher for most paid accounts. Free trial accounts keep their usual limit. After January 2, limits return to their usual amount.
+
+
+
+When your company reaches the limit, a "Daily limit reached" message appears and Operator doesn't accept new requests until the limit resets. A response that's already in progress might finish.
+
+Usage isn't shown in the dashboard, and Operator doesn't warn you before your company reaches the limit. If your team regularly reaches the limit, contact your Braze account manager to discuss your company's limit.
+
+### Request rate limit
+
+Operator also limits how many requests your company can send per minute. If your company exceeds this rate, a "Rate limit reached" message appears with a countdown. When the countdown ends, you can send requests again.
 
 ## How is my data used and sent to OpenAI? {#ai-policy} 
 <!-- Braze Legal must approve any changes to this content. -->

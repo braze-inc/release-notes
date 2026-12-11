@@ -1,209 +1,18 @@
-# Rate limiting and frequency capping
+# Frequency capping
 
-> Rate limiting and frequency capping can be used together to make sure your users are getting the messages they need.
+> Frequency capping limits how often each user can receive campaign or Canvas sends. You can also set guardrails with [rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting), [quiet hours](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours), and [Message Prioritization](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization).
 
-## About rate limiting
+## About frequency capping {#about-frequency-capping}
 
-Braze allows you to control marketing pressure by rate limiting your campaigns, regulating the amount of outgoing traffic from your platform. You can implement two different types of rate limiting for your campaigns: 
+As your user base grows and your messaging scales to include lifecycle, triggered, transactional, and conversion campaigns, prevent your notifications from appearing "spammy" or disruptive. Frequency capping gives you greater control over your users' experience, so you can create the campaigns you want without overwhelming your audience.
 
-1. [User-centric rate limiting:](#user-centric-rate-limiting) Focuses on providing the best experience for the user.
-2. [Delivery speed rate limiting:](#delivery-speed-rate-limiting) Takes into consideration the bandwidth of your servers.
-
-Braze does not support a per-second rate limit. Braze tries to evenly distribute the message sends throughout the minute, but cannot guarantee this. For example, if you have a campaign with a rate limit of 5,000 messages per minute, we try to distribute the 5,000 requests evenly through the minute (about 84 messages per second), but there may be some variation in the per-second rate.
-
-### User-centric rate limiting
-
-As you create more segments, there are going to be cases where the membership of those segments overlaps. If you're sending out campaigns to those segments, you want to be sure that you are not messaging your users too often. If a user receives too many messages within a short time period, they will feel over-encumbered and either turn off push notifications or uninstall your app.
-
-#### Relevant segment filters
-
-Braze provides the following filters to help you limit the rate at which your users receive messages:
-
-- Last Engaged With Message
-- Last Received Any Message
-- Last Received Push
-- Last Received Email
-- Last Received SMS
-
-#### Implementing filters
-
-Let's say we've created a segment named "Retargeting Filter Showcase" with a filter "Last used app more than 7 days ago" to target users. This would be a standard re-engagement segment.
-
-If you have other, more targeted segments receiving notifications recently, you may not want your users to be targeted by more generic campaigns directed at this segment. Appending the "Last Received Push" filter to this segment, the user has ensured that if they've received another notification in the past 24 hours, they will slide out of this segment for the next 24 hours. If they still meet the other criteria of the segment 24 hours later and haven't received any more notifications, they will slide back into the segment.
-
-![A segment named "Retargeting Filter Showcase" with the filter group "Last used app more than 7 days ago".](https://www.braze.com/docs/assets/img_archive/rate_limit_daily.png?d1479f76209c72b67018d413d88572e8){: style="max-width:80%;"} 
-
-Appending this filter to all segments targeted by campaigns would cause your users to receive a maximum of one push every 24 hours. You could then prioritize your messaging by ensuring that your most important messages are delivered before less important messages.
-
-#### Limiting send volume {#setting-a-maximum-user-cap}
-
-In the **Target Audiences** step of your campaign composer, select **Limit send volume** and enter a value for **Maximum sends**. This limit is separate from your campaign filters.
-
-![Audience Summary with a selected checkbox for limiting the number of people who receive the campaign.](https://www.braze.com/docs/assets/img_archive/total_limit.png?a3c421dd7b3b820575e2efced037a1a1){: style="max-width:50%;"} 
-
-**Limit send volume** caps how many users can receive the campaign. Within one scheduled send, each user counts once, even if they get the campaign on more than one channel. With **Every time campaign is scheduled**, the limit resets for each scheduled send. With **Lifetime of the campaign**, earlier sends count toward the limit, but they're counted by messages sent on the busiest channel, not by unique users.
-
-Users in the campaign control group are part of the capped audience and count toward **Maximum sends**. Braze does not send them the message.
-
-**Note:**
-
-
-This limit counts the users Braze selects for the send. Aborted messages count toward this limit, so Braze may send fewer messages than the number you set. For example, if you set **Maximum sends** to 10,000 and Liquid logic or other conditions abort 2,000 messages, Braze sends 8,000 messages.
-
-
-
-##### Send volume limits for multichannel campaigns
-
-For multichannel campaigns, Braze first selects one audience up to your **Maximum sends** value. Braze then evaluates each user in that capped audience for each channel in the campaign.
-
-As a result, the capped audience size stays the same, but sends per channel can differ based on channel eligibility. For example, if you set **Maximum sends** to 500,000 and a user is only eligible for push and Content Cards, that user receives those channels but not email.
-
-If you split those channels into separate campaigns that each target the same segment and each has its own **Maximum sends** value, each campaign evaluates and caps users independently. Braze does not guarantee that each campaign selects the exact same subset of users.
-
-If you need follow-up campaigns to target users who were sent an earlier campaign, create a segment using the **Received Campaign** filter, then use that segment for the follow-up campaigns.
-
-##### Send volume limits with optimizations
-
-For a single-send campaign using **Optimize with BrazeAI™**, the campaign consists of two sends: the initial experiment and the optimized send.
-
-To set up this limit, select **Limit send volume**, then select **Lifetime of the campaign**, and enter a value for **Maximum sends**. Braze splits your **Maximum sends** value by the percentages shown in the **A/B Testing** panel.
-
-If you select **Every time campaign is scheduled**, the experiment and the optimized send each have their own limit. This is typically not desirable.
-
-#### Setting a maximum impression cap on campaigns
-
-For in-app messages, you can control marketing pressure by setting the maximum number of impressions your user base sees. After your user base reaches that number, Braze doesn't send more messages. This cap is not exact.
-
-Braze sends in-app message rules to an app at session start. Braze can send a message before impressions reach the cap. If the user triggers that message after impressions reach the cap, the device still displays it.
-
-For example, let's say you have a game with an in-app message that triggers when a user beats a level, and you cap it at 100 impressions. There have been 99 impressions so far. Alice and Bob both open the game, and Braze tells their devices that they are eligible to receive the message when they beat a level. Alice beats a level first and gets the message. Bob beats the level next, but because his device hasn't communicated with Braze servers since his session started, his device is unaware that the message has met its cap, and he also receives the message. However, when an impression cap has been hit, the next time any device requests the list of eligible in-app messages, the system does not send that message and removes the message from that device.
-
-### Rate limiting and A/B testing
-
-When using rate limiting with an A/B test, the rate limit isn't applied to the control group in the same way as the test group, which is a potential source of time bias. To avoid this bias, use appropriate conversion windows.
-
-### Delivery speed rate limiting
-
-If you anticipate large campaigns driving a spike in user activity and overloading your servers, you can specify a per-minute rate limit for sending messages, which means Braze sends no more than your rate-limited setting within a minute.
-
-When targeting users during campaign creation, you can navigate to **Target Audiences** (for campaigns) or **Send Settings** (for Canvas) to select a rate limit (in various increments from as low as 10 to as high as 500,000 messages per minute).
-
-Non-rate-limited campaigns may exceed these delivery limits. If a low rate limit delays a message for 72 hours or more, Braze aborts that message. If the rate limit is too low, the campaign creator receives alerts in the dashboard and by email.
-
-**Tip:**
-
-
-Set a [workspace messaging rate limit](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/messaging_rate_limits) to enforce a rate limit across an entire workspace.
-
-
-
-#### Example
-
-If you are trying to send out 75,000 messages with a 10,000-per-minute rate limit, the delivery will be spread out over eight minutes. Your campaign will deliver no more than 10,000 messages for each of the first seven minutes, and 5,000 over the last minute.
-
-#### Number of sends
-
-Note that rate-limited messages may not be sent evenly over the course of each minute. Using the example of a 10,000-per-minute rate limit, this means Braze makes sure no more than 10,000 messages are sent per minute. This could mean a higher percentage of the 10,000 messages are sent within the first half minute versus the last half minute.
-
-The rate limit is applied at the start of the message send attempt. When there are fluctuations in the time it takes for the send to complete, the number of completed sends may slightly exceed the rate limit for a few minutes. Over time, the number of sends per minute will average out to no more than the rate limit.
-
-**Important:**
-
-
-Be wary of delaying time-sensitive messages with this form of rate limiting in relation to the total number of users in a segment. For example, if the segment contains 30 million users but we set the rate limit to 10,000 per minute, a large portion of your user base won’t receive the message until the following day.
-
-
-
-#### Multichannel campaigns and Canvases
-
-When setting a delivery speed rate limit for a multi-channel campaign or Canvas, you can choose to set either a shared rate limit or a channel-based limit.
-
-When a multichannel campaign or Canvas uses a shared rate limit, this means the total number of messages sent per minute from the campaign or Canvas does not exceed the rate limit. For example, if your Canvas has a rate limit of 500,000 per minute and contains email and SMS message steps, Braze sends a total of 500,000 messages per minute across email and SMS.
-
-![The option to limit the rate at which the campaign sends, selected with 500,000 messages per minute.](https://www.braze.com/docs/assets/img_archive/multichannel_campaigns_rate_limit.png?d3a3ece5065401b60644d586b7eca3e6){: style="max-width:50%;"} 
-
-When a multichannel campaign or Canvas uses channel-based rate limiting, the rate limit will apply to each of your selected channels. For example, you can set your campaign or Canvas to send a maximum of 5,000 webhooks and 2,500 SMS messages per minute across the campaign or Canvas.
-
-![Separate rate limits for the webhook and SMS, MMS, and RCS channels with 5,000 and 2,500 messages per minute respectively.](https://www.braze.com/docs/assets/img_archive/channel_rate_limits.png?5cd7bc2b254be886a012755462d79646){: style="max-width:70%;"}
-
-##### Push notifications
-
-For campaigns or Canvases with push platforms (like Android, iOS, Web Push, or Kindle), you can select **Push notifications** to enforce a rate limit that is shared between all push platforms in your campaign or Canvas.
-
-![The channel dropdown with options for push platforms and push notifications.](https://www.braze.com/docs/assets/img_archive/push_notifications_rate_limit.png?e873c7be4b0f118c2d4464d37a82eee3){: style="max-width:30%;"} 
-
-If you select a limit for push notifications, you can't set individual push channel rate limits. Likewise, if you select limits for individual push channels, you can't set shared push notification limits.
-
-**Important:**
-
-
-**Updates to rate-limiting interface**
-
-Braze updated the rate-limiting interface to provide more transparency and control on how rate limits apply to multichannel campaigns and Canvases.
-
-- **Existing campaigns and Canvases:** All existing campaigns and Canvases have been migrated to this interface. Their delivery behavior remains the same. The dashboard displays whether the campaign uses shared or per-channel logic.
-
-- **New campaigns and Canvases:** For all new campaigns and Canvases, there is a manual toggle to choose your preferred rate limit logic. Make sure to select the rate-limiting behavior that aligns with your intended behavior when setting or updating a campaign or Canvas rate limit.
-
-
-
-##### Rate limiting considerations
-
-Some notes to keep in mind when configuring rate limits and what behavior you should expect:
-
-- SMS sends are subject to a rate limit of 50,000 per subscription group. Some SMS providers may enforce other limits.
-- The following messages will not be throttled by or counted towards the rate limit:
-    - Test sends
-    - Seed Groups
-    - Content Cards configured to create "at first impression" (This will be controlled by the rate of app impressions. Refer to [Card creation](https://www.braze.com/docs/user_guide/channels/content_cards/create_a_content_card/card_creation#differences) for more information on the differences between Card Creation options.)
-- Delivery rate speed limits aren't supported for the following:
-    - SMS autoresponses
-    - SLA-backed messages (such as [Transactional Email](https://www.braze.com/docs/user_guide/channels/transactional_email/create_a_transactional_email))
-    - In-app messages
-    - Feature flags
-    - Banners
-
-#### Rate limiting and Connected Content retries
-
-When the [Connected Content retry](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/connected_content_retries) is turned on, Braze will retry call failures while respecting the rate limit you set for each resend. Let’s consider the scenario of sending 75,000 messages with a 10,000 per minute rate limit. Imagine that in the first minute, the call fails or is slow and only sends 4,000 messages.
-
-Instead of trying to make up for the delay and send the remaining 6,000 messages in the second minute or add them to the 10,000 that are already set to send, Braze will move those 6,000 messages to the “back of the queue” and add a minute, if necessary, to the total minutes it would take to send your message.
-
-| Minute | No Failure | 6,000 Failure in Minute 1 |
-|--------|------------|---------------------------|
-| 1      | 10,000     | 4,000                     |
-| 2      | 10,000     | 10,000                    |
-| 3      | 10,000     | 10,000                    |
-| 4      | 10,000     | 10,000                    |
-| 5      | 10,000     | 10,000                    |
-| 6      | 10,000     | 10,000                    |
-| 7      | 10,000     | 10,000                    |
-| 8      | 5,000      | 10,000                    |
-| 9      | 0          | 6,000                     |
-{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Rate limiting and Connected Content retries" }
-
-Connected Content requests are not rate-limited independently and will follow the webhook rate limit. This means if there is one Connected Content call to a unique endpoint per webhook, you would expect 5,000 webhooks and also 5,000 Connected Content calls per minute. Note that caching may affect this and reduce the number of Connected Content calls. Additionally, retries may increase the Connected Content calls, so we recommend checking that the Connected Content endpoint can handle some fluctuation here.
-
-**Note:**
-
-
-**Rate limits are speed limits and do not define an exact send speed.** Generally, messages are spread out evenly within any given minute, and in the vast majority of cases, they are sent at or very close to the configured limit. This is not always the case—for example, when messages are very large (such as emails with many Content Blocks, Connected Content tags, or Catalog item tags), or when there are many Liquid aborts (aborted messages still consume a slot and can reduce effective send rates).
-
-In practice, the sustained send rate (completed messages per minute) may be lower than the configured rate limit due to retries, network variability, downstream endpoint latency, and per-minute smoothing. If you consistently see significantly lower throughput than expected, check Connected Content response times, error rates (such as `429`), and retry behavior.
-
-
-
-## About frequency capping
-
-As your user base continues to grow and your messaging scales to include lifecycle, triggered, transactional, and conversion campaigns, it's important to prevent your notifications from appearing "spammy" or disruptive. By providing greater control over your users' experience, frequency capping enables you to create the campaigns you desire without overwhelming your audience.
-
-### Use rate limiting and frequency capping together
+## Use rate limiting and frequency capping together {#use-rate-limiting-and-frequency-capping-together}
 
 When you enable both rate limiting and frequency capping on a campaign, Braze applies them in the following order:
 
-1. **Rate limit** is applied first to select the initial pool of users who can receive messages.
-2. **Frequency cap** is applied second to filter users from that pool.
-3. **Messages are sent** to the remaining users.
+1. Rate limit is applied first to select the initial pool of users who can receive messages.
+2. Frequency cap is applied second to filter users from that pool.
+3. Messages are sent to the remaining users.
 
 **Important:**
 
@@ -212,51 +21,55 @@ If many users in your rate-limited pool are frequency capped, you may send fewer
 
 
 
-#### Example
+### Example {#frequency-capping-and-rate-limiting-example}
 
-With a rate limit of 500 users and frequency capping enabled, if 200 of those 500 rate-limited users are frequency capped, only 300 messages are sent—not 500.
+With a rate limit of 500 users and frequency capping enabled, if 200 of those 500 rate-limited users are frequency capped, only 300 messages are sent, not 500.
 
-#### Recommendations
+### Recommendations
 
 If you need to reach a specific number of users when using both features together, consider the following approaches:
 
-- **Increase your rate limit:** To account for users who are frequency capped. For example, if you want to reach 500 users but expect some to be frequency capped, set your rate limit higher (such as 1,000 users).
-- **Use rate limiting alone:** If your goal is to control the volume of messages sent per campaign.
-- **Engage your customer success manager:** For help designing a robust messaging strategy that balances both business needs and technical considerations.
+- Increase your rate limit to account for users who are frequency capped. For example, if you want to reach 500 users but expect some to be frequency capped, set your rate limit higher, such as 1,000 users.
+- Use rate limiting alone to control the volume of messages sent per campaign.
+- Contact your customer success manager for help designing a messaging strategy that balances business needs and technical considerations.
 
-### Feature overview {#freq-cap-feat-over}
+## Feature overview {#freq-cap-feat-over}
 
-Frequency capping is applied at the campaign or Canvas component send level and can be set up for each workspace from **Settings** > **Frequency Capping Rules**.
+Frequency capping is applied at the campaign or Canvas component send level and can be set up for each workspace from **Settings** > **Frequency Capping Rules**. In campaigns, the **Frequency Capping** section is under **Delivery Controls**. In Canvases, it's under **Send Settings**.
 
-By default, frequency capping is toggled on when new campaigns are created. From here, you can choose the following:
+By default, frequency capping is turned on when you create new campaigns. In **Settings** > **Frequency Capping Rules**, you can choose the following:
 
-- The messaging channel you would like to cap: push, email, SMS, MMS, RCS, webhook, WhatsApp, LINE, KakaoTalk, or any of those channels. SMS, MMS, and RCS share one frequency-capping rule type (the dashboard labels it **SMS** or **SMS/MMS/RCS**, depending on whether MMS is enabled).
-- How many times each user should receive a campaign or Canvas component sent from a channel within a certain time frame.
-- How many times each user should receive a campaign or Canvas component sent by [tag](#frequency-capping-by-tag) within a certain time frame.
+- The messaging channel you want to cap: push, email, SMS, MMS, RCS, webhook, WhatsApp, LINE, KakaoTalk, or any of those channels. To cap across all channels, select **Any applicable channel**.
+  - SMS, MMS, and RCS share one frequency-capping rule type (the dashboard labels it **SMS** or **SMS/MMS/RCS**, depending on whether MMS is enabled).
+- How many times each user can receive a campaign or Canvas component sent from a channel within a certain time frame.
+- How many times each user can receive a campaign or Canvas component sent by [tag](#frequency-capping-by-tag) within a certain time frame.
+- How many times each user can receive a campaign or Canvas component in a Message Prioritization category within a certain time frame.
 
 This time frame can be measured in minutes, days, or weeks (seven days), with a maximum duration of 30 days.
 
-Each line of frequency caps is connected using the `AND` operator, and you can add up to 10 rules per workspace. You can include multiple caps for the same message types. For instance, you can cap users to no more than one push per day and no more than three pushes per week. Note that aborted messages do not count toward frequency capping.
+Each line of frequency caps is connected using the `AND` operator. You can add up to 15 rules per workspace, and each rule can allow up to 100 messages. You can include multiple caps for the same message types. For instance, you can cap users to no more than one push per day and no more than three pushes per week. Aborted messages don't count toward frequency capping.
 
-![Frequency capping section with lists of campaigns and Canvases that rules will and will not apply to.](https://www.braze.com/docs/assets/img_archive/rate_limiting_overview_2.png?781b08f193bba592dbb1845fb4abc10b){: style="max-width:90%;"} 
+If you use [Message Prioritization](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/message_prioritization), frequency capping is required for prioritized messages, so you can't turn it off for those messages.
 
-#### Behavior when users are frequency capped or a message is aborted on a Canvas step
+![Frequency capping section with lists of campaigns and Canvases that rules apply to and do not apply to.](https://www.braze.com/docs/assets/img_archive/rate_limiting_overview_2.png?781b08f193bba592dbb1845fb4abc10b){: style="max-width:90%;"} 
+
+### Behavior when users are frequency capped or a message is aborted on a Canvas step
 
 Global frequency capping alone doesn't exit users from a Canvas. On [Message steps](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step), users still advance when a message isn't sent because of global frequency capping, in line with [how users advance](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step#how-users-advance) through the step. The same applies when a message is aborted (for example, by a Liquid abort condition): the user continues through the Canvas as if the message had been sent.
 
 This is separate from **Delivery validations** on a Message step. If a user doesn't meet your delivery validation criteria at send time, they can exit the Canvas at that step.
 
-### Delivery rules
+## Delivery rules {#delivery-rules}
 
-There may be some campaigns, like transactional messages, that you want to always reach the user, even if they have already reached their frequency cap. For example, a delivery app may wish to send an email or push when an item is delivered, regardless of how many campaigns the user has received.
+Some campaigns, like transactional messages, should always reach the user, even if the user has already reached their frequency cap. For example, a delivery app may want to send an email or push when an item is delivered, regardless of how many campaigns the user has received.
 
-If you want a particular campaign to override frequency capping rules, you can set this up in the Braze dashboard when scheduling that campaign's delivery by toggling **Frequency Capping** to **OFF**. 
+To override frequency capping rules for a campaign, turn off **Frequency Capping** when you schedule that campaign's delivery. Braze then asks whether the campaign should still count toward your frequency cap. Messages that count toward frequency capping are included in calculations for the Intelligent Channel filter.
 
-After this, you will be asked if you still want this campaign to count toward your frequency cap. Messages that count toward frequency capping are included in calculations for the Intelligent Channel filter. 
+Transactional campaigns always have frequency capping turned off.
 
-When sending [API campaigns](https://www.braze.com/docs/api/endpoints/messaging), which are often transactional, you'll have the ability to specify that a campaign should ignore frequency capping rules by setting `override_frequency_capping` to `true` in the API request.
+When you send [API campaigns](https://www.braze.com/docs/api/endpoints/messaging), which are often transactional, you can set `override_frequency_capping` to `true` in the API request to ignore frequency capping rules. The legacy `override_messaging_limits` parameter is an alias for this parameter. In the dashboard, API campaigns show only the question about whether the campaign counts toward caps.
 
-By default, new campaigns and Canvases that do not obey frequency caps will also not count toward them. This is configurable for each campaign and Canvas.
+By default, new campaigns and Canvases that do not obey frequency caps also don't count toward them. This is configurable for each campaign and Canvas.
 
 **Note:**
 
@@ -267,11 +80,11 @@ This behavior changes the default behavior when you turn off frequency capping f
 
 ![Delivery Controls section with Frequency Capping turned on.](https://www.braze.com/docs/assets/img_archive/frequencycappingupdate.png?43b1820a331b58fc92694e54f06b9c1f){: style="max-width:90%;"} 
 
-#### How sends count toward caps
+### How sends count toward caps {#how-sends-count-toward-caps}
 
-Frequency capping applies per dispatch: each time Braze sends a campaign or Canvas component to a user counts toward your caps—not each message variant or platform inside that send. For example, if users are capped at five push campaigns per week, they don't receive any push campaigns after the fifth dispatch until the cap resets.
+Frequency capping applies per dispatch: each time Braze sends a campaign or Canvas component to a user counts toward your caps, not each message variant or platform inside that send. For example, if users are capped at five push campaigns per week, they don't receive any push campaigns after the fifth dispatch until the cap resets.
 
-##### When frequency capping is checked
+#### When frequency capping is checked
 
 Braze checks the cap when a campaign sends or a user reaches a Canvas Message step, before quiet hours. If the user is already at cap, Braze skips the send and does not hold it for quiet hours. Otherwise, quiet hours may hold or abort the message, and Braze checks the cap again at the delayed send.
 
@@ -279,62 +92,62 @@ Because caps use the user's local calendar, a hold that crosses midnight may cha
 
 For example, quiet hours run from 11 pm to 8 am. A user enters an email campaign at 11 pm. If they have already hit a one-email-per-day cap, Braze skips the send at 11 pm and does not hold it. If they have not hit the cap, Braze holds the send until 8 am the next day, then checks the cap again at 8 am. Because frequency capping is calculated by calendar day, that 8 am send is evaluated against the new day's cap, not 11 pm.
 
-##### Multichannel sends
+#### Multichannel sends
 
-When a single dispatch uses multiple channels, that dispatch counts at most once per frequency capping rule that applies. For example, if you create a multichannel campaign that sends email, iOS push, and Android push in one delivery and your workspace has rules for push and email, and a rule that applies to all channels, that delivery counts once toward the push rule, once toward the email rule, and once toward the all-channel rule—it does not count once per push platform or per message inside the send. If users are capped to one push and one email campaign per day and they receive this multichannel campaign, they aren't eligible for additional push or email campaigns for the rest of the day unless a campaign ignores frequency capping rules.
+When a single dispatch uses multiple channels, that dispatch counts at most once per frequency capping rule that applies. For example, if you create a multichannel campaign that sends email, iOS push, and Android push in one delivery and your workspace has rules for push and email, and a rule that applies to all channels, that delivery counts once toward the push rule, once toward the email rule, and once toward the all-channel rule. It doesn't count once per push platform or per message inside the send. If users are capped to one push and one email campaign per day and they receive this multichannel campaign, they aren't eligible for additional push or email campaigns for the rest of the day unless a campaign ignores frequency capping rules.
 
-In-app messages and Content Cards are not counted as or toward caps on campaigns or Canvas components of any type.
+In-app messages, Content Cards, and Banners aren't counted toward caps on campaigns or Canvas components of any type, and frequency caps don't apply to them.
 
-##### Push notifications with multiple devices
+#### Push notifications with multiple devices
 
 For push campaigns, frequency capping counts at the campaign or Canvas component level, not per individual device. If a user profile has multiple devices registered for push (for example, an iPhone and an iPad), a campaign-level frequency cap counts that as one send, regardless of how many devices receive the notification. This is similar to how a recurring campaign with a daily cadence counts as one send per day, even if it recurs multiple times throughout the week.
 
 **Important:**
 
 
-Global frequency capping is scheduled based on the user's time zone, and is calculated by calendar days, not 24-hour periods. For example, if you set up a frequency capping rule of sending no more than one campaign a day, a user may receive a message at 11 pm in their local time zone, and they would be eligible to receive another message an hour later.
+Global frequency capping uses the user's time zone. Rules of one day or longer are calculated by calendar day, not 24-hour periods. For example, if you set up a frequency capping rule of sending no more than one campaign a day, a user may receive a message at 11 pm in their local time zone, and they would be eligible to receive another message an hour later. Rules shorter than one day use a rolling window. A week rule covers today and the 6 previous calendar days. If a user doesn't have a time zone, Braze uses the workspace time zone.
 
 
 
-#### Use cases
+### Use cases
 
 
 
 
-Let's say that you set a frequency capping rule so that your users receive no more than three push notification campaigns or Canvas steps per week from all campaigns or Canvas steps.
+Suppose you set a frequency capping rule so that your users receive no more than three push notification campaigns or Canvas steps per week from all campaigns or Canvas steps.
 
-If your user is slated to receive three push notifications, two in-app messages, and one Content Card this week, they will receive all of those messages.
+If a user is slated to receive three push notifications, two in-app messages, and one Content Card this week, the user receives all of those messages.
 
 
 
 
 This scenario uses a frequency capping rule for users to receive no more than two push notification campaigns or Canvas steps per week from all campaigns or Canvas steps.
 
-**When the following scenario occurs:**
+The following scenario occurs:
 
 - A user triggers the same campaign `Campaign ABC` three times over the course of a week.
 - This user triggers `Campaign ABC` once on Monday, once on Wednesday, and once on Thursday.
 
 ![Frequency Capping section with the rule of sending no more than 2 push notification campaigns/Canvas steps from all campaigns/Canvas steps to a user every 1 week.](https://www.braze.com/docs/assets/img/standard_rules_fnfn.png?aa59219fc1224044b18d1b834d97ecb0)
 
-**Then, the expected behavior is that:**
+The expected behavior is:
 
-- This user will receive the campaign sends that triggered on Monday and Wednesday.
-- This user will not receive the third campaign send on Thursday because the user has already received two push campaign sends that week.
-
-
+- This user receives the campaign sends that triggered on Monday and Wednesday.
+- This user doesn't receive the third campaign send on Thursday, because the user already received two push campaign sends that week.
 
 
-### Frequency capping by tag
 
-[Frequency capping rules](#delivery-rules) can be applied to workspaces using specific tags you have applied to your campaigns and Canvases, allowing you to essentially base your frequency capping on custom-named groups.
 
-With frequency capping by tag, rules can be set on the main and nested tags, so Braze will take into account all tags. For example, if you've selected to use the main tag A as the frequency cap, we'll also include information in all the nested tags (for example, tags B and C) when determining the limit.
+## Frequency capping by tag
+
+You can apply [frequency capping rules](#delivery-rules) to specific tags on your campaigns and Canvases, so you can base frequency capping on custom-named groups.
+
+With frequency capping by tag, rules can be set on the main and nested tags, so Braze takes all tags into account. For example, if you use the main tag A as the frequency cap, Braze also includes information from the nested tags (for example, tags B and C) when it determines the limit.
 
 **Note:**
 
 
-For performance reasons, Braze limits the number of messages considered when checking frequency cap rules by tag. The system sorts messages by recent activity, but if more messages than the limit have recent activity, a user may receive multiple messages even if they're tagged with the same tag.
+For performance reasons, Braze considers up to 500 tagged messages per tag when it checks frequency cap rules by tag. The system sorts messages by recent activity. If more messages than that limit have recent activity, a user may receive multiple messages even if they're tagged with the same tag.
 
 
 
@@ -345,38 +158,38 @@ You can also combine regular frequency capping with frequency capping by tags. C
 
 ![Frequency Capping section with two rules limiting how many push notification campaigns/Canvases can be sent to a user every 1 week.](https://www.braze.com/docs/assets/img/tag_rule_fnfn.png?a9917993e2cb1935f9434a18c04c4a9b "rules")
 
-As a result, your users will receive no more than three campaign sends per week over all campaigns and Canvas steps and no more than two push notification campaigns or Canvas components with the tag `promotional`.
+As a result, your users receive no more than three campaign sends per week over all campaigns and Canvas steps, and no more than two push notification campaigns or Canvas components with the tag `promotional`.
 
 **Important:**
 
 
-Canvases are tagged at the Canvas level, as opposed to tagging by component. So, each Canvas component will inherit all of the Canvas-level tags.
+Canvases are tagged at the Canvas level, as opposed to tagging by component. So, each Canvas component inherits all of the Canvas-level tags.
 
 
 
-#### Conflicting rules
+### Conflicting rules
 
-When rules conflict, the most restrictive, applicable frequency capping rule is applied to your users. For example, let's say you have the following rules:
+When rules conflict, the most restrictive, applicable frequency capping rule is applied to your users. For example, suppose you have the following rules:
 
 1. No more than one push notification campaign or Canvas component per week from all campaigns and Canvas components. <br>**AND**
 2. No more than three push notification campaigns or Canvas components per week with the tag `promotional`.
 
 ![Frequency Capping section with conflicting rules to limit how many push notification campaigns/Canvas steps are sent to a user every 1 week.](https://www.braze.com/docs/assets/img/global_rules.png?05cfe7196177a251ff040f3e54dbb8d1 "global rules")
 
-In this example, your user will not receive more than one push notification campaign or Canvas components with the tag "promotional" in a given week, because you've specified that users should not receive more than one push notification campaign or Canvas component from all campaigns and Canvas components. In other words, the most restrictive applicable frequency rule is the rule that will be applied to a given user.
+In this example, your user doesn't receive more than one push notification campaign or Canvas component with the tag "promotional" in a given week, because you specified that users shouldn't receive more than one push notification campaign or Canvas component from all campaigns and Canvas components. In other words, the most restrictive applicable frequency rule applies to a given user.
 
-#### Tag count
+### Tag count
 
-Frequency capping by tag rules is computed at the time a message is sent. This means that frequency capping by tag only counts tags that are currently on the campaigns or Canvases that a user received in the past. It does not count the tags that were on the campaigns or Canvases during the time they were sent, but have since been removed. It counts if a tag is later added to a message that a user received in the past, but before the newest tagged message is sent.
+Frequency capping by tag rules is computed at the time a message is sent. This means that frequency capping by tag only counts tags that are currently on the campaigns or Canvases that a user received in the past. It does not count the tags that were on the campaigns or Canvases during the time they were sent, but have since been removed. It counts if a tag is later added to a message that a user received in the past, but before the newest tagged message is sent. Changes to a message's tags can take up to about 1 hour to take effect.
 
-##### Use case
+#### Use case
 
 Consider the following campaigns and frequency capping by tag rule:
 
 **Campaigns**:
 
-- **Campaign A** is a push campaign tagged as `promotional`. It is slated to be sent at 9 am on Monday.
-- **Campaign B** is a push campaign tagged as `promotional`. It is slated to be sent at 9 am on Wednesday.
+- Campaign A is a push campaign tagged as `promotional`. It is slated to be sent at 9 am on Monday.
+- Campaign B is a push campaign tagged as `promotional`. It is slated to be sent at 9 am on Wednesday.
 
 **Frequency Capping by Tag Rule:**
 
@@ -384,62 +197,58 @@ Consider the following campaigns and frequency capping by tag rule:
 
 | Action | Result |
 |---|---|
-| The `promotional` tag is removed from **Campaign A** after your user received the message, but before **Campaign B has sent.** | Your user receives **Campaign B**.|
-| The `promotional` tag is mistakenly removed from **Campaign A** after your user received the message. <br> The tag is added back to **Campaign A** on Tuesday, before **Campaign B** is sent. | Your user does not receive **Campaign B**. |
+| The `promotional` tag is removed from Campaign A after your user received the message, but before Campaign B has sent. | Your user receives Campaign B. |
+| The `promotional` tag is mistakenly removed from Campaign A after your user received the message. <br> The tag is added back to Campaign A on Tuesday, before Campaign B is sent. | Your user does not receive Campaign B. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Use case" }
 
-#### Sending at large scales {#sending-at-large-scales}
+### Sending at large scales {#sending-at-large-scales}
 
-Frequency capping by tag rules might not be applied properly at large scales, such as 100 messages per channel from campaigns or Canvas components.
+Frequency capping by tag rules might not be applied properly at large scales, such as more than 500 tagged messages per tag from campaigns or Canvas components.
 
-For example, if your frequency capping by tag rule is:
+For example, suppose your frequency capping by tag rule is:
 
 > No more than two email campaigns or Canvas components with the tag `Promotional` to a user every week.
 
-And you send the user more than 100 emails from campaigns and Canvas steps with frequency capping turned on over the course of a week, more than two emails may be sent to the user.
+If you send a user more than 500 emails with the `Promotional` tag over the course of a week, with frequency capping turned on, more than two of those emails may be sent to the user.
 
-Because 100 messages per channel are more messages than most brands send to their users, it's unlikely to be impacted by this limitation. To avoid this limitation, you can set a cap for the maximum number of emails you'd like your users to receive over the course of a week.
+Because 500 tagged messages per tag are more messages than most brands send to their users, this limitation is unlikely to affect you. To avoid it, you can set a cap for the maximum number of emails you'd like your users to receive over the course of a week.
 
 For example, you might set up the following rule:
 
 > No more than three email campaigns or Canvas components per week from all campaigns and Canvas steps.
 
-This rule determines that no users receive more than 100 emails per week because, at most, users receive three emails per week from campaigns or Canvas components with frequency capping turned on.
+This rule limits each user to no more than three emails per week from campaigns and Canvas components with frequency capping turned on.
 
-## Frequently asked questions
+## Frequently asked questions {#frequently-asked-questions}
 
-### If I change a send throttle on an active Canvas, does it affect users already in the Canvas?
-
-Yes, when you increase or decrease a Canvas rate limit, the updated limit takes effect for new messages within approximately 30 seconds of the change due to caching.
-
-### Does frequency capping cause users to exit a Canvas?
+### Does frequency capping cause users to exit a Canvas? {#does-frequency-capping-cause-users-to-exit-a-canvas}
 
 No. On a [Message step](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step), global frequency capping skips that send and the user advances to the next step. The user stays in the Canvas. For how this differs from **Delivery validations**, see [Behavior when users are frequency capped or a message is aborted on a Canvas step](#behavior-when-users-are-frequency-capped-or-a-message-is-aborted-on-a-canvas-step).
 
-### How can I identify users who were frequency capped in a Canvas?
+### How can I identify users who were frequency capped in a Canvas? {#how-can-i-identify-users-who-were-frequency-capped-in-a-canvas}
 
-Users who are frequency capped don't generate a send event for that step. To identify these users, you can use [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents) to track message frequency capped events. Alternatively, you can create a [Segment Extension](https://www.braze.com/docs/user_guide/audience/segments/segment_extension) to analyze users who entered the Canvas but didn't receive the expected message.
+Users who are frequency capped don't generate a send event for that step. To identify these users, you can use [Currents](https://www.braze.com/docs/user_guide/data/distribution/braze_currents) to track message frequency capped events. You can also track message aborted events where `abort_type` is `frequency_capped`. Alternatively, you can create a [Segment Extension](https://www.braze.com/docs/user_guide/audience/segments/segment_extension) to analyze users who entered the Canvas but didn't receive the expected message.
 
-### Why does the dashboard show a rate limit error for my campaign?
+### Does global frequency capping apply to triggered in-app messages? {#does-global-frequency-capping-apply-to-triggered-in-app-messages}
 
-This usually means the campaign's [delivery speed rate limit](#delivery-speed-rate-limiting) is set too low for the audience size, so completing the send would take longer than the allowed window and Braze surfaces a warning. Increase the delivery speed rate limit, reduce the audience, or use **Limit send volume** so each scheduled occurrence finishes within the allowed send window. You can also set a [workspace messaging rate limit](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/messaging_rate_limits) to enforce a cap across campaigns.
+No, global frequency capping only applies to push, email, SMS, MMS, RCS, webhook, WhatsApp, LINE, and KakaoTalk messages.
 
-**Limit send volume** controls how many users are eligible for a send, not how many messages Braze sends per minute. Only a delivery speed rate limit sets per-minute throughput.
+### Does global frequency capping apply to RCS? {#does-global-frequency-capping-apply-to-rcs}
 
-If you're already at the maximum delivery speed rate limit available for your company, contact your customer success manager to request an increase.
+Yes. There is no separate RCS frequency capping rule. RCS sends count toward the same workspace rule as SMS. That rule also applies to Message Prioritization. For how the dashboard labels that rule, see [Feature overview](#freq-cap-feat-over). For setup context, see [RCS setup](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_setup/rcs_setup#frequency-capping-and-message-prioritization).
+
+### If several messages are eligible at the same time and only some fit under the cap, which messages send? {#if-several-messages-are-eligible-at-the-same-time-and-only-some-fit-under-the-cap-which-messages-send}
+
+Braze sends up to the limit. When multiple sends compete in the same window, the messages that are processed first are the ones that count toward the cap. Remaining sends in that window are capped.
+
+### Do failed webhooks count toward the global frequency cap? {#do-failed-webhooks-count-toward-the-global-frequency-cap}
+
+No. A webhook counts toward the cap when Braze records a successful delivery. Unsuccessful webhook responses (for example, `4xx` or `5xx` status codes) don't count toward the cap.
 
 ### What does "Sent" mean for frequency capping?
 
 In analytics and frequency capping, _Sent_ refers to when Braze dispatches the message (the send is recorded), not guaranteed final delivery to the device or inbox. Frequency capping and send counts use these recorded send events, which can differ from downstream "delivered" metrics.
 
-### Can I see when a frequency capping rule was created or last updated?
+### Can I see when a frequency capping rule was created or last updated? {#can-i-see-when-a-frequency-capping-rule-was-created-or-last-updated}
 
 No. Frequency capping rules don't show create or last-updated timestamps in the dashboard. Changes to these rules also aren't included in the [Security Event report](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#security-event-report).
-
-### Why am I seeing email bounces or deferrals?
-
-Email bounce and deferral messages use many different codes and provider-specific text. Don't treat a particular code as a sign of a rate limiting problem, as the cause depends on your sending context and mailbox-provider feedback.
-
-If messages are temporarily deferred, sending less may help in the short term. Use a [delivery speed rate limit](#delivery-speed-rate-limiting), **Limit send volume**, or both.
-
-For a long-term solution, work with a deliverability expert to review your bounce and deferral data.

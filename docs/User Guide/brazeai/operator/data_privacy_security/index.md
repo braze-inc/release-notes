@@ -38,7 +38,13 @@ If you use Braze's US-02 cluster, Operator is covered by Braze's Business Associ
 
 There is no automated PII redaction layer in the Operator request pipeline. Data is sent completely raw and is not anonymized before transmission to OpenAI. Access is scoped to the active dashboard page or the dashboard user's input, but no content filtering is applied before transmission.
 
+### Braze data retention
+
+Operator data that Braze stores, including conversations, follows the general [Braze data retention policy](https://www.braze.com/docs/api/data_retention/). There's no setting to turn this off.
+
 ### OpenAI data retention
+
+This section covers data retention by OpenAI only. For data that Braze stores, see [Braze data retention](#braze-data-retention).
 
 How long OpenAI retains data sent through Operator depends on your cluster:
 
@@ -71,7 +77,18 @@ There are several steps you can take to limit PII exposure when using Operator:
 
 ### Restrict access to Operator
 
-Access to Operator is managed at the workspace level through [Granular User Permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions). Administrators can grant or revoke the "Use BrazeAI Operator" permission for individual users, ensuring that only authorized personnel can interact with the tool. Without these specific permissions, the Operator interface is completely suppressed and backend endpoints remain secured.
+By default, every user in a workspace can use Operator. To limit Operator to specific users, contact your account manager or Braze Support to turn on the "Use BrazeAI Operator" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions) for your company.
+
+**Important:**
+
+
+After the permission is turned on, no one in your company can use Operator until an admin grants them the permission. Plan to grant it to the users who need Operator as soon as the change takes effect.
+
+
+
+After the permission is turned on, admins grant or remove it for each user, per workspace. For steps, see [Edit a user's permissions](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#edit-a-users-permissions). Users without the permission don't see Operator in the dashboard, and its backend endpoints reject their requests.
+
+To turn off all generative AI features in Braze, including Operator, contact your account manager or Braze Support to make the **Generative AI Functionality Opt-Out** setting available. A company admin can then turn it on in **Settings** > **Admin Settings** > **AI Settings**.
 
 ### Human-in-the-loop model
 

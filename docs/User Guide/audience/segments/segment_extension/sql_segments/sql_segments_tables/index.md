@@ -4278,7 +4278,7 @@ These abort types can occur on any messaging channel.
 | --- | --- |
 | `liquid_abort_message` | The [abort_message](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/aborting_messages) Liquid tag was called, so the send was canceled. |
 | `template_parse_error` | The message template could not be parsed due to a syntax or rendering error, so the send was canceled. |
-| `rate_limit` | The message was aborted because it exceeded the configured [rate limit](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping). |
+| `rate_limit` | The message was aborted because it exceeded the configured [rate limit](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting). |
 | `campaign_disabled` | The campaign was disabled before the message could be sent. |
 | `campaign_does_not_exist` | The campaign associated with this message no longer exists. |
 | `campaign_action_does_not_exist` | The campaign action associated with this message no longer exists. |

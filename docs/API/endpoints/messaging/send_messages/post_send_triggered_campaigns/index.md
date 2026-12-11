@@ -1,4 +1,4 @@
-<div id='api_fntuaxjrhecq' class='api_div' data-search-keywords='send campaign messages using api-triggered delivery'>
+<div id='api_fcserizlbzoc' class='api_div' data-search-keywords='send campaign messages using api-triggered delivery'>
 <h1 id="send-campaign-messages-using-api-triggered-delivery">Send campaign messages using API-triggered delivery</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/campaigns/trigger/send</p>
@@ -478,6 +478,30 @@
     });
   })();
 </script>
+
+<h2 id="retry-behavior-and-send_to_existing_only">Retry behavior</h2>
+
+<p>Braze retries the recipient lookup when the request contains exactly one recipient and email is the only channel in the campaign. If the request has more than one recipient, or the campaign uses any other channel, Braze doesn’t retry. Recipients Braze can find still receive the message. Each recipient Braze can’t find is skipped.</p>
+
+<p>Braze retries up to 40 times. The first retry happens within a few seconds, and the interval grows to about two minutes. In total, Braze retries for about one hour.</p>
+
+<p>This retry runs in these cases:</p>
+
+<ul>
+  <li>Braze can’t find the recipient profile.</li>
+  <li>You identify the recipient by <code class="language-plaintext highlighter-rouge">email</code>, and <code class="language-plaintext highlighter-rouge">prioritization</code> doesn’t return exactly one profile. Braze treats that result as a recipient it can’t find. For example, if profile updates change one user’s ordering fields, Braze sends the message after <code class="language-plaintext highlighter-rouge">prioritization</code> returns one profile.</li>
+  <li>The profile exists and has no email address, and the profile was created in the last two hours.</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">send_to_existing_only</code> doesn’t change these rules. To set the email address in the same request, include <code class="language-plaintext highlighter-rouge">email</code> in <code class="language-plaintext highlighter-rouge">recipients[].attributes</code>.</p>
+
+<p>If the profile still doesn’t exist after the last retry, Braze doesn’t send the message. The failure reason is <code class="language-plaintext highlighter-rouge">User profile not found</code>. See <a href="/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures">Failures</a>.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>A retry can add a <strong>Bad User Triggers</strong> entry in the <a href="/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log">Message Activity Log</a> even when a later retry sends the message.</p>
+
+<p>Requests to <a href="/docs/api/endpoints/messaging/schedule_messages/post_schedule_triggered_campaigns"><code class="language-plaintext highlighter-rouge">/campaigns/trigger/schedule/create</code></a> follow the same rules, including this delay.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 

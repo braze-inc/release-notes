@@ -16,13 +16,13 @@ Multivariate testing is an extension of A/B testing, which allows the marketer t
 
 ### How are A/B test results calculated?
 
-Braze tests all the variants against each other with Pearson's chi-squared tests, which measure whether one variant statistically outperforms all others at a significance level of p < 0.05, or what we refer to as 95% significance. Across all variants that exceed this significance threshold, the best-performing variant is determined to be the “winner”.
+Braze compares the best-performing variant against each of the other variants with pairwise chi-squared tests, adjusted for the number of variants being compared, to check whether it statistically outperforms every other variant at an overall significance level of p < 0.05, or what is referred to as 95% significance. If it does, Braze marks that variant as the "winner". If no variant passes and you chose to send the best-performing variant anyway, Braze still sends it and labels it the "winner". For more details, see [How the winning variant is selected](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#how-the-winning-variant-is-selected).
 
-This is a separate test from the confidence score, which only describes the performance of a variant compared to the control with a numeric value between 0 and 100%. Specifically, it represents our confidence that the standardized difference in conversion rate between the variant and control is significantly greater than chance.
+This is a separate test from the confidence score, which only describes the performance of a variant compared to the control with a numeric value between 0 and 100%. Specifically, a high confidence score means that an observed difference in conversion rate between the variant and control would be unlikely if there were no true difference between them at the population level. For more details, see [Understanding confidence](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#understanding-confidence).
 
 ### Why isn't the variant distribution even?
 
-Variant assignment is randomized on each send, so the actual split may not match your configured percentages exactly—especially with smaller sample sizes. For more information, see [Variant distribution](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/variant_distribution).
+Variant assignment is randomized on each send, so the actual split may not match your configured percentages exactly, especially with smaller sample sizes. For more information, see [Variant distribution](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/variant_distribution).
 
 ### Is a conversion event required for a multivariate campaign?
 
@@ -57,17 +57,24 @@ The same applies because the Canvas paths following an experiment are also varia
 
 #### Can I take actions to redistribute users in campaigns and Canvases?
 
-The only way to redistribute users in Canvases is to use [Randomized Paths in Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step#step-1-choose-the-number-of-paths-and-audience-distribution), which will always randomize path assignments when users re-enter the Canvas. However, this isn’t a standard experiment and could invalidate any experiment results because the control group can become contaminated with treatment users.
+The only way to redistribute users in Canvases is to use [Randomized Paths in Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step#step-1-choose-the-number-of-paths-and-audience-distribution), which always randomizes path assignments when users re-enter the Canvas. However, this isn’t a standard experiment and could invalidate any experiment results because the control group can become contaminated with treatment users.
 
 ## Confidence and bias
 
 ### Does confidence increase over time?
 
-Confidence increases over time if all else holds constant. Holding constant means there aren’t other marketing factors that could influence variants, such as Variant A talking about a 25% off sale that ends midway through the test.
+Not necessarily. Confidence depends on two things: the size of the difference between a variant and the control (the effect size) and the sample size. Sending more messages increases the statistical power of the test, which is the probability of detecting a true effect, if a true effect exists in the population. With enough data, even a very small difference can reach 95% confidence.
 
-Confidence is a measurement of how confident Braze is that the variant is different from the control. As more messages are sent, the statistical power of the test increases, which would increase the confidence that measured differences in performance are not due to random chance. Generally, a larger sample size increases our confidence in identifying smaller differences in performance between variants and control.
+This is why confidence alone doesn't tell you whether a result matters. Two variants rarely perform exactly the same, so a large enough test will often find a statistically significant difference, even when that difference is too small to matter for your campaign. Look at the effect size, meaning the actual difference between conversion rates, alongside confidence.
 
-However, if conversion rates across variants and the control converge (get closer together) as more messages are sent, confidence can decrease, because the measured gap you care about is shrinking, which can outweigh the benefit of a larger sample size.
+Confidence also doesn't climb steadily as data arrives. It can rise and fall from send to send, and it can cross 95% by chance early in a test. It can also shift when other marketing factors influence variants during the test, such as Variant A talking about a 25% off sale that ends midway through the test. And if conversion rates across variants and the control converge (get closer together) as more messages are sent, confidence can decrease, because the measured gap you care about is shrinking, which can outweigh the benefit of a larger sample size.
+
+**Important:**
+
+
+Before you act on an early result, avoid stopping a test the moment confidence first reaches 95%. Because confidence can rise and fall, checking results repeatedly and stopping as soon as they cross the threshold increases the chance of picking a variant that isn't truly better. When you can, decide your audience size and test duration before you launch, and evaluate the results when the test reaches that point. If you need to act on an early result, treat it as directional and consider confirming it with a [follow-up test](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#recommended-follow-ups).
+
+
 
 ### Can control and test group assignments introduce bias to testing?
 
