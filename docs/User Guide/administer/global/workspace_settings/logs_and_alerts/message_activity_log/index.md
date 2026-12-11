@@ -29,9 +29,11 @@ You can filter by the following content logged in the **Message Activity Log**:
 - SMS/MMS errors
 - WhatsApp errors
 - Live Activity errors
-- Bad user trigger errors
+- **Bad User Triggers**
 - Braze Agents [daily invocation limit](https://www.braze.com/docs/user_guide/brazeai/agents/deploying_agents#monitor-your-agent) errors
 - Braze Agents unavailable [model](https://www.braze.com/docs/user_guide/brazeai/agents/reference#models) errors
+
+**Bad User Triggers** are logged when an API-triggered campaign or Canvas names a recipient Braze can't find. For a single-recipient email campaign, or a single-recipient Canvas, Braze retries the lookup, so this entry can appear even when a later retry finds the profile and the message is sent. To check whether the message was sent, see [Failures](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures).
 
 These messages can come from our own system, your apps or platforms, or our third-party partners. This can result in an infinite number of messages that can appear in this log.
 
@@ -99,6 +101,7 @@ The number of saved logs is influenced by several conditions. For example, if a 
     - Retries Timed Out
     - Invalid Payload
     - Unexpected Error
+- Up to 20 **Bad User Triggers** logs are saved for the same campaign or Canvas within one fixed clock hour.
 - Up to 100 error logs of the same error type are saved for the same app within one fixed clock hour for the following error types:
     - Live Activity error (No push credential)
     - Live Activity error (Invalid push credential)

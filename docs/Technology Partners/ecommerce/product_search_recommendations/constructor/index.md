@@ -111,7 +111,7 @@ Then, you can reference the Content Block snippet in the campaign.
 
 #### Rate limiter
 
-Ensure that you [limit the number of messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting) sent by Braze per minute. This secures both Braze and Constructor APIs against hitting too much traffic from your campaign. Consult with your Constructor team on what the sending rate limit should be.
+Ensure that you [limit the number of messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#delivery-speed-rate-limiting) sent by Braze per minute. This secures both Braze and Constructor APIs against hitting too much traffic from your campaign. Consult with your Constructor team on what the sending rate limit should be.
 
 #### Retry
 

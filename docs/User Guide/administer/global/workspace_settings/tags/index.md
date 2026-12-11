@@ -69,6 +69,13 @@ Limit how often your customers receive campaigns of a certain type. For example,
 <br>`OR`<br>
 `Has not received campaign` with tag `Promo`
 
+**Note:**
+
+
+Tag filters evaluate at most 200 campaigns and Canvases per tag. If more than 200 active campaigns and Canvases share a tag, users can receive more messages than this rule intends.
+
+
+
 
 
 

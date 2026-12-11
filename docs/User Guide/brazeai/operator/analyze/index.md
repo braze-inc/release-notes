@@ -2,7 +2,7 @@
 
 > Operator Analyze is how Operator answers performance and analytics questions. Ask from the same conversation panel you use for everything else—about channel engagement, revenue, or industry benchmarks—and Operator returns charts, comparisons, insights, and recommendations pulled from your workspace data.
 
-Operator Analyze is included with BrazeAI Operator<sup>TM</sup>. Analytics questions count toward your company's Operator [usage limit](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#limitations).
+Operator Analyze is included with BrazeAI Operator<sup>TM</sup>. Analytics questions count toward your company's Operator [usage limit](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#usage-limits).
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Operator Analyze pulls answers from your workspace data, so allow a few minutes 
 
 Your answer appears in the Operator conversation—a chart, table, or written summary with insights.
 
-Each question triggers a live query against your workspace data, and each one counts toward your company's daily Operator [usage limit](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#limitations). When you want several reads for the same period, include them in one question—for example, a benchmark comparison and a trend together rather than as separate prompts.
+Each question triggers a live query against your workspace data, and each one counts toward your company's daily Operator [usage limit](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#usage-limits). When you want several reads for the same period, include them in one question—for example, a benchmark comparison and a trend together rather than as separate prompts.
 
 ## Example questions
 

@@ -43,11 +43,11 @@ If no variant beats all the others with 95% confidence and you chose to send the
 
 #### How the winning variant is selected
 
-Braze tests all the variants against each other with [Pearson's chi-squared tests](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test). This measures whether or not one variant statistically outperforms all others at a significance level of p < 0.05, or what we refer to as 95% significance. If so, the Winning Variant is indicated with the "Winner" label.
+Braze compares the best-performing variant against each of the other variants with pairwise chi-squared tests. Each comparison uses a stricter threshold that's adjusted for the number of variants, so that across all the comparisons together the significance level is p < 0.05, or what is referred to as 95% significance. If the best-performing variant outperforms every other variant, it's marked with the "Winner" label.
 
 This is a separate test from the confidence score, which only describes the performance of a variant compared to the control with a numeric value between 0 and 100%.
 
-A variant can do better than the control group, but the chi-squared testing checks if one variant is better than all of the rest. [Follow-up tests](#recommended-follow-ups) may yield more details.
+A variant can do better than the control group, but the winner test checks if one variant is better than all of the rest. [Follow-up tests](#recommended-follow-ups) may yield more details.
 
 
 
@@ -98,9 +98,9 @@ For example, the test may find that most users prefer Variant A, but users who h
 ![The User Characteristics table, which shows which users are predicted to prefer Variant A and Variant B based on the three buckets they fall in for recency, frequency, and tenure.](https://www.braze.com/docs/assets/img_archive/ab_analytics_pv_initial_test_2.png?2d3c5d7d0bf6e021264fdf217f68c294)
 
 **How Personalized Variants are selected**<br>
-With this method, an individual user's recommended message is the sum of the effects of their specific recency, frequency, and tenure. Recency, frequency, and tenure are split into buckets, as illustrated in the **User Characteristics** table. The time range of each bucket is determined by the data for users in each individual campaign and will change from campaign to campaign. 
+With this method, an individual user's recommended message is the sum of the effects of their specific recency, frequency, and tenure. Recency, frequency, and tenure are split into buckets, as illustrated in the **User Characteristics** table. The time range of each bucket is determined by the data for users in each individual campaign and changes from campaign to campaign. 
 
-Each bucket can have a different contribution or "push" toward each message variant. The strength of the push for each bucket is determined from user responses in the initial send using [logistic regression](https://en.wikipedia.org/wiki/Logistic_regression). This table only summarizes the results by displaying which variant users in each bucket tended to engage with. Any individual user's actual Personalized Variant depends on the sum of the effects of the three buckets they're in—one for each characteristic.
+Each bucket can have a different contribution or "push" toward each message variant. The strength of the push for each bucket is determined from user responses in the initial send using [logistic regression](https://en.wikipedia.org/wiki/Logistic_regression). This table only summarizes the results by displaying which variant users in each bucket tended to engage with. Any individual user's actual Personalized Variant depends on the sum of the effects of the three buckets they're in, one for each characteristic.
 
 
 
@@ -127,7 +127,7 @@ The table on this page shows the metrics for each variant from the Personalized 
 
 ## Understanding confidence {#understanding-confidence}
 
-Confidence is the statistical measure of how certain we are that a difference in data, like conversion rates, is real and not just due to random chance.
+Confidence is a statistical measure of how strongly your data suggests that a difference between two groups, like the conversion rates of a variant and the control, is not due to chance alone. A high confidence value means an observed difference would be unlikely if there were no true difference between the groups at the population level.
 
 **Note:**
 
@@ -136,11 +136,13 @@ Don't see confidence in your results? Confidence will only appear if you have a 
 
 
 
-An important part of your results is the confidence of your results. For example, what if the Control Group had a 20% conversion rate and Variant A had a 25% conversion rate? This seems to indicate that sending Variant A is more effective than sending no message. Having a confidence of 95% means that the difference between the two conversion rates is likely due to an actual difference in users' responses and that there is only a 5% likelihood that the difference has occurred by chance.
+An important part of your results is the confidence of your results. For example, what if the Control Group had a 20% conversion rate and Variant A had a 25% conversion rate? This seems to indicate that sending Variant A is more effective than sending no message. A confidence of 95% means that if there were no true difference between Variant A and the control, a gap this large (in either direction) would occur by chance alone 5% of the time or less. That's why a result at or above 95% is treated as statistically significant. It isn't the probability that Variant A is truly better than the control.
+
+Confidence measures whether the variant and control differ, not which one is ahead. To see the direction of the difference, compare the conversion rates.
 
 Braze compares each variant's conversion rate against the control's conversion rate using an unpooled two-proportion Z-test. "Unpooled" means Braze estimates the variance of each group (variant and control) separately from that group's own conversion rate and sample size, rather than combining both groups into a single pooled rate.
 
-The resulting Z-score is converted into a two-sided p-value, and confidence is reported as (1 − p-value) × 100. A result of 95% or greater confidence, as in the preceding example, indicates that the difference is statistically meaningful. This is true anywhere you see a confidence metric in the Braze dashboard that describes the difference between two messages or user populations.
+The resulting Z-score is converted into a two-sided p-value, and confidence is reported as (1 − p-value) × 100. A result of 95% or greater confidence, as in the preceding example, indicates that the difference is statistically significant. This is true anywhere you see a confidence metric in the Braze dashboard that describes the difference between two messages or user populations.
 
 **Note:**
 
@@ -159,11 +161,13 @@ p_value = 2 × (1 − Φ(|z|))
 confidence = (1 − p_value) × 100
 ```
 
-In general, a confidence of at least 95% is necessary to show that your results are reflective of users' actual preferences, and not due to chance. In rigorous scientific tests, 95% confidence (or otherwise commonly referred to as the "p" value being less than 0.05) is the common benchmark used to determine statistical significance. If you continually fail to achieve 95% confidence, try increasing your sample size or decreasing the number of variants. 
+In general, a confidence of at least 95% is the standard threshold for treating a difference as statistically significant, meaning unlikely to be due to chance alone. In rigorous scientific tests, 95% confidence (or otherwise commonly referred to as the "p" value being less than 0.05) is the common benchmark used to determine statistical significance. If you continually fail to achieve 95% confidence, try increasing your sample size or decreasing the number of variants. 
 
-Confidence reflects how likely it is that an observed difference between variant and control conversion rates is real rather than due to random chance. It is a function of sample size and the magnitude of the difference between conversion rates. Whether overall conversion rates are high or low is typically less important than the observed difference and sample size in determining the strength of the confidence measure. It's possible for one variant to have a very different conversion rate from another and yet not have a 95% or higher confidence. It's also possible for two sets of variants to have similar conversion or uplift rates, yet different confidence.
+Confidence reflects how unlikely it would be to observe such a difference between variant and control conversion rates due to chance alone. It is a function of sample size and the magnitude of the difference between conversion rates. Whether overall conversion rates are high or low is typically less important than the observed difference and sample size in determining the strength of the confidence measure. It's possible for one variant to have a very different conversion rate from another and yet not have a 95% or higher confidence. It's also possible for two sets of variants to have similar conversion or uplift rates, yet different confidence.
 
-As more data arrives, confidence can decline if variant and control conversion rates move closer together—the difference you are measuring is getting smaller, which can outweigh the effect of a larger sample.
+As more data arrives, confidence can decline if variant and control conversion rates move closer together. The difference you are measuring is getting smaller, which can outweigh the effect of a larger sample.
+
+Confidence does not reliably increase over time. It can rise and fall as data arrives and can cross 95% by chance at any point during a test. Avoid stopping a test the moment confidence first reaches 95%, and look at the size of the difference between conversion rates, not only at confidence. For guidance, see [Does confidence increase over time?](https://www.braze.com/docs/user_guide/messaging/ab_testing/faq#does-confidence-increase-over-time).
 
 ### Statistically insignificant results
 
@@ -217,7 +221,7 @@ Each test will shed light on your users' behaviors, how users respond to differe
 
 ### Improve the way you structure future tests
 
-Was your sample size too small? Were the differences between your variants too subtle? Each test provides an opportunity to learn how to improve future tests. If your confidence is low, your sample size is too small and should be enlarged for future tests. If you find no clear difference between how your variants performed, it's possible that the differences were too subtle to have a discernible effect on users' responses.
+Was your sample size too small? Were the differences between your variants too subtle? Each test provides an opportunity to learn how to improve future tests. If your confidence is low, your sample size may have been too small to detect the difference, or there may be little or no true difference between your variants. Consider a larger sample for future tests. If you find no clear difference between how your variants performed, it's possible that the differences were too subtle to have a discernible effect on users' responses.
 
 ### Run a follow-up test with a larger sample size
 

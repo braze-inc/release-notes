@@ -2,7 +2,7 @@
 
 > The recipients object allows you to request or write information in our endpoints.
 
-You must include one of `external_user_id`, `user_alias`, `braze_id`, or `email` in this object. **Requests must specify only one.**
+Include one of `external_user_id`, `braze_id`, `email`, or `user_alias` in this object. If a recipient includes more than one, Braze uses the first match in that order.
 
 The recipients object allows you to combine the [user alias object](https://www.braze.com/docs/api/objects_filters/user_alias_object), the [trigger properties object](https://www.braze.com/docs/api/objects_filters/trigger_properties_object), the [Canvas entry properties object](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/context), and the [user attributes object](https://www.braze.com/docs/api/objects_filters/user_attributes_object).
 
@@ -10,10 +10,10 @@ The recipients object allows you to combine the [user alias object](https://www.
 
 ```json
 [{
-  "user_alias": (optional, User Alias Object) User alias of user to receive message,
   "external_user_id": (optional, string) see External user ID,
   "braze_id": (optional, string) see Braze ID,
   "email": (optional, string) email address of user to receive message,
+  "user_alias": (optional, User Alias Object) User alias of user to receive message,
   "prioritization": (optional, array) see Prioritization; required when using email,
   "trigger_properties": (optional, object) personalization key-value pairs for this user when sending a campaign or message; see Trigger Properties,
   "context": (optional, object) personalization key-value pairs for this user when triggering a Canvas; see Canvas context object,
@@ -27,6 +27,8 @@ When `send_to_existing_only` is `true`, Braze only sends the message to existing
 When `send_to_existing_only` is `false`, you must include an `attributes` object on the same recipient. The flag does not replace `attributes`. Braze uses `attributes` for the pre-send profile create or update (for example adding `email` or phone fields for Email or SMS delivery, or updating subscription groups). Without that object, you do not get the intended combined behavior for net-new users on [`/campaigns/trigger/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_campaigns) or [`/canvas/trigger/send`](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases).
 
 That profile must still meet the message's audience and channel eligibility rules before Braze sends.
+
+`braze_id` finds an existing profile only and doesn't create one. `attributes` applies when the recipient is identified by `external_user_id`, `user_alias`, or `email`. Braze doesn't apply `attributes` when the recipient is identified by `braze_id`.
 
 - [Braze ID](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle)
 - [User aliases](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#user-aliases)

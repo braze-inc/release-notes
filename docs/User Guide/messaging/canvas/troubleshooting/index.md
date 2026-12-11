@@ -238,6 +238,8 @@ For "Request Timed Out" support tickets, include a screen recording, timestamp a
 
 
 
+
+
 ## Stopped Canvas behavior
 
 **Symptom:** You stopped the Canvas but users still received messages.

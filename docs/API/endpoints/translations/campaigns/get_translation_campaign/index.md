@@ -1,4 +1,4 @@
-<div id='api_sbuwnsjkeyhq' class='api_div' data-search-keywords='view all translations for a campaign'>
+<div id='api_orcajjejljaf' class='api_div' data-search-keywords='view all translations for a campaign'>
 <h1 id="view-all-translations-for-a-campaign">View all translations for a campaign</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/campaigns/translations</p>

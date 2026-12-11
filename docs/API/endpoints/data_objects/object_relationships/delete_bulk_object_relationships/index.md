@@ -1,4 +1,4 @@
-<div id='api_ovamagvmnmwp' class='api_div' data-search-keywords='delete object relationships in bulk'>
+<div id='api_knuomzsldehf' class='api_div' data-search-keywords='delete object relationships in bulk'>
 <h1 id="delete-object-relationships-in-bulk">Delete object relationships in bulk</h1>
 <div class="api_type"><div class="method delete ">delete</div>
 <p>/data_objects/object_relationships</p>

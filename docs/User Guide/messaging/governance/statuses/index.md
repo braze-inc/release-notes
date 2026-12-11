@@ -1,6 +1,6 @@
 # Campaign and Canvas statuses
 
-> Learn about statuses for campaigns and Canvases, how to use them in the dashboard, and what each status means for new entries, triggers, in-flight users, and already-sent messages.
+> Learn about statuses for campaigns and Canvases and how you can use them in the dashboard.
 
 ## Filtering by status
 
@@ -29,7 +29,7 @@ These are the available statuses for campaigns and Canvases:
 | --- | --- |
 | Active | Active campaigns and Canvases are live and can enter users or send messages (subject to their schedule and audience). By default, you'll see active campaigns and Canvases on the respective pages. |
 | Draft | Drafts of campaigns and Canvases are saved but not launched. To continue editing and begin sending, go to **Messaging** and select **Canvas** or **Campaigns**. |
-| Idle | Idle campaigns and Canvases are still active, but Braze has marked them idle because they haven't sent or entered users for a defined period. Idle messaging can still send until Braze [auto-stops](https://www.braze.com/docs/user_guide/messaging/governance/statuses/idle_messages) it. Filter by **Idle** to see the scheduled auto-stop date. |
+| Idle | Braze assigns the idle status to a campaign or Canvas that is still active. A campaign becomes idle when its scheduled send or end date has passed, or when 11 months have passed since its last send, control-group enrollment, and edit. A Canvas also waits out its maximum duration. The campaign or Canvas stays active until Braze auto-stops it. Filter by **Idle** to see the scheduled auto-stop date. For each delivery type, see [Idle campaigns and Canvases](https://www.braze.com/docs/user_guide/messaging/governance/statuses/idle_messages). |
 | Stopped | Stopped campaigns and Canvases are not live. You can still edit them, then **Resume** to return them to active. In the dashboard, stopping is the pause action: **Stop** / **Stop Campaign** / **Stop Canvas** sets this status, and **Resume** clears it. There is no separate **Paused** status. |
 | Archived | Archived campaigns and Canvases no longer send. They're removed from the statistic graphs on the [**Home**](https://www.braze.com/docs/user_guide/analytics/dashboards/home) and [**Revenue**](https://www.braze.com/docs/user_guide/analytics/reports/revenue_report) pages. You can still view results. Unarchive before you edit, then **Resume** if you need sending to continue. See [Archive](https://www.braze.com/docs/user_guide/messaging/governance/archiving). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Available statuses" }
@@ -42,7 +42,7 @@ Use this table as a status reference for entries, triggers, in-flight users, and
 | --- | --- | --- | --- |
 | Active | Eligible users can enter or trigger according to the schedule and audience. | Users continue through the journey; queued and rate-limited sends continue. | Prior sends stay as delivered. Engagement events (for example, opens and clicks) continue to be tracked. |
 | Idle | Same as active until Braze auto-stops the message. Updating an idle campaign that hasn't sent (or a Canvas that hasn't entered users) resets the idle countdown. | Same as active. | Same as active. |
-| Stopped | New users don't enter. New action-based or API triggers don't start new sends or Canvas entries while stopped. | Campaign: scheduled or queued sends are canceled when Braze next processes them and detects the stop; missed sends aren't re-sent after you select **Resume**. Canvas: users already in a step aren't exited immediately; delays keep counting down. If a delay or scheduled advance passes while stopped, the user exits. If you resume before that time, they continue. See [Stopped behavior](#stopped-behavior). | Prior sends remain. Content Cards already in feeds aren't removed by stop alone unless you choose to remove them when stopping. In-app messages already cached on a device can still display until the next trigger sync. |
+| Stopped | New users don't enter. New action-based or API triggers don't start new sends or Canvas entries while stopped. | Campaign: scheduled or queued sends are canceled when Braze next processes them and detects the stop; missed sends aren't re-sent after you select **Resume**.<br><br>Canvas: users already in a step aren't exited immediately; delays keep counting down. If a delay or scheduled advance passes while stopped, the user exits. If you resume before that time, they continue.<br><br>See [Stopped behavior](#stopped-behavior). | Prior sends remain. Content Cards already in feeds aren't removed by stop alone unless you choose to remove them when stopping. In-app messages already cached on a device can still display until the next trigger sync. |
 | Archived | No new entries or triggers. | Same delivery stop as stopped; the message is also hidden from day-to-day lists and isn't editable until you unarchive it. | Prior sends and reporting remain available. Home and Revenue overview graphs exclude archived messaging. |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Status consequences for messaging" }
 

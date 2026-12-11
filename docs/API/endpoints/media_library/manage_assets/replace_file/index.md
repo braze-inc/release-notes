@@ -1,4 +1,4 @@
-<div id='api_xnexpkhkrvqc' class='api_div' data-search-keywords='replace an asset in the media library'>
+<div id='api_yfsqrxufixbw' class='api_div' data-search-keywords='replace an asset in the media library'>
 <h1 id="replace-an-asset-in-the-media-library">Replace an asset in the media library</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/media_library/replace_file</p>

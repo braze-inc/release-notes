@@ -100,7 +100,7 @@ After adding segments and filters to your audience, you can test if your audienc
 
 #### Audience summary
 
-The **Audience Summary** will show an overview of who is in your target audience. Here, you can further limit your audience by setting a maximum user cap or [rate-limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping) delivery speed.
+The **Audience Summary** will show an overview of who is in your target audience. Here, you can further limit your audience by setting a maximum user cap or [rate-limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting) delivery speed.
 
 ![The "Audience Summary" section with options to set a maximum user cap or rate limit delivery speed.](https://www.braze.com/docs/assets/img_archive/audience_summary.png?8cd1e05d5c535a8521ec5e82f6cceda1)
 
@@ -118,6 +118,8 @@ Braze provides detailed audience statistics of the targeted channels in the foot
 - To see what percentage of your user base is being targeted or the Lifetime Value (LTV) for this segment, select **Show Additional Statistics**.
 
 ##### Why the target audience count could differ from the reachable users count
+
+
 
 
 

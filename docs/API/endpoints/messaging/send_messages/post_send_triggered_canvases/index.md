@@ -1,4 +1,4 @@
-<div id='api_asgedzyuadun' class='api_div' data-search-keywords='send canvas messages using api-triggered delivery'>
+<div id='api_zwtadczghkoe' class='api_div' data-search-keywords='send canvas messages using api-triggered delivery'>
 <h1 id="send-canvas-messages-using-api-triggered-delivery">Send Canvas messages using API-triggered delivery</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/canvas/trigger/send</p>
@@ -472,5 +472,17 @@
 </script>
 
 <p>You can <a href="/docs/assets/api/openapi/messaging_send_messages_post_send_triggered_canvases.yaml">download the OpenAPI document</a> and use it to validate schemas. To learn how, see <a href="/docs/api/openapi_schema_validation/">Use OpenAPI schemas for request validation</a>.</p>
+
+<h2 id="when-the-recipient-profile-doesnt-exist-yet">When the recipient profile doesn’t exist yet</h2>
+
+<p>If Braze can’t find the recipient when it processes the request, and the request contains exactly one recipient, Braze retries the lookup. This applies to any channel the Canvas uses. Requests with more than one recipient aren’t retried. If Braze can’t find a recipient in that request, the user doesn’t enter the Canvas.</p>
+
+<p>Braze retries up to 40 times. The first retry happens within a few seconds, and the interval grows to about two minutes. In total, Braze retries for about one hour.</p>
+
+<p>If the profile still doesn’t exist after the last retry, the user doesn’t enter the Canvas. The failure reason is <code class="language-plaintext highlighter-rouge">User profile not found</code>. See <a href="/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures">Failures</a>.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>A retry can add a <strong>Bad User Triggers</strong> entry in the <a href="/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log">Message Activity Log</a> even when a later retry lets the user enter the Canvas.</p>
 
 </div>

@@ -203,9 +203,11 @@ To view additional statistics, such as the average lifetime revenue for targeted
 
 
 
+
+
 ## Step 4: Select send settings {#step-14-select-your-send-settings}
 
-Select **Send Settings** to edit your subscription settings, turn on rate limiting, and turn on [quiet hours](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours). By turning on [rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#about-rate-limiting) or [frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#about-frequency-capping), you can ease the marketing pressure placed on your users and ensure you aren't over-messaging them.
+Select **Send Settings** to edit your subscription settings, turn on rate limiting, and turn on [quiet hours](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours). By turning on [rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting) or [frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#about-frequency-capping), you can ease the marketing pressure placed on your users and ensure you aren't over-messaging them.
 
 For Canvases targeting email and push channels, you may want to limit your Canvas so that only the users who are explicitly opted in receive the message (excluding subscribed or unsubscribed users). For example, say you have three users of different opt-in status:
 

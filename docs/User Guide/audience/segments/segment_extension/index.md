@@ -116,6 +116,8 @@ Segment Extensions rely on long term storage of event properties and don't have 
 
 
 
+
+
 ### Step 5: Save your Segment Extension
 
 After you select **Save**, your Segment Extension begins processing. The length of time it takes to generate your Segment Extension depends on how many users you have, how many custom events or purchase events you're capturing, and how many days you're looking back in history.

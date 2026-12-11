@@ -63,7 +63,7 @@ Campaign control groups compare variants within one channel (for example, Email 
 
 For multichannel campaigns, Braze tracks [conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events) per channel. When a user converts after receiving messages on more than one channel, Braze can attribute that conversion across those channels. Conversion counts may exceed *Unique Users*, and rates may exceed 100%. For full rules, see [Conversion tracking rules](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events#conversion-tracking-rules).
 
-Rate limits for sends that span channels are described in [Multichannel campaigns and Canvases](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#multichannel-campaigns-and-canvases). For workspace-wide rules (including how multichannel sends count toward caps), refer to [Frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping).
+Rate limits for sends that span channels are described in [Multichannel campaigns and Canvases](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#multichannel-campaigns-and-canvases). For workspace-wide rules (including how multichannel sends count toward caps), refer to [Frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping).
 
 ### Create a multichannel campaign {#create-a-multichannel-campaign}
 
@@ -155,11 +155,11 @@ For subscription-based channels (email, SMS, and similar), use **Send to these u
 
 ### Limit send volume
 
-You can limit the total number of users that receive your message. This serves as a check that is independent of your campaign filters. For details, refer to [Limiting send volume](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#setting-a-maximum-user-cap).
+You can limit the total number of users that receive your message. This serves as a check that is independent of your campaign filters. For details, refer to [Limiting send volume](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#setting-a-maximum-user-cap).
 
 ### Limit the rate at which this campaign sends
 
-If you anticipate large campaigns driving a spike in user activity and overloading your servers, you can specify a per-minute rate limit for sending messages, which means Braze sends no more than your rate-limited setting within a minute. For details, refer to [Delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting)
+If you anticipate large campaigns driving a spike in user activity and overloading your servers, you can specify a per-minute rate limit for sending messages, which means Braze sends no more than your rate-limited setting within a minute. For details, refer to [Delivery speed rate limiting](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#delivery-speed-rate-limiting)
 
 ### A/B testing
 

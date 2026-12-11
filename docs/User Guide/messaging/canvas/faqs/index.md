@@ -127,7 +127,7 @@ For multivariate and A/B concepts in campaigns, see [Multivariate and A/B testin
 
 ### What happens if a user is global frequency capped at a Canvas Message step?
 
-They don't receive that send for the capped channel, but Message steps still advance users when a message isn't sent because of global frequency capping. For the step-by-step advancement cases, see [How users advance](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step#how-users-advance). Global frequency capping alone doesn't exit users from a Canvas; that behavior is separate from **Delivery validations** on a Message step. For more detail, see [Rate limiting and frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping).
+They don't receive that send for the capped channel, but Message steps still advance users when a message isn't sent because of global frequency capping. For the step-by-step advancement cases, see [How users advance](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step#how-users-advance). Global frequency capping alone doesn't exit users from a Canvas; that behavior is separate from **Delivery validations** on a Message step. For more detail, see [Frequency capping](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping).
 
 ### Why are sends lower than the estimated audience size?
 
@@ -160,7 +160,7 @@ If you find that your daily scheduled Canvas sends to fewer users over time, che
 - **Check if re-eligibility is turned on:** Without re-eligibility, Braze enters each user into the Canvas only once. On daily scheduled Canvases, only users who match the audience and have not yet entered the Canvas are eligible for each entry. As more users enter, each later entry has fewer eligible users, so entry volume declines.
 - **Check if the audience has fixed membership:** Audiences built from a fixed user list (such as a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) used as a segment filter) do not gain new members automatically. Without new entrants, entry volume cannot rebound as users enter the Canvas.
 
-For [delivery speed rate limits](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping#delivery-speed-rate-limiting) and other factors that lower sends for a single occurrence, see [Why are sends lower than the estimated audience size?](#why-are-sends-lower-than-the-estimated-audience-size).
+For [delivery speed rate limits](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#delivery-speed-rate-limiting) and other factors that lower sends for a single occurrence, see [Why are sends lower than the estimated audience size?](#why-are-sends-lower-than-the-estimated-audience-size).
 
 ### Why does a small control group segment show changes in historical membership?
 
@@ -360,6 +360,14 @@ For segments and filters, the Message step has delivery validations that allows 
 
 Exception events are created using Action Paths. Action Paths only support "after an X time window" and not "in X time" or "on the next X time".
 
+### When are users de-duplicated in Canvases?
+
+In the original Canvas editor, if a user has multiple entries reaching the same full step with a delay where they are already enqueued from a previous entry for an identical message, Braze de-duplicates the user to prevent duplicate sends. The second Canvas instance exits, so the number of entries may exceed the number of sends.
+
+This de-duplication applies to all Canvas types (not just API-triggered Canvases) and only affects full steps with a delay in the original editor. The lock that prevents duplicate sends expires 5 minutes after the first entry reaches the step. If a user re-enters more than 5 minutes later, they can still receive the message twice, even in the original editor.
+
+**Current Canvas editor:** Message steps in the current Canvas editor do not de-duplicate across entries. Each entry that reaches the step sends, whether it arrives at the same time or on a later re-entry.
+
 
 
 
@@ -427,9 +435,6 @@ Braze records Canvas entry times to the millisecond. With **Allow users to re-en
 
 A re-eligibility window greater than zero blocks another entry until that window has passed. With **Allow users to re-enter this Canvas** cleared, a user enters once. Audience filters, exit criteria, and entrance limits can block an entry for other reasons. Messaging Observability can show **User not re-eligible** when the re-eligibility window blocks an entry, when **Allow users to re-enter this Canvas** is cleared, or when a scheduled Canvas drops a same-millisecond entry. For more information, see [Re-eligibility](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/re_eligibility) and [User eligibility](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#user-eligibility).
 
-### When are users de-duplicated in API-triggered Canvases?
-
-If a user re-enters an API-triggered Canvas and reaches a Delay step where they are already enqueued from a previous entry for an identical message, Braze de-duplicates the user to prevent duplicate sends. The second Canvas instance exits, so the number of entries may exceed the number of sends.
 
 ### Why does a test push go to the wrong app, but live sends look correct?
 

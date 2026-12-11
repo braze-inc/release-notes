@@ -89,7 +89,7 @@ You can also see the performance of this step using [Canvas analytics](https://w
 
 ### Segmenting Audience Paths with random bucket numbers
 
-If your Canvas uses a [rate limit](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping) (such as limiting the total number of users who receive the Canvas), Braze recommends that you don't use random bucket numbers to segment your Audience Paths. 
+If your Canvas uses a [rate limit](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting) (such as limiting the total number of users who receive the Canvas), Braze recommends that you don't use random bucket numbers to segment your Audience Paths. 
 
 A [random bucket number](https://www.braze.com/docs/user_guide/messaging/ab_testing/concepts/random_bucket_numbers) is a user attribute that can be used to create uniformly distributed segments of random users. Braze uses the random bucket number to group users during the segmentation phase of Canvas entry, and each group is processed separately. Depending on which groups finish processing first, some users may be capped at entry due to the rate limit, which could cause an uneven distribution of users when they reach the Audience Paths step.
 
