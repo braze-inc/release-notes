@@ -47,6 +47,13 @@ Use the <code>&#123;% subscription_group_unsubscribe_url &lt;subscription_group_
 
 The [**Manage Subscriptions** block](https://www.braze.com/docs/user_guide/messaging/landing_pages/manage_subscriptions) on landing pages now supports email, SMS, and WhatsApp subscription groups, so users can manage preferences across channels from one branded page.
 
+### Preview a Banner placement as a user
+
+**Area:** Channels & Touchpoints
+**Status:** General availability
+
+[Preview a placement as a user](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#preview-a-placement-as-a-user) shows which Banner a specific user receives on a placement right now, including their variant and why the other Banners on that placement didn't win. Search by external user ID, or by email or phone number with the "View PII" permission, then select the **Requesting app**. The preview is read-only.
+
 ### SMS intelligent opt-out
 
 **Area:** Channels & Touchpoints

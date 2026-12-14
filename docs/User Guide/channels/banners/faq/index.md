@@ -23,7 +23,7 @@ A Canvas [Message](https://www.braze.com/docs/user_guide/messaging/canvas/canvas
 | Stopped or draft Canvas | If the Canvas is stopped or still a draft, or the Message step is disabled, the Banner is not eligible to show. |
 | Dismissal | If the user dismisses the Banner, Braze clears availability for that Canvas entry. Re-entry can make the user eligible again, subject to Canvas re-entry settings. |
 | Priority | When multiple Banner campaigns or Canvas steps share a placement, [Banner priority]() decides which eligible Banner wins. |
-| Testing | Preview as a user who has reached the step, then confirm your app or website refresh for that placement returns the Banner. Placement preview in the dashboard can explain why another Banner won or why none was eligible. |
+| Testing | Preview as a user who has reached the step, then confirm your app or website refresh for that placement returns the Banner. Placement preview in the dashboard can explain why another Banner won or why none was eligible. For more information, see [Preview a placement as a user](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#preview-a-placement-as-a-user). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="How do Banner steps work in Canvas?" }
 
 Users advance past the Message step when Braze processes the step, the same as other Canvas messaging channels. The Banner content can keep showing on refresh until expiration, exit, stop, or dismissal&#8212;advancing to the next Canvas step does not by itself remove an unexpired Banner.

@@ -89,6 +89,12 @@ Send WhatsApp carousel messages through the Braze API using the [carousel card o
 
 Use the <code>&#123;% subscription_group_unsubscribe_url &lt;subscription_group_id&gt; %&#125;</code> [Liquid tag](https://www.braze.com/docs/user_guide/channels/email/subscriptions#subscription-group-unsubscribe-links) for one-click email subscription group unsubscribes without changing global subscription state. You can also use `{{whats_app.${inbound_username}}}` to retrieve a contact's username from [inbound WhatsApp messages](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/messaging_users/#inbound-username).
 
+### Preview a Banner placement as a user
+
+
+
+[Preview a placement as a user](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#preview-a-placement-as-a-user) shows which Banner a specific user receives on a placement right now, including their variant and why the other Banners on that placement didn't win. Search by external user ID, or by email or phone number with the "View PII" permission, then select the **Requesting app**. The preview is read-only.
+
 ### Shopify Banners
 
 

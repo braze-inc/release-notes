@@ -49,7 +49,8 @@ If your query results include users that don't exist in Braze, those users are i
 
 
 {: start="7"}
-7. [Use this Segment Extension](https://www.braze.com/docs/user_guide/audience/segments/segment_extension#step-6-use-your-extension-in-a-segment) within a Braze segment to send a campaign or Canvas to this audience.
+7. In **Contact Emails**, enter at least one email address to receive [refresh failure alerts](#refresh-failure-alerts) for this extension. You can enter up to 10 addresses, including group aliases or Slack channel email addresses.
+8. [Use this Segment Extension](https://www.braze.com/docs/user_guide/audience/segments/segment_extension#step-6-use-your-extension-in-a-segment) within a Braze segment to send a campaign or Canvas to this audience.
 
 **Tip:**
 
@@ -62,6 +63,23 @@ To learn how you can preview your Segment Extensions, manage your Segment Extens
 
 - A Segment Extension can reference data from only one connection, not multiple.    
 - A Segment Extension can use one of the following as a data source: CDI data or Braze Snowflake (Currents) data. You cannot mix data sources within a Segment Extension, but you can create multiple Segment Extensions to reference together within a segment.
+
+## Refresh failure alerts
+
+If a scheduled refresh of a CDI Segment Extension fails because of a configuration error, such as a query that's no longer valid or an expired credential, Braze does the following:
+
+1. Turns off scheduled refreshes for the extension. On the **Segment Extensions** page, the extension shows a **Refresh Disabled** status.
+2. Emails the extension's contacts. The email includes the extension name, the workspace, the error returned by your data warehouse, and a link to the extension.
+
+If an extension has no contact emails saved, Braze sends the alert to the extension's creator, as long as they're still an active user with access to the workspace. For extensions created before contact emails were required, **Contact Emails** shows the creator's email address until you change it.
+
+### Turn scheduled refreshes back on
+
+1. Fix the cause of the error in the alert email, such as updating your query or your connected source's credentials.
+2. Open the extension, select **Enable refresh**, and set the refresh schedule again.
+3. Save the extension.
+
+When you save, Braze validates your query against your data warehouse again. If the query still fails, Braze shows the error and doesn't save your changes.
 
 ## Troubleshooting
 
