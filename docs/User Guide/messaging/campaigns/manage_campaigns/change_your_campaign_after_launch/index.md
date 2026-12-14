@@ -31,6 +31,8 @@ When a campaign is launched, all eligible users are enqueued to receive the mess
 
 This is most likely to occur with campaigns that target a large audience and are scheduled to send immediately, since there's a large queue of users being processed at once. For action-based campaigns with gradual triggers (such as sign-up events), the risk is lower because only a small number of users are typically queued at any given time.
 
+Turning off local time zone delivery after processing starts sends the remaining audience immediately. See [Scheduling and audience](#scheduling-and-audience).
+
 To safely make changes, stop the campaign first, then either edit the stopped campaign or [duplicate it](#making-immediate-changes) with your changes.
 
 ## Stopping your campaign
@@ -99,7 +101,11 @@ If you edit your campaign's scheduled send time or its audience, those changes a
 If your campaign uses Intelligent Timing or local time zone delivery, edits to the scheduled send time aren't reflected if the edit is made within 24 hours of the original send time. This is because:
 
 - **Intelligent Timing:** Braze begins calculating the optimal send time at midnight Samoa time. If this time has already passed, the message has already begun processing. For more information, refer to [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing).
-- **Local time zone delivery:** Editing a local time zone campaign that is scheduled less than 24 hours in advance does not alter the message's schedule. For more information, refer to the [How do I schedule a local time zone campaign?](https://www.braze.com/docs/user_guide/messaging/campaigns/faq#how-do-i-schedule-a-local-time-zone-campaign).
+- **Local time zone delivery:** Braze starts processing the campaign when the send time is first reached in the earliest time zone. After processing starts:
+  - Editing the send time doesn't change when queued users receive the message.
+  - Turning off **Enter users into this Campaign in their local time zone** sends the message immediately to users who haven't been processed yet.
+
+  To change the campaign within 24 hours of the send time, stop it, duplicate it, and launch the duplicate at least 24 hours before the send time. For the steps, see [Making immediate changes](#making-immediate-changes). For more information about scheduling, see [How do I schedule a local time zone campaign?](https://www.braze.com/docs/user_guide/messaging/campaigns/faq#how-do-i-schedule-a-local-time-zone-campaign).
 
 ### Send rate
 

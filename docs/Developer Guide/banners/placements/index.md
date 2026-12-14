@@ -36,7 +36,7 @@ These are the minimum SDK versions needed to create Banner placements:
 
 ### Step 1: Create placements in Braze
 
-If you haven't already, you'll need to create Banner placements in Braze that are used to define the locations in your app or site can display Banners. To create a placement, go to **Settings** > **Banners Placements**, then select **Create Placement**.
+If you haven't already, you'll need to create Banner placements in Braze that are used to define the locations in your app or site that can display Banners. To create a placement, go to **Settings** > **Banner Placements**, then select **Create Placement**.
 
 ![Banner Placements section to create placement IDs.](https://www.braze.com/docs/assets/img/banners/create_placement.png?98a42014b57988954fcac2c2d94f82da)
 

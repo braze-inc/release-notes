@@ -32,9 +32,9 @@ Normally, showing a Banner on your website requires a developer to write code th
 
 ## Configure Web Targeting for a placement
 
-Web Targeting is configured on the **placement**, in **Settings** > **Banners Placements**. If you haven't created a placement yet, see [Placement IDs](https://www.braze.com/docs/user_guide/channels/banners#placement-id) first.
+Web Targeting is configured on the **placement**, in **Settings** > **Banner Placements**. If you haven't created a placement yet, see [Placement IDs](https://www.braze.com/docs/user_guide/channels/banners#placement-id) first.
 
-1. Go to **Settings** > **Banners Placements**, then select an existing placement to edit, or select **Create Placement** to start a new one.
+1. Go to **Settings** > **Banner Placements**, then select an existing placement to edit, or select **Create Placement** to start a new one.
 2. Scroll to the **Web placement targeting** section of the placement form.
 
 ![The input fields for Web Targeting are located beneath the placement name and id.](https://www.braze.com/docs/assets/img/banners/web_targeting_panel_location.png?ee49f796ccaa76393b659983f63f3cc2)

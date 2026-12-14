@@ -18,13 +18,13 @@
 We recommend creating your WhatsApp account (and Messaging account connection) through the embedded sign-up flow in the Braze dashboard. See [WhatsApp accounts and Messaging accounts](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/whatsapp_accounts_and_messaging_accounts). 
 
 #### I already have a Meta business account. Do I still need a WhatsApp account? 
-Yes, you still need a WhatsApp account (and a Messaging account for Braze). We recommend you [nest your WhatsApp account underneath your main Meta business account](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup). 
+Yes. Meta's model uses both a [WhatsApp account](https://developers.facebook.com/documentation/business-messaging/whatsapp/whatsapp-business-accounts) (the phone number) and a Messaging account (templates, billing, and webhooks). Braze needs both for the connection. We recommend you nest them under your main Meta business portfolio. See [WhatsApp setup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup).
 
-#### How do I access my WhatsApp account? 
-After completing the embedded sign-up flow, you can access your account at business.facebook.com by navigating to the [WhatsApp section](https://business.facebook.com/wa/manage/home). 
+#### How do I access my WhatsApp account and Messaging account? 
+After Embedded Signup, open [Meta Business Suite](https://business.facebook.com/) and go to **Settings** > **Accounts**. WhatsApp accounts and Messaging accounts appear as separate lists. WhatsApp Manager is organized by Messaging account. Open the details for a Messaging account, then select **WhatsApp Manager**. You can also open [WhatsApp Manager](https://business.facebook.com/wa/manage/home) directly when you already have a Messaging account selected.
 
-#### Can I connect multiple WhatsApp accounts to Braze? 
-Yes, you can add up to 10 Messaging account connections per workspace, and each connection can be nested under a different Meta Business Manager.
+#### Can I connect multiple Messaging accounts to Braze? 
+Yes, you can add up to 10 Messaging account connections per workspace, and each connection can be nested under a different Meta business portfolio.
 
 ![Diagram of the Braze and WhatsApp ecosystem, showing how workspaces and WhatsApp Messaging account connections relate to each other: you can connect one subscription group to one phone number, multiple Messaging account connections to one workspace, and one workspace to multiple Meta Business Portfolios.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_braze_ecosystem.png?c48a73269371621db9598eb8dd726651) 
 
@@ -81,7 +81,7 @@ You need to have the end-users phone number on the Braze profile to message them
 Subscription management of the WhatsApp Channel functions similarly to how it functions in other Braze channels. Refer to [Managing user subscriptions](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/subscription_groups) for more information.  
 
 #### If I already have a list of users who have opted-in to receive marketing messages on WhatsApp, how do I update their subscription status in Braze? 
-You can update their subscription status via [user import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import#updating-subscription-group-status-optional). 
+You can update their subscription status through [user import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import#updating-subscription-group-status-optional). 
 
 #### What methods should I use to collect opt-ins? 
 Braze recommends referring to [Meta's guidelines for opt-in methods](https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in/) to maintain compliance. See [Opt-in and opt-out](https://www.braze.com/docs/user_guide/channels/whatsapp/message_processing/opt_ins_and_opt_outs) for Canvas and campaign setup methods.
@@ -128,7 +128,7 @@ Factors that affect phone number quality rating include an end-user blocking a b
 When a quality rating is low, the phone number status changes from **Connected** to **Flagged**. If the quality doesn't improve over seven days, the status returns to **Connected**. However, the messaging limit will decrease to the next level. For example, a phone number that used to have a 100,000 messaging limit now has a 10,000 messaging limit.
 
 #### What is the Meta throughput limit?
-Meta has their own throughput limit separate from the messaging limit. The default limit the cloud API supports is 80 messages per second. If you think your campaigns will exceed this limit, you can [request](https://developers.facebook.com/docs/whatsapp/cloud-api/overview/#throughput) for your limit to be increased. Meta recommends that you submit this request at least three days in advance of campaign sends.
+Meta has its own throughput limit separate from the messaging limit. The default limit the cloud API supports is 80 messages per second. If you think your campaigns exceed this limit, you can [request](https://developers.facebook.com/docs/whatsapp/cloud-api/overview/#throughput) for your limit to be increased. Meta recommends that you submit this request at least three days in advance of campaign sends.
 
 ### WhatsApp templates and composer
 

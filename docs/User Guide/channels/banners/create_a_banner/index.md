@@ -17,7 +17,7 @@ For web placements, you can also use [Web Targeting](https://www.braze.com/docs/
 
 ### Step 1: Create placements in Braze
 
-If you haven't already, you'll need to create Banner placements in Braze that are used to define the locations in your app or site can display Banners. To create a placement, go to **Settings** > **Banners Placements**, then select **Create Placement**.
+If you haven't already, you'll need to create Banner placements in Braze that are used to define the locations in your app or site that can display Banners. To create a placement, go to **Settings** > **Banner Placements**, then select **Create Placement**.
 
 ![Banner Placements section to create placement IDs.](https://www.braze.com/docs/assets/img/banners/create_placement.png?98a42014b57988954fcac2c2d94f82da)
 
@@ -25,6 +25,8 @@ Give your placement a name and assign a **Placement ID**. Be sure you consult ot
 
 ![Placement details that designate a Banner will display in the left sidebar for spring sale promotion campaigns.](https://www.braze.com/docs/assets/img/banners/placement_details_example.png?e94e5b7365737e3a8d7ae38e01121c6c)
 
+
+After you create a placement, you can [preview which Banner a specific user receives on it](#preview-a-placement-as-a-user).
 
 ### Step 2: Choose where to build your message
 
@@ -355,6 +357,10 @@ For questions about display, placement, and update timing, see the [Banner FAQ](
 
 
 
+You can test your Banner in two ways: preview it or send a test message from the composer, or preview a placement as a specific user to see which Banner they receive.
+
+#### Preview or send a test message
+
  **Preview** to you preview your Banner or send a test message.
 
 ![Preview tab of the Banner composer.](https://www.braze.com/docs/assets/img/banners/select_preview.png?898229d959020b86215b0604a136dfae){: style="max-width:50%;"}
@@ -375,6 +381,37 @@ While reviewing your test Banner, verify the following:
 
 For more information, see [Send test messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages).
 
+
+#### Preview a placement as a user {#preview-a-placement-as-a-user}
+
+After you create a placement, you can preview the Banner a specific user receives on that placement. The preview reflects Banners that are live. A Banner that hasn't launched yet appears under **Not running**, so use this after launch to check or troubleshoot which Banner a user gets.
+
+To preview a placement as a user:
+
+1. Go to **Settings** > **Banner Placements** and select an existing placement to edit.
+2. Go to the **Preview this placement as a user** section. This section appears only if you have permission to search users.
+3. Search for a user by external user ID. If you have the "View PII" permission, you can also search by email or phone number.
+4. Select the app that the request comes from in the **Requesting app** dropdown.
+
+The preview shows the Banner that user receives on this placement right now, including their variant and how the Banner renders. This is a read-only preview. Nothing is sent or logged.
+
+The preview lists the other Banners on the placement and why each one didn't win, grouped by reason:
+
+| Reason | What it means |
+|---|---|
+| Outranked | The user qualified, but a higher-priority Banner won. |
+| Not in audience | The user isn't in the Banner's target audience or, for a Canvas Banner, hasn't reached its Canvas step. |
+| Not running | The Banner is in draft, stopped, hasn't started yet, has ended, or is outside its schedule in the user's time zone. |
+| Other app | The Banner is configured for a different app. |
+| Dismissed | The user has already dismissed this Banner. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Reasons other Banners didn't show to the user" }
+
+If no Banner qualifies for the user, the heading changes to **Why no Banner qualified**. The Outranked group appears only when a Banner wins. The preview also covers these cases:
+
+- If the user is in the control group, the preview shows that they receive no Banner.
+- If a Banner can't render for the user, the preview shows the reason it failed.
+- If the app's platform doesn't support Banners, the preview shows that the user receives no Banner.
+- If you don't have permission to view a Banner, the preview counts it but doesn't list it.
 
 ### Step 6: Review and deploy
 
