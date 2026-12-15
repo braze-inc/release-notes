@@ -12,6 +12,8 @@
 | **Holdout (optional)** | Customers who receive no communications (to measure overall campaign impact) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Treatment groups" }
 
+For more information on control groups and holdout groups, see [Terms to know](https://www.braze.com/docs/user_guide/get_started/terms_to_know).
+
 ## Configure your audience
 
 

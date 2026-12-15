@@ -85,7 +85,7 @@ For more information, see [View usage reports](https://www.braze.com/docs/user_g
 
 To see where a segment is used, open the segment and go to its **Messaging Use** section. For details, see [Viewing a segment's messaging use](https://www.braze.com/docs/user_guide/audience/segments/managing_segments#messaging-use).
 
-A segment that uses the **Segment Membership** filter can't be included in another segment. This prevents a cycle where Segment A includes Segment B, which then includes Segment A again. For details, see [Create a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
+A segment that uses the `Segment Membership` filter can't be included in another segment. This prevents a cycle where Segment A includes Segment B, which then includes Segment A again. For details, see [Create a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
 
 ## Data type detection across environments
 

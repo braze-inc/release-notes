@@ -1,6 +1,6 @@
 # Opt-in and opt-out
 
-> Handling WhatsApp opt-ins and opt-outs is crucial as WhatsApp monitors your [phone number quality rating](https://www.facebook.com/business/help/896873687365001), and low ratings may result in your message limits being reduced. <br><br>One way to build a high-quality rating is to prevent users from blocking or reporting your business. This can be done by providing [high-quality messaging](https://developers.facebook.com/docs/whatsapp/messaging-limits#quality-rating-and-messaging-limits) (such as value to your users), controlling message frequency, and allowing customers to opt-out of receiving future communications. <br><br>For a cross-channel overview of WhatsApp subscription status, see [Subscription status](https://www.braze.com/docs/user_guide/audience/subscription_preferences/subscription_status#whatsapp). This page covers how to set up opt-ins and opt-outs, and the differences between the "regex" and "is" modifiers.
+> Handling WhatsApp opt-ins and opt-outs is crucial as WhatsApp monitors your [phone number quality rating](https://www.facebook.com/business/help/896873687365001), and low ratings may result in your message limits being reduced. <br><br>One way to build a high-quality rating is to prevent users from blocking or reporting your business. This can be done by providing [high-quality messaging](https://developers.facebook.com/docs/whatsapp/messaging-limits#quality-rating-and-messaging-limits) (such as value to your users), controlling message frequency, and allowing customers to opt-out of receiving future communications. <br><br>For a cross-channel overview of WhatsApp subscription status, see [Subscription status](https://www.braze.com/docs/user_guide/audience/subscription_preferences/subscription_status#whatsapp). This page covers how to set up opt-ins and opt-outs, and the differences between the `regex` and `is` modifiers.
 
 Opt-ins can come from external sources or from Braze methods, such as SMS or in-app and in-browser messages. Opt-outs can be dealt with using keywords set in Braze and WhatsApp marketing buttons. Reference the following methods for guidance on setting up opt-ins and opt-outs.
 
@@ -259,7 +259,7 @@ You do not need to use this method for STOP messages. The confirmation message w
 - Attribute updates from within the Canvas API trigger JSON payload is not yet supported, so you can only trigger a WhatsApp campaign for the WhatsApp response message (as in step 2).
 - A WhatsApp template must be approved to send it as a response message. This is because a quick response requires the inbound message trigger to be inside the same campaign or Canvas. If you use a [User Update step](#user-update-step), you can send a quick response message without Meta approval.
 
-## Understanding the difference between "regex" and "is" modifiers
+## Understanding the difference between `regex` and `is` modifiers
 
 In this table, `STOP` is used as an example trigger word to demonstrate how the modifiers work.
 
@@ -268,5 +268,5 @@ In this table, `STOP` is used as an example trigger word to demonstrate how the 
 | `Is` | `STOP` | Catches any whole word use of "stop" regardless of case. For example, this catches "stop" but not "please stop". |
 | `Matches regex` | `STOP` | Catches any use of "STOP" in that exact case. For example, this catches "STOP" and "PLEASE STOP" but not "stop". |
 | `Matches regex` | `(?i)STOP(?-i)` | Catches any use of "STOP" in any case. For example, this catches "stop", "please stop", and "never stop sending me messages". |
-{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Understanding the difference between "regex" and "is" modifiers" }
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Understanding the difference between regex and is modifiers" }
 

@@ -131,7 +131,7 @@ Treat this the same way you already merge duplicates created from other channels
 
 Instead of building a full Canvas flow for one guided journey, you can split the same workflow into a campaign and a Canvas. Use this split when multiple upstream messages can ask for contact info and you want one shared update funnel:
 
-1. Build a campaign that enters users on **Send a WhatsApp inbound message** when **Phone Number** **is blank**, then sends the **Request Contact Info** response message.
+1. Build a campaign that enters users on **Send a WhatsApp inbound message** when **Phone Number** `is blank`, then sends the **Request Contact Info** response message.
 2. Build a Canvas that enters users on **Send a WhatsApp inbound message** when the condition is **Responded to contact info request**, then runs the User Update step (and any merge follow-up you automate).
 
 ## Related articles

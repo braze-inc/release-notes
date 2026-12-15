@@ -147,14 +147,14 @@ Triggering a campaign with nested properties from the "Created Playlist" event:
 
 ![A user choosing a nested property for property filters on a custom event.](https://www.braze.com/docs/assets/img/nested_object2.png?fdf549f41732fe956195214fc325cde2)
 
-The trigger condition `songs[].album.yearReleased` "is" "1968" will match an event where any of the songs have an album released in 1968. We use the bracket notation `[]` for traversing through arrays, and match if **any** item in the traversed array matches the event property.
+The trigger condition `songs[].album.yearReleased` `is` "1968" will match an event where any of the songs have an album released in 1968. We use the bracket notation `[]` for traversing through arrays, and match if **any** item in the traversed array matches the event property.
 
 **Important:**
 
 
-The **does not equal** filter only matches if none of the properties in your array equal the provided value.
+The `does not equal` filter only matches if none of the properties in your array equal the provided value.
 
-For example, let's say Canvas A has the action-based custom event nested property filter **equals** "smartwatch", and Canvas B has the action-based custom event nested property filter **does not equal** "simphone". If you have "smartwatch" and "simphone" in your properties, both Canvases will trigger. But if you have "simphone" or "sim only" in any property, neither Canvas will trigger.
+For example, let's say Canvas A has the action-based custom event nested property filter **equals** "smartwatch", and Canvas B has the action-based custom event nested property filter `does not equal` "simphone". If you have "smartwatch" and "simphone" in your properties, both Canvases will trigger. But if you have "simphone" or "sim only" in any property, neither Canvas will trigger.
 
 
 

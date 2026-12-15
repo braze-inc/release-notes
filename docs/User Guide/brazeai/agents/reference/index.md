@@ -358,7 +358,7 @@ Duplicate an agent to test improvements or iterations side by side against the o
 
 ## Copy agents to another workspace {#copy-to-workspace}
 
-Copy a Canvas Step Agent or an Agentic Standard to another workspace in your company to reuse its setup without rebuilding it. Braze saves the copy as a draft named "Copy of" followed by the original name. To copy an agent:
+Copy a Canvas Step Agent, Catalog Agent, or Agentic Standard to another workspace in your company to reuse its setup without rebuilding it. Braze saves the copy as a draft named "Copy of" followed by the original name. To copy an agent:
 
 1. Hover over the agent's row and select the <i class="fas fa-ellipsis-vertical"></i> menu.
 2. Select **Copy to workspace**.
@@ -378,7 +378,8 @@ If the destination workspace can't run the agent's model, the copy uses Braze Au
 
 Note the following limitations:
 
-- You can't copy Catalog Agents or archived agents.
+- You can't copy archived agents.
+- A copied Catalog Agent doesn't run until you add it to a catalog field in the destination workspace.
 - You need permission to edit that type of agent across the destination workspace.
 
 ## Archive agents

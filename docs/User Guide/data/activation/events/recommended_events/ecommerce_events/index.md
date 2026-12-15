@@ -104,7 +104,7 @@ Property filters are available on the following surfaces:
 **Note:**
 
 
-On a nested filter, **does not equal** matches when no item in the array matches. A cart filtered on `products[].metadata.category` does not equal `shoes` matches only once every pair of shoes has been removed from the cart, not when the cart also contains other categories.
+On a nested filter, `does not equal` matches when no item in the array matches. A cart filtered on `products[].metadata.category` does not equal `shoes` matches only once every pair of shoes has been removed from the cart, not when the cart also contains other categories.
 
 
 

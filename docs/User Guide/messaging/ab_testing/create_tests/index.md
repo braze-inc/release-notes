@@ -62,10 +62,12 @@ For a multi-send campaign with [Optimize with BrazeAI™](https://www.braze.com/
 
 In a single-send campaign with **Optimize with BrazeAI™** turned on, the holdout group and the control group serve different purposes:
 
-- **Holdout group:** Receives the winning variant after the experiment ends. If Braze can't determine a winning variant, the holdout group doesn't receive a message.
+- **Holdout group:** A reserved portion of your audience that receives the winning variant after the experiment ends. If Braze can't determine a winning variant, the holdout group doesn't receive a message.
 - **Control group:** Doesn't receive a message. Braze uses its conversion rate as a baseline to measure lift.
 
 For example, with 25% Variant A, 25% Variant B, and 50% Holdout Group, the entire audience receives a message when a winning variant is sent. If you add a 10% control group, no more than 90% of the audience receives a message.
+
+For more information on these terms, see [Terms to know](https://www.braze.com/docs/user_guide/get_started/terms_to_know).
 
 ## Step 5: Designate a conversion event {#step-5-designate-a-conversion-event}
 

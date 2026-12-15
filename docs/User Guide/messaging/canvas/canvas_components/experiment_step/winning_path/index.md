@@ -64,11 +64,11 @@ After the experiment is complete, your analytics view is separated into two tabs
 
 ### One-time entry {#one-time-entry}
 
-When using Winning Paths in a Canvas where users are allowed to enter only once, a Delay Group is automatically included. During the duration of the experiment, a percentage of users are held in the Delay Group while the remaining users enter your Experiment Paths.
+When using Winning Paths in a Canvas where users are allowed to enter only once, a Delay Group (also called a holdout group) is automatically included. During the duration of the experiment, a percentage of users are held in the Delay Group while the remaining users enter your Experiment Paths.
 
 ![Experiment Step with a Delay Group for Winning Path](https://www.braze.com/docs/assets/img/experiment_step/experiment_one_time.png?9ec2f88a02fedfe33f598dfc53bbfeca){: style="max-width:75%"}
 
-When the test finishes and a Winning Path is determined, the users assigned to the Delay Group are directed to the chosen path and continue through the Canvas.
+When the test finishes and a Winning Path is determined, the users assigned to the Delay Group are directed to the chosen path and continue through the Canvas. This differs from a control group, which receives no messages and serves as a baseline for comparison. For more information, see [Terms to know](https://www.braze.com/docs/user_guide/get_started/terms_to_know).
 
 ![Experiment Step with a Delay Group sent down the Winning Path](https://www.braze.com/docs/assets/img/experiment_step/experiment_one_time_results.png?75001cd2e328b2910a5b5711bc0f2aeb){: style="max-width:75%"}
 

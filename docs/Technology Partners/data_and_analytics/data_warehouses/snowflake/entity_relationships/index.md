@@ -6319,7 +6319,7 @@ erDiagram
         "CANVAS_VARIATION_NAME": "Name of the Canvas variation this user received",
         "ERROR": "Error name",
         "FROM_RCS_SENDER": "The RCS sender ID or agent name used to send the message",
-        "IS_SMS_FALLBACK": "Indicates if SMS fallback was attempted for this rejected RCS message. It is linked/paired to the SMS Delivery event",
+        "IS_SMS_FALLBACK": "This field is always FALSE for RCS rejection events. To identify RCS rejections that fell back to SMS, join to the SMS Delivery, Delivery Failure, or Rejection tables on DISPATCH_ID and USER_ID where IS_SMS_FALLBACK = TRUE",
         "MESSAGE_VARIATION_NAME": "Name of the message variation",
         "PROVIDER_ERROR_CODE": "Error code from the provider",
         "TO_PHONE_NUMBER": "[PII] Phone number of the user receiving the message in e.164 format (for example +14155552671)",

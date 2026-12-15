@@ -1,4 +1,4 @@
-<div id='api_hslifrqwihqu' class='api_div' data-search-keywords='retrieve banners for a user'>
+<div id='api_dsbqfajygsgd' class='api_div' data-search-keywords='retrieve banners for a user'>
 <h1 id="retrieve-banners-for-a-user">Retrieve Banners for a user</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/v1/device-messaging/banners/sync</p>

@@ -36,7 +36,7 @@ Let’s adjust the Canvas details to reflect our goal.
 
 ### Step 2: Assign conversion events
 
-Update the **Primary Conversion Event - A** to **Performs Custom Event**. Then, select **Last Used App** for the custom event.
+Update the **Primary Conversion Event - A** to **Performs Custom Event**. Then, select `Last Used App` for the custom event.
 
 ![Last Used App as the selected custom event name for the conversion event.](https://www.braze.com/docs/assets/img/canvas_templates/preference_survey3.png?6759ff87a3b97b6e1611c1745c55956e){: style="max-width:90%;"}
 

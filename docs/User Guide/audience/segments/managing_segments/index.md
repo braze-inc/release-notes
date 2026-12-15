@@ -45,7 +45,7 @@ Go to a segment's **Messaging Use** section for an overview of where the segment
 **Note:**
 
 
-To prevent loops of segments referencing one another, segments that use the **Segment Membership** filter can't be referenced by other segments. For more details, refer to [Segmentation Filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
+To prevent loops of segments referencing one another, segments that use the `Segment Membership` filter can't be referenced by other segments. For more details, refer to [Segmentation Filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
 
 
 
@@ -84,7 +84,7 @@ All terms and strings entered in this field will be searched for. For example, s
 
 ### Segments in Canvases
 
-To search for all segment references, including those in other segments, campaigns, or Canvases, go to a segment's [Messaging Use](#messaging-use) section. The **Target segment** filter on the **Canvas** page searches only Canvas Audience segments. 
+To search for all segment references, including those in other segments, campaigns, or Canvases, go to a segment's [Messaging Use](#messaging-use) section. The `Target segment` filter on the **Canvas** page searches only Canvas Audience segments. 
 
 ![Target segment filter on the Canvas page.](https://www.braze.com/docs/assets/img/segment/target_segment.png?c2f0aa16591656bc5de7e70af7820252){: style="max-width:45%;"}
 

@@ -83,8 +83,8 @@ Continuing the previous example, if a user has a computed trait for "Last Produc
 ### Step 2: Segment users in Braze
 
 In Braze, to create a segment of these users, navigate to **Segments** under **Engagement**, create a new segment, and name your segment. Next, based on which call you used:
-- **Identify**: Select **custom attribute** as the filter and locate your custom attribute. Next, use the "matches regex" option (trait) or the "equals" option (audience) and input the appropriate variable.
-- **Track**: Select **custom event** as the filter and locate your custom event. Next, use the "more than", "less than", or "exactly" option, and insert your desired value. This depends on how you want to define your segment.
+- **Identify**: Select **custom attribute** as the filter and locate your custom attribute. Next, use the `matches regex` option (trait) or the `equals` option (audience) and input the appropriate variable.
+- **Track**: Select **custom event** as the filter and locate your custom event. Next, use the `more than`, `less than`, or `exactly` option, and insert your desired value. This depends on how you want to define your segment.
 
 Once saved, you can reference this segment during Canvas or campaign creation in the targeting users step.
 

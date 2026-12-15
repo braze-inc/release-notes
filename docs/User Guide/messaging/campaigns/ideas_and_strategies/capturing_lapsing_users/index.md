@@ -8,8 +8,8 @@ For more on targeting users, check out our [Braze Learning course](https://learn
 
 First, we'll create a segment to target users who haven't used your app in the past two weeks, using the following filters:
 
-- **Last Used App** more than 2 weeks ago
-- **Last Used App** less than 3 weeks ago
+- `Last Used App` more than 2 weeks ago
+- `Last Used App` less than 3 weeks ago
 
 ![Screenshot related to step 1: segment users.](https://www.braze.com/docs/assets/img_archive/2weeklapse1.png?9eb9b1fd161795b3427dc8c8067a3059){: style="max-width:70%;"}
 

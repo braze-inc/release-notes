@@ -269,6 +269,7 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | Banner Templates | View Banner Templates | View banner templates |
 | Banner Templates | Archive Banner Templates | Move banner templates to archive |
 | Banner Templates | Edit Banner Templates | Create and update banner templates |
+| Brand Guidelines | Create/Edit Brand Guidelines | Allows users to create, edit, and archive brand guidelines, and to upload and delete their source files. Viewing brand guidelines does not require this permission. |
 | Canvas Templates | View Canvas Templates | View Canvas templates |
 | Canvas Templates | Archive Canvas Templates | Move Canvas templates to archive |
 | Canvas Templates | Create and Edit Canvas Templates | Create and update Canvas templates |

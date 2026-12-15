@@ -60,7 +60,6 @@ Xcode|26.0+ (17A324)
 
 ## Package Managers
 - Swift Package Manager
-- CocoaPods
 
 ## Libraries
 

@@ -45,7 +45,7 @@ For Braze to determine which channel is "best", there needs to be enough data. T
 
 If users haven't received enough messages across the channels, those users fall into the "Not Enough Data" option of this filter. This allows you to use any supported messaging channel to target these users.
 
-For example, let's say you want users who prefer push messages to receive a push, and users who don't have enough data to receive the same push message. In that case, you could set the Intelligent Channel filter to **Mobile push** and use **OR** to add a second Intelligent Channel filter set to **Not Enough Data**. A separate campaign with the Intelligent Channel filter set to email could address users who prefer email.
+For example, let's say you want users who prefer push messages to receive a push, and users who don't have enough data to receive the same push message. In that case, you could set the Intelligent Channel filter to **Mobile push** and use `OR` to add a second Intelligent Channel filter set to **Not Enough Data**. A separate campaign with the Intelligent Channel filter set to email could address users who prefer email.
 
 ![Intelligent Channel filters for mobile push or not enough data.](https://www.braze.com/docs/assets/img/intelligent_example.png?d49c3fa0265043b0978f391992e52148){:style="border:none"}
 
