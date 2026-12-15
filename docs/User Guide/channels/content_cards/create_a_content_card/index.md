@@ -332,7 +332,7 @@ The first approach is to archive the campaign and launch a new, duplicated campa
 
 When you duplicate the campaign, you need to define the audience for the new version. Use segmentation filters to control who receives the updated card:
 * If users should never be re-eligible for a Content Card, you can filter for users who haven't received the previous version of the Content Card by setting the filter `Received Message from Campaign` to the condition to `Has Not`.
-* If users who received the prior card should be re-eligible in X days, you can set the filter for `Last Received Message from specific campaign` to more than X days ago **OR** `Received Message from Campaign` with the `Has Not` condition.
+* If users who received the prior card should be re-eligible in X days, you can set the filter for `Last Received Message from specific campaign` to more than X days ago `OR` `Received Message from Campaign` with the `Has Not` condition.
 
 ###### Impact
 

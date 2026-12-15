@@ -126,9 +126,9 @@ If your nested custom attribute isn't showing up as a filter option when buildin
 
 ### Segment is much larger than expected
 
-If your segment looks much larger than you expect despite restrictive-looking filters, check whether you're using negative filters (`is not`, `does not equal`, `does not match regex`, or `not included`) with the **OR** operator on the same attribute more than once. That combination can target users with all values for the attribute.
+If your segment looks much larger than you expect despite restrictive-looking filters, check whether you're using negative filters (`is not`, `does not equal`, `does not match regex`, or `not included`) with the `OR` operator on the same attribute more than once. That combination can target users with all values for the attribute.
 
-For guidance on when to use **AND** instead of **OR**, see [When to avoid the OR operator](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment#segmentation-logic-using-and-and-or) in Create a segment.
+For guidance on when to use `AND` instead of `OR`, see [When to avoid the OR operator](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment#segmentation-logic-using-and-and-or) in Create a segment.
 
 ## Analytics and reporting
 

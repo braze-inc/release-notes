@@ -59,7 +59,7 @@ These alerts compare the current volume for each Canvas to a baseline. The basel
 - Less than 50% of the baseline (drop)
 - Greater than 100% of the baseline (spike)
 
-The two conditions are combined with **OR**, so either a drop or a spike can trigger the alert. You can edit the percentage thresholds. Braze checks these alerts every 24 hours by default.
+The two conditions are combined with `OR`, so either a drop or a spike can trigger the alert. You can edit the percentage thresholds. Braze checks these alerts every 24 hours by default.
 
 ### Canvas Archived
 

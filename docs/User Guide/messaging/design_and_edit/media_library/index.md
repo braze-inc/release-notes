@@ -95,7 +95,7 @@ Some channels create an optimized copy of the image when the message is set up, 
 
 Traditional in-app messages (modal, slideup, and fullscreen) also follow this behavior. However, HTML in-app messages and drag-and-drop in-app messages do not. For those types, Braze does not cache the image, so changing or removing the original image URL breaks the image in live campaigns.
 
-You can also replace an asset programmatically using the [`PUT /media_library/replace_file`](https://www.braze.com/docs/api/endpoints/media_library/manage_assets/replace_file) endpoint.
+You can also replace an asset programmatically using the [`PUT /media_library/replace_file`](https://www.braze.com/docs/api/endpoints/media_library/manage_assets/replace_file) endpoint. That endpoint requires `asset_id`. For more information, see [Retrieve an asset ID](https://www.braze.com/docs/api/endpoints/media_library/manage_assets/replace_file#retrieve-an-asset-id).
 
 ## Image specifications
 

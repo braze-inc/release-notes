@@ -165,6 +165,7 @@ A valid role object is a JSON object with the following key-value pairs:
 | Edit Placements | `edit_placements` |
 | Archive Placements | `archive_placements` |
 | View Banner Templates | `view_banner_templates` |
+| Create/Edit Brand Guidelines | `edit_brand_guidelines` |
 | View Multi Language Settings | `view_multi_language_settings` |
 | Use BrazeAI Operator<sup>TM</sup> | `use_operator` |
 | View Canvas and Data Agents | `view_custom_agents` |

@@ -23,8 +23,8 @@ Use these operators when filtering string custom attributes (and similar string 
 
 | Operator | Match type | Case sensitivity | Multi-value limit | Example |
 | -------- | ---------- | ---------------- | ----------------- | ------- |
-| **Is any of** | Exact match against any listed value | Case sensitive | Up to 256 values | Values `gold`, `Gold` only match a profile whose attribute is exactly `gold` or exactly `Gold`—not `gold_tier`. |
-| **Is none of** | Exact match against none of the listed values | Case sensitive | Up to 256 values | Values `gold`, `silver` exclude profiles whose attribute is exactly `gold` or `silver`. |
+| `Is any of` | Exact match against any listed value | Case sensitive | Up to 256 values | Values `gold`, `Gold` only match a profile whose attribute is exactly `gold` or exactly `Gold`—not `gold_tier`. |
+| `Is none of` | Exact match against none of the listed values | Case sensitive | Up to 256 values | Values `gold`, `silver` exclude profiles whose attribute is exactly `gold` or `silver`. |
 | **Contains any of** | Partial (substring) match against any listed value | Case sensitive | Up to 256 values | Value `gold` matches `gold`, `gold_tier`, and `former_gold_tier`. |
 | **Doesn't contain any of** | No listed value appears as a substring | Case sensitive | Up to 256 values | Value `gold` matches profiles that do not include `gold` anywhere in the string. |
 | **Matches regex** | Partial match or regular expression | Not case sensitive for segment filters (equivalent to `/gi`) | Pattern up to 10,000 bytes | Pattern `gold` matches `gold`, `Gold`, and `gold_tier`. Pattern `^gold$` matches only the exact value `gold` (any casing). |
@@ -36,8 +36,8 @@ Use these operators when filtering string custom attributes (and similar string 
 | Context | Case sensitivity | Example |
 | ------- | ---------------- | ------- |
 | Custom attribute names | Case sensitive | `Home_City` and `home_city` are different attributes. |
-| Exact and contains operators (**is any of**, **is none of**, **contains any of**, **doesn't contain any of**) | Case sensitive | Filter value `gold` matches `gold` but not `Gold`. |
-| Segment **matches regex** or **does not match regex** | Not case sensitive (equivalent to `/gi`) | Pattern `gold` matches `gold`, `Gold`, and `GOLD`. |
+| Exact and contains operators (`is any of`, `is none of`, `contains any of`, `doesn't contain any of`) | Case sensitive | Filter value `gold` matches `gold` but not `Gold`. |
+| Segment `matches regex` or `does not match regex` | Not case sensitive (equivalent to `/gi`) | Pattern `gold` matches `gold`, `Gold`, and `GOLD`. |
 | Custom event trigger properties and trigger filters | Case sensitive unless you add `(?i)`. See [Regex debugger](#regex-debugger). | Pattern `STOP` matches `STOP` but not `stop`. Pattern `(?i)STOP(?-i)` matches both. |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Case sensitivity" }
 
@@ -45,14 +45,14 @@ Use these operators when filtering string custom attributes (and similar string 
 
 To match more than one value in a single filter, use a multi-value operator or a regex pattern with OR logic:
 
-- **Is any of** or **contains any of:** Enter each value as its own entry in the filter (up to 256). Do not rely on commas or pipes inside a single field to create OR logic for these operators.
+- `Is any of` or **contains any of:** Enter each value as its own entry in the filter (up to 256). Do not rely on commas or pipes inside a single field to create OR logic for these operators.
 - **Matches regex:** Use alternation (`|`) for OR logic in one pattern. Anchor with `^` and `$` when you need exact values and want to avoid partial matches:
 
 ```
 (^gold$)|(^silver$)|(^bronze$)
 ```
 
-For very large value lists (thousands of IDs, emails, or zip codes), use a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) over a long **is any of** or regex list. Large multi-value or regex filters can hit audience complexity or per-filter size limits—see [Target audience is too complex to launch](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#target-audience-is-too-complex-to-launch) and [Filter exceeds 10,000 bytes](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#filter-exceeds-10000-bytes-or-is-too-long-to-save).
+For very large value lists (thousands of IDs, emails, or zip codes), use a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) over a long `is any of` or regex list. Large multi-value or regex filters can hit audience complexity or per-filter size limits—see [Target audience is too complex to launch](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#target-audience-is-too-complex-to-launch) and [Filter exceeds 10,000 bytes](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#filter-exceeds-10000-bytes-or-is-too-long-to-save).
 
 ### Regex anchors, wildcards, and escaping
 
@@ -71,14 +71,14 @@ These tokens control where a pattern matches and how special characters are trea
 
 For a longer token list, see the [Regex cheat sheet](https://www.braze.com/docs/regex_cheat_sheet).
 
-### How array **includes value** differs from regex
+### How array `includes value` differs from regex
 
 On array custom attributes:
 
 - **Includes value** and **includes any of** require an exact match to an array element (case sensitive).
 - **Matches regex** can partially match an array element, or match a regular expression (pattern up to 10,000 bytes).
 
-On string custom attributes, there is no **includes value** operator—use **is any of** for exact matches, **contains any of** for substrings, or **matches regex** for patterns.
+On string custom attributes, there is no `includes value` operator—use `is any of` for exact matches, `contains any of` for substrings, or `matches regex` for patterns.
 
 ## Regex debugger
 
@@ -202,15 +202,15 @@ $( document ).ready(function() {
 
 It depends on the operator:
 
-- **Is any of**, **is none of**, **contains any of**, and **doesn't contain any of** are case-sensitive.
-- **Matches regex** and **does not match regex** in segment filters are not case-sensitive (equivalent to `/gi`).
+- `Is any of`, `is none of`, `contains any of`, and `doesn't contain any of` are case-sensitive.
+- **Matches regex** and `does not match regex` in segment filters are not case-sensitive (equivalent to `/gi`).
 - Custom attribute names are always case-sensitive.
 
 For a full comparison, see [String filter operators](#string-filter-operators).
 
 ### What are the limits for `is any of` and regex filters?
 
-- Multi-value operators such as **is any of** and **contains any of** accept up to 256 values.
+- Multi-value operators such as `is any of` and `contains any of` accept up to 256 values.
 - A regex pattern can't exceed 10,000 bytes (the same limit as any individual segment filter value). Very large lists can make an audience too complex to launch—use a [CSV import](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) instead. See [Troubleshooting](https://www.braze.com/docs/user_guide/audience/segments/troubleshooting#errors).
 
 ### Does the `does not match regex` filter include blank values?
@@ -219,7 +219,7 @@ No. If the value is blank, the user will not be included in the `does not match 
 
 ### How do I match any of several exact values (OR logic) for a string custom attribute?
 
-Use **is any of** when you have a manageable list of exact values (up to 256). To express the same logic with regex, use alternation with start and end anchors so each value matches exactly and you do not pick up partial matches. For example, to match `gold`, `silver`, or `bronze` exactly:
+Use `is any of` when you have a manageable list of exact values (up to 256). To express the same logic with regex, use alternation with start and end anchors so each value matches exactly and you do not pick up partial matches. For example, to match `gold`, `silver`, or `bronze` exactly:
 
 ```
 (^gold$)|(^silver$)|(^bronze$)

@@ -67,7 +67,35 @@ To build a Data Object filter, you need the "View Data Objects" and "Edit Segmen
 
 
 
-If you selected **Data Object filters**, choose a data object, then add attribute, relationship, or filter group conditions. For account-based targeting, see [Account objects](https://www.braze.com/docs/user_guide/data/activation/accounts/).
+If you selected **Data Object filters**, choose a data object (for example, Account), then add attribute, relationship, or filter group conditions. Data Object filters target attributes and relationships on data objects. They don't use custom attributes, custom events, or event properties from the user profile. For account-based targeting, see [Account objects](https://www.braze.com/docs/user_guide/data/activation/accounts/).
+
+#### Account schema fields {#account-schema-fields}
+
+Attribute options come from the data object's schema in Braze. New account columns—including fields you plan to sync with [Cloud Data Ingestion](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/)—must exist as fields on the Account object before they appear in the filter builder or match by name during ingestion.
+
+To add Account fields:
+
+1. Go to **Data Settings** > **Accounts**.
+2. Select the **Field settings** tab.
+3. Select **Add fields**, then enter the name, display name, and data type.
+
+#### Attribute picker limit {#attribute-picker-limit}
+
+The attribute dropdown loads the first 50 schema fields, sorted A–Z by display label. If your Account (or other data object) schema has more than 50 fields, fields after that first page don't appear in the picker. Typing in the dropdown only filters among the fields already loaded.
+
+If a newly added field is missing from the picker, confirm it's defined under **Field settings** and that it sorts within the first 50 display labels. Soft-deleted fields don't appear.
+
+#### User-object relationship selector {#user-object-relationship-selector}
+
+Optionally select **User-Account relationship** (or **User relationship** when the object name isn't shown). Use this section when you need to filter on relationship attributes—such as a user's role on an account.
+
+| Selection | Behavior |
+| --- | --- |
+| Left blank | Includes users linked to the selected object type by any user-object relationship. Relationship attribute filters aren't available until you choose a relationship type. |
+| Specific relationship type | Restricts the audience to that relationship type and unlocks relationship attribute filters for that type. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="User-object relationship selector" }
+
+Clearing the relationship selector removes any relationship attribute rows you added.
 
 
 
@@ -77,6 +105,8 @@ If **Create filter** opens the user activity builder directly, or if you select 
 - **Made a Purchase**
 - **Performed an eCommerce event**
 - **Performed a Custom Event**
+
+User activity filters evaluate purchases, eCommerce recommended events, and custom events—including optional event properties. They don't filter on custom attributes stored on the user profile. For profile attributes, use default [segment](https://www.braze.com/docs/user_guide/audience/segments/) filters instead.
 
 After you select an event type, choose the specific event, how many times the user must have completed it (more than, less than, or equal to), and the time period.
 
@@ -93,7 +123,7 @@ For custom events, lookback windows longer than 30 days require [2-year history]
 
 #### Event property segmentation
 
-To increase targeting precision, select **Add event property filters**. This lets you filter on properties of your purchase or eCommerce event. Braze supports event property segmentation based on string, numeric, boolean, and time objects.
+To increase targeting precision, select **Add event property filters**. This lets you filter on properties of your purchase, eCommerce, or custom event. Braze supports event property segmentation based on string, numeric, boolean, and time objects.
 
 For string properties, enter multiple values at once—for example, targeting users with a status equal to gold, silver, or bronze. For eCommerce recommended events, the property dropdown populates with the properties available for that event.
 
@@ -200,7 +230,7 @@ When purchase or eCommerce events include the properties you need—such as prod
 
 ### Profile attributes and location-based targeting
 
-- **Profile attributes:** Target loyalty points, tiers, or other values stored on the user profile with default [segment](https://www.braze.com/docs/user_guide/audience/segments/) filters, not calculated filters.
+- **Profile attributes:** Target loyalty points, tiers, or other values stored on the user profile with default [segment](https://www.braze.com/docs/user_guide/audience/segments/) filters. Neither user activity nor Data Object calculated filters read custom attributes from the user profile.
 - **Distance or proximity:** Braze doesn't calculate geographic distance in calculated filters. Precompute distances in your own service, store the result on the user profile, then segment on that attribute.
 
 ### Message channel interactions {#message-channel-interactions}
@@ -208,6 +238,27 @@ When purchase or eCommerce events include the properties you need—such as prod
 For message engagement criteria (such as email opens or push interactions), use [Segment Extensions](https://www.braze.com/docs/user_guide/audience/segments/segment_extension/) when you need to look back beyond recent interaction data. Calculated filters with message channel interaction criteria (when available in your workspace) evaluate recent message interaction data. They don't use the same two-year data backfill as purchase and eCommerce criteria.
 
 ## Frequently asked questions
+
+### Do calculated filters support custom attributes, custom events, or event properties?
+
+It depends on the filter type:
+
+| Data | User activity filters | Data Object filters |
+| --- | --- | --- |
+| Custom attributes | No — use default segment filters | No — use account or data object attributes instead |
+| Custom events | Yes | No |
+| Event properties | Yes, for purchase, eCommerce, and custom event criteria | No |
+| Account and data object attributes | No | Yes |
+| User-object relationships | No | Yes (optional relationship selector) |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Calculated filter supported data" }
+
+### Why don't newly added Account fields appear in the Data Object filter builder?
+
+Fields must exist in the Account schema under **Data Settings** > **Accounts** > **Field settings** before they appear in the attribute picker or match CDI column names. The attribute picker also shows only the first 50 fields by display label. For details, see [Account schema fields](#account-schema-fields) and [Attribute picker limit](#attribute-picker-limit).
+
+### What happens if I leave the user-object relationship selector blank?
+
+The filter includes users linked to that object type by any relationship. Choose a specific relationship type only when you need to constrain membership or filter on relationship attributes. For details, see [User-object relationship selector](#user-object-relationship-selector).
 
 ### Can I create a calculated filter that uses multiple custom events?
 
@@ -217,9 +268,11 @@ You can add multiple events or reference multiple Snowflake tables when using [S
 
 ### Can I use arrays in calculated filters?
 
-Yes. To use arrays, append brackets (`[]`) to your property name. If your property is `location_code`,  you would enter `location_code[]`. 
+Yes, for user activity event properties. To use arrays, append brackets (`[]`) to your property name. If your property is `location_code`, you would enter `location_code[]`. 
 
 Braze uses `[]` to traverse arrays and check if any item in the traversed array matches the event property. For example, you could create a calculated filter of users who match at least one value of an array property.
+
+Data Object filters don't traverse nested JSON or profile arrays. They filter flat string, number, boolean, and datetime fields on the data object or relationship.
 
 ### How does Braze calculate the time period for a relative time period of "last X days"?
 

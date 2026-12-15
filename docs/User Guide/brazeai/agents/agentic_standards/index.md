@@ -31,6 +31,10 @@ Before evaluation, Braze expands Content Blocks into their content. Each block's
 
 Liquid isn't rendered against a specific user. Agentic Standards evaluates the Liquid as written, and it checks for syntax errors, unrecognized variables, and conditionals that have no `{% else %}` fallback. Connected Content calls aren't made during evaluation.
 
+### Image sizes
+
+Agentic Standards get each image's original size in pixels, as uploaded, so rules about image dimensions can pass or fail. For example, "Push images are 600 x 300&nbsp;px." For an animated GIF, the size is the frame size. For an SVG, it's the size the file declares. If an SVG declares no size, rules about its dimensions show on the **Warning** tab.
+
 ## Create an Agentic Standard
 
 Campaign Standards enforce rules on one-time and recurring campaigns. Canvas Standards enforce rules on multi-step customer journeys. Both types use the same Details and preview workflow, but Canvas Standards add a second rules step for per-step checks.
@@ -65,7 +69,7 @@ If you started from the Braze template, a ruleset for each pre-built category is
 
 You can build your rules by selecting either:
 
-- **Generate from file:** Upload a PDF, TXT, Markdown, or CSV file containing your existing checklists or policies. Braze uses the Braze Auto model to convert the content into rules and rulesets that Agentic Standards can evaluate.
+- **Generate from file:** Upload a PDF, TXT, Markdown, CSV, Word (DOCX), or Excel (XLSX) file containing your existing checklists or policies. Braze uses the Braze Auto model to convert the content into rules and rulesets that Agentic Standards can evaluate.
 - **Add ruleset:** Build rules from scratch.
 
 When you select **Add ruleset**, these categories appear:
@@ -126,7 +130,7 @@ If you started from the Braze template, both rules steps include pre-built rules
 
 You can build your rules by selecting either:
 
-- **Generate from file:** Upload a PDF, TXT, Markdown, or CSV file containing your existing checklists or policies. Braze uses the Braze Auto model to convert the content into rules and rulesets that Agentic Standards can evaluate.
+- **Generate from file:** Upload a PDF, TXT, Markdown, CSV, Word (DOCX), or Excel (XLSX) file containing your existing checklists or policies. Braze uses the Braze Auto model to convert the content into rules and rulesets that Agentic Standards can evaluate.
 - **Add ruleset:** Build rules from scratch.
 
 When you select **Add ruleset**, these categories appear:
@@ -152,7 +156,7 @@ Select **Add ruleset** and choose a step type to see the following categories:
 - **Audience Paths**
     - **Path and priority:** Validates path labels, narrow-before-broad ordering, and intentional priority.
 
-You can also create custom rules for either step type.
+You can also create custom rules for either step type. Custom rules can also check how Message steps link to each other, such as whether a step with push notifications opens the card that an earlier step sends.
 
 **Tip:**
 
@@ -265,6 +269,8 @@ After all critical issues are resolved or ignored, you can proceed to launch you
 
 To review past evaluations of a standard, go to **Agents** > **Agentic Standards**, select the standard, then select the **Evaluation logs** tab. Each row is one evaluation run. Use the **Details** column to expand a run and see its individual rule evaluations, or to open the details for an evaluation. To export the logs, select **Export CSV**.
 
+If a run evaluated a campaign or Canvas on a team you can't view, its row still appears, but its name, results, and notes show as "Hidden: this campaign or Canvas is on a team you can't view."
+
 ![The Evaluation logs tab for a Canvas Standard, showing the Date range, Outcome, and Filters controls and a table of evaluation runs with Timestamp, Source, Duration, Outcome, Limit used, Run by, and Details columns.](https://www.braze.com/docs/assets/img/agentic_standards/evaluation_logs.png?c3c173c61264d027ad3d1c0db489e34e)
 
 ### See who ran an evaluation
@@ -296,7 +302,7 @@ Keep the following limitations in mind when you write rules, and keep your exist
 - **No user or segment lookups:** Agentic Standards can't look up individual user profiles or check whether a specific user is in a segment. It can only evaluate the targeting settings on the campaign or Canvas itself.
 - **Canvas step coverage:** Step rulesets run only on Message, Content Optimizer, and Audience Paths steps. Other step types can't be evaluated.
 - **Image limit:** Agentic Standards can see the contents of up to 32 unique images per campaign, or per Message step in a Canvas. An image used in more than one variant counts once. This includes images added by Content Blocks and the email footer, with footer images counted last. Because there's also a total size budget, a campaign or Canvas with many large images may have fewer images checked. Images whose URL is built with Liquid aren't checked. Rules about how an image looks apply only to the images within this limit.
-- **Very large messages:** If a campaign or Canvas has more content than Agentic Standards can evaluate at once, such as a multivariate email with many large variants, the content is shortened before evaluation. The results then show a warning, and rules may have been checked against incomplete content.
+- **Very large messages:** If a multivariate campaign has more content than Agentic Standards can evaluate at once, Braze evaluates each variant separately and combines the results into one result per rule. The most severe result wins (**Fail**, then **Warning**, then **Pass**), and the reason names each variant that got that result. If a single variant or Canvas message step is still too large, its content is shortened before evaluation. The results then show a warning, and rules may have been checked against incomplete content.
 
 ## Best practices
 

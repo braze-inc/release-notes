@@ -32,7 +32,7 @@ Soft bounce rules stop emailing addresses that keep soft bouncing for list-quali
 
 1. Soft bounces on the rule's sending domain are grouped by day (multiple soft bounces on the same day count once).
 2. Braze only counts soft bounces in the [bounce categories](#bounce-categories) you select.
-3. Braze only counts soft bounces that happened after the address's last successful delivery.
+3. Braze only counts soft bounces that happened after the address's last successful delivery from any sending domain in the workspace.
 4. Braze hard-bounces the address when both are true:
    - The day-deduplicated soft bounce count meets your threshold
    - The first and last counted soft bounces are at least as many days apart as your evaluation window
@@ -43,6 +43,16 @@ Soft bounce rules stop emailing addresses that keep soft bouncing for list-quali
 A rule only counts soft bounces on its sending domain, but the hard bounce applies to the whole workspace. A hard-bounced address stops receiving email from every sending domain, so a campaign's suppressions can list rules from other sending domains.
 
 
+
+#### Deliveries reset the count across sending domains
+
+A rule only counts soft bounces on its own sending domain, but a successful delivery from any sending domain in the workspace resets the count for every rule. Braze tracks the last delivery for each email address, not for each sending domain.
+
+For example, a workspace sends from `brand-a.example.com` and `brand-b.example.com`, with a separate soft bounce rule on each domain:
+
+1. An address soft bounces on March 1, 3, and 6 on `brand-a.example.com`. The `brand-a.example.com` rule counts three soft bounces.
+2. On March 8, an email from `brand-b.example.com` is delivered to the same address.
+3. The count resets to zero for both rules. The `brand-a.example.com` rule only counts soft bounces on its domain that happen after March 8.
 
 Braze evaluates soft bounce rules once a day, only for addresses that soft bounced the previous day.
 

@@ -12,7 +12,7 @@ To create a segment that targets users with Apple Private Relay email addresses:
 
 1. Go to **Audience** > **Segments** and create a new segment.
 2. Add a filter for **Email Address**.
-3. Select **matches regex** and enter `@privaterelay\.appleid\.com$`.
+3. Select `matches regex` and enter `@privaterelay\.appleid\.com$`.
 
 This regular expression pattern matches any email address ending with `@privaterelay.appleid.com`, allowing you to target campaigns specifically to Apple Private Relay users.
 

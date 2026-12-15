@@ -133,7 +133,7 @@ Your fleet awaits your next orders. Log on when you're ready to rejoin the war f
 
 
 {: start="3"}
-3. Use the `elsif` tag with the "does not equal" (`!=`) and "and" (`and`) operators to check if the user has a recent game (meaning the value isn't blank), and that the game isn't *Awkward Dinner Party* or *Proxy War 3: War of Thirst*. Then, create a message to send to those users.
+3. Use the `elsif` tag with the `does not equal` (`!=`) and `and` (`and`) operators to check if the user has a recent game (meaning the value isn't blank), and that the game isn't *Awkward Dinner Party* or *Proxy War 3: War of Thirst*. Then, create a message to send to those users.
 
 
 ```liquid

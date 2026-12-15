@@ -47,7 +47,7 @@ Open Messaging Observability from either of these places:
 
 To run the dashboard and view your data:
 
-1. Select a date or date range of up to the last seven days.
+1. Select a date or date range of up to the last 10 days.
 2. Select either **Campaigns** or **Canvases** as the source for your dashboard reports.
 3. Select one campaign or Canvas.
 4. (Optional, Canvases only) Select one or more Canvas steps to narrow results to those steps.
@@ -67,7 +67,7 @@ After you change any filter, select **Run dashboard** again to refresh the summa
 **Note:**
 
 
-The dashboard shows up to the last seven days of data. All timestamps display in your workspace's time zone.
+The dashboard shows up to the last 10 days of data. All timestamps display in your workspace's time zone.
 
 
 

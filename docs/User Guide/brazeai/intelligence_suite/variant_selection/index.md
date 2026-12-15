@@ -19,9 +19,11 @@ In the **Target Audiences** step, go to **A/B Testing**, then turn on **Optimize
 
 ## Single-send campaigns
 
-For a single-send campaign, Braze sends an initial portion of the audience to each variant. After the experiment duration ends, BrazeAI™ selects the best-performing variant and sends it to the remaining audience.
+For a single-send campaign, Braze sends an initial portion of the audience to each variant. After the experiment duration ends, BrazeAI™ selects the best-performing variant and sends it to the remaining audience (called the holdout group).
 
 This method is called **Winning Variant**. On the campaign analytics page, the **A/B Test Result** section shows the results under the **Initial Test** and **Winning Variant** tabs. For how the winning variant is selected, see [A/B testing analytics](https://www.braze.com/docs/user_guide/messaging/ab_testing/analytics#single-send-optimization).
+
+To learn how a holdout group differs from a control group, see [Holdout group versus control group](https://www.braze.com/docs/user_guide/messaging/ab_testing/create_tests#holdout-group-versus-control-group).
 
 Braze applies recommended settings when you turn on optimization. To change these settings, open **Advanced controls**:
 

@@ -74,7 +74,7 @@ Once Braze receives data from version 2.0.0 of your app, you can target users wi
 
 Use the "App Version Name" filter to segment users by the app's user-facing "build name". 
 
-This filter supports matching with "is", "is not", and regular expressions. For example, you can target users who have an app that is not version "1.2.3-test-build".
+This filter supports matching with `is`, `is not`, and regular expressions. For example, you can target users who have an app that is not version "1.2.3-test-build".
 
 For Android, this version name is based on the [Package Version Name](https://developer.android.com/reference/android/content/pm/PackageInfo#versionName) for the app. For iOS, this version name is based on the [Short Version String](https://developer.apple.com/documentation/bundleresources/information_property_list/cfbundleshortversionstring) for the app.
 

@@ -435,8 +435,11 @@ Braze connects to your Databricks workspace as a service principal with OAuth ma
 
 1. On the service principal's page, select the **Secrets** tab, and then select **Generate secret**.
 2. Enter a lifetime for the secret, in days. Databricks allows a maximum lifetime of 730 days.
-3. Select **Generate**.
-4. Copy the **Secret** and **Client ID** values, and then select **Done**.
+3. Select the `sql` scope. Braze doesn't need any other scope.
+4. Select **Generate**.
+5. Copy the **Secret** and **Client ID** values, and then select **Done**.
+
+The secret doesn't need `all-apis` or any other scope. The service principal's access to your data comes from the SQL warehouse permission and the Unity Catalog grants in the following sections.
 
 Keep the client ID and secret in a safe place until you need to enter them on the Braze dashboard during the credential creation step. Databricks shows the secret only once.
 

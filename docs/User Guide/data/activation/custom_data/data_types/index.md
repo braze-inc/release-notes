@@ -113,8 +113,8 @@ Setting an attribute to `null` and setting it to `""` (empty string) are not the
 
 
 
-- `null` removes the attribute from the user profile entirely. It does not appear in the profile or match any **IS NOT BLANK** filter.
-- `""` sets the attribute to an empty string value. The attribute appears on the profile with an empty string value, but does not match **IS NOT BLANK** filters (it is treated as blank).
+- `null` removes the attribute from the user profile entirely. It does not appear in the profile or match any `IS NOT BLANK` filter.
+- `""` sets the attribute to an empty string value. The attribute appears on the profile with an empty string value, but does not match `IS NOT BLANK` filters (it is treated as blank).
 
 Additionally, `""` is only valid for string-type attributes. If the attribute's data type is set to a non-string type (such as Boolean, number, or time) in the dashboard, sending `""` does not clear the value—use `null` instead.
 
@@ -199,7 +199,7 @@ For **Number** attributes, the following segmentation options are available.
 | Segmentation options | Dropdown filter | Input options | Examples |
 | ---------------------| --------------- | ------------- | -------- |
 | Check if the numeric attribute **is exactly** a **number**| **EXACTLY** | **NUMBER** | If this filter specifies `10` and a user profile has the value `10`, the user will match this filter. |
-| Check if the numeric attribute **does not equal** a **number**| **DOES NOT EQUAL** | **NUMBER** | If this filter specifies `10` and a user profile doesn't have the value `10`, the user will match this filter. |
+| Check if the numeric attribute `does not equal` a **number**| **DOES NOT EQUAL** | **NUMBER** | If this filter specifies `10` and a user profile doesn't have the value `10`, the user will match this filter. |
 | Check if the numeric attribute **is more than** a **number**| **MORE THAN** | **NUMBER** | If this filter specifies `10` and a user profile has a value greater than `10`, the user will match this filter. |
 | Check if the numeric attribute **is less than** a **number**| **LESS THAN** | **NUMBER** | If this filter specifies `10` and a user profile has a value lesser than `10`, the user will match this filter. |
 | Check if the numeric attribute **exists** on a user's profile and is not null | **IS NOT BLANK** | **N/A** | If a user profile contains the specified numeric attribute, regardless of value, the user will match this filter. |
@@ -209,7 +209,7 @@ For **Number** attributes, the following segmentation options are available.
 #### Number attribute details
 
 - "Exactly 0" and "Less Than" filters include users with NULL fields
-  - To exclude users without a value for custom attributes, you need to include the **is not blank** filter.
+  - To exclude users without a value for custom attributes, you need to include the `is not blank` filter.
 
 
 
@@ -222,8 +222,8 @@ For string attributes, the following segmentation options are available. For wor
 
 | Segmentation options | Dropdown filter | Input options | Examples |
 | ---------------------| --------------- | ------------- | -------- |
-| Check if the string attribute **partially matches** an inputted string **OR** Regular Expression | **MATCHES REGEX** | **STRING** **OR** **REGULAR EXPRESSION** <br>Not case sensitive; maximum of 10,000 bytes |
-| Check if the string attribute **does not partially match** an inputted string **OR** Regular Expression | **DOES NOT MATCH REGEX** * | **STRING** **OR** **REGULAR EXPRESSION**<br>Not case sensitive; maximum of 10,000 bytes |
+| Check if the string attribute **partially matches** an inputted string `OR` Regular Expression | **MATCHES REGEX** | **STRING** `OR` **REGULAR EXPRESSION** <br>Not case sensitive; maximum of 10,000 bytes |
+| Check if the string attribute **does not partially match** an inputted string `OR` Regular Expression | **DOES NOT MATCH REGEX** * | **STRING** `OR` **REGULAR EXPRESSION**<br>Not case sensitive; maximum of 10,000 bytes |
 | Check if the string attribute **exists** on a user's profile and is not an empty string | **IS NOT BLANK** | **N/A** | If this filter specifies `favorite_genre` and a user profile has the attribute `favorite_genre`, the user will match this filter regardless of their attribute value. For example, the user can have `sci-fi`, `romance`, or another value.|
 | Check if the string attribute **does not exist** on a user's profile | **BLANK** | **N/A** | If this filter specifies `favorite_genre` and a user profile doesn't have the attribute `favorite_genre`, the user will match this filter.|
 | Check if the string exactly matches **any** of the inputted strings | **IS ANY OF** | **STRING**<br>Case sensitive; multiple strings allowed (256 maximum) | If this filter specifies `book`, `bookmark`, and `reading light`, and a user profile has at least one of those strings, the user will match this filter. |
@@ -253,7 +253,7 @@ For string attributes, the following segmentation options are available. For wor
 **Important:**
 
 
-When segmenting using the **DOES NOT MATCH REGEX** filter, you must already have a custom attribute with a value assigned in that user profile. Braze suggests using "OR" logic to check if a custom attribute is blank to ensure users are being targeted properly.
+When segmenting using the `DOES NOT MATCH REGEX` filter, you must already have a custom attribute with a value assigned in that user profile. Braze suggests using `OR` logic to check if a custom attribute is blank to ensure users are being targeted properly.
 
 
 
@@ -292,7 +292,7 @@ For **Array** attributes, the following segmentation options are available.
 | ---------------------| --------------- | ------------- | -------- |
 | Check if the array attribute **includes a value which exactly matches** an inputted value| **INCLUDES VALUE** | **STRING** | If this filter specifies `sci-fi` and a user profile has the value `sci-fi`, the user will match this filter.|
 | Check if the array attribute **does not include a value which exactly matches** an inputted value| **DOESN'T INCLUDE VALUE** | **STRING** | If this filter specifies `sci-fi` and a user profile doesn't have the value `sci-fi`, the user will match this filter.|
-| Check if the array attribute **contains a value which partially matches** an inputted value **OR** Regular Expression | **MATCHES REGEX** | **STRING** **OR** **REGULAR EXPRESSION**<br>Maximum of 10,000 bytes | |
+| Check if the array attribute **contains a value which partially matches** an inputted value `OR` Regular Expression | **MATCHES REGEX** | **STRING** `OR` **REGULAR EXPRESSION**<br>Maximum of 10,000 bytes | |
 | Check if the array attribute **has any value** or is not empty | **HAS A VALUE** | **N/A** | If this filter specifies `favorite_genres` and a user profile contains `favorite_genres` with any value, the user will match this filter. |
 | Check if the array attribute **is empty** or does not exist | **IS EMPTY** | **N/A** | If this filter specifies `favorite_genres` and a user profile doesn't contain `favorite_genres` or contains `favorite_genres` but has no values, the user will match this filter.|
 | Check if the array attribute **includes a value which exactly matches any** of the inputted values | **INCLUDES ANY OF** | **STRING**<br>Case sensitive; multiple values allowed (256 maximum) | If this filter specifies `sci-fi, fantasy, romance` and a user profile has any combination of `sci-fi`, `fantasy`, or `romance`, including only one of them (such as only `sci-fi`). A user can have `horror` or another value in their string if they also have any of `sci-fi`, `fantasy`, and `romance`.|

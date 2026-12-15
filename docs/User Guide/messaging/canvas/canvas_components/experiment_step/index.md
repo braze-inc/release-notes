@@ -33,7 +33,9 @@ In the default configuration of this component, there are two default paths, **P
 
 You can add up to four paths by selecting **Add Path** and an optional control group by selecting **Add a Control Group**. Using the percentage boxes for each path, you can specify the percentage of the audience that should go to each path and the control group. The provided percentages must add up to 100% to proceed. If you want to quickly set all the available paths (and control) to the same percentage, select **Distribute Paths Evenly**.
 
-You can also choose whether users in the control group should continue down the Canvas or exit after the conversion tracking window for the **Control Group Behavior**. Optionally, you can add a description to explain to others what this experiment path intends to test or include additional information that might be helpful to note.
+You can also choose whether users in the control group should continue down the Canvas or exit after the conversion tracking window for the **Control Group Behavior**. Users in a control group don't proceed down any experiment path and receive no messages from those paths, serving as a baseline for measuring the effectiveness of your paths. Optionally, you can add a description to explain to others what this experiment path intends to test or include additional information that might be helpful to note.
+
+For more information on control groups in different contexts, see [Terms to know](https://www.braze.com/docs/user_guide/get_started/terms_to_know).
 
 ![Experiment Settings where you can add paths and distribute the percentage of users in each path.](https://www.braze.com/docs/assets/img/experiment_step/exp_settings.png?b77afdf6839cacd62da7c3fb1216ae20)
 

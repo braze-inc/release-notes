@@ -64,7 +64,7 @@ Copying a landing page across workspaces clears its subscription group selection
 
 
 
-You can copy [Canvas Step Agents](https://www.braze.com/docs/user_guide/brazeai/agents/deploying_agents#use-canvas-step-agents) and [Agentic Standards](https://www.braze.com/docs/user_guide/brazeai/agents/agentic_standards) across workspaces. Catalog Agents aren't supported.
+You can copy [Canvas Step Agents](https://www.braze.com/docs/user_guide/brazeai/agents/deploying_agents#use-canvas-step-agents), Catalog Agents, and [Agentic Standards](https://www.braze.com/docs/user_guide/brazeai/agents/agentic_standards) across workspaces. A copied Catalog Agent doesn't run until you add it to a catalog field in the destination workspace.
 
 To copy an agent to a different workspace:
 

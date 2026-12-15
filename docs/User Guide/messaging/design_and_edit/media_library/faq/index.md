@@ -63,6 +63,10 @@ You can generate images from **Content** > **Media Library** by selecting **Gene
 
 **Replace file** appears only if you have the "Replace Media Library Assets" permission. "Edit Media Library Assets" is not enough. Video assets never show **Replace file**, even when you have the replace permission. For more information, see [Replace a file](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#replace-a-file) and [Missing actions in the dashboard](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#missing-dashboard-actions).
 
+### Can I archive a media library asset?
+
+The media library doesn't include an archive action. To remove an asset from the media library, select **Delete**. For more information, see [What happens when I delete an image from the media library?](#what-happens-when-i-delete-an-image-from-the-media-library).
+
 ### What happens when I delete an image from the media library?
 
 Deleting an asset removes it from the media library UI, but Braze keeps the file hosted at its existing URL, so active campaigns and Canvases that reference that URL continue to load the image. To permanently remove an asset from Braze hosting, contact Braze Support. To update what recipients see without changing URLs in every message, use [Replace a file](https://www.braze.com/docs/user_guide/messaging/design_and_edit/media_library#replace-a-file) instead.

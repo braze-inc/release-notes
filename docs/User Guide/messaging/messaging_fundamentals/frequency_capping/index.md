@@ -153,7 +153,7 @@ For performance reasons, Braze considers up to 500 tagged messages per tag when 
 
 You can also combine regular frequency capping with frequency capping by tags. Consider the following rules:
 
-1. No more than three push notification campaigns or Canvas components per week from all campaigns and Canvas steps. <br>**AND**
+1. No more than three push notification campaigns or Canvas components per week from all campaigns and Canvas steps. <br>`AND`
 2. No more than two push notification campaigns or Canvas components per week with the tag `promotional`.
 
 ![Frequency Capping section with two rules limiting how many push notification campaigns/Canvases can be sent to a user every 1 week.](https://www.braze.com/docs/assets/img/tag_rule_fnfn.png?a9917993e2cb1935f9434a18c04c4a9b "rules")
@@ -171,7 +171,7 @@ Canvases are tagged at the Canvas level, as opposed to tagging by component. So,
 
 When rules conflict, the most restrictive, applicable frequency capping rule is applied to your users. For example, suppose you have the following rules:
 
-1. No more than one push notification campaign or Canvas component per week from all campaigns and Canvas components. <br>**AND**
+1. No more than one push notification campaign or Canvas component per week from all campaigns and Canvas components. <br>`AND`
 2. No more than three push notification campaigns or Canvas components per week with the tag `promotional`.
 
 ![Frequency Capping section with conflicting rules to limit how many push notification campaigns/Canvas steps are sent to a user every 1 week.](https://www.braze.com/docs/assets/img/global_rules.png?05cfe7196177a251ff040f3e54dbb8d1 "global rules")

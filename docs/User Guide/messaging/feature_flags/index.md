@@ -600,7 +600,7 @@ Use the **Feature Flag** filter to create a segment or target messaging at users
 1. Open your segment or message audience.
 2. Add the **Feature Flag** filter.
 3. Select the feature flag.
-4. Set the comparator to **is** to include users who have the feature flag enabled, or **is not** to include users who do not.
+4. Set the comparator to **is** to include users who have the feature flag enabled, or `is not` to include users who do not.
 ![Braze segment builder using a Feature Flag enabled-value filter.](https://www.braze.com/docs/assets/img/feature_flags/feature_flag_segmentation_filter.png?1e1d240bffb7e96c29d06a6fe26298aa)
 
 For more information about filtering on segments, see [Creating a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).

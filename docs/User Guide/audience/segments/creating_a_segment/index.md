@@ -40,7 +40,7 @@ For example, if you'd like to send an in-app message to only iOS devices, select
 **Note:**
 
 
-When using this segment in a campaign or Canvas to deliver an in-app message to specific apps, directly reference the segment in the **Target Users By Segment** section. Adding the segment through the **Segment Membership** filter in the **Additional Filters** section doesn't limit delivery to only those apps.
+When using this segment in a campaign or Canvas to deliver an in-app message to specific apps, directly reference the segment in the **Target Users By Segment** section. Adding the segment through the `Segment Membership` filter in the **Additional Filters** section doesn't limit delivery to only those apps.
 
 
 
@@ -76,7 +76,7 @@ Select the icons next to each filter to collapse the filter editor or duplicate 
 
 ### Segmentation logic using AND and OR
 
-Within a filter group, filters can be joined by either **AND** or **OR**. All filters in a group share the same operator. Between filter groups, groups can be joined by either **AND** or **OR**—every group uses the same between-group operator, but each group can use a different operator internally.
+Within a filter group, filters can be joined by either `AND` or `OR`. All filters in a group share the same operator. Between filter groups, groups can be joined by either `AND` or `OR`—every group uses the same between-group operator, but each group can use a different operator internally.
 
 When using filter groups, you can create segmentation logic such as:
 
@@ -85,14 +85,14 @@ When using filter groups, you can create segmentation logic such as:
 - (A OR B OR C) AND (D OR E OR F)
 - (A OR B) AND (C AND D AND E)
 
-Selecting **OR** means that your segment contains users satisfying any combination of one, some, or all of those filters. Selecting **AND** means that users who don't pass that filter aren't included in your segment.
+Selecting `OR` means that your segment contains users satisfying any combination of one, some, or all of those filters. Selecting `AND` means that users who don't pass that filter aren't included in your segment.
 
-The same filter group logic applies under **Additional Filters** when you set a campaign or Canvas [target audience](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/target_users/#how-and-and-or-combine). Multiple segments selected under **Target Users by Segment** are always combined with **AND**, and additional filters are combined with those segments using **AND**.
+The same filter group logic applies under **Additional Filters** when you set a campaign or Canvas [target audience](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/target_users/#how-and-and-or-combine). Multiple segments selected under **Target Users by Segment** are always combined with `AND`, and additional filters are combined with those segments using `AND`.
 
 **Tip:**
 
 
-When selecting "OR" for filters that include a negative filter (such as "is not" in a subscription group), remember that users only need to fulfill one of the "OR" filters to be included in the segment. To apply the negative filter regardless of the other filters, use an [exclusion group](#exclusion).
+When selecting `OR` for filters that include a negative filter (such as `is not` in a subscription group), remember that users only need to fulfill one of the `OR` filters to be included in the segment. To apply the negative filter regardless of the other filters, use an [exclusion group](#exclusion).
 
 
 
@@ -120,7 +120,7 @@ If `not included`, `is not`, `does not equal`, or `does not match regex` are use
 
 ### Filter operators
 
-Depending on the specific filter you select, different operators are available for identifying filter values. For the operators available for each custom attribute data type, see [Custom attribute data types](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#strings). When using multi-value operators such as **is any of**, you can include up to 256 values. For examples, case sensitivity, and regex limits, see [String filter operators](https://www.braze.com/docs/user_guide/audience/segments/regex#string-filter-operators).
+Depending on the specific filter you select, different operators are available for identifying filter values. For the operators available for each custom attribute data type, see [Custom attribute data types](https://www.braze.com/docs/user_guide/data/activation/custom_data/data_types#strings). When using multi-value operators such as `is any of`, you can include up to 256 values. For examples, case sensitivity, and regex limits, see [String filter operators](https://www.braze.com/docs/user_guide/audience/segments/regex#string-filter-operators).
 
 **Note:**
 
@@ -138,7 +138,7 @@ When you set a relative time filter using days (such as an event performed more 
 **Important:**
 
 
-Segments already using the **Segment Membership** filter cannot be further included or nested into other segments. This prevents a cycle where Segment A includes Segment B, which then tries to include Segment A again. If this occurs, the segment keeps referencing itself, making it impossible to calculate who belongs in it.
+Segments already using the `Segment Membership` filter cannot be further included or nested into other segments. This prevents a cycle where Segment A includes Segment B, which then tries to include Segment A again. If this occurs, the segment keeps referencing itself, making it impossible to calculate who belongs in it.
 
 Also, nesting segments like this adds complexity and can slow things down. Instead, recreate the segment you're trying to include using the same filters.
 

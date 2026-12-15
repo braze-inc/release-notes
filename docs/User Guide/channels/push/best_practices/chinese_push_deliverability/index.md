@@ -26,7 +26,7 @@ To target your in-app message to users on specific Chinese OEM devices, use the 
 
 1. Go to **Audience** > **Segments**, then create or edit a segment.
 2. Add the **Device Model** filter.
-3. Set the operator to **matches regex**.
+3. Set the operator to `matches regex`.
 4. Enter `huawei` to match Huawei model names.
 5. (Optional) If you also want Honor-branded devices, use `(huawei|honor)`.
 
