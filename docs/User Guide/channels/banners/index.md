@@ -43,7 +43,7 @@ Banner placements are specific locations in your app or website [you create with
 
 Common locations include the top of your homepage, product detail pages, and checkout flows. After placements are created, Banners can be [assigned in your Banner campaign](https://www.braze.com/docs/user_guide/channels/banners/create_a_banner).
 
-There is no fixed limit on the number of placements you can create per workspace, and you can create as many placement IDs as your experience requires. Each placement must be unique within a workspace. A single placement ID can be referenced by up to 200 active messages at the same time.
+There is no fixed limit on the number of placements you can create per workspace, and you can create as many placement IDs as your experience requires. Each placement must be unique within a workspace. By default, a single placement ID can be referenced by up to 200 active messages at the same time.
 
 **Important:**
 
@@ -62,9 +62,10 @@ If multiple Banners are set to the same priority, the newest Banner that the use
 
 When you [create placements in your app or website](https://www.braze.com/docs/developer_guide/banners/placements#requestBannersRefresh), your app sends a request to Braze to fetch Banner messages for each placement.  
 
-- You can request up to **10 placements per refresh request**.  
+- By default, you can request up to 20 placements per refresh request.  
 - For each placement, Braze returns the **highest-priority Banner** the user is eligible to receive.  
-- If more than 10 placements are requested in a refresh, only the first 10 are returned; the rest are dropped.  
+- If you request more placements than your limit, which is 20 by default, Braze processes only the first placements up to that limit and drops the rest. The refresh still succeeds, and the SDK logs a message about the dropped placements.  
+- All placements in a refresh share one rendering budget of approximately two seconds by default, and Braze renders them in the order you request them. If rendering runs past this budget, the placement being rendered at that point and every placement after it return no Banner.  
 
 For example, an app might request three placements in a refresh request: `homepage_promo`, `cart_abandonment`, and `seasonal_offer`. Each request returns the most relevant Banner for that placement.
 
@@ -150,8 +151,8 @@ Here's what you need to know about Banner dimensions and sizing:
 You can use [Connected Content](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content) to pull real-time data from external APIs into your Banner. Because Banners render inline during a session refresh, Connected Content has specific limitations in this channel:
 
 - **GET requests only:** Banners render only `GET` Connected Content requests. `POST` requests aren't supported.
-- **Shared rendering budget:** All placements returned in a single refresh request (up to 10) share one rendering budget of approximately two seconds. Each Connected Content call counts against this shared budget, so a placement with slow or numerous calls can use time that other placements need.
-- **No retries:** If a Connected Content call fails, times out, or the rendering budget is exceeded, the Connected Content result for that placement is treated as null. Unlike other channels, Banners don't retry the request or delay delivery.
+- **Shared rendering budget:** All placements returned in a single refresh request (up to 20 by default) share one default rendering budget of approximately two seconds. Each Connected Content call counts against this shared budget, so a placement with slow or numerous calls can use time that other placements need.
+- **No retries:** If a Connected Content call fails or times out, the Connected Content result for that placement is treated as null. If the tag uses `:retry`, a failed call returns no Banner for that placement instead. If rendering runs past the shared budget, that placement and every placement after it in the refresh return no Banner. Unlike other channels, Banners don't retry the request or delay delivery.
 
 ## Implementation best practices
 

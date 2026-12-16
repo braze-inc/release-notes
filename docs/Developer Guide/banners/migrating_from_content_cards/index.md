@@ -966,8 +966,8 @@ Banners only support scheduled delivery campaigns. To migrate a message that was
 
 ### Product limitations
 
-- Up to 25 active messages per placement.
-- Up to 10 placement IDs per refresh request; requests beyond this are truncated.
+- Up to 200 active messages per placement by default.
+- Up to 20 placement IDs per refresh request by default. The SDK drops any additional placement IDs and logs a message, but the refresh still succeeds.
 
 ### SDK limitations
 

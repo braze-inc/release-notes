@@ -37,12 +37,12 @@ For further assistance with Canvas and campaign troubleshooting, be sure to cont
 
 ### Things to know
 - **Liquid personalization:** Liquid personalization refreshes every refresh request.
-- **Placement and Banner ratio:** Each Banner placement can be used in up to 25 messages in a workspace.  
+- **Placement and Banner ratio:** By default, you can use each Banner placement in up to 200 active messages in a workspace.  
 - **Clicks and impressions:** Clicks and impressions for Banners are tracked automatically with the SDK.
 - **Limitations:**  Currently, the following features aren't supported: Canvas integration, API-triggered and action-based campaigns, Connected Content, promotion codes, and `catalog_items` using the [`:rerender` tag](https://www.braze.com/docs/user_guide/data/activation/catalogs/use#using-liquid).
 - **Testing:** To display the test Banner, the device you're using must be able to receive foreground push notifications.
 - **Custom HTML:** Leverage [JS bridge](https://www.braze.com/docs/user_guide/channels/in_app_messages/message_types/custom_html#javascript-bridge) to log clicks when using custom HTML to define click actions, like links and buttons. Click actions are only logged automatically when using the pre-built components in the drag-and-drop editor.
-- **Requesting Placements:** Up to 10 placements can be returned to the SDK in a single refresh request. Each placement will include the highest priority Banner a user is eligible for.
+- **Requesting placements:** By default, you can request up to 20 placements in a single refresh request. Each placement includes the highest-priority Banner a user is eligible for.
 
 ## Content Cards
 
