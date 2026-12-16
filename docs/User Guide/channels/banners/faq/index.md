@@ -36,7 +36,7 @@ No. The standard Banner composer does not include a carousel block. To rotate mu
 
 ## How many placements can I request in a session?
 
-In a single refresh request, you can request a maximum of 10 placements. For each one you request, Braze returns the highest-priority Banner a user is eligible for. Additional requests return an error.
+By default, you can request up to 20 placements in a single refresh request. For each one you request, Braze returns the highest-priority Banner a user is eligible for. If you request more than your limit, which is 20 by default, Braze processes only the first placements up to that limit and drops the rest. The refresh still succeeds, and the SDK logs a message about the dropped placements.
 
 For more information, see [Placement requests]().
 
@@ -120,7 +120,7 @@ Users are segmented at the beginning of the session. If a campaign's targeted se
 
 The simpler the messaging in your Banner, the faster it renders. It’s best to test your Banner campaign against the expected latency for your use case. For example, be sure to test Liquid attributes like `catalog_items`.
 
-If you use [Connected Content](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content) (in early access), be aware that each call counts against a shared rendering budget of approximately two seconds across all placements in a single refresh. If the budget is exceeded or a call times out, the Connected Content result is treated as null, and Banners don't retry. To minimize latency:
+If you use [Connected Content](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content) (in early access), be aware that each call counts against a default rendering budget of approximately two seconds, shared across all placements in a single refresh. If a call fails or times out, the Connected Content result is treated as null. If the tag uses `:retry`, a failed call returns no Banner for that placement instead. If rendering runs past the budget, that placement and every placement after it in the refresh return no Banner. Banners don't retry. To minimize latency:
 
 - Keep your endpoints fast and [cache responses](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/caching_responses) whenever possible.
 - Limit the number of unique Connected Content URLs across placements that render together.

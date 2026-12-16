@@ -6,9 +6,10 @@
 
 When you [create placements in your app or website](https://www.braze.com/docs/developer_guide/banners/placements#requestBannersRefresh), your app sends a request to Braze to fetch Banner messages for each placement.  
 
-- You can request up to **10 placements per refresh request**.  
+- By default, you can request up to 20 placements per refresh request.  
 - For each placement, Braze returns the **highest-priority Banner** the user is eligible to receive.  
-- If more than 10 placements are requested in a refresh, only the first 10 are returned; the rest are dropped.  
+- If you request more placements than your limit, which is 20 by default, Braze processes only the first placements up to that limit and drops the rest. The refresh still succeeds, and the SDK logs a message about the dropped placements.  
+- All placements in a refresh share one rendering budget of approximately two seconds by default, and Braze renders them in the order you request them. If rendering runs past this budget, the placement being rendered at that point and every placement after it return no Banner.  
 
 For example, an app might request three placements in a refresh request: `homepage_promo`, `cart_abandonment`, and `seasonal_offer`. Each request returns the most relevant Banner for that placement.
 

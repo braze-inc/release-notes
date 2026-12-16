@@ -27,9 +27,26 @@ You can choose from pre-built rulesets covering common marketing needs or create
 
 ### Content Blocks and Liquid
 
-Before evaluation, Braze expands Content Blocks into their content. Each block's text is labeled with the block's name, and Agentic Standards also gets a list of the blocks each field uses, including nested blocks and any block that failed to expand. This means rules can reference a block by name (for example, "the footer uses Legal_Disclaimer").
+Before evaluation, Braze expands Content Blocks into their content. Each block's text is labeled with the block's name, and Agentic Standards also get a list of the blocks each field uses, including nested blocks and any block that failed to expand. This means rules can reference a block by name (for example, "the footer uses Legal_Disclaimer").
 
-Liquid isn't rendered against a specific user. Agentic Standards evaluates the Liquid as written, and it checks for syntax errors, unrecognized variables, and conditionals that have no `{% else %}` fallback. Connected Content calls aren't made during evaluation.
+Liquid isn't rendered against a specific user. Agentic Standards evaluate the Liquid as written, and they check for syntax errors, unrecognized variables, and conditionals that have no `{% else %}` fallback. Connected Content calls aren't made during evaluation.
+
+### Canvas steps that don't send messages
+
+Step rulesets can also evaluate [Decision Split](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/decision_split), [User Update](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/user_update), [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step), and [Context](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/context) steps. For each of these steps, Agentic Standards view the Canvas settings, whether the Canvas is live, the steps before it, and how each of its paths starts, up to the first Message step. Path previews include delays, Intelligent Timing, and each Message step's channel, and show when a path exits the Canvas. 
+
+Agentic Standards also view the following details for each step:
+
+- **Decision Split:** The split criteria, including the definitions of the segments they reference.
+- **User Update:** The update payload and a reference for User Update payloads.
+- **Experiment Paths:** The path distribution, control group, conversion tracking window, Randomized Paths setting, Winning Path settings, and experiment status.
+- **Context:**
+    - Each context variable's name, data type, and Liquid definition, in the order they're defined.
+    - The Context steps before it on each path.
+    - The later steps that use its variables.
+    - The Canvas entry type and re-entry setting.
+
+When evaluating a User Update or Context step, Agentic Standards also use a reference for Braze Liquid. This applies to both built-in and custom rulesets.
 
 ### Image sizes
 
@@ -126,7 +143,7 @@ Next, set up the details for your standard:
 
 In the **Canvas configuration** step, define rules that are evaluated once for the whole Canvas. You can add up to 15 rulesets per standard across both rules steps combined, and up to 20 rules per ruleset.
 
-If you started from the Braze template, both rules steps include pre-built rulesets. This step includes the **Canvas setup**, **Canvas structure**, and **Audience and targeting** rulesets. The **Canvas steps** step includes the message step and Audience Paths rulesets. Review each one, and edit or remove rules that don't apply to your team.
+If you started from the Braze template, both rules steps include pre-built rulesets. This step includes the **Canvas setup**, **Canvas structure**, and **Audience and targeting** rulesets. The **Canvas steps** step includes pre-built rulesets for each step type in [Step 4](#step-4-configure-canvas-step-rules). Review each one, and edit or remove rules that don't apply to your team.
 
 You can build your rules by selecting either:
 
@@ -144,7 +161,7 @@ When you select **Add ruleset**, these categories appear:
 
 ### Step 4: Configure Canvas step rules
 
-In the **Canvas steps** step, define rules that are evaluated on individual steps in the journey. These rulesets run against every matching step in a Canvas. For example, message-step rulesets run on each message step, and Audience Paths rulesets run on each Audience Paths step.
+In the **Canvas steps** step, define rules that are evaluated on individual steps in the journey. These rulesets run against every matching step in a Canvas. For example, Message-step rulesets run on each Message step, and context rulesets run on each Context step.
 
 Select **Add ruleset** and choose a step type to see the following categories:
 
@@ -155,8 +172,16 @@ Select **Add ruleset** and choose a step type to see the following categories:
     - **Compliance and deliverability:** Defines requirements for legal obligations and sending safeguards.
 - **Audience Paths**
     - **Path and priority:** Validates path labels, narrow-before-broad ordering, and intentional priority.
+- **Decision Split**
+    - **Split logic and routing:** Validates split criteria, "Yes" or "No" routing, channel fit, timing, and re-entry behavior.
+- **User Update**
+    - **Profile updates and data integrity:** Validates payload syntax, data types, Liquid fallbacks, subscription changes, and write safety.
+- **Experiment Paths**
+    - **Experiment design and Winning Path:** Validates distribution, control group, conversion window, re-entry randomization, and Winning Path settings.
+- **Context**
+    - **Variable definitions and data safety:** Checks data types, object and array construction, variable order, missing-data handling, Connected Content loading and failures, time zones, downstream use of each variable, and the 50 KB per-user limit.
 
-You can also create custom rules for either step type. Custom rules can also check how Message steps link to each other, such as whether a step with push notifications opens the card that an earlier step sends.
+You can also create custom rules for any of these step types. Custom rules can also check how Message steps link to each other, such as whether a step with push notifications opens the card that an earlier step sends. To check a single step of any of these types from the Canvas builder, see [Run an evaluation](#run-an-evaluation).
 
 **Tip:**
 
@@ -292,15 +317,15 @@ For details, see [Plan tiers](#plan-tiers).
 
 ## Limitations
 
-Agentic Standards evaluates the configuration and content of your campaign or Canvas as they're saved in Braze. It doesn't send messages, render them for individual users, or visit external pages. 
+Agentic Standards evaluate the configuration and content of your campaign or Canvas as they're saved in Braze. Agentic Standards don't send messages, render them for individual users, or visit external pages. 
 
 Keep the following limitations in mind when you write rules, and keep your existing manual checks for these areas.
 
 - **No test sends or per-user previews:** Agentic Standards can't send test messages, preview a message as a specific user, or render previews for many users at once. Rules that depend on what a particular user receives aren't supported. Use [test sends](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages) and previews for those checks.
-- **Liquid and Connected Content aren't rendered:** Agentic Standards evaluates Liquid as it's written, not as it renders for a user, and it doesn't make Connected Content calls. For details, see [Content Blocks and Liquid](#content-blocks-and-liquid).
-- **Links aren't followed:** Agentic Standards can check that links are present and correctly formatted, such as URLs, deep links, and UTM parameters. It doesn't open them. It can't detect broken links, such as links that return a `404` error, or confirm that a link's destination matches what the message says.
-- **No user or segment lookups:** Agentic Standards can't look up individual user profiles or check whether a specific user is in a segment. It can only evaluate the targeting settings on the campaign or Canvas itself.
-- **Canvas step coverage:** Step rulesets run only on Message, Content Optimizer, and Audience Paths steps. Other step types can't be evaluated.
+- **Liquid and Connected Content aren't rendered:** Agentic Standards evaluate Liquid as it's written, not as it renders for a user, and they don't make Connected Content calls. For details, see [Content Blocks and Liquid](#content-blocks-and-liquid).
+- **Links aren't followed:** Agentic Standards can check that links are present and correctly formatted, such as URLs, deep links, and UTM parameters. They don't open them. They can't detect broken links, such as links that return a `404` error, or confirm that a link's destination matches what the message says.
+- **No user or segment lookups:** Agentic Standards can't look up individual user profiles or check whether a specific user is in a segment. They can only evaluate the targeting settings on the campaign or Canvas itself.
+- **Canvas step coverage:** Step rulesets run only on Message, Content Optimizer, Audience Paths, Decision Split, User Update, Experiment Paths, and Context steps. Other step types can't be evaluated.
 - **Image limit:** Agentic Standards can see the contents of up to 32 unique images per campaign, or per Message step in a Canvas. An image used in more than one variant counts once. This includes images added by Content Blocks and the email footer, with footer images counted last. Because there's also a total size budget, a campaign or Canvas with many large images may have fewer images checked. Images whose URL is built with Liquid aren't checked. Rules about how an image looks apply only to the images within this limit.
 - **Very large messages:** If a multivariate campaign has more content than Agentic Standards can evaluate at once, Braze evaluates each variant separately and combines the results into one result per rule. The most severe result wins (**Fail**, then **Warning**, then **Pass**), and the reason names each variant that got that result. If a single variant or Canvas message step is still too large, its content is shortened before evaluation. The results then show a warning, and rules may have been checked against incomplete content.
 

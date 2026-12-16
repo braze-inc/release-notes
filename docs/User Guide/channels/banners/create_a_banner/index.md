@@ -284,7 +284,7 @@ The full custom properties payload has a maximum length of 10,000 characters. Th
 Because Banners render inline during a session refresh, Connected Content in this channel works differently than in other channels:
 
 - Only GET requests are supported.
-- All placements in a single refresh (up to 10) share a rendering budget of approximately two seconds. If a call is slow, times out, or the budget is exceeded, the Connected Content result for that placement is treated as null. Banners don’t retry.
+- All placements in a single refresh (up to 20 by default) share a default rendering budget of approximately two seconds. If a call fails or times out, the Connected Content result for that placement is treated as null. If the tag uses `:retry`, a failed call returns no Banner for that placement instead. If rendering runs past the budget, that placement and every placement after it in the refresh return no Banner. Banners don't retry.
 
 For best results:
 
