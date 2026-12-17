@@ -21,7 +21,7 @@ Before you add an email NPS survey block, you need:
 3. Selecting a score opens the landing page URL with that score attached.
 4. Braze records the NPS score when the landing page loads, even if the recipient doesn't complete the rest of the survey. Recipients can still answer any remaining questions on the page. Partial submissions have a six-hour grace period before they appear in results, so recipients can finish the survey first.
 
-![Example flow from an email with an NPS 0–10 score scale to a survey landing page that shows the selected score and an optional follow-up question.](https://www.braze.com/docs/assets/img/email/nps_survey/email_to_landing_page_flow.png?3a3b955094a1b24f9098c30de3268eb2)
+![Example flow from an email with an NPS 0–10 score scale to a survey landing page that shows the selected score and an optional follow-up question.](https://www.braze.com/docs/assets/img/email/nps_survey/email_to_landing_page_flow.png?3a3b955094a1b24f9098c30de3268eb2){: width="1024" height="450"}
 
 ## Create an email NPS survey
 
@@ -39,7 +39,7 @@ Before you add an email NPS survey block, you need:
 4. Optionally adjust **Tile styles** (font, colors, border, and spacing). These controls unlock after you select a survey.
 5. Select **Build Block**.
 
-![Drag-and-drop email editor Content tab showing Basic Blocks, including the NPS Survey block.](https://www.braze.com/docs/assets/img/email/nps_survey/dnd_content_nps_survey_block.png?f7d409c3bdaa5c80d7da663c19ec950a)
+![Drag-and-drop email editor Content tab showing Basic Blocks, including the NPS Survey block.](https://www.braze.com/docs/assets/img/email/nps_survey/dnd_content_nps_survey_block.png?f7d409c3bdaa5c80d7da663c19ec950a){: width="1024" height="388"}
 
 ### Step 3: Edit labels and finish the email
 

@@ -14,7 +14,7 @@ Teams aren't available on all Braze contracts. The **Internal Teams** page appea
 
 Go to **Settings** > **Internal Teams** and select <i class="fas fa-plus"></i> **Add Team**. You need the workspace-level "Edit Teams" permission to create or update a team. Assigning users to teams and granting team-level permissions is done from **Company Users**—typically by a company admin or a limited user with the "Edit Dashboard Users" permission.
 
-![Window to add a new Team.](https://www.braze.com/docs/assets/img_archive/adding_a_team.png?c7e9f1259a0d556d24f6a39ef149e4b8)
+![Window to add a new Team.](https://www.braze.com/docs/assets/img_archive/adding_a_team.png?c7e9f1259a0d556d24f6a39ef149e4b8){: width="1802" height="1080"}
 
 Enter the **Team Name**. If desired, use the **Define Team (Optional)** field to select a custom attribute, location, or language to further define what user data the Team has access to. For example, a possible use case is to perform [testing with Teams](#test-with-teams) by creating a development Team that only has access to test users, identified by a custom attribute. Another use case is to restrict communication with users based on the product.
 
@@ -38,13 +38,13 @@ Then perform the following steps:
 
 1. In the **Workspace-level permissions** section, add the user to the appropriate workspace if they aren't already included.
 
-![Workspace-level permissions with the Banner Template permission set.](https://www.braze.com/docs/assets/img/team_level_permissions.png?f863414f26c8b1498b52e45bc1f7b488)
+![Workspace-level permissions with the Banner Template permission set.](https://www.braze.com/docs/assets/img/team_level_permissions.png?f863414f26c8b1498b52e45bc1f7b488){: width="2014" height="914"}
 
 {: start="2"}
 2. Select **+ Add team-level permissions**, then select the **Team** you'd like to add this user to.
 3. Assign specific permissions from the **Team** permissions section.
 
-![Team-level landing page template permissions.](https://www.braze.com/docs/assets/img/teams.png?7e6ef8585b9e10272b90a3b16bfb7455)
+![Team-level landing page template permissions.](https://www.braze.com/docs/assets/img/teams.png?7e6ef8585b9e10272b90a3b16bfb7455){: width="1702" height="816"}
 
 ### Available Team-level permissions
 
@@ -116,7 +116,7 @@ When a Team is assigned to a campaign or Canvas, that Team's required segmentati
 
 For Canvases, Braze only checks whether users match the team filter criteria when they enter the Canvas. After a user enters a Canvas, they continue to receive messages from all Canvas steps even if their attributes change and they no longer match the team filter criteria. Team filters don't behave like [delivery validations](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/message_step#delivery-validations), which re-evaluate users at each Message step send.
 
-![Adding a Team tag to a campaign.](https://www.braze.com/docs/assets/img/teams1.png?399a4e4ea0330745cb3aa5c33c09e0d7){: style="max-width:70%;"}
+![Adding a Team tag to a campaign.](https://www.braze.com/docs/assets/img/teams1.png?399a4e4ea0330745cb3aa5c33c09e0d7){: width="1236" height="490" style="max-width:70%;height:auto;"}
 
 - Based on the definitions applied when the Team was created, when a Team filter is assigned, that engagement tool's audience is restricted to user profiles that match the definition.
 - Based on assigned permissions, Team members are only allowed to access dashboard engagement tools that have their Team filter set. If they have limited or no workspace permissions, they must add a Team filter to certain objects before they can save or launch them. Team members can also filter Canvases, campaigns, Content Cards, and segments by Team to identify content relevant to them.
@@ -131,22 +131,22 @@ Consider the following two scenarios for a marketer in Braze named Michelle. Mic
 
 In this scenario, Michelle is a limited user who has no workspace-level permissions. Her permissions look something like this:
 
-![Custom permissions with no workspace-level permissions and 16 team-based permissions.](https://www.braze.com/docs/assets/img_archive/scenario1.png?20795814217db24088ccd4cafffa3e36)
+![Custom permissions with no workspace-level permissions and 16 team-based permissions.](https://www.braze.com/docs/assets/img_archive/scenario1.png?20795814217db24088ccd4cafffa3e36){: width="1362" height="1216"}
 
 Based on Michelle's assigned permissions, whenever she creates a campaign, she can only assign the "Development" Team to that campaign. She can't launch the campaign unless the Team is assigned, and she can't view or access any other Team tags.
 
-![Campaign Team tag dropdown that only displays the "Development" Team tag.](https://www.braze.com/docs/assets/img_archive/team_permissions_scenario1.gif?525a58837f3d881134eca16db04d3994)
+![Campaign Team tag dropdown that only displays the "Development" Team tag.](https://www.braze.com/docs/assets/img_archive/team_permissions_scenario1.gif?525a58837f3d881134eca16db04d3994){: width="1462" height="688"}
 
 
 
 
 In this scenario, Michelle is still a member of the Development Team, but she also has an additional workspace-level permission.
 
-![Custom permissions with one workspace-level permission and 15 team-based permissions.](https://www.braze.com/docs/assets/img_archive/scenario2.png?2d53682f32c30f94c7be1bd4ca9bb7ca)
+![Custom permissions with one workspace-level permission and 15 team-based permissions.](https://www.braze.com/docs/assets/img_archive/scenario2.png?2d53682f32c30f94c7be1bd4ca9bb7ca){: width="1376" height="1192"}
 
 Because Michelle has workspace-level permissions such as "View Campaigns" and "Edit Campaigns", she can view and assign other Team filters to the campaign she creates.
 
-![Campaign Team tag dropdown with multiple Team tags](https://www.braze.com/docs/assets/img_archive/team_permissions_scenario2.gif?09d109293fe04362d5843c4a4c4ad2cb)
+![Campaign Team tag dropdown with multiple Team tags](https://www.braze.com/docs/assets/img_archive/team_permissions_scenario2.gif?09d109293fe04362d5843c4a4c4ad2cb){: width="1264" height="990"}
 
 Similar to the first scenario, Michelle must add the Development Team tag to the campaign before she can launch it.
 
@@ -177,6 +177,6 @@ You can archive Teams from the **Internal Teams** page.
 
 Select one or many Teams to archive. If the Team is not associated with any object within Braze, the Team is archived immediately. If the Team is associated with an object, you are presented with an option to remove the Team after the archive process or replace the Team.
 
-![Archiving a Team that is associated with an object in Braze](https://www.braze.com/docs/assets/img_archive/archive_a_team.png?204e9984f10cd335a7b836583e79583b){: style="max-width:70%;"}
+![Archiving a Team that is associated with an object in Braze](https://www.braze.com/docs/assets/img_archive/archive_a_team.png?204e9984f10cd335a7b836583e79583b){: width="1486" height="790" style="max-width:70%;height:auto;"}
 
 Braze admins can unarchive a Team by selecting the archived Team and selecting **Unarchive**.

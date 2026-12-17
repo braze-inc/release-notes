@@ -161,7 +161,7 @@ Standard segments don't use one shared maximum for every time-based filter. How 
 
 ### Exclusion groups (optional) {#exclusion}
 
-When building a segment, you can apply one or multiple exclusion groups. Exclusion groups contain criteria that identify users to exclude from your segment, and will always be connected to your filter groups with an "AND NOT" operator.
+When building a segment, you can apply one or multiple exclusion groups. Exclusion groups contain criteria that identify users to exclude from your segment, and will always be connected to your filter groups with an `AND NOT` operator.
 
 Exclusion groups override segment criteria. If a user falls into your exclusion group criteria, they will not be part of your segment, even if they meet the criteria within your filter groups.
 
@@ -171,11 +171,23 @@ Excluded users are not counted as part of your segment's _Total reachable users_
 
 ![An exclusion group with two filters.](https://www.braze.com/docs/assets/img_archive/segmenter_exclusion_groups.png?8702c905449c98e955c0f46fd387ff49)
 
+#### Use Segment Membership filters in exclusion groups
+
+Use the `Segment Membership` filter within an exclusion group to exclude all members of another segment. This is useful when you want to target a broad audience while excluding a specific subset.
+
+For example, to target all active users except those who are already premium subscribers:
+
+1. Add filters in your filter groups to define your target audience (such as `Last Used App` in the last 30 days).
+2. Create an exclusion group.
+3. Add the `Segment Membership` filter in the exclusion group, select `Included`, and then select the segment you want to exclude (such as "Premium Subscribers").
+
+Users who are members of the excluded segment are not included in your target segment, even if they meet all other criteria.
+
 ### View funnel statistics {#viewing-funnel-statistics}
 
 Select **View funnel statistics** to display the statistics for that filter group and see how each added filter impacts your segment statistics. You'll see an estimated count and percentage for users who are targeted by all filters up to that point. Once the statistics are displayed for a filter group, they will update automatically whenever you change the filters. These statistics are estimated and may take a moment to generate.
 
-Keep in mind that if you use AND in between your filters, the funnel statistics will decrease; if you use OR in between your filters, the funnel statistics will increase.
+Keep in mind that if you use `AND` in between your filters, the funnel statistics will decrease; if you use `OR` in between your filters, the funnel statistics will increase.
 
 ![Two filters with segment funnel statistics.](https://www.braze.com/docs/assets/img_archive/segment_funnel_statistics.png?e1fc04089930c04a53f64a85f687a0fb)
 

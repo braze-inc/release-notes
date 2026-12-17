@@ -46,7 +46,7 @@ The GRAVTY® and Braze integration is API-based, enabling real-time data synchro
    * **API Key** (your Braze REST API key)
 5. Save the configuration and confirm the connection is active.
 
-![GRAVTY® Add Subscriber form with Braze selected, API URL and API key fields, and an active subscriber toggle.](https://www.braze.com/docs/assets/img/lji/braze-subscriber-setup.png?7e7501912259709b650e1ce41b06dc13){: style="max-width:70%;"}
+![GRAVTY® Add Subscriber form with Braze selected, API URL and API key fields, and an active subscriber toggle.](https://www.braze.com/docs/assets/img/lji/braze-subscriber-setup.png?7e7501912259709b650e1ce41b06dc13){: width="920" height="879" style="max-width:70%;height:auto;"}
 
 ### Step 2: Configure event trigger
 
@@ -61,7 +61,7 @@ Create an event in GRAVTY® that runs when member activity meets conditions you 
 
 The following is an example of an event configured to trigger when a member is enrolled into the program:
 
-![GRAVTY® event configuration for member program enrollment, with Braze attached as a subscriber.](https://www.braze.com/docs/assets/img/lji/event-configuration.png?cc8764d9bf430acb7aeed74ae1d5b9c1)
+![GRAVTY® event configuration for member program enrollment, with Braze attached as a subscriber.](https://www.braze.com/docs/assets/img/lji/event-configuration.png?cc8764d9bf430acb7aeed74ae1d5b9c1){: width="867" height="685"}
 
 ### Step 3: Configure template attribute mapping
 
@@ -90,7 +90,7 @@ Before you enable the integration, confirm this matches how you set `external_id
 4. Repeat steps **1–3** to add additional mappings as needed.
 5. Click **Save** to apply the configuration.
 
-![Attribute mapping configuration for Braze member sync.](https://www.braze.com/docs/assets/img/lji/gravty-attribute-mapping.png?24a8367203d44ec89b996a47a92aa723)
+![Attribute mapping configuration for Braze member sync.](https://www.braze.com/docs/assets/img/lji/gravty-attribute-mapping.png?24a8367203d44ec89b996a47a92aa723){: width="758" height="941"}
 
 **Note:**
 
@@ -105,11 +105,11 @@ Trigger a sample event in GRAVTY® to verify that sync, communication triggers, 
 
 * Member data is synced to Braze and reflected in the member profile.
 
-![The data fields are populated based on the configured field mapping.](https://www.braze.com/docs/assets/img/lji/braze-member-profile.png?82661cc9194376f555d11173041194f2)
+![The data fields are populated based on the configured field mapping.](https://www.braze.com/docs/assets/img/lji/braze-member-profile.png?82661cc9194376f555d11173041194f2){: width="1024" height="542"}
 
 * Communication is triggered based on the configured Campaign or Canvas.
 
-![Example of an email triggered from Braze.](https://www.braze.com/docs/assets/img/lji/braze-email-example.png?0963e74fab48cd045350a37f5123df71)
+![Example of an email triggered from Braze.](https://www.braze.com/docs/assets/img/lji/braze-email-example.png?0963e74fab48cd045350a37f5123df71){: width="1198" height="502"}
 
 ## Support
 

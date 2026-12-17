@@ -11,6 +11,16 @@ This page is in beta. Features and documentation for the Device Messaging API ar
 
 
 
+## Default rate limits
+
+The following are the default rate limits for each workspace. They can be increased upon request. Contact your customer success manager for more information.
+
+| Endpoint | Default rate limit |
+|---|---|
+| [`/v1/device-messaging/banners/sync`](https://www.braze.com/docs/api/device_messaging_api/endpoints/banners/post_sync_banners) | 1,000 requests per minute |
+| [`/v1/device-messaging/banners/track`](https://www.braze.com/docs/api/device_messaging_api/endpoints/banners/post_track_banner_events) | 16,000 requests per minute |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Device Messaging API default rate limits" }
+
 ## Rate-limit headers
 
 When rate-limit information is available, a response includes the following headers:

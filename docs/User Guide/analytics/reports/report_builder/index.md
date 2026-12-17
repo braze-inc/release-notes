@@ -198,6 +198,7 @@ When you build a report, these limits apply to how you filter campaigns and Canv
 
 - **Tags and channels:** When you add campaigns or Canvases manually or automatically, you can filter by tags or channels. Tag filters match campaigns and Canvases that have those tags applied.
 - **Segments:** To filter or group by audience membership, use **Segments** in **Rows** or as a drilldown. Report Builder doesn't support filtering or grouping directly on a custom attribute—create or use a segment that includes that attribute, then report on the segment. For details, see [Segment reporting](https://www.braze.com/docs/user_guide/analytics/reports/report_builder/segment_reporting).
+- **Creator and creation date:** Report Builder doesn't include who created a campaign or when it was created as metrics, filters, or drilldowns. To find that metadata, use the campaign list **Created by** filter and column, or open the campaign analytics page. For more information, see [Find a campaign's creator and creation date](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/search_campaigns#campaign-creator-and-creation-date).
 - **Clone:** You can clone a report within the same workspace (**Copy of** the original name). You can't copy a Report Builder report from one workspace to another.
 - **LINE and other unsupported channels:** LINE and some other channels aren't available in Report Builder. For the full list of supported channels, see [Supported channels](#supported-channels).
 

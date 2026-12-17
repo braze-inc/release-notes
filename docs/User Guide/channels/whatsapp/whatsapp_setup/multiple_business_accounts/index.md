@@ -21,7 +21,7 @@ You can add up to 10 Messaging account connections per workspace. The connection
 
 1. Go to **Technology Partners** > **WhatsApp** and select **Add WhatsApp Business Account**. 
 
-![WhatsApp Messaging Integration section with options to add a business account or add a subscription group and number.](https://www.braze.com/docs/assets/img/whatsapp/multiple_wabas.png?432027085b74a6da96800d095f97bb7e)
+![WhatsApp Messaging Integration section with options to add a business account or add a subscription group and number.](https://www.braze.com/docs/assets/img/whatsapp/multiple_wabas.png?432027085b74a6da96800d095f97bb7e){: width="1796" height="678"}
 
 {: start="2"}
 2. Go through the sign-up workflow. Embedded Signup creates a WhatsApp account for the phone number and a Messaging account for Braze. For a detailed step-by-step walkthrough, refer to [WhatsApp embedded signup](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup/embedded_signup).
@@ -49,7 +49,7 @@ You can add up to 20 subscription groups (and sending phone numbers) per Messagi
 
 1. Go to **Technology Partners** > **WhatsApp** and select **Add Subscription Group and Number**.
 
-![WhatsApp Messaging Integration section with options to add a business account or add a subscription group and number.](https://www.braze.com/docs/assets/img/whatsapp/multiple_wabas.png?432027085b74a6da96800d095f97bb7e)
+![WhatsApp Messaging Integration section with options to add a business account or add a subscription group and number.](https://www.braze.com/docs/assets/img/whatsapp/multiple_wabas.png?432027085b74a6da96800d095f97bb7e){: width="1796" height="678"}
 
 {: start="2"}
 2. Go through the sign-up workflow. <br><br> Select the Messaging account for this Braze connection, then add a new phone number. Meta creates a WhatsApp account for that number. The number must meet Meta's phone number requirements.

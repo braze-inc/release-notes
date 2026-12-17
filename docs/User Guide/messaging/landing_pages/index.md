@@ -23,7 +23,13 @@ Before you can access, create, and publish landing pages, you either need admini
 - Edit Landing Page Drafts
 - Publish Landing Pages
 
+If your workspace uses the [approval workflow for landing pages](#approval-workflow), users who approve or deny landing pages also need the "Approve Landing Pages" permission.
 
+
+
+## Approval workflow
+
+To add a review checkpoint before a landing page goes live, turn on the approval workflow for landing pages in **Settings** > **Approval Workflow**. When it's on, a user with the "Approve Landing Pages" permission must approve each saved draft before anyone can publish or update the page. For more information, see [Approvals](https://www.braze.com/docs/user_guide/messaging/governance/approvals).
 
 ## Plan tiers
 

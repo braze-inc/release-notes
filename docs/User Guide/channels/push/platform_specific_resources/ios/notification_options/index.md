@@ -8,13 +8,13 @@ If you want to categorize your messages and group them in your user's notificati
 
 Create your iOS push campaign, then go to the **Settings** tab and open the **Notification group** dropdown.
 
-![The "Settings" tab with a "Notification group" dropdown that selected a value of "Coupons".](https://www.braze.com/docs/assets/img_archive/notification_group_dropdown.png?c2d3130a24da324e3e4d0a8e5f68e3ca){: style="max-width:50%;" }
+![The "Settings" tab with a "Notification group" dropdown that selected a value of "Coupons".](https://www.braze.com/docs/assets/img_archive/notification_group_dropdown.png?c2d3130a24da324e3e4d0a8e5f68e3ca){: width="832" height="412" style="max-width:50%;height:auto;"}
 
 Select your Notification Groups from the dropdown. If your notification group settings malfunction or you select **None** from the dropdown, the message will automatically send as normal to all defined users in the workspace.
 
 If you don't have any Notification Groups listed here, you can add one using the iOS Thread ID. You will need one iOS Thread ID for every Notification Group you want to add. Then, add it to your Notification Groups by clicking **Manage Notification Groups** in the dropdown and filling out the required fields in the **Manage iOS Push Notification Groups** window that appears.
 
-![Window to manage iOS push notification groups.](https://www.braze.com/docs/assets/img_archive/managenotgroups.png?6c9cd680e25bdc5c4cf4d18139308657){: style="max-width:70%;" }
+![Window to manage iOS push notification groups.](https://www.braze.com/docs/assets/img_archive/managenotgroups.png?6c9cd680e25bdc5c4cf4d18139308657){: width="1330" height="692" style="max-width:70%;height:auto;"}
 
 Create your iOS push campaign, then look to the top of the composer. There, you'll see a dropdown labeled **Notification Groups**.
 
@@ -85,7 +85,7 @@ Whichever option the user chooses will add the appropriate token or [subscriptio
 
 You will be able to target your users based on whether they are provisionally authorized or not using our [segmentation filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
 
-![Segment Details panel with the sample segment filter "Provisionally Authorized on iOS Stopwatch (iOS) is true" to target users.](https://www.braze.com/docs/assets/img/segment-push-prov-auth.png?8f2b32ad8b2e9e4ae28a5ab8e071a6d4)
+![Segment Details panel with the sample segment filter "Provisionally Authorized on iOS Stopwatch (iOS) is true" to target users.](https://www.braze.com/docs/assets/img/segment-push-prov-auth.png?8f2b32ad8b2e9e4ae28a5ab8e071a6d4){: width="1752" height="880"}
 
 **Tip:**
 
@@ -142,13 +142,13 @@ if (@available(iOS 12.0, *)) {
 
 With iOS 15's new Focus Mode, users are more in control over when app notifications can "interrupt" them with a sound or vibration.
 
-![iOS Notification Settings page that shows notifications enabled for immediate delivery and with time sensitive notifications enabled.](https://www.braze.com/docs/assets/img/ios/ios15-notification-settings.png?821058a3051c6ec90473df1553398091){: style="max-width:40%"}
+![iOS Notification Settings page that shows notifications enabled for immediate delivery and with time sensitive notifications enabled.](https://www.braze.com/docs/assets/img/ios/ios15-notification-settings.png?821058a3051c6ec90473df1553398091){: width="650" height="842" style="max-width:40%;height:auto;"}
 
 Apps can now specify what level of interruption a notification should include, based on its urgency.
 
 To change the interruption level for an iOS push notification, select the **Settings** tab and choose the desired level from the **Interruption Level** dropdown menu.
 
-![Dropdown for selecting the interruption level.](https://www.braze.com/docs/assets/img/ios/interruption_level.png?685c4dab5d4e198aa39da84d5fbd67ea){: style="max-width:50%"}
+![Dropdown for selecting the interruption level.](https://www.braze.com/docs/assets/img/ios/interruption_level.png?685c4dab5d4e198aa39da84d5fbd67ea){: width="820" height="698" style="max-width:50%;height:auto;"}
 
 This feature does not have minimum SDK version requirements, but is only applied for devices running iOS 15+.
 
@@ -166,7 +166,7 @@ Refer to the following table for interruption levels and their descriptions.
 
 ### Relevance score (iOS 15+) {#relevance-score}
 
-![A notification summary for iOS titled "Your Evening Summary" with three notifications.](https://www.braze.com/docs/assets/img/ios/ios15-notification-summary.png?2fa3879f3f2600c850c6911da84c13a1){: style="float:right;max-width:25%;margin-left:15px;border:0"}
+![A notification summary for iOS titled "Your Evening Summary" with three notifications.](https://www.braze.com/docs/assets/img/ios/ios15-notification-summary.png?2fa3879f3f2600c850c6911da84c13a1){: width="558" height="998" style="float:right;max-width:25%;margin-left:15px;border:0;height:auto;"}
 
 iOS 15 also introduces a new way for users to optionally schedule a digest grouping of multiple notifications at designated times throughout the day. This is done to prevent constant interruptions throughout the day for notifications which don't need immediate attention.
 
@@ -176,7 +176,7 @@ All notifications will still be accessible in the user's notification center.
 
 To set an iOS Notification's Relevance Score, enter a value between `0.0` and `1.0` within the **Settings** tab. For example, the most important message should be sent with `1.0`, whereas a medium-importance message can be sent with `0.5`.
 
-![Relevance score of "0.5".](https://www.braze.com/docs/assets/img/ios/relevance-score.png?de371a3394c411dc9a889a90f72cf104){: style="max-width:80%;"}
+![Relevance score of "0.5".](https://www.braze.com/docs/assets/img/ios/relevance-score.png?de371a3394c411dc9a889a90f72cf104){: width="1466" height="496" style="max-width:80%;height:auto;"}
 
 This feature does not have minimum SDK version requirements, but is only applied for devices running iOS 15+.
 

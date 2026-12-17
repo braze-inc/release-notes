@@ -21,7 +21,7 @@ To set up click tracking for a text message:
 1. Compose a **Text** message and add a URL to the text field or button.
 2. In the **Link options** section of the composer, confirm **Click Tracking** is checked. Click tracking is turned on by default for all new messages.
 
-![KakaoTalk text message composer showing the Link options section with Click Tracking checked.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_text.png?d74ff0ac221b68e3225abc887003ac6d)
+![KakaoTalk text message composer showing the Link options section with Click Tracking checked.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_text.png?d74ff0ac221b68e3225abc887003ac6d){: width="1024" height="811"}
 
 ### Image messages
 

@@ -45,7 +45,7 @@ Each skill has three fields. These fields have character limits following the [A
 
 ### By asking Operator
 
-![An Operator action card proposing to edit the "Canvas Guidelines" skill after a user asks Operator to always tag Canvases with "canvas", with Approve and Reject buttons.](https://www.braze.com/docs/assets/img/operator/operator_edit_skill.png?8a2635518dcbdbd13e7c4ee5b0d1e611){: style="float:right;max-width:40%;margin-left:15px;"}
+![An Operator action card proposing to edit the "Canvas Guidelines" skill after a user asks Operator to always tag Canvases with "canvas", with Approve and Reject buttons.](https://www.braze.com/docs/assets/img/operator/operator_edit_skill.png?8a2635518dcbdbd13e7c4ee5b0d1e611){: width="1024" height="1020" style="float:right;max-width:40%;margin-left:15px;height:auto;"}
 
 When a rule comes up in a conversation, ask Operator to save it as a skill. For example:
 
@@ -105,7 +105,7 @@ After you edit a skill, test it again in a new task.
 
 Go to **Agents** > **Skills** to see every skill in your workspace, who created it, and when it was last edited. The page shows how many of your workspace's 50 skills you've created. To find a skill, use **Search skills**.
 
-![The Skills page, showing how many of the workspace's 50 skills have been created, a search field, and a list of skills with Name, Description, Created by, and Last edited columns.](https://www.braze.com/docs/assets/img/operator/skills_list.png?fa5f36e360a677fb1569b41601eed128)
+![The Skills page, showing how many of the workspace's 50 skills have been created, a search field, and a list of skills with Name, Description, Created by, and Last edited columns.](https://www.braze.com/docs/assets/img/operator/skills_list.png?fa5f36e360a677fb1569b41601eed128){: width="1024" height="292"}
 
 ### Edit a skill
 

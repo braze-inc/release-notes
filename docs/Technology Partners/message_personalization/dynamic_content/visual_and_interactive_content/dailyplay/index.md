@@ -39,12 +39,12 @@ You can send gameplay milestones, reward redemptions, and engagement metrics to 
 
 1. In the [DailyPlay dashboard](https://app.dailyplay.ai/connections), go to the **Connections** page and select **Add Connection**.
 
-![DailyPlay Connections page listing active Braze connections and trigger statistics.](https://www.braze.com/docs/assets/img/dailyplay/connections_page.png?8356b4aecd352cdb335fafa94962bb00){: style="max-width:70%;"}
+![DailyPlay Connections page listing active Braze connections and trigger statistics.](https://www.braze.com/docs/assets/img/dailyplay/connections_page.png?8356b4aecd352cdb335fafa94962bb00){: width="1024" height="578" style="max-width:70%;height:auto;"}
 
 {: start="2"}
 2. Under **Provider**, choose **Braze**. Enter a name, your Braze REST API key, App ID, and REST endpoint, then select **Create Connection**.
 
-![DailyPlay Add Connection modal with Braze selected and credential fields for API key, App ID, and REST endpoint.](https://www.braze.com/docs/assets/img/dailyplay/add_connection.png?4f94aa8d4d58474a918b55b50b7bffe8){: style="max-width:60%;"}
+![DailyPlay Add Connection modal with Braze selected and credential fields for API key, App ID, and REST endpoint.](https://www.braze.com/docs/assets/img/dailyplay/add_connection.png?4f94aa8d4d58474a918b55b50b7bffe8){: width="803" height="1024" style="max-width:60%;height:auto;"}
 
 ### Step 2: Create a stream
 
@@ -55,7 +55,7 @@ Go to the **Streams** page and create a new stream.
 3. Create and add games to the stream.
 4. Copy the Braze integration code for the stream.
 
-![DailyPlay Manage Connections modal showing Braze trigger events and the embed code for Braze email templates.](https://www.braze.com/docs/assets/img/dailyplay/manage_connections.png?003efb3b4ff58dac628f3d38c7ee7cd3){: style="max-width:70%;"}
+![DailyPlay Manage Connections modal showing Braze trigger events and the embed code for Braze email templates.](https://www.braze.com/docs/assets/img/dailyplay/manage_connections.png?003efb3b4ff58dac628f3d38c7ee7cd3){: width="1024" height="865" style="max-width:70%;height:auto;"}
 
 ### Step 3: Create a campaign in Braze
 

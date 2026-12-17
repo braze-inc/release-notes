@@ -97,6 +97,14 @@ Braze records dispatch activity in internal logs for monitoring and troubleshoot
 
 Braze doesn't receive confirmation from partners that individual users have been matched or synced. Partner responses are HTTP acknowledgments of receipt, not match confirmations. To verify that an audience has been populated, check the partner's ad platform (such as Google Ads Audience Manager or Meta Business Manager).
 
+### Syncing in recurring Canvases
+
+Braze does not automatically refresh audiences between Canvas runs. An audience is updated only when users actively pass through an Audience Sync step during a Canvas run.
+
+On each run, Braze processes only the users who enter the Audience Sync step in that run. Users who already belong to the audience but don't pass through the step again are unaffected. For example, a weekly recurring Canvas adds only the users who enter during that week's run—it does not re-sync the entire audience.
+
+To remove users from an audience (for example, users who have unsubscribed or no longer meet your targeting criteria), configure a separate Audience Sync step with the **Remove from Audience** action. You can place this step earlier in the Canvas journey to route ineligible users into a removal step before they reach the add step.
+
 ### Audience Sync error emails
 
 If the error is related to the overall partner integration (such as an authorization issue), an email is sent to the user who connected the integration.

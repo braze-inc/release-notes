@@ -612,7 +612,7 @@ When segmenting users based on arrays of objects, a user will qualify for the se
 
 Create a new segment and select **Nested Custom Attribute** as your filter. Then search for and select the name of your array of objects.
 
-![Filter by array of objects.](https://www.braze.com/docs/assets/img_archive/array_of_objects_segmenting_1.gif?654b66ec7081d8ccdd32323cdf3265e9)
+![Filter by array of objects.](https://www.braze.com/docs/assets/img_archive/array_of_objects_segmenting_1.gif?654b66ec7081d8ccdd32323cdf3265e9){: width="1508" height="508"}
 
 Use dot notation to specify which field in the array of objects you want to use. Start the text field with an empty set of square brackets `[]` to tell Braze that you're looking inside an array of objects. After that, add a period `.`, followed by the name of the field you want to use.
 

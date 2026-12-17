@@ -27,7 +27,7 @@ Create your game experience in the Catapult platform. The following steps show a
 
 Select **New Campaign** in the top navigation area. Enter a campaign name, choose a URL slug, and select your game category and game type.
 
-![CataBoom dashboard New Campaign form with campaign name, URL, game category, and game type fields.](https://www.braze.com/docs/assets/img/cataboom/new_campaign.png?9e73e05901d3afbc589338e7fdeff450)
+![CataBoom dashboard New Campaign form with campaign name, URL, game category, and game type fields.](https://www.braze.com/docs/assets/img/cataboom/new_campaign.png?9e73e05901d3afbc589338e7fdeff450){: width="512" height="298"}
 
 {: start="2"}
 2. Enable Request Unique URL API. 
@@ -36,7 +36,7 @@ In the navigation menu, select **Link Configuration**.
 
 On the **Link Configuration** page, enable **Request Unique URL API**. This option creates a system-to-system URL you can use later in Braze, such as in a Content Card.
 
-![CataBoom Link Configuration page with Request Unique URL API enabled and the API URL visible.](https://www.braze.com/docs/assets/img/cataboom/link_configuration.png?ee9c41ab2e329ab21bc7e910349c80f5)
+![CataBoom Link Configuration page with Request Unique URL API enabled and the API URL visible.](https://www.braze.com/docs/assets/img/cataboom/link_configuration.png?ee9c41ab2e329ab21bc7e910349c80f5){: width="512" height="322"}
 
 {: start="3"}
 3. Set play tracking to Account ID. 
@@ -47,7 +47,7 @@ On the **Play Control** page, under **Play Tracking**, set **Play Count Tracked 
 
 You can pass an Account ID for each player for tracking, play limits, webhooks, and other player-specific behavior. Other systems often call Account ID member ID, player ID, loyalty ID, or a similar name.
 
-![CataBoom Play Control page with Play Count Tracked By set to Account ID Parameter.](https://www.braze.com/docs/assets/img/cataboom/play_control.png?dc0f6b8ea2892b8afc877e5566f94139)
+![CataBoom Play Control page with Play Count Tracked By set to Account ID Parameter.](https://www.braze.com/docs/assets/img/cataboom/play_control.png?dc0f6b8ea2892b8afc877e5566f94139){: width="512" height="276"}
 
 You now have enough configured to run a test in Braze. The optional steps in this section complete a typical full game setup. Catapult also offers many other settings you can use to customize gameplay.
 
@@ -58,7 +58,7 @@ In the navigation menu, select **Creative**.
 
 Upload your assets. Catapult supports full branding control for your game experience.
 
-![CataBoom Creative page with graphic download and upload actions and a game preview.](https://www.braze.com/docs/assets/img/cataboom/creative.png?6aa4ef4ad8cff91fc04cc43b0c65e191)
+![CataBoom Creative page with graphic download and upload actions and a game preview.](https://www.braze.com/docs/assets/img/cataboom/creative.png?6aa4ef4ad8cff91fc04cc43b0c65e191){: width="1024" height="602"}
 
 {: start="5"}
 5. Configure prizing for chance-based games (optional).
@@ -71,9 +71,9 @@ Catapult supports timed prizes, odds-based prizes, or both. To configure them, u
 
 The following screenshots show **Prize Options** on the campaign summary and a simple odds configuration with a 50% win probability on level 1.
 
-![CataBoom Summary page with the Prize Options section expanded.](https://www.braze.com/docs/assets/img/cataboom/prize_options_summary.png?307cd5fed71a12838ae0a3835b2bd1cd)
+![CataBoom Summary page with the Prize Options section expanded.](https://www.braze.com/docs/assets/img/cataboom/prize_options_summary.png?307cd5fed71a12838ae0a3835b2bd1cd){: width="1024" height="600"}
 
-![CataBoom Odds page with prize levels, percentages, and level controls.](https://www.braze.com/docs/assets/img/cataboom/prize_odds.png?fd29c338c6b84cd68a92d707d9b7679a)
+![CataBoom Odds page with prize levels, percentages, and level controls.](https://www.braze.com/docs/assets/img/cataboom/prize_odds.png?fd29c338c6b84cd68a92d707d9b7679a){: width="1024" height="531"}
 
 ## Step 2: Create a message in Braze
 
@@ -93,6 +93,6 @@ Replace the base URL and the `username` and `password` query parameters with the
 
 Use the saved `result` in your card (for example, as the link URL or in the message body). Follow the response format from CataBoom's API for your campaign. For more information about query parameters and Liquid in URLs, see [Making an API call](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/making_an_api_call).
 
-![Braze Content Card composer showing Connected Content in the message field and a mobile preview of the card.](https://www.braze.com/docs/assets/img/cataboom/braze_content_card.png?fc6296cf4c8bf42ca70c41fff119895b)
+![Braze Content Card composer showing Connected Content in the message field and a mobile preview of the card.](https://www.braze.com/docs/assets/img/cataboom/braze_content_card.png?fc6296cf4c8bf42ca70c41fff119895b){: width="1024" height="504"}
 
 Connected Content requests a unique play link when the user opens the Content Card. You can add other query parameters for more tailored experiences.

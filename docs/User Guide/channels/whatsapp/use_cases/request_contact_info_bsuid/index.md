@@ -77,7 +77,7 @@ Because the user already messaged your business, the 24-hour conversation window
 
 You can still personalize the body and localize the copy as you would for any response message.
 
-![WhatsApp response message composer with Request Contact Info layout, body copy asking the user to share their phone number, and a Share Contact Info button.](https://www.braze.com/docs/assets/img/whatsapp/request_contact_info_response.png?aeca5b7f20a36c8ca6f4fe2be7decced){: style="max-width:80%;"}
+![WhatsApp response message composer with Request Contact Info layout, body copy asking the user to share their phone number, and a Share Contact Info button.](https://www.braze.com/docs/assets/img/whatsapp/request_contact_info_response.png?aeca5b7f20a36c8ca6f4fe2be7decced){: width="1024" height="869" style="max-width:80%;height:auto;"}
 
 **Note:**
 
@@ -94,7 +94,7 @@ If you need to start the conversation yourself (no recent inbound message), use 
 
 This condition matches inbound WhatsApp messages that are replies to your contact information request, so the shared phone number is available on the inbound event.
 
-![Action Paths group with Send a WhatsApp inbound message and Responded to contact info request selected.](https://www.braze.com/docs/assets/img/whatsapp/responded_to_contact_info_request.png?7ec9709bd111ec480568062fbd39ca0d){: style="max-width:80%;"}
+![Action Paths group with Send a WhatsApp inbound message and Responded to contact info request selected.](https://www.braze.com/docs/assets/img/whatsapp/responded_to_contact_info_request.png?7ec9709bd111ec480568062fbd39ca0d){: width="1024" height="567" style="max-width:80%;height:auto;"}
 
 ### Step 4: Update the phone number on the profile
 
@@ -113,7 +113,7 @@ The `{{whats_app.${contact_shared_phone_number}}}` attribute is populated only w
 
 
 
-![User Update step that updates the Phone number attribute with the WhatsApp contact shared phone number Liquid tag.](https://www.braze.com/docs/assets/img/whatsapp/user_update_contact_shared_phone_number.png?f4baea3eb4c72db431588d3eb6ff6573){: style="max-width:80%;"}
+![User Update step that updates the Phone number attribute with the WhatsApp contact shared phone number Liquid tag.](https://www.braze.com/docs/assets/img/whatsapp/user_update_contact_shared_phone_number.png?f4baea3eb4c72db431588d3eb6ff6573){: width="1024" height="552" style="max-width:80%;height:auto;"}
 
 ### Step 5: Merge duplicate users
 

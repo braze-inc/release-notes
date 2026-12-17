@@ -42,7 +42,7 @@ For example, say you have two users: Charlie and Kim. If Charlie has enabled pus
 
 An app or website can only have one push subscription per device. So when a user logs out of a device or website, and a new user logs in, the push token gets reassigned to the new user. This is reflected on the user's profile in **Contact Settings** section of the **Engagement** tab:
 
-![Push token changelog on the **Engagement** tab of a user's profile, which lists when the push token was moved to another user, and what the token was.](https://www.braze.com/docs/assets/img/push_token_changelog.png?e371202b1a4108af79e5498286cfcdbb)
+![Push token changelog on the **Engagement** tab of a user's profile, which lists when the push token was moved to another user, and what the token was.](https://www.braze.com/docs/assets/img/push_token_changelog.png?e371202b1a4108af79e5498286cfcdbb){: width="536" height="282"}
 
 Because there isn't a way for push providers (APNs/FCM) to distinguish between multiple users on one device, we pass the push token to the last user who was logged in to determine which user to target on the device for push.
 
@@ -97,7 +97,7 @@ Braze stores a gateway for the token only if the SDK later registers the same to
 
 ### Checking user's push subscription state
 
-![User profile for Jane Doe showing push subscription state and push registration details on the Engagement tab.](https://www.braze.com/docs/assets/img/push_implementation_guide/checking-users-push-subscription-state.png?110466b3cd29ff983a6c84e3c2530070){: style="float:right;max-width:35%;margin-left:15px;"}
+![User profile for Jane Doe showing push subscription state and push registration details on the Engagement tab.](https://www.braze.com/docs/assets/img/push_implementation_guide/checking-users-push-subscription-state.png?110466b3cd29ff983a6c84e3c2530070){: width="722" height="1024" style="float:right;max-width:35%;margin-left:15px;height:auto;"}
 
 There are two ways you can check a user's push subscription state with Braze:
 
@@ -110,7 +110,7 @@ On the **Engagement** tab in a user's profile, open **Contact Settings** and rev
 
 If the entry is prefixed by `Foreground:` or `Provisionally Authorized:`, the app is authorized to receive both foreground push notifications (visible to the user) and background push notifications (not visible to the user) on that device. An `iOS Live Activity:` prefix means the token is for Live Activities rather than standard push.
 
-![Push Changelog with an example push token.](https://www.braze.com/docs/assets/img/push_changelog.png?0379cb9e30685e7aae34eed3c2f849f3){: style="float:right;max-width:40%;margin-left:15px;margin-top:10px;"}
+![Push Changelog with an example push token.](https://www.braze.com/docs/assets/img/push_changelog.png?0379cb9e30685e7aae34eed3c2f849f3){: width="744" height="286" style="float:right;max-width:40%;margin-left:15px;margin-top:10px;height:auto;"}
 
 If the entry is prefixed by `Background:`, the app is only authorized to receive [background push](https://www.braze.com/docs/user_guide/channels/push/types#background-push-notifications) and cannot display user-visible notifications on that device. This usually indicates the user has disabled notifications for the app on that device.
 
@@ -135,7 +135,7 @@ When a user opens a new application and grants push access from a push prompt, a
 
 If we want to launch a campaign, we create a campaign in Braze that generates a push payload to send to the push provider. From there, the provider delivers the push payload to the user's device and the SDK passes the messaging state to Braze.
 
-![A flow chart that maps the aforementioned push process between Braze, the customer, and Apple Push Notification Service or Firebase Cloud Messaging.](https://www.braze.com/docs/assets/img/push_process.png?4c1ac284fc149cd0de444c67fb0c5e85)
+![A flow chart that maps the aforementioned push process between Braze, the customer, and Apple Push Notification Service or Firebase Cloud Messaging.](https://www.braze.com/docs/assets/img/push_process.png?4c1ac284fc149cd0de444c67fb0c5e85){: width="2104" height="1190"}
 
 | Registration steps | Messaging steps |
 | ------------------ | --------------- |

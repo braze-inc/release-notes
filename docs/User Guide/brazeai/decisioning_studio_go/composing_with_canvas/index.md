@@ -8,7 +8,7 @@ A Decisioning Studio Go agent sends to a single Braze segment. Users enter the a
 
 The cleanest way to use an agent inside a broader journey is to route users into the agent's segment at the point where you want the agent to take over email, while letting other channels continue in the Canvas.
 
-1. Create a dedicated segment for the agent. For more information, see [Creating a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment). The segment should not be actively used by another Canvas or campaign. Overlapping messaging makes the agent's results noisier because it can't tell whether a click came from its decision or from another message.
+1. Create a dedicated segment for the agent. For more information, see [Create a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment). The segment should not be actively used by another Canvas or campaign. Overlapping messaging makes the agent's results noisier because it can't tell whether a click came from its decision or from another message.
 2. In the agent's **Entry audience**, select that segment and select **Add directly to the audience**. On the segment, add a filter group, select `Cohort membership` > `Decisioning Studio Agent`, and include this agent.
 3. In your Canvas, add a [Send to Destination](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/send_to_destination) step. Select **Decisioning Studio agent** in **Destination type**, then select this agent.
 4. Make sure users exit the Canvas email path after they enter the agent's segment, so the agent owns email for those users from that point on. Other channels, such as SMS and push, can continue in the Canvas.

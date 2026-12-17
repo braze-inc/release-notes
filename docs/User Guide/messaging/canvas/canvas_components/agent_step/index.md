@@ -2,7 +2,7 @@
 
 > The Agent step lets you add AI-powered decisioning and content generation directly into your Canvas workflow. For more general information, see [Braze Agents](https://www.braze.com/docs/user_guide/brazeai/agents). 
 
-![An Agent step in a Canvas user journey.](https://www.braze.com/docs/assets/img/ai_agent/agent_step.png?bf56890a04f391a2cc39dbc3927f7e1d){: style="float:right;max-width:30%;margin-left:15px;"}
+![An Agent step in a Canvas user journey.](https://www.braze.com/docs/assets/img/ai_agent/agent_step.png?bf56890a04f391a2cc39dbc3927f7e1d){: width="320" height="689" style="float:right;max-width:30%;margin-left:15px;height:auto;"}
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ Select the agent that will process data in this step. For setup guidance, see [C
 
 In the agent list, each agent is labeled with its [daily invocation limit](https://www.braze.com/docs/user_guide/brazeai/agents/creating_agents#step-3-set-up-details). Hover over the limit to see today's progress toward that limit, including the percentage used and the number of invocations used today compared to the limit.
 
-![The Configure Agent Step panel showing the agent dropdown with two agents listed. Each agent is labeled with its daily invocation limit. A tooltip on the first agent shows the percentage used and invocations used today.](https://www.braze.com/docs/assets/img/ai_agent/configure_agent_step.png?a2e43373c3229c05e2b1f48c6bc1afbe)
+![The Configure Agent Step panel showing the agent dropdown with two agents listed. Each agent is labeled with its daily invocation limit. A tooltip on the first agent shows the percentage used and invocations used today.](https://www.braze.com/docs/assets/img/ai_agent/configure_agent_step.png?a2e43373c3229c05e2b1f48c6bc1afbe){: width="1024" height="359"}
 
 ### Step 3: Set your agent's output {#define-the-output-variable}
 
@@ -50,7 +50,7 @@ You can use an output variable throughout the Canvas by using the same template 
 
 To use a specific property from an object output variable, use dot notation to access that property using Liquid: `{{context.${response_variable_name}.field_name}}`
 
-![Agent step for Body HTML Writer with an object data type output for the variable "agent_output".](https://www.braze.com/docs/assets/img/ai_agent/test_agent_step.png?56c0e1eda5e8be3e86177f805ab73fc5){: style="max-width:80%;"}
+![Agent step for Body HTML Writer with an object data type output for the variable "agent_output".](https://www.braze.com/docs/assets/img/ai_agent/test_agent_step.png?56c0e1eda5e8be3e86177f805ab73fc5){: width="1818" height="1614" style="max-width:80%;height:auto;"}
 
 ### Step 4: Add optional step instructions
 
@@ -71,7 +71,7 @@ You can test an Agent step in two ways:
 
 Invocations from **Simulate response** count toward the agent's daily invocation limit and appear on the agent's **Logs** tab. For full Test Canvas behavior, see [Preview user paths](https://www.braze.com/docs/user_guide/messaging/canvas/testing_canvases/preview_user_paths#agent-steps).
 
-![Preview the agent output as a random user.](https://www.braze.com/docs/assets/img/ai_agent/agent_step_preview.png?ae0e59731575948654e25d88155ed0ed){: style="max-width:80%;"}
+![Preview the agent output as a random user.](https://www.braze.com/docs/assets/img/ai_agent/agent_step_preview.png?ae0e59731575948654e25d88155ed0ed){: width="1826" height="1426" style="max-width:80%;height:auto;"}
 
 ## Error handling {#error-handling}
 
