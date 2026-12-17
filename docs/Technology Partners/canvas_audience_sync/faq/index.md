@@ -32,6 +32,28 @@ If the prior user who connected the integration is no longer with your business,
 
 The user reconnecting must have both read and write access to all the audiences so users can successfully be synced over to the partners. Check that the user who is reconnecting the integration has access to the same ad accounts and audiences. You won't need to edit any existing Canvas steps. 
 
+## Does Braze automatically refresh my audiences between Canvas runs?
+
+No. Braze updates an audience only when users actively pass through an Audience Sync step during a Canvas run. There is no background refresh between runs.
+
+On each run, only the users who enter the Audience Sync step in that run are processed. Users already in the audience who don't pass through the step again are not re-sent. If you want to remove users from an audience—for example, users who have unsubscribed—set up a separate Canvas Audience Sync step configured to remove users, and route those users through it.
+
+## What do the Audience Sync metrics in Canvas analytics mean?
+
+Each Audience Sync step shows the following metrics in Canvas analytics per configured partner sync:
+
+| Metric | Description |
+| --- | --- |
+| Users Synced | Number of users whose data was successfully dispatched to the partner API in this step. This is what Braze considers a completed sync. |
+| Users Not Synced | Number of users who entered the step but couldn't be sent because no valid identifier (such as email, phone number, or mobile ad ID) was found in their Braze profile. |
+| Users Errored | Number of users not synced due to a permanent partner error or after retries were exhausted over approximately 13 hours. |
+| Users Pending | Number of users who entered the step but whose data hasn't been dispatched to the partner yet. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Audience Sync metrics" }
+
+Whether the partner matches that data to an ad profile is a separate process handled by the partner. To see match rates, check the partner's ad platform.
+
+For entry, exit, and other step metrics, see the "Understanding analytics" section on partner pages that include it.
+
 ## What are common errors that can occur when creating and managing my Audience Syncs?
 
 | Error | Reason | Solution |

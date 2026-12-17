@@ -180,7 +180,7 @@ Hey! I've got a deal for you. Buy 2 of our newest releases and get 10% off!
 
 
 
-![A push notification composer with the full Liquid code from the tutorial.](https://www.braze.com/docs/assets/img/liquid-if-elsif-games.png?851cfdd0dbad81f74ea092ba4c5439be)
+![A push notification composer with the full Liquid code from the tutorial.](https://www.braze.com/docs/assets/img/liquid-if-elsif-games.png?851cfdd0dbad81f74ea092ba4c5439be){: width="966" height="813"}
 
 Now, if a user last played *Awkward Dinner Party*, they'll receive this message:
 
@@ -245,7 +245,7 @@ Stream now!
 
 
 
-![A push notification composer with the full Liquid code from the tutorial.](https://www.braze.com/docs/assets/img/abort-if.png?adb8e6c355dd1a4c2a2dcda6442cec9a)
+![A push notification composer with the full Liquid code from the tutorial.](https://www.braze.com/docs/assets/img/abort-if.png?adb8e6c355dd1a4c2a2dcda6442cec9a){: width="1956" height="788"}
 
 You can also [abort messages](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/aborting_connected_content) based on Connected Content.
 

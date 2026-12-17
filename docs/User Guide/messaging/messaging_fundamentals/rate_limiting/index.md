@@ -76,7 +76,7 @@ If you select **Every time campaign is scheduled**, the experiment and the optim
 
 ### Setting a maximum impression cap on campaigns {#setting-a-maximum-impression-cap-on-campaigns}
 
-For in-app messages, you can control marketing pressure by setting the maximum number of impressions your user base sees. After your user base reaches that number, Braze doesn't send more messages. This cap is not exact.
+For in-app messages, you can control marketing pressure by setting the maximum number of impressions your user base sees. After your user base reaches that number, Braze doesn't send more messages. This cap is not exact. Users in the control group don't count toward this cap.
 
 Braze sends in-app message rules to an app at session start. Braze can send a message before impressions reach the cap. If the user triggers that message after impressions reach the cap, the device still displays it.
 

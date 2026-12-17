@@ -11,7 +11,7 @@ Braze supports several localization patterns:
 - **Manual conditional Liquid:** Copy entered per language in the message body
 - **Content Blocks:** Reusable blocks (with or without multi-language translation tags)
 - **Catalogs:** Structured translation rows keyed by locale
-- **Multi-language messages:** Translation tags, CSV uploads, and the translation API (early access)
+- **Multi-language messages:** Translation tags, CSV uploads, and translation endpoints
 - **Translation partners:** Smartling, Phrase, Lokalise, and others
 - **Connected Content:** Localized strings fetched from your CMS or API at send time
 
@@ -73,7 +73,7 @@ This example compares tradeoffs so you can match an approach to your QA workflow
 1. **Manual conditional Liquid:** Use profile `language` or locale attributes with `if` / `elsif` / `else` Liquid. See [Alternative approaches](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/#alternative-approaches) and [Conditional logic](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/conditional_logic/).
 2. **Content Blocks:** Create reusable blocks; optionally hide conditional Liquid inside blocks. See [Content Blocks](https://www.braze.com/docs/user_guide/messaging/design_and_edit/content_blocks/) and the Content Blocks tab under [Sending translated messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/#sending-translated-messages).
 3. **Catalogs:** Import translation rows (for example `id`, `context`, `language`, `body`) and reference them with Liquid `catalog_items`. See the Catalogs tab under [Sending translated messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/#sending-translated-messages).
-4. **Multi-language messages:** [Add locales](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/multi_language_settings/), wrap copy in translation tags, then upload a CSV. If you have early access to the [translation endpoints](https://www.braze.com/docs/api/endpoints/translations/), you can update translations by API instead. Preview with **Multi-language user** in the composer.
+4. **Multi-language messages:** [Add locales](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/multi_language_settings/), wrap copy in translation tags, then upload a CSV. You can also update translations by API with the [translation endpoints](https://www.braze.com/docs/api/endpoints/translations/). Preview with **Multi-language user** in the composer.
 5. **Translation partners:** Configure workspace locales, then follow your partner integration (for example [Smartling](https://www.braze.com/docs/partners/message_personalization/localization/smartling/) or [Phrase](https://www.braze.com/docs/partners/message_personalization/localization/phrase/)).
 6. **Connected Content:** Call your CMS or translation API at send time. Test thoroughly; preview may not reflect live API responses. See [Connected Content](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/).
 

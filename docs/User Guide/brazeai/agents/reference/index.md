@@ -72,8 +72,8 @@ Each LLM provider has a slightly different mix of model capabilities, costs, and
 
 The following invocation flow controls apply per workspace:
 
-- **Braze-powered model:** 5,000 invocations per minute 
-- **Bringing your own API key:** 5,000 invocations per minute
+- **Braze-powered model:** 10,000 invocations per minute
+- **Bringing your own API key:** 10,000 invocations per minute
 
 When many users enter an Agent step at once, Braze queues invocations according to these limits, so processing may take longer during high-volume sends.
 
@@ -111,7 +111,7 @@ When Canvas or catalog retries are exhausted, the **Logs** details panel shows *
 
 Rate limit errors do not consume Braze credits, including failed retries shown in **Logs**.
 
-![Agent Console log details showing a rate limit exceeded error in the Output field.](https://www.braze.com/docs/assets/img/ai_agent/rate_limit_error_log.png?46883a9afb3b7c2e5914a0eca5380100){: style="max-width:75%;"}
+![Agent Console log details showing a rate limit exceeded error in the Output field.](https://www.braze.com/docs/assets/img/ai_agent/rate_limit_error_log.png?46883a9afb3b7c2e5914a0eca5380100){: width="512" height="465" style="max-width:75%;height:auto;"}
 
 ## Writing instructions
 
@@ -143,7 +143,7 @@ Instructions support Markdown formatting, including headings, bulleted and numbe
 - Links in formatted instructions open in a new tab.
 - Raw HTML or XML-style tags (such as `<role>`) display as plain text in the preview. The agent still receives them as written.
 
-![Instructions on an agent's view page, formatted with Markdown headings for Role and Inputs and goal, paragraphs, and a bulleted list of user-specific inputs.](https://www.braze.com/docs/assets/img/ai_agent/instructions_markdown_view.png?ea4a6ef0d9a0487bf1a19a76c791717b)
+![Instructions on an agent's view page, formatted with Markdown headings for Role and Inputs and goal, paragraphs, and a bulleted list of user-specific inputs.](https://www.braze.com/docs/assets/img/ai_agent/instructions_markdown_view.png?ea4a6ef0d9a0487bf1a19a76c791717b){: width="1500" height="268"}
 
 ### Examples {#examples}
 
@@ -190,7 +190,7 @@ Design each agent as a deliberate input-to-output pipeline. Wire every data poin
 
 Make sure to either Liquid template these context variables in the agent instructions, attach [context files](#context-files) the agent should consult, or select **Add All Canvas Context**. If a value is not passed through one of these channels, the agent does not receive it. List required inputs in your instructions or in [use case prerequisites](https://www.braze.com/docs/user_guide/brazeai/agents/examples), and verify inputs on the agent's **Logs** tab after testing.
 
-![The details for an agent that has Liquid in its instructions.](https://www.braze.com/docs/assets/img/ai_agent/using_liquid_example.png?7f3f7b313686fe11fcd0cf8d860600d5){: style="max-width:50%;"}
+![The details for an agent that has Liquid in its instructions.](https://www.braze.com/docs/assets/img/ai_agent/using_liquid_example.png?7f3f7b313686fe11fcd0cf8d860600d5){: width="710" height="946" style="max-width:50%;height:auto;"}
 
 For Catalog Agents, use **Fields** in the **Output** section rather than JSON schema; you can still write instructions that ask the model for key-value output matching those field names.
 
@@ -217,7 +217,7 @@ Arrays are only available for Canvas Step Agents, not Catalog Agents.
 
 
 
-![Agent Console with number selected as a basic schema.](https://www.braze.com/docs/assets/img/ai_agent/basic_schema.png?35a2c3c0243513030e03601950791fd6){: style="max-width:85%;"}
+![Agent Console with number selected as a basic schema.](https://www.braze.com/docs/assets/img/ai_agent/basic_schema.png?35a2c3c0243513030e03601950791fd6){: width="819" height="330" style="max-width:85%;height:auto;"}
 
 ### Advanced schemas
 
@@ -250,7 +250,7 @@ If you want to format responses to a simple feedback survey to determine how lik
 | **confidence_score** | Number |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Advanced schemas" }
 
-![Agent Console showing three output fields for likelihood score, explanation, and confidence score.](https://www.braze.com/docs/assets/img/ai_agent/output_format_fields.png?2b47a397d346fe87faad4d35a40f11b4){: style="max-width:85%;"}
+![Agent Console showing three output fields for likelihood score, explanation, and confidence score.](https://www.braze.com/docs/assets/img/ai_agent/output_format_fields.png?2b47a397d346fe87faad4d35a40f11b4){: width="1502" height="1000" style="max-width:85%;height:auto;"}
 
 
 
@@ -282,7 +282,7 @@ If you want to collect user feedback for their most recent dining experience at 
 
 To give a Canvas Step Agent access to catalog data, create a [knowledge source](https://www.braze.com/docs/user_guide/brazeai/agents/knowledge_sources) from the catalog and add it as **+ Agent context**. The agent queries the knowledge source to retrieve matching rows and sends only the relevant catalog data to the LLM, which minimizes token use and improves retrieval accuracy. You can't attach the catalog directly as agent context. Agents configured with the legacy **Add catalog fields** option before knowledge sources were available can continue using that context until you migrate them.
 
-![A knowledge source "nyc_restaurants" that references the catalog "nyc_restaurants".](https://www.braze.com/docs/assets/img/ai_agent/knowledge_source_example2.png?cc739bb9fe00c6915ec6773f51215842){: style="max-width:75%;"}
+![A knowledge source "nyc_restaurants" that references the catalog "nyc_restaurants".](https://www.braze.com/docs/assets/img/ai_agent/knowledge_source_example2.png?cc739bb9fe00c6915ec6773f51215842){: width="676" height="675" style="max-width:75%;height:auto;"}
 
 When you deploy a Catalog Agent to a catalog field, enable the required-input control and choose which selected columns are required to run before the agent invokes. The agent skips a row only when one of those required columns is blank or missing—for example, a `gender` field that has not been filled in yet. Selected columns start as required by default, but you can remove columns that may be empty without blocking the run. This prevents wasted tokens on incomplete data.
 
@@ -294,7 +294,7 @@ For deployment scenarios and examples, see [Use Catalog Agents](https://www.braz
 
 You can select up to five segments for the agent to cross-reference each user's segment membership against when the agent is used in a Canvas. Let's say your agent has segment membership selected for a "Loyalty Users" segment, and the agent is used in a Canvas. When users enter an Agent step, the agent can cross-reference if each user is a member of each segment you specified in the agent console, and use each user's membership (or non-membership) as context for the LLM.
 
-![The "Loyalty Users" segment selected for agent membership access.](https://www.braze.com/docs/assets/img/ai_agent/segment_membership_context.png?7ca4cc3418fc85c55cc6fcf939e4132c){: style="max-width:75%;"}
+![The "Loyalty Users" segment selected for agent membership access.](https://www.braze.com/docs/assets/img/ai_agent/segment_membership_context.png?7ca4cc3418fc85c55cc6fcf939e4132c){: width="706" height="216" style="max-width:75%;height:auto;"}
 
 ## Brand guidelines
 
@@ -338,7 +338,7 @@ Agent Console records a new version each time you save agent changes. The **Vers
 
 To inspect what changed in a version, select **View**. Braze displays a code-style inline diff that highlights additions and deletions. Deleted content appears with red strikethrough styling. When you add or remove [context files](#context-files), the diff lists the attached file names.
 
-![Agent Console version history with the Differences from previous version panel open, showing inline additions in green and deletions in red for agent instructions.](https://www.braze.com/docs/assets/img/ai_agent/instruction_differences.png?5e1f444f71a3844cf3f6fef2f9db6d94){: style="max-width:75%;"}
+![Agent Console version history with the Differences from previous version panel open, showing inline additions in green and deletions in red for agent instructions.](https://www.braze.com/docs/assets/img/ai_agent/instruction_differences.png?5e1f444f71a3844cf3f6fef2f9db6d94){: width="1024" height="602" style="max-width:75%;height:auto;"}
 
 If you need to restore instructions from a previous version, open **View** for that version, copy the instruction text, and paste it into your current **Instructions** field.
 

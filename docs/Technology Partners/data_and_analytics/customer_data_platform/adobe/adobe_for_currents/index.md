@@ -17,7 +17,7 @@ The Braze and Adobe integration allows you to seamlessly control the flow of inf
 
 ### Step 1: Create an XDM schema in Adobe
 
-1. In Adobe Experience Platform, go to **Schemas** > select **Create schema** > select **Experience Event** > select **Next**.<br><br>![Adobe Schemas page for the schema called "Braze Currents Walk-Through".](https://www.braze.com/docs/assets/img/adobe/currents_sources.png?692ffb002cb36b94788ea603fe749105)<br><br>
+1. In Adobe Experience Platform, go to **Schemas** > select **Create schema** > select **Experience Event** > select **Next**.<br><br>![Adobe Schemas page for the schema called "Braze Currents Walk-Through".](https://www.braze.com/docs/assets/img/adobe/currents_sources.png?692ffb002cb36b94788ea603fe749105){: width="2000" height="1070"}<br><br>
 2. Provide a name and description for your schema. 
 3. In the **Composition** panel, configure your schema attributes:
 - In **Field groups**, select **Add** and then add the **Braze Currents User Event** field group.
@@ -29,7 +29,7 @@ For more information on schemas, refer to Adobe's documentation on [creating sch
 
 1. In Adobe Experience Platform, go to **Sources** > **Catalog** > **Marketing automation**.
 2. Select **Add data** for Braze Currents.
-3. Upload the [Braze Currents sample file](https://github.com/Appboy/currents-examples/blob/master/sample-data/Adobe/adobe_examples.json).<br><br>![Adobe "Add data page".](https://www.braze.com/docs/assets/img/adobe/currents_add_data.png?44f5f8d4bcbd06d6d4329feaa646a730)<br><br>
+3. Upload the [Braze Currents sample file](https://github.com/Appboy/currents-examples/blob/master/sample-data/Adobe/adobe_examples.json).<br><br>![Adobe "Add data page".](https://www.braze.com/docs/assets/img/adobe/currents_add_data.png?44f5f8d4bcbd06d6d4329feaa646a730){: width="2000" height="1137"}<br><br>
 4. After your file is uploaded, provide your dataflow details, including information about your dataset and the schema that you are mapping to. 
     - If this is your first time connecting a Braze Currents source, create a new dataset and make sure to use the schema you created in [Step 1](#step-1-create-an-xdm-schema-in-adobe). 
     - If this isn't your first time, use any existing dataset that references the Braze schema.
@@ -37,7 +37,7 @@ For more information on schemas, refer to Adobe's documentation on [creating sch
     - Change the mapping for `id` from `to _braze.appID` to `_id` at the root level of the schema.
     - Make sure `properties.is_amp` is mapped to `_braze.messaging.email.isAMP`.
     - Delete the `time` and `timestamp` mapping, then select the add icon > **Add calculated field** and enter **time * 1000**. Select **Save**.
-    - Select **Map target field** next to the new source field and map it to **timestamp** at the root level of the schema. <br><br>![Adobe "Add data" page with mappings.](https://www.braze.com/docs/assets/img/adobe/currents_mapping.png?0625f51473babfc4968820a14aca1ed0)<br><br>
+    - Select **Map target field** next to the new source field and map it to **timestamp** at the root level of the schema. <br><br>![Adobe "Add data" page with mappings.](https://www.braze.com/docs/assets/img/adobe/currents_mapping.png?0625f51473babfc4968820a14aca1ed0){: width="2000" height="1138"}<br><br>
 6. Select **Validate** to confirm you resolved the issues.
 
 **Important:**
@@ -48,11 +48,11 @@ Braze timestamps are expressed in seconds. To accurately reflect timestamps in A
 
 
 {: start="7"}
-7. Select **Next**, review your dataflow details, and then select **Finish**.<br><br>![Adobe "Add data" page with no mapping errors.](https://www.braze.com/docs/assets/img/adobe/currents_no_errors.png?4df87e7faf80f99088cc66623aeac82c)
+7. Select **Next**, review your dataflow details, and then select **Finish**.<br><br>![Adobe "Add data" page with no mapping errors.](https://www.braze.com/docs/assets/img/adobe/currents_no_errors.png?4df87e7faf80f99088cc66623aeac82c){: width="2000" height="1071"}
 
 ### Step 3: Gather credentials
 
-Collect the following credentials to input into Braze, which will allow Braze to send data to Adobe Experience Platform.
+Collect the following credentials to input into Braze, which allows Braze to send data to Adobe Experience Platform.
 
 | Field         |Description                          |
 |---------------|-------------------------------------|

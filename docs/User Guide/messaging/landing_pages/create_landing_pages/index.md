@@ -210,6 +210,7 @@ Before you publish, make sure:
 - You haven’t exceeded your plan’s published landing page limit
 - Each form-based page links to a [confirmation page](#step-4-create-a-confirmation-page-optional) using the **Open web URL** action, or uses a [multi-step form](https://www.braze.com/docs/user_guide/messaging/landing_pages/create_landing_pages/multi_step_forms) with its built-in confirmation step
 - All required page fields (like URL path and title) are complete
+- If your workspace uses the [approval workflow for landing pages](https://www.braze.com/docs/user_guide/messaging/governance/approvals), a user with the "Approve Landing Pages" permission has approved your saved draft
 
 When you're ready, select **Publish Landing Page**.
 

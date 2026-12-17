@@ -7,9 +7,9 @@
 When you [create placements in your app or website](https://www.braze.com/docs/developer_guide/banners/placements#requestBannersRefresh), your app sends a request to Braze to fetch Banner messages for each placement.  
 
 - By default, you can request up to 20 placements per refresh request.  
-- For each placement, Braze returns the **highest-priority Banner** the user is eligible to receive.  
+- For each placement, Braze returns the highest-priority Banner the user is eligible to receive.  
 - If you request more placements than your limit, which is 20 by default, Braze processes only the first placements up to that limit and drops the rest. The refresh still succeeds, and the SDK logs a message about the dropped placements.  
-- All placements in a refresh share one rendering budget of approximately two seconds by default, and Braze renders them in the order you request them. If rendering runs past this budget, the placement being rendered at that point and every placement after it return no Banner.  
+- All placements in a refresh share one rendering budget of approximately two seconds by default, and Braze renders them in the order you request them. If rendering runs past this budget, the placement being rendered at that point and every placement after it return no Banner.
 
 For example, an app might request three placements in a refresh request: `homepage_promo`, `cart_abandonment`, and `seasonal_offer`. Each request returns the most relevant Banner for that placement.
 
@@ -62,6 +62,17 @@ To refresh placements, call `requestBannersRefresh()` for your SDK.
 - If the server returns a Banner for a requested placement, the cached Banner for that placement is replaced.
 - If the server returns no Banner for a requested placement, that placement is dropped from the cache.
 - Cached Banners for placements you didn't request stay in the cache until expiration.
+
+**Note:**
+
+
+On Android SDK versions earlier than 44.0.0, each `requestBannersRefresh()` call replaced the entire Banner cache with the refresh response. Starting in Android SDK 44.0.0, refreshes merge as described above: only the requested placement IDs change, and other cached Banners stay until expiration.
+
+`DataUpdated` snapshots from `subscribeToBannersEvents` follow the same merge rules. A completed refresh still emits `DataUpdated` when the Banner payload matches the current cache.
+
+On Android, if you pass more placement IDs than the refresh limit, the SDK keeps only the first IDs up to that limit before it sends the request. Dropped IDs are not part of the request, so their cached Banners stay in the cache and can still appear in `DataUpdated`.
+
+
 
 For how many placements you can request per refresh, see [About placement requests](#requests). You can refresh different sets of placements over time (for example, placements on the current screen) and keep Banners for other placements in the cache.
 

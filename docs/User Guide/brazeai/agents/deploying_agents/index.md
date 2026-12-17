@@ -116,7 +116,7 @@ Circular references in catalogs aren't supported, meaning the following scenario
 
 ### Add an agent to a catalog field
 
-![An Agent step in a catalog field.](https://www.braze.com/docs/assets/img/ai_agent/agent_in_catalog.png?edcd5011ca3c0a476d75a519f43ee2e1){: style="float:right;max-width:50%;margin-left:15px;"}
+![An Agent step in a catalog field.](https://www.braze.com/docs/assets/img/ai_agent/agent_in_catalog.png?edcd5011ca3c0a476d75a519f43ee2e1){: width="798" height="1024" style="float:right;max-width:50%;margin-left:15px;height:auto;"}
 
 To add an agent to your catalog field:
 
@@ -168,7 +168,7 @@ Let's say you have an agent that adds product descriptions to a catalog with the
 
 You can add a field named **product_description** to a catalog and select **description** as the **Response Field** to populate the column with the agent's descriptions.
 
-![A field "product_description" with the "Descriptor" agent applied. The "description" output is selected as the response field.](https://www.braze.com/docs/assets/img/ai_agent/response_field.png?721a23e884755f3f7238726282034a89){: style="max-width:80%;"}
+![A field "product_description" with the "Descriptor" agent applied. The "description" output is selected as the response field.](https://www.braze.com/docs/assets/img/ai_agent/response_field.png?721a23e884755f3f7238726282034a89){: width="612" height="756" style="max-width:80%;height:auto;"}
 
 You can also manually overwrite the agent-generated cell by selecting **Edit Item** and updating the agent-generated description with your edits. To revert to the agent-generated description, select the refresh symbol in the cell.
 
@@ -185,7 +185,7 @@ Monitoring works the same regardless of whether your agent runs in Canvas or cat
 
 In the **Usage** section of your agent, you can reference and navigate to where the agent is being actively used in catalogs and Canvases.
 
-![Agent Usage section that shows two active agents and one inactive agent for Canvases.](https://www.braze.com/docs/assets/img/ai_agent/agent_usage.png?8c32434408924b49a7b1ecd0c81bf430)
+![Agent Usage section that shows two active agents and one inactive agent for Canvases.](https://www.braze.com/docs/assets/img/ai_agent/agent_usage.png?8c32434408924b49a7b1ecd0c81bf430){: width="2930" height="962"}
 
 In the **Logs** section of your agent, you can monitor actual agent calls that occur in your Canvases and catalogs. You can filter by information such as the date range, outcome (success or failure), or calling location. You can also select **Export CSV** to export the logs shown on the current page only.
 
@@ -196,11 +196,11 @@ You can also monitor daily invocation limit errors at the [Message Activity Log]
 
 
 
-![Logs for an agent AI Sentiment Score.](https://www.braze.com/docs/assets/img/ai_agent/agent_logs.png?9a83982a573dda15b85c8b293b91fc5e)
+![Logs for an agent AI Sentiment Score.](https://www.braze.com/docs/assets/img/ai_agent/agent_logs.png?9a83982a573dda15b85c8b293b91fc5e){: width="2916" height="1282"}
 
 Select **View** for a specific agent call to see the input, output, and user ID.
 
-![The details panel for an agent Random Sports Assignment that shows the input prompt, output response, and an associated user ID.](https://www.braze.com/docs/assets/img/ai_agent/agent_logs_view.png?1ccd4a42d43661c47ce10474a0400ab3)
+![The details panel for an agent Random Sports Assignment that shows the input prompt, output response, and an associated user ID.](https://www.braze.com/docs/assets/img/ai_agent/agent_logs_view.png?1ccd4a42d43661c47ce10474a0400ab3){: width="2932" height="1950"}
 
 For Canvas step agents, logs include a **Fallback Output** section that shows any fallback output that was used when the invocation errored out.
 

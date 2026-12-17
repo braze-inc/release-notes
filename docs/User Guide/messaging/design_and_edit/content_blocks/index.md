@@ -95,6 +95,23 @@ A Content Block added with a Liquid tag uses the latest launched version the nex
 
 
 
+#### The `id` filter {#content-block-liquid-id}
+
+In an email, a Content Block tag can end with an `id` filter, such as `| id: 'cb1'`. The filter labels each place the Content Block appears. You don't need to edit it.
+
+
+```liquid
+{{content_blocks.${footer} | id: 'cb1'}}
+```
+
+
+The name inside `${}` identifies the Content Block. The `id` identifies this insertion of it and keeps link tracking separate for each insertion.
+
+- **When it's added:** The `id` is added when you save the email. The tag you copy from **Content Block Details** doesn't include one.
+- **Other channels:** Push, SMS, in-app messages, and other non-email messages don't get an `id`. The tag stays as you entered it.
+- **Multiple insertions:** Each insertion gets its own `id`. For example, if the same Content Block appears twice, one tag might use `cb1` and the other `cb2`.
+- **Edited or removed values:** If you change, remove, or duplicate an `id`, a new one replaces it the next time you save.
+
 ## Preview Content Blocks
 
 After adding a Content Block in an active campaign or Canvas, you can preview it from the Content Blocks Library by hovering over the Content Block and selecting the <i class="fa fa-eye preview-icon"></i> **Preview** icon. 

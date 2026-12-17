@@ -12,7 +12,7 @@ KakaoTalk is supported in both campaigns and Canvas. Campaigns are best suited f
 1. Go to **Messaging** > **Campaigns** and select **Create Campaign**.
 2. Select **KakaoTalk** for a single channel campaign, or **Multichannel Campaign** for a multiple-channel campaign.
 
-![Panel with options to select messaging channel.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_campaign.png?64d0f374e9eaeb61286ca03b6c61e79a){: style="max-width:30%" }
+![Panel with options to select messaging channel.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_campaign.png?64d0f374e9eaeb61286ca03b6c61e79a){: width="632" height="1142" style="max-width:30%;height:auto;"}
 
 3. You can add additional variants to your campaign, allowing you to choose different message types and layouts. For more information, refer to [Multivariate and A/B testing](https://www.braze.com/docs/user_guide/messaging/ab_testing).
 
@@ -22,7 +22,7 @@ KakaoTalk is supported in both campaigns and Canvas. Campaigns are best suited f
 1. [Create your Canvas](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas).
 2. Add a Message step in the Canvas builder and select **KakaoTalk**.
 
-![Canvas messaging channel selections.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_canvas.png?918d3389a2b5fdf6852d726ea4af74ba)
+![Canvas messaging channel selections.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_canvas.png?918d3389a2b5fdf6852d726ea4af74ba){: width="1999" height="563"}
 
 
 
@@ -52,7 +52,7 @@ A KakaoTalk text message is the simplest form of communication: a standard text 
 | Buttons | Up to 5 optional buttons. Currently, this can only be used to open a URL on click. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Specifications" }
 
-![A KakaoTalk text message in the composer.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_text.png?d74ff0ac221b68e3225abc887003ac6d)
+![A KakaoTalk text message in the composer.](https://www.braze.com/docs/assets/img/kakaotalk/kakaotalk_text.png?d74ff0ac221b68e3225abc887003ac6d){: width="1024" height="811"}
 
 
 
@@ -90,7 +90,7 @@ A narrow image message features a slightly taller, narrow image and more extensi
 | Customization | You can specify the on-click behavior for the image |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Specifications" }
 
-![A KakaoTalk narrow message.](https://www.braze.com/docs/assets/img/kakaotalk/narrow_image.png?05996289532b2f862bcb138bd5349697)
+![A KakaoTalk narrow message.](https://www.braze.com/docs/assets/img/kakaotalk/narrow_image.png?05996289532b2f862bcb138bd5349697){: width="1999" height="1854"}
 
 
 
@@ -110,7 +110,7 @@ A wide image message features a prominent wide image suitable for high-impact vi
 | Customization | You can specify the on-click behavior of the image |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Specifications" }
 
-![A KakaoTalk wide message.](https://www.braze.com/docs/assets/img/kakaotalk/wide_image.png?cc34a0abe27faa0167d07982b3019022)
+![A KakaoTalk wide message.](https://www.braze.com/docs/assets/img/kakaotalk/wide_image.png?cc34a0abe27faa0167d07982b3019022){: width="1996" height="1836"}
 
 
 
@@ -121,7 +121,7 @@ You can add images through the Braze Media Library or by pasting in a URL that h
 
 Braze automatically handles all of the image upload requirements of KakaoTalk, meaning that you don't need to upload images to KakaoTalk providers before sending messages. Just upload images and send the message directly from Braze!
 
-![Section with selected icons to add narrow image.](https://www.braze.com/docs/assets/img/kakaotalk/add_image.png?31642f6e448c8d83da8af1d053c28bb6)
+![Section with selected icons to add narrow image.](https://www.braze.com/docs/assets/img/kakaotalk/add_image.png?31642f6e448c8d83da8af1d053c28bb6){: width="1999" height="1829"}
 
 
 
@@ -142,7 +142,7 @@ List item messages consist of a header, an item list section, and an optional bu
 | Buttons (message-level) | Up to 5 optional buttons with their own URLs or actions |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Specifications" }
 
-![A KakaoTalk list item message.](https://www.braze.com/docs/assets/img/kakaotalk/item_list.png?0b33c78fb988fdca71c1151aaa799c8d)
+![A KakaoTalk list item message.](https://www.braze.com/docs/assets/img/kakaotalk/item_list.png?0b33c78fb988fdca71c1151aaa799c8d){: width="1104" height="1846"}
 
 
 
@@ -184,7 +184,7 @@ The **Carousel** message type may not appear in your workspace until it is enabl
 | Personalization | Liquid supported in card fields and URLs |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Specifications" }
 
-![A KakaoTalk carousel message.](https://www.braze.com/docs/assets/img/kakaotalk/carousel_message.png?5461bc9b4de18bb65100a1378c50fb04)
+![A KakaoTalk carousel message.](https://www.braze.com/docs/assets/img/kakaotalk/carousel_message.png?5461bc9b4de18bb65100a1378c50fb04){: width="1446" height="1206"}
 
 
 
@@ -219,7 +219,7 @@ The message preview automatically updates as you compose your KakaoTalk message.
 
 After selecting your test users, select **Send Test**. A notification will indicate the results of your test send. For CJ OliveNetworks, you'll receive a “C100” response. If you see a different error, consult the [CJ KakaoTalk user documentation](https://developers.kakao.com/docs/latest/en/index).
 
-![Preview window for a KakaoTalk message.](https://www.braze.com/docs/assets/img/kakaotalk/preview_message.png?e87aa58de2b9fd7f081ae758dfb64b64)
+![Preview window for a KakaoTalk message.](https://www.braze.com/docs/assets/img/kakaotalk/preview_message.png?e87aa58de2b9fd7f081ae758dfb64b64){: width="1896" height="1248"}
 
 **Note:**
 

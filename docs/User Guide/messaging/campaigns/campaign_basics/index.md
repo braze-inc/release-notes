@@ -16,7 +16,7 @@ Because campaigns can be built uniquely depending on the messaging channel, you 
 
 *What are you trying to help the user do or understand?*
 
-Never underestimate the power of the name. Braze is built for collaboration, so this is an excellent time to get grounded in how you'll communicate goals with your team. For more on customer journeys, check out our [Mapping User Lifecycles](https://learning.braze.com/mapping-customer-lifecycles) Braze Learning course!
+Never underestimate the power of the name. Braze is built for collaboration, so this is an excellent time to get grounded in how you'll communicate goals with your team. To find who created a campaign and when it was created, see [Find a campaign's creator and creation date](https://www.braze.com/docs/user_guide/messaging/campaigns/manage_campaigns/search_campaigns#campaign-creator-and-creation-date). For more on customer journeys, check out our [Mapping User Lifecycles](https://learning.braze.com/mapping-customer-lifecycles) Braze Learning course!
 
 ### The "when": Create starting conditions
 

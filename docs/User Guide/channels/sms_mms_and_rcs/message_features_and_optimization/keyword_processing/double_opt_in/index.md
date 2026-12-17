@@ -71,8 +71,33 @@ User Import | Users aren't entered into the double opt-in workflow when their su
 User Update Step | Users can be entered into the double opt-in workflow when their subscription status is set through the User Update step and the optional parameter `use_double_opt_in_logic` is passed as `true`. If this parameter is omitted, users aren't entered into the double opt-in workflow.
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Subscription sources #subscription-sources" }
 
-## Multi-language support
-For inbound messages, double opt-in is supported for all languages defined in the subscription group. This means you can define your auto-responses in different languages and Braze will send the auto-response associated with a specific language when a matching keyword is received.
+## Shared phone numbers {#what-happens-if-multiple-users-have-the-same-phone-number}
 
-Users who enter the double opt-in workflow through subscription updates that occur outside of inbound messages (for example, SDK, REST API, Shopify) will only be sent the English keywords.
+When multiple user profiles share one phone number, Braze still attributes each inbound SMS to a single profile for triggers and auto-responses. Attribution doesn't check campaign or Canvas audience eligibility. Braze fires the inbound trigger for the attributed profile only, so if that profile isn't eligible, other eligible profiles that share the number still don't receive the trigger.
+
+Braze uses the following flow to choose the attributed profile:
+
+1. Use the profile that most recently received SMS from this number in the last 7 days, if one exists.
+2. Otherwise, use the profile that has a user alias of `phone` matching the phone number.
+3. Otherwise, use an arbitrary matching profile. This choice may not be consistent across inbound messages from the same phone number.
+
+If a conversational agent session is already open for one of the profiles that share the number, Braze attributes the inbound message to that profile instead.
+
+If you receive a `START` or `STOP` keyword from the shared phone number, all user profiles that share that number are subscribed and enabled for SMS or unsubscribed. This also applies to API state changes and to double opt-in keyword replies. For example, if multiple profiles with different external IDs have the same phone number, a subscription group state change through the API updates all profiles with that phone number, even if only one external ID is specified.
+
+Braze can also dedupe by phone number when sending SMS, so multiple eligible profiles that share a number don't each get a separate send for the same message.
+
+**Important:**
+
+
+If you stagger users into a Canvas and use different schedule times for each Canvas component, you can still send duplicate messages to the same email address or phone number.
+
+
+
+To prevent unnecessarily large updates, Braze updates a maximum of 100 user profiles that share an identifier when a subscription update is made. If more than 100 user profiles share the same phone number, not all profiles are updated.
+
+## Multi-language support
+For inbound messages, double opt-in is supported for all languages defined in the subscription group. This means you can define your auto-responses in different languages and Braze sends the auto-response associated with a specific language when a matching keyword is received.
+
+Users who enter the double opt-in workflow through subscription updates that occur outside of inbound messages (for example, SDK, REST API, Shopify) are only sent the English keywords.
 

@@ -1,16 +1,3 @@
-
-
-
-
-**Important:**
-
-
- is currently in early access. Contact your Braze account manager if you're interested in participating in the early access.
-
-
-
-
-
 ## How our translation endpoints work
 
 Our translation endpoints work with [multi-language composition](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/multi_language_settings), where a message can have different versions that can be rendered depending on the user receiving the message.

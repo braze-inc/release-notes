@@ -45,7 +45,7 @@ If the campaign approval workflow is turned on, Braze automatically approves cam
 5. Enter the send time. This sends the messages in the workspace time zone (or company time zone if the workspace has no override).
 6. Select **Next: Segments** to continue the setup.
 
-![Example schedule details.](https://www.braze.com/docs/assets/img/automated_ip_warming_schedule.png?7b389ddd98152762d1f87d91b709556e)
+![Example schedule details.](https://www.braze.com/docs/assets/img/automated_ip_warming_schedule.png?7b389ddd98152762d1f87d91b709556e){: width="1591" height="894"}
 
 ### Step 2: Select and rank segments
 
@@ -74,7 +74,7 @@ Use these engagement categories when you rank segments:
 | **No engagement** | Recipients with no engagement data. These are typically new users, or users who were previously engaged and are now dormant. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Engagement categories" }
 
-![Two segments selected to target for automated IP warming.](https://www.braze.com/docs/assets/img/automated_ip_warming_segment.png?e82f2aa9ba5112b012c9313b98a989f8)
+![Two segments selected to target for automated IP warming.](https://www.braze.com/docs/assets/img/automated_ip_warming_segment.png?e82f2aa9ba5112b012c9313b98a989f8){: width="1607" height="666"}
 
 The total number of emailable users across all selected segments must be greater than or equal to your **Target send volume**. When the available audience is smaller, some users receive more than one email template on the same day. For more information, see [Audience size and multiple sends per user](#audience-size-and-multiple-sends-per-user).
 
@@ -156,7 +156,7 @@ You can define up to four of the following conversion events to track. These con
 
 Next, select the conversion deadline, which is the maximum time that can pass between a user entering a campaign and the conversion event.
 
-![Conversion settings showing conversion event selection and conversion deadline.](https://www.braze.com/docs/assets/img/automated_ip_warming_conversions.png?b5d3a0791a53c1e85375e30c327b4201)
+![Conversion settings showing conversion event selection and conversion deadline.](https://www.braze.com/docs/assets/img/automated_ip_warming_conversions.png?b5d3a0791a53c1e85375e30c327b4201){: width="2816" height="1308"}
 
 ### Step 5: Review and launch
 
@@ -276,4 +276,4 @@ Downloading the data includes these standard email metrics:
 
 If a day includes multiple campaigns used to meet volume requirements, these are aggregated in the daily view.
 
-![IP warming tracker with send volume for the week of January 16.](https://www.braze.com/docs/assets/img/automated_ip_warming_example.png?c3d8d3dd518197dcfc53c0bbf8f1c19e)
+![IP warming tracker with send volume for the week of January 16.](https://www.braze.com/docs/assets/img/automated_ip_warming_example.png?c3d8d3dd518197dcfc53c0bbf8f1c19e){: width="1024" height="567"}

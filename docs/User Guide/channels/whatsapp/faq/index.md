@@ -26,7 +26,7 @@ After Embedded Signup, open [Meta Business Suite](https://business.facebook.com/
 #### Can I connect multiple Messaging accounts to Braze? 
 Yes, you can add up to 10 Messaging account connections per workspace, and each connection can be nested under a different Meta business portfolio.
 
-![Diagram of the Braze and WhatsApp ecosystem, showing how workspaces and WhatsApp Messaging account connections relate to each other: you can connect one subscription group to one phone number, multiple Messaging account connections to one workspace, and one workspace to multiple Meta Business Portfolios.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_braze_ecosystem.png?c48a73269371621db9598eb8dd726651) 
+![Diagram of the Braze and WhatsApp ecosystem, showing how workspaces and WhatsApp Messaging account connections relate to each other: you can connect one subscription group to one phone number, multiple Messaging account connections to one workspace, and one workspace to multiple Meta Business Portfolios.](https://www.braze.com/docs/assets/img/whatsapp/whatsapp_braze_ecosystem.png?c48a73269371621db9598eb8dd726651){: width="5118" height="5806"} 
 
 #### Can I change my Messaging account currency?
 No. Meta controls the currency for your Messaging account, and Braze can't change or convert it. To use a different currency, [create a separate Messaging account connection](https://www.braze.com/docs/user_guide/channels/whatsapp/whatsapp_setup) with that currency, or contact Meta support to ask whether they can update the currency on your existing account.

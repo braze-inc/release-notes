@@ -131,7 +131,7 @@ To limit risk, allow only the tools Operator needs.
     - To allow one tool, expand its group and turn on the tool in the **Allowed** column. To find a tool, use **Search tools**.
 3. Select **Save tool access**.
 
-![The Tools section of an MCP server's details page, with the Allow all tools toggle and the Read and Write groups expanded.](https://www.braze.com/docs/assets/img/operator/mcp_server_tools.png?9a2a3ef38b007e65a71073faceecd6cd)
+![The Tools section of an MCP server's details page, with the Allow all tools toggle and the Read and Write groups expanded.](https://www.braze.com/docs/assets/img/operator/mcp_server_tools.png?9a2a3ef38b007e65a71073faceecd6cd){: width="1024" height="534"}
 
 ### Servers that need extra setup
 
@@ -176,7 +176,7 @@ When a server is set up and you're connected, ask Operator for what you need. Yo
 
 To see which tools Operator used, expand the list of tools in its response.
 
-![An Operator response with the tool list expanded, showing the Notion tools that Operator used.](https://www.braze.com/docs/assets/img/operator/operator_mcp_tools_used.png?eaa8910b99aed0ddddffa11976f9fe42){:style="max-width:50%"}
+![An Operator response with the tool list expanded, showing the Notion tools that Operator used.](https://www.braze.com/docs/assets/img/operator/operator_mcp_tools_used.png?eaa8910b99aed0ddddffa11976f9fe42){: width="659" height="1024" style="max-width:50%;height:auto;"}
 
 ## Manage MCP servers
 
@@ -186,7 +186,7 @@ Go to **Agents** > **MCP Servers** to see every server your company has added. Y
 
 The list shows two statuses. **MCP status** applies to the server for your whole company, and only people with the "Edit MCP Servers" permission see it. **Connection status** applies to you alone.
 
-![The MCP Servers page listing servers with their MCP status and Connection status.](https://www.braze.com/docs/assets/img/operator/mcp_servers_list.png?b337e3483ff9553f29fac2f06c6d0c68)
+![The MCP Servers page listing servers with their MCP status and Connection status.](https://www.braze.com/docs/assets/img/operator/mcp_servers_list.png?b337e3483ff9553f29fac2f06c6d0c68){: width="1024" height="330"}
 
 | Column | Status | What it means |
 | --- | --- | --- |

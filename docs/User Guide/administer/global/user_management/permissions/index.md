@@ -213,12 +213,12 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | Campaigns | Launch Campaigns | Start, stop, pause, or resume existing campaigns |
 | Campaigns | Archive Campaigns | Move campaigns to archive |
 | Campaigns | Edit Campaigns | Create and update campaigns. This permission also lets users opt a specific campaign into or out of workspace-level messaging controls such as workspace quiet hours, Message Prioritization, and frequency capping. |
-| Campaigns | Approve and Deny Campaigns | Approve or deny campaigns. The [approval workflow for campaigns](https://www.braze.com/docs/user_guide/messaging/governance/approvals) must be turned on for this permission to apply. |
+| Campaigns | Approve and Deny Campaigns | Approve or deny campaigns. The [approval workflow for campaigns](https://www.braze.com/docs/user_guide/messaging/governance/approvals) must be enabled for this permission to apply. |
 | Canvas | View Canvases | View Canvases |
 | Canvas | Archive Canvases | Move Canvases to archive |
 | Canvas | Edit Canvases | Create and update Canvases. This permission also lets users opt a specific Canvas into or out of workspace-level messaging controls such as workspace quiet hours, Message Prioritization, and frequency capping. |
 | Canvas | Launch Canvases | Start, stop, pause, or resume existing Canvases |
-| Canvas | Approve and Deny Canvases | Approve or deny Canvases. The [approval workflow for Canvases](https://www.braze.com/docs/user_guide/messaging/governance/approvals) must be turned on for this permission to apply. |
+| Canvas | Approve and Deny Canvases | Approve or deny Canvases. The [approval workflow for Canvases](https://www.braze.com/docs/user_guide/messaging/governance/approvals) must be enabled for this permission to apply. |
 | Feature flags | View Feature Flags | View feature flags |
 | Feature flags | Archive Feature Flags | Move feature flags to archive |
 | Feature flags | Edit Feature Flags | Create and update feature flags |
@@ -227,6 +227,7 @@ Company-level MCP permissions control which MCP servers your company adds for Op
 | Landing pages | View Landing Pages | View landing pages |
 | Landing pages | Publish Landing Pages | Make a draft landing page active |
 | Landing pages | Edit Landing Page Drafts | Create and save landing page drafts |
+| Landing pages | Approve Landing Pages | Approve or deny landing pages. The [approval workflow for landing pages](https://www.braze.com/docs/user_guide/messaging/governance/approvals) must be enabled for this permission to apply. Publishing still requires the "Publish Landing Pages" permission. |
 | Message Archiving Settings | View Message Archiving Settings | View Message Archiving settings without making changes |
 | Message Archiving Settings | Edit Message Archiving Settings | Create and update Message Archiving settings |
 | Message Prioritization | View Message Prioritization Settings | View Message Prioritization settings without making changes |

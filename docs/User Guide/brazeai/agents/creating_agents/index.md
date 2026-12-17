@@ -58,7 +58,7 @@ The **Daily action credit cost limit** field specifies the maximum number of cre
 
 To manage cost, lower the daily invocation limit. For [bring-your-own (BYO)](https://www.braze.com/docs/user_guide/brazeai/agents/reference#option-2-bring-your-own-api-key) models, you can also switch to a lower-cost model or reduce the [thinking level](https://www.braze.com/docs/user_guide/brazeai/agents/reference#thinking-levels). **Braze Auto** does not support adjusting the thinking level. Track actual usage in **Settings** > **Billing** > **Credits Usage** > **Agent Console**.
 
-![Agent Console interface for creating a custom agent in Braze. The screen displays fields for entering the agent name and description, and selecting a model, and setting a daily invocation limit.](https://www.braze.com/docs/assets/img/ai_agent/create_custom_agent.png?39fb479ac0a363596cf85f72afac8863){: style="max-width:75%;"}
+![Agent Console interface for creating a custom agent in Braze. The screen displays fields for entering the agent name and description, and selecting a model, and setting a daily invocation limit.](https://www.braze.com/docs/assets/img/ai_agent/create_custom_agent.png?39fb479ac0a363596cf85f72afac8863){: width="703" height="635" style="max-width:75%;height:auto;"}
 
 ### Step 4: Write the instructions {#agent-instructions}
 
@@ -114,7 +114,7 @@ Fallback values are available for Canvas Step Agents only. In the **Output** sec
 
 Catalog Agents do not support configuring fallback values in Agent Console.
 
-![Agent Console Output configuration showing the Fallback output field for a Number schema.](https://www.braze.com/docs/assets/img/ai_agent/fallback_output.png?bac608914c057f670abbc1ea52192e34){: style="max-width:75%;"}
+![Agent Console Output configuration showing the Fallback output field for a Number schema.](https://www.braze.com/docs/assets/img/ai_agent/fallback_output.png?bac608914c057f670abbc1ea52192e34){: width="1024" height="662" style="max-width:75%;height:auto;"}
 
 For Canvas agents, fallback values support [Liquid](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid) templating so you can reference user attributes or context variables in the fallback text.
 
@@ -146,7 +146,7 @@ Test runs count toward your daily invocation limit.
 
 
 
-![Agent Console showing the Preview pane for testing a custom agent. The interface displays a Sample inputs field with example customer data, a Run test button, and a response area where the agent output appears.](https://www.braze.com/docs/assets/img/ai_agent/custom_agent_test.png?2ffd87c8e37ae78f18d0df00fcc5b275)
+![Agent Console showing the Preview pane for testing a custom agent. The interface displays a Sample inputs field with example customer data, a Run test button, and a response area where the agent output appears.](https://www.braze.com/docs/assets/img/ai_agent/custom_agent_test.png?2ffd87c8e37ae78f18d0df00fcc5b275){: width="2888" height="1528"}
 
 Review the output with a critical eye. Consider the following questions:
 

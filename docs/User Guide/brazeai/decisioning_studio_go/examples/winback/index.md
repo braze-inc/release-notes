@@ -63,7 +63,7 @@ The winback decisioning agent sends to one Braze segment. Build the entry rule, 
 | Financial services | No login or transaction in 60 or more days | A new login or transaction |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Lapse definitions by business type" }
 
-When someone comes back, they leave the segment and return to your usual programs. The winback decisioning agent reevaluates segment membership daily. For how to build the segment, see [Creating a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
+When someone comes back, they leave the segment and return to your usual programs. The winback decisioning agent reevaluates segment membership daily. For how to build the segment, see [Create a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
 
 ### Hand off email from an existing Canvas
 

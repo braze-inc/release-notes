@@ -1,4 +1,4 @@
-# [![Braze Learning course](https://www.braze.com/docs/assets/img/bl_icon3.png?5f6465f63e399dec15d7020b6f4d2452)](https://learning.braze.com/connected-content){: style="float:right;width:120px;border:0;" class="noimgborder"}Make a Connected Content API call
+# [![Braze Learning course](https://www.braze.com/docs/assets/img/bl_icon3.png?5f6465f63e399dec15d7020b6f4d2452){: width="1604" height="1622"}](https://learning.braze.com/connected-content){: style="float:right;width:120px;border:0;" class="noimgborder"}Make a Connected Content API call
 
 > Use Connected Content to insert any information accessible by API directly into messages you send to users. You can pull content either directly from your web server or from publicly accessible APIs.<br><br>This page covers how to make Connected Content API calls, advanced Connected Content use cases, error handling, and more.
 
@@ -200,11 +200,11 @@ Manage saved credentials at **Settings** > **Credential Management**. You can us
 
 If the URL requires basic authentication, Braze can store a username and password for you to use in your API call.
 
-![The Connected Content settings in the Braze dashboard.](https://www.braze.com/docs/assets/img/connected_content/basic_auth_mgmt.png?bf48985d22d67682d9d78eaf873ec479)
+![The Connected Content settings in the Braze dashboard.](https://www.braze.com/docs/assets/img/connected_content/basic_auth_mgmt.png?bf48985d22d67682d9d78eaf873ec479){: width="1600" height="141"}
 
 To add a new credential, select **Add credential** > **Basic authentication**. 
 
-!["Add credential" dropdown with the option to use basic authentication or token authentication.](https://www.braze.com/docs/assets/img/connected_content/add_credential_button.png?d2012f969d270528ec823aacf8df3669){: style="max-width:60%"}
+!["Add credential" dropdown with the option to use basic authentication or token authentication.](https://www.braze.com/docs/assets/img/connected_content/add_credential_button.png?d2012f969d270528ec823aacf8df3669){: width="994" height="456" style="max-width:60%;height:auto;"}
 
 Give your credential a name and enter the username and password.
 
@@ -212,7 +212,7 @@ The **Allowed domain** field is optional for basic authentication used with Conn
 
 If you enter a domain, Braze restricts the credential to that domain and all its subdomains, including for Connected Content calls. Before adding a domain to an existing credential, check the destinations of calls that already use it. For more information, see [Choose an allowed domain](#choose-an-allowed-domain).
 
-![The "Create New Credential" window with the option to enter a name, username, and password.](https://www.braze.com/docs/assets/img/connected_content/basic_auth_token.png?69afae4a7515c6e0edfe5bdcd38a4829){: style="max-width:60%"}
+![The "Create New Credential" window with the option to enter a name, username, and password.](https://www.braze.com/docs/assets/img/connected_content/basic_auth_token.png?69afae4a7515c6e0edfe5bdcd38a4829){: width="1090" height="1000" style="max-width:60%;height:auto;"}
 
 You can then use this basic authentication credential in your API calls by referencing the token's name:
 
@@ -237,7 +237,7 @@ When using Braze Connected Content, you may find that certain APIs require a tok
 
 To add a credential that holds token values, select **Add credential** > **Token authentication**. Then, add the key-value pairs for your API call headers and the **Allowed domain**. A domain is required for token authentication. The credential can be used with that domain and all its subdomains. Review [Choose an allowed domain](#choose-an-allowed-domain) before saving.
 
-![An example token "token_credential_abc" with token authentication details.](https://www.braze.com/docs/assets/img/connected_content/token_auth.png?4ec320d4c59fc12e0189ffcc042b93ba){: style="max-width:60%"}
+![An example token "token_credential_abc" with token authentication details.](https://www.braze.com/docs/assets/img/connected_content/token_auth.png?4ec320d4c59fc12e0189ffcc042b93ba){: width="793" height="1024" style="max-width:60%;height:auto;"}
 
 You can then use this credential in your API calls by referencing the credential name:
 

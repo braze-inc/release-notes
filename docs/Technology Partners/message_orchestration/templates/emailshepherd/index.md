@@ -43,13 +43,13 @@ This is a one-time setup. After you create the connector, EmailShepherd uses the
 3. Enter your API key and select your Braze instance.
 4. Select **Create Connector** to save the connection.
 
-![EmailShepherd connector form with Braze instance and API key fields](https://www.braze.com/docs/assets/img_archive/emailshepherd_step1.png?d5f08f8ee00d2982e1043f25139b45d6){: style="max-width:60%;"}
+![EmailShepherd connector form with Braze instance and API key fields](https://www.braze.com/docs/assets/img_archive/emailshepherd_step1.png?d5f08f8ee00d2982e1043f25139b45d6){: width="1024" height="896" style="max-width:60%;height:auto;"}
 
 ### Step 2: Export an email from EmailShepherd
 
 In EmailShepherd, locate an email that you want to export to Braze. Make sure it's published, then select **Export**.
 
-![EmailShepherd email editor with the Export action](https://www.braze.com/docs/assets/img_archive/emailshepherd_step2.png?7c7d02753a2acc472ee6a4fd5d4c8629){: style="max-width:60%;"}
+![EmailShepherd email editor with the Export action](https://www.braze.com/docs/assets/img_archive/emailshepherd_step2.png?7c7d02753a2acc472ee6a4fd5d4c8629){: width="1024" height="511" style="max-width:60%;height:auto;"}
 
 ### Step 3: Configure and publish to Braze
 
@@ -58,7 +58,7 @@ In EmailShepherd, locate an email that you want to export to Braze. Make sure it
 3. Confirm the **Locale** and enter a **Template name** for the email in Braze.
 4. Select **Start export**.
 
-![EmailShepherd export page with Braze connector, image hosting, and template name fields](https://www.braze.com/docs/assets/img_archive/emailshepherd_step3.png?23167b28bd03b92ae074d03aa3a9b550){: style="max-width:60%;"}
+![EmailShepherd export page with Braze connector, image hosting, and template name fields](https://www.braze.com/docs/assets/img_archive/emailshepherd_step3.png?23167b28bd03b92ae074d03aa3a9b550){: width="1024" height="938" style="max-width:60%;height:auto;"}
 
 ## Use the integration
 

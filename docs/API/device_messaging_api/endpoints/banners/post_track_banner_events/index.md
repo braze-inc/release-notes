@@ -1,4 +1,4 @@
-<div id='api_mlvfbsgwthim' class='api_div' data-search-keywords='track banner analytics events external_user_id app_id app_version events id event_type timestamp events_processed message errors type index'>
+<div id='api_ndvkvzuaccrt' class='api_div' data-search-keywords='track banner analytics events external_user_id app_id app_version events id event_type timestamp events_processed message errors type index'>
 <h1 id="track-banner-analytics-events">Track Banner analytics events</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/v1/device-messaging/banners/track</p>
@@ -29,7 +29,7 @@
 
 <h2 id="rate-limit">Rate limit</h2>
 
-<p>Rate limits apply per workspace. If you exceed the rate limit, Braze returns a <code class="language-plaintext highlighter-rouge">429</code> status code. When available, use the <code class="language-plaintext highlighter-rouge">X-RateLimit-Limit</code>, <code class="language-plaintext highlighter-rouge">X-RateLimit-Remaining</code>, <code class="language-plaintext highlighter-rouge">X-RateLimit-Reset</code>, and <code class="language-plaintext highlighter-rouge">X-RateLimit-Retry-After</code> response headers to monitor your usage and determine when to retry.</p>
+<p>The default rate limit is 16,000 requests per minute per workspace. If you exceed the rate limit, Braze returns a <code class="language-plaintext highlighter-rouge">429</code> status code. When available, use the <code class="language-plaintext highlighter-rouge">X-RateLimit-Limit</code>, <code class="language-plaintext highlighter-rouge">X-RateLimit-Remaining</code>, <code class="language-plaintext highlighter-rouge">X-RateLimit-Reset</code>, and <code class="language-plaintext highlighter-rouge">X-RateLimit-Retry-After</code> response headers to monitor your usage and determine when to retry.</p>
 
 <p>For more information, see <a href="/docs/api/device_messaging_api/rate_limits">Device Messaging API rate limits</a>.</p>
 

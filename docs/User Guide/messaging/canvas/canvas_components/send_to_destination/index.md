@@ -58,7 +58,7 @@ Use this step to add users from a Canvas to a Decisioning Studio Go agent. For h
 
 Set up the agent and its segment before you select the destination:
 
-1. Create a segment for the agent's entry audience. For more information, see [Creating a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
+1. Create a segment for the agent's entry audience. For more information, see [Create a segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment).
 2. In the agent's **Entry audience**, select that segment and select **Add directly to the audience**.
 3. On the segment, add a filter group. Select `Cohort membership` > `Decisioning Studio Agent`, then include this agent.
 4. In the Send to Destination step, select **Decisioning Studio agent** in **Destination type**. Then select the agent in **Destination**.
