@@ -8,12 +8,12 @@ Match your symptom in the table to navigate to the relevant section.
 
 | Symptom | Go to |
 | --- | --- |
-| `4XX` client error in Message Activity Log | [4XX errors](#4xx-errors) |
+| `4XX` client error in Messaging Observability | [4XX errors](#4xx-errors) |
 | `5XX` server error or timeout | [5XX errors](#5xx-errors) |
 | `598 Host Unhealthy` or requests halted briefly | [Unhealthy host detection](#unhealthy-host-detection) |
 | Connected Content renders blank in preview or send | [Connected Content returns no response body](#connected-content-returns-no-response-body) |
 | Need to inspect a Connected Content request in preview | [Connected Content Debugger](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/debugger) |
-| Automated error email from Braze | [Automated emails and Message Activity Log entries](#automated-emails-and-message-activity-log-entries) |
+| Automated error email from Braze | [Automated emails and Messaging Observability](#automated-emails-and-messaging-observability) |
 | Need webhook failure events in Currents | [Additional failure insights in Braze Currents](#additional-failure-insights-in-braze-currents) |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Webhook and Connected Content symptom" }
 
@@ -28,7 +28,7 @@ To retry a failed Connected Content call, add the `:retry` option, and see [Conn
 
 Use this workflow when a webhook or Connected Content request fails or renders incorrectly. Start at step 1.
 
-1. Open the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log) and note the error code, timestamp, and endpoint URL.
+1. Open [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability), filter the **Event log** to **Webhook failed** or **Connected Content failed**, and select **View** on a row to note the error, timestamp, and endpoint.
 2. For `4XX` errors, verify request syntax, authentication headers, URL path, and HTTP method against the endpoint documentation.
 3. For `5XX` errors, check endpoint health, rate limits, and whether Braze flagged the host as unhealthy.
 4. For Connected Content, preview the message for a test user. Use the [Connected Content Debugger](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/debugger) to inspect the request and response, and confirm Liquid doesn't resolve to blank or JSON-breaking values.
@@ -159,7 +159,7 @@ table td {
 
 Here are tips for troubleshooting common `5XX` errors:
 
-- Review the error message for specific details available in the **Message Activity Log**. For webhooks, go to the **Performance Over Time** section on the Braze home page and select the statistics for webhooks. From here, you can find the timestamp that indicates when the errors occurred.
+- Review the failure details in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability). For webhooks, go to the **Performance Over Time** section on the Braze home page and select the statistics for webhooks. From here, you can find the timestamp that indicates when the errors occurred.
 - Make sure you're not sending too many requests that overload the endpoint. You can send in batches or adjust the rate limit to check if this reduces any errors.
 
 ## Unhealthy host detection {#unhealthy-host-detection}
@@ -188,9 +188,9 @@ If a Connected Content call renders as blank in your message preview or send, us
 
 - **Non-breaking spaces in the URL:** Braze strips non-breaking spaces (`&nbsp;` or Unicode `U+00A0`) from Connected Content URLs before making the request. If your URL was copied from a document or dashboard field that inserted non-breaking spaces between characters, the request may fail or return no usable body. Re-type the URL in plain text or remove hidden spaces, then preview again.
 - **Redirect responses (`3xx`):** Connected Content does not follow redirects. Only `2xx` responses are treated as successful, so a `301` or `302` can render blank even when the same URL works in Postman. Use the final destination URL, or configure the endpoint to return a `2xx` response (typically `200`) at the URL Braze calls. See [Why does Connected Content fail when my endpoint returns a redirect?](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/making_an_api_call#why-does-connected-content-fail-when-my-endpoint-returns-a-redirect-301-or-302).
-- **HTTP errors and empty bodies:** For status codes outside the `2xx` range or blocked hosts, Connected Content renders an empty string. The message still sends unless you abort it in Liquid or retries are exhausted. See [HTTP response behavior](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/making_an_api_call#http-response-behavior) and review failures in the **Message Activity Log**.
+- **HTTP errors and empty bodies:** For status codes outside the `2xx` range or blocked hosts, Connected Content renders an empty string. The message still sends unless you abort it in Liquid or retries are exhausted. See [HTTP response behavior](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/making_an_api_call#http-response-behavior) and review failures in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability).
 
-## Automated emails and Message Activity Log entries {#automated-emails-and-message-activity-log-entries}
+## Automated emails and Messaging Observability {#automated-emails-and-messaging-observability}
 
 ### Setting up automated emails
 
@@ -222,9 +222,9 @@ To sign up to receive these emails, do the following:
 1. Go to **Settings** > **Admin Settings** > **Notification Preferences**.
 2. Select **Connected Content Errors** and **Webhook Errors** in the **Canvas & Campaigns** section.
 
-### Message Activity Log entries
+### Messaging Observability {#messaging-observability}
 
-If a failure occurs, there is at least one entry in the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log) related to it. If the request is retried and eventually succeeds, those details are available in Currents and Snowflake Data Share. Note that even if a request eventually succeeds after a retry, the errors can still trigger the automated email.
+If a message fails because of a webhook or Connected Content error, the failure appears in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) as **Webhook failed** or **Connected Content failed**. Connected Content failures are counted only after the maximum number of retries. If the request is retried and eventually succeeds, those details are available in Currents and Snowflake Data Share. Note that even if a request eventually succeeds after a retry, the errors can still trigger the automated email.
 
 ### Additional failure insights in Braze Currents {#additional-failure-insights-in-braze-currents}
 

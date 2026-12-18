@@ -1,4 +1,4 @@
-<div id='api_urpieicbzsnd' class='api_div' data-search-keywords='edit multiple catalog items'>
+<div id='api_jkpglayxeegz' class='api_div' data-search-keywords='edit multiple catalog items'>
 <h1 id="edit-multiple-catalog-items">Edit multiple catalog items</h1>
 <div class="api_type"><div class="method patch ">patch</div>
 <p>/catalogs/{catalog_name}/items</p>
@@ -7,6 +7,8 @@
 <blockquote>
   <p>Use this endpoint to edit multiple existing items in your catalog.</p>
 </blockquote>
+
+<p>Include only the fields you want to change. Braze updates those fields and leaves the other fields on each item as they are.</p>
 
 <p>Each request can support up to 50 items. This endpoint is asynchronous.</p>
 

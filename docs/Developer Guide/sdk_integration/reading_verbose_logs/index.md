@@ -140,7 +140,7 @@ When a push notification is tapped, the SDK logs the processing and click events
 
 
 ```
-Processing push notification:
+Processed push notification:
 - date: <TIMESTAMP>
 - silent: false
 - userInfo: {
@@ -421,7 +421,7 @@ Opening '<DEEP_LINK_URL>':
 - extras: { ... }
 ```
 
-Where `<SOURCE_CHANNEL>` is one of: `notification`, `inAppMessage`, or `contentCard`.
+Where `<SOURCE_CHANNEL>` is one of: `notification`, `inAppMessage`, `contentCard`, or `banner`.
 
 
 
@@ -484,7 +484,7 @@ Filter for requests to your configured Braze endpoint (for example, sdk.iad-01.b
 
 
 ```
-[http] request POST: <YOUR_BRAZE_ENDPOINT>
+[http] request POST <YOUR_BRAZE_ENDPOINT>/<PATH>
 - Headers:
   - Content-Type: application/json
   - X-Braze-Api-Key: <REDACTED>
@@ -505,10 +505,10 @@ Making request(id = <REQUEST_ID>) to <YOUR_BRAZE_ENDPOINT>
 
 ### What to check
 
-- **API key**: Verify `XBraze-ApiKey` matches your workspace's API key.
+- **API key**: Verify `X-Braze-Api-Key` matches your workspace's API key. On Swift, the key appears as `<REDACTED>` only when `configuration.logger.redactSecrets` is `true`. The default is `false`.
 - **Endpoint**: Confirm the request URL matches your configured SDK endpoint.
-- **Retry attempts**: `XBraze-Req-Attempt` greater than 1 indicates the SDK is retrying a failed request, which may signal connectivity issues.
-- **Rate limiting**: `XBraze-Req-Tokens-Remaining` shows the remaining request tokens. A low count may indicate the SDK is approaching rate limits.
+- **Retry attempts**: `X-Braze-Req-Attempt` greater than 1 indicates the SDK is retrying a failed request, which may signal connectivity issues.
+- **Rate limiting**: `X-Braze-Req-Tokens-Remaining` shows the remaining request tokens. A low count may indicate the SDK is approaching rate limits.
 - **Missing requests**: On Android, if you don't see a request to the Braze endpoint after session start, verify your API key and endpoint configuration.
 
 ## Common event abbreviations

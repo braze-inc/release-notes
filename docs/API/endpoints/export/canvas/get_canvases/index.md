@@ -1,4 +1,4 @@
-<div id='api_hddgjoxxuboi' class='api_div' data-search-keywords='export canvas list'>
+<div id='api_iqfvtviagprm' class='api_div' data-search-keywords='export canvas list'>
 <h1 id="export-canvas-list">Export Canvas list</h1>
 <div class="api_type"><div class="method get ">get</div>
 <p>/canvas/list</p>
@@ -10,7 +10,7 @@
 
 <p>Canvases are returned in groups of 100 sorted by time of creation (oldest to newest by default).</p>
 
-<p>Archived Canvases will not be included in the API response unless the <code class="language-plaintext highlighter-rouge">include_archived</code> field is specified. Canvases that are stopped but not archived, however, will be returned by default.</p>
+<p>Archived Canvases will not be included in the API response unless the <code class="language-plaintext highlighter-rouge">include_archived</code> field is specified or <code class="language-plaintext highlighter-rouge">status</code> is <code class="language-plaintext highlighter-rouge">archived</code>. Canvases that are stopped but not archived, however, will be returned by default.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#e6c150d7-fceb-4b10-91e2-a9ca4d5806d1">View in Postman</a></p>
 

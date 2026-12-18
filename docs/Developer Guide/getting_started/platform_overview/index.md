@@ -84,7 +84,7 @@ After you have defined a segment, Braze messaging tools allow you to engage with
 
 ### Customizable components
 
-<div class='swiper swiper-container' id='gallery_xlmgoqrgwods'><div class='swiper-wrapper'>
+<div class='swiper swiper-container' id='gallery_waycjxekxhdo'><div class='swiper-wrapper'>
 <div class='swiper-slide'><img class='swiper-image swiper-popover' src='/docs/assets/img/getting-started/crawl-example.png'/>
 <div class='swiper-description'><p><br /> All Braze components are crafted to be accessible, adaptive, and customizable. You can start with Braze by using the default <code class="language-plaintext highlighter-rouge">BrazeUI</code> components and customizing them to suit your brand needs and use case.</p>
 </div></div>
@@ -95,7 +95,7 @@ After you have defined a segment, Braze messaging tools allow you to engage with
 <div class='swiper-description'><p><br /> You can also create completely custom components to control what your messaging looks like, how it behaves, and how they interact with other messaging channels (for example, triggering a Content Card based on a push notification). Braze provides SDK methods to allow you to log metrics like impressions, clicks, and dismissals in the Braze dashboard. Each messaging channel has an analytics article to help facilitate this.</p>
 </div></div>
 </div><div class='swiper-pagination'></div><div class='swiper-button-next'></div><div class='swiper-button-prev'></div></div>
-<script type='text/javascript'>document.addEventListener('DOMContentLoaded',function(){new Swiper('#gallery_xlmgoqrgwods', {slidesPerView: 'auto',spaceBetween: 30,loop: false, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev'}});});</script>
+<script type='text/javascript'>document.addEventListener('DOMContentLoaded',function(){new Swiper('#gallery_waycjxekxhdo', {slidesPerView: 'auto',spaceBetween: 30,loop: false, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev'}});});</script>
 
 <br>
 <br>
@@ -117,7 +117,7 @@ You'll work on many technical areas within Braze. Here are useful resources to b
 | [iOS (Swift) SDK GitHub Repository](https://github.com/braze-inc/braze-swift-sdk) | The Swift SDK GitHub repository. |
 | [iOS (Swift) SDK Reference](https://braze-inc.github.io/braze-swift-sdk/) | Class documentation for the iOS SDK. |
 | [Web SDK GitHub Repository](https://github.com/braze-inc/braze-web-sdk) | The Web SDK GitHub repository. |
-| [Web SDK Reference](https://js.appboycdn.com/web-sdk/5.0/doc/modules/braze.html) | Class documentation for the iOS SDK. |
+| [Web SDK Reference](https://js.appboycdn.com/web-sdk/5.0/doc/modules/braze.html) | Class documentation for the Web SDK. |
 | [SDK Changelogs](https://www.braze.com/docs/developer_guide/changelogs) | Braze has predictable monthly releases, in addition to releases for any critical issues and major OS updates. |
 | [Braze API Postman Collection](https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest) | Download our Postman collection here.  |
 | [Braze System Status Monitor](https://braze.statuspage.io/) | Our status page is updated whenever there are incidents or outages. Go to this page to subscribe to alerts. |

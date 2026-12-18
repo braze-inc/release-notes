@@ -49,6 +49,8 @@ Users in the campaign control group are part of the capped audience and count to
 
 Users who are frequency capped on every channel don't count toward **Maximum sends**.
 
+When the eligible audience exceeds **Maximum sends**, Braze selects a subset of eligible users effectively at random. Braze does not prioritize users by recency, engagement, or other profile attributes, so each eligible user has an approximately equal chance of being selected.
+
 **Note:**
 
 

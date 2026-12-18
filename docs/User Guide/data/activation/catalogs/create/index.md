@@ -24,7 +24,7 @@ The following table lists the supported catalog data types and how they can be c
 | String       | A sequence of characters.                     | ✅ Yes                    | ✅ Yes                     |
 | Number       | A numeric value, either integer or float.     | ✅ Yes                    | ✅ Yes                     |
 | Boolean      | A `true` or `false` value.                    | ✅ Yes                    | ✅ Yes                     |
-| Time         | A string formatted in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.                        | ✅ Yes                    | ✅ Yes                     |
+| Time         | An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) string or a Unix timestamp in seconds.                        | ✅ Yes                    | ✅ Yes                     |
 | Geolocation  | A `[longitude, latitude]` coordinate array. Latitude must be between -90 and 90; longitude must be between -180 and 180. For example, `[-73.988103, 40.779109]`. | ✅ Yes                    | ✅ Yes                     |
 | JSON object  | A nested object with key-value pairs. Can be displayed in the platform but can only be created or updated through the API or CDI.         | ⛔ No                     | ✅ Yes                     |
 | String array | A list of strings. Can be displayed in the platform but can only be created or updated through the API or CDI. Maximum of 100 elements. | ⛔ No                     | ✅ Yes                     |
@@ -44,7 +44,7 @@ Before you upload your CSV file, ensure that your CSV file meets the following r
 |-----------------|---------|
 | Headers | The first column in the CSV file must be named `id`, and each row must have a unique `id` value. |
 | Columns | A CSV file can have a maximum of 1,000 fields (columns), and each column name can be up to 250 characters long. |
-| File size | For Free plans, the total size of all CSV files across a company is limited to 500 MB. For Pro plans, the maximum file size for a single CSV file is 2 GB. |
+| File size | Each CSV file can be up to 100&nbsp;MB on the free version and up to 2&nbsp;GB on Catalogs Pro. Stored catalog data has a separate limit. See [Catalog storage](#tiers). |
 | Field values | Each cell (field value) can contain up to 5,000 characters. |
 | Valid characters | The `id` column and all header values can only contain letters, numbers, hyphens, and underscores. |
 | Data types | Supported data types for CSV uploads include string, number, boolean, time, and geolocation. For the full list of data types, including those available only through the API and CDI, refer to [Supported data types](#supported-data-types). |
@@ -270,15 +270,30 @@ When naming your catalog, you can also use templates in a catalog name. This let
 
 ## Managing catalogs
 
-### In the dashboard
+### Update a catalog from a CSV {#update-a-catalog-from-a-csv}
 
-To update your catalog after uploading a CSV or creating a catalog in the browser, select **Update Catalog > Upload CSV**, then select whether to update, add, or delete items in your catalog.
+To change an existing catalog, select **Edit catalog** > **Upload CSV**, then choose how Braze applies the file.
+
+| Update type | What happens |
+| --- | --- |
+| **Update Items** | Braze updates items whose `id` is already in the catalog. The item count stays the same. Rows with an `id` that is not in the catalog are not added. |
+| **Add Items** | Braze adds items whose `id` is not in the catalog. The item count increases by the number of new rows. Rows whose `id` is already in the catalog stay as they are. |
+| **Delete Items** | Braze removes items whose `id` is in the file. The file only needs an `id` column. |
+{: .reset-td-br-1 .reset-td-br-2 role="presentation"}
+
+For **Update Items** and **Add Items**, the CSV columns have to match the catalog fields exactly, including `id` as the first column. If a column is missing, extra, or in a different order, Braze rejects the file. A blank cell replaces the stored value for that field with an empty value.
+
+After you start the upload, Braze processes the file before the catalog can be edited again. **Edit catalog** stays unavailable until processing finishes.
 
 ### Using the REST API
 
 As you build more catalogs, you can also use the [List catalogs endpoint](https://www.braze.com/docs/api/endpoints/catalogs/catalog_management/synchronous/get_list_catalogs) to return a list of the catalogs in a workspace.
 
 The REST API supports all [catalog data types](#supported-data-types), including JSON objects and string arrays. JSON objects and string arrays can only be created or updated through the REST API.
+
+An edit request changes only the fields you send, and the other fields on the item stay as they are. See [PATCH: Edit multiple catalog items](https://www.braze.com/docs/api/endpoints/catalogs/catalog_items/asynchronous/patch_catalog_items_bulk).
+
+A replace request replaces each item. The stored item contains only the fields in the request. See [PUT: Replace multiple catalog items](https://www.braze.com/docs/api/endpoints/catalogs/catalog_items/asynchronous/put_update_catalog_items).
 
 ### Using Cloud Data Ingestion
 
@@ -292,7 +307,7 @@ For example, if you want to edit an individual catalog item, you can use the [`/
 
 ## Catalog storage {#tiers}
 
-The free version of catalogs supports CSV file sizes of up to 500 MB for all CSV files combined across your company, whereas the Catalogs Pro version supports CSV file sizes of up to 2 GB for a single CSV file.
+Each CSV file can be up to 100&nbsp;MB on the free version and up to 2&nbsp;GB on Catalogs Pro. That limit is the size of one file, separate from how much catalog data your company can store.
 
 **Important:**
 
@@ -307,7 +322,7 @@ The storage size for the free version of catalogs is up to 500&nbsp;MB. You can 
 
 #### Catalogs Pro
 
-At a company level, the maximum storage for Catalogs Pro is based on the size of catalog data. The storage size options are: 5&nbsp;GB, 10&nbsp;GB, or 15&nbsp;GB. Note that the free version's storage (500&nbsp;MB) is included in each of these plans.
+Catalogs Pro adds storage in increments of 5&nbsp;GB, up to 60&nbsp;GB, on top of the free 500&nbsp;MB. The stored amount is the size of the catalog data, which can differ from the size of the CSV files you upload.
 
 ## Specifications
 

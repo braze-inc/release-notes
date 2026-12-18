@@ -50,6 +50,8 @@ The Braze SDK caches data (sessions, custom events, etc.) and uploads it periodi
 |Poor    |60 Seconds|
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Data upload and download" }
 
+The Swift SDK does not vary the flush interval by network connection quality. It uses a base flush interval of 10 seconds.
+
 If there is no network connection, data is cached locally on the device until the network connection is re-established. When the connection is re-established, the data will be uploaded to Braze.
 
 Braze sends data to the SDK at the beginning of a session based on which segments the user falls into at the time of the session. The new in-app messages will not be updated during the session. However, user data during the session will be continually processed as it is sent from the client. For example, a lapsed user (last used the app more than 7 days ago) will still receive content targeted at lapsed users on their first session back in the app.

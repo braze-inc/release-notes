@@ -1,4 +1,4 @@
-<div id='api_bjlokhiazbxj' class='api_div' data-search-keywords='replace catalog items'>
+<div id='api_ghqtlkwpndqb' class='api_div' data-search-keywords='replace catalog items'>
 <h1 id="replace-catalog-items">Replace catalog items</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/catalogs/{catalog_name}/items</p>
@@ -8,7 +8,9 @@
   <p>Use this endpoint to replace multiple items in your catalog.</p>
 </blockquote>
 
-<p>If a catalog item doesn’t exist, this endpoint will create the item in your catalog. Each request can support up to 50 catalog items. This endpoint is asynchronous.</p>
+<p>The stored item contains only the fields in the request.</p>
+
+<p>If a catalog item doesn’t exist, this endpoint creates the item in your catalog. Each request can support up to 50 catalog items. This endpoint is asynchronous.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#ab30a4fc-60bc-4460-885c-1b92af8bc061">View in Postman</a></p>
 

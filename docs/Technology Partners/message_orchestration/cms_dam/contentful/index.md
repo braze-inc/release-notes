@@ -132,7 +132,7 @@ Media fields also expose `title`, `description`, `contentType`, `fileName`, `siz
 | --- | --- |
 | "A valid Contentful API key is required" during installation | Confirm the key is a Content Delivery API (CDA) key with read access, and that it belongs to the space you are installing into. |
 | Liquid tags render as blank in a Braze preview | Check that the entry is published, that the field has content, and that the locale in the tag matches a locale configured on the entry. |
-| Connected Content call returns an error in Braze | Verify the Space ID, environment, and access token in the generated call, and test the endpoint directly. Braze logs Connected Content errors in the message activity log. |
+| Connected Content call returns an error in Braze | Verify the Space ID, environment, and access token in the generated call, and test the endpoint directly. Braze reports Connected Content failures in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability). |
 | Content Block does not appear in Braze | Confirm the Braze REST API key has the required Content Block permissions and that the REST endpoint matches your Braze instance. |
 | Fields in a reference list return empty values | Check whether the list contains multiple content types; loop over the list rather than accessing by index. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Troubleshooting" }

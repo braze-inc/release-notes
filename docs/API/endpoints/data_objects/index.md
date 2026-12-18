@@ -17,6 +17,9 @@ This section maps each endpoint to its required permission so you can scope API 
 | `data_objects.create` | Object create |
 | `data_objects.update` | Object replace and update |
 | `data_objects.delete` | Object delete |
+| `data_objects.fields.create` | Add fields to data object types and relationship types |
+| `data_objects.fields.update` | Update field display labels |
+| `data_objects.fields.delete` | Remove fields from data object types and relationship types |
 | `data_objects.user_relationships.read` | User relationship reads |
 | `data_objects.user_relationships.create` | User relationship create |
 | `data_objects.user_relationships.update` | User relationship replace and update |
@@ -163,6 +166,93 @@ This section defines the key identifiers used across all Data Objects endpoints.
 - `object_id`: Your object identifier, unique within a type.
 - `user`: The user on a user relationship write request, identified by exactly one of `external_id`, `braze_id`, `alias`, `email`, or `phone`.
 - `attributes`: Field-name-keyed object or relationship data validated against the configured schema.
+
+## Relationship fields
+
+This section explains how to add and manage custom fields on relationship types through the API.
+
+Before you write attributes to a relationship, you must define a field for each attribute on the relationship type. Out of the box, `account_user` has one field (`role`) and `subaccount` has none.
+
+You can add fields to existing relationship types, but you can't create new ones.
+
+### Managing relationship fields
+
+Use these endpoints to list, add, update, and remove fields on a relationship type. The dashboard UI for relationship fields is rolling out gradually.
+
+#### User relationship fields
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/data_objects/types/{type_name}/user_relationship_types/{rel_kind}/fields` | List the fields on a user relationship type |
+| `POST` | `/data_objects/types/{type_name}/user_relationship_types/{rel_kind}/fields` | Add a field to a user relationship type |
+| `PATCH` | `/data_objects/types/{type_name}/user_relationship_types/{rel_kind}/fields/{field_name}` | Update a field's display label |
+| `DELETE` | `/data_objects/types/{type_name}/user_relationship_types/{rel_kind}/fields/{field_name}` | Remove a field from a user relationship type |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="User relationship field endpoints" }
+
+#### Object relationship fields
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/data_objects/types/{type_name}/object_relationship_types/{rel_kind}/fields` | List the fields on an object relationship type |
+| `POST` | `/data_objects/types/{type_name}/object_relationship_types/{rel_kind}/fields` | Add a field to an object relationship type |
+| `PATCH` | `/data_objects/types/{type_name}/object_relationship_types/{rel_kind}/fields/{field_name}` | Update a field's display label |
+| `DELETE` | `/data_objects/types/{type_name}/object_relationship_types/{rel_kind}/fields/{field_name}` | Remove a field from an object relationship type |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Object relationship field endpoints" }
+
+### Field requirements
+
+When adding a field with `POST`, send a JSON body with these fields:
+
+- `name` (required): The field name. Follows the same rules as custom field names: letters, numbers, and underscores only, and can't start with an underscore.
+- `data_type` (required): One of `string`, `number`, `integer`, `boolean`, or `date`.
+- `display_label` (required): The label shown in the dashboard.
+- `required` (optional): Whether the field is required. Defaults to `false`.
+
+The `PATCH` endpoint changes `display_label` only. The name and data type can't change once a field is added.
+
+Don't use the reserved names `id`, `external_id`, `object_id`, or `display_name` for field names.
+
+### Example: Add and use a custom field
+
+```json
+POST /data_objects/types/account/user_relationship_types/account_user/fields
+{
+  "name": "team_seat_type",
+  "data_type": "string",
+  "display_label": "Team seat type"
+}
+```
+
+After the field is defined, write a value to it:
+
+```json
+PATCH /data_objects/objects/account/acct_123/users
+{
+  "user": { "external_id": "user_456" },
+  "rel_kind": "account_user",
+  "attributes": { "role": "admin", "team_seat_type": "admin" }
+}
+```
+
+### Errors
+
+| Status | Error `id` | Meaning |
+|---|---|---|
+| `404` | `data-object-type-not-found` | The data object type or relationship type doesn't exist |
+| `409` | `duplicate-field` | A field with that name already exists on the relationship type |
+| `422` | `data-object-field-limit-exceeded` | The relationship type has reached the 25-field limit |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Relationship field API errors" }
+
+### Field limits
+
+Each relationship type can have up to 25 fields. This limit is separate from the 500-field limit on data object types. The 25-field limit for relationship types matches the "Fields per relationship type" row in [Product limits](#product-limits).
+
+### Unrecognized attribute behavior
+
+When you send a relationship write request with an attribute that isn't a defined field:
+
+- The single-record endpoints (`POST`, `PUT`, `PATCH`) return `400` with error `id` `unknown-attribute`.
+- The bulk endpoints (`PUT` for bulk create or replace) return `202` and queue the batch. When Braze processes the record, it records a `data-object-schema-mismatch` processing failure for that record.
 
 ## How relationships work
 

@@ -311,9 +311,7 @@ Webhooks rely on Braze servers making requests to an external endpoint, and erro
 - Test your webhook for syntax errors
 - Ensure personalized variables have default values
 
-If your webhook fails to send, an error message gets logged to the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log), and includes details like the error timestamp, app name, and details about the error.
-
-![Webhook error with the message "An active access token must be used to query information about the current user".](https://www.braze.com/docs/assets/img_archive/webhook-error.png?27ca392cc5bec5126e9ab4375324438e)
+If your webhook fails to send, the failure appears in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) as **Webhook failed**. In the **Event log**, select **View** on the row to see details about the failure, such as the timestamp and the error.
 
 If the error message is not clear enough regarding the source of the error, you should check the documentation of the API endpoint you're using. These typically provide an explanation of the error codes the endpoint uses as well as what they're typically caused by.
 
@@ -346,7 +344,7 @@ Each webhook request is allowed 120 seconds before it times out.
 **Note:**
 
 
-If webhook sends appear to be missing from analytics, open the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log) for the campaign or Canvas step. Braze retries only certain responses (for example `408`, `429`, and `5XX`)—most other `4XX` client errors, including `401 Unauthorized`, are **not** retried. For the full response table, see [Response codes and retry logic](#response-codes-and-retry-logic).
+If webhook sends appear to be missing from analytics, open [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) for the campaign or Canvas step and filter the **Event log** to **Webhook failed**. Braze retries only certain responses (for example `408`, `429`, and `5XX`)—most other `4XX` client errors, including `401 Unauthorized`, are **not** retried. For the full response table, see [Response codes and retry logic](#response-codes-and-retry-logic).
 
 
 

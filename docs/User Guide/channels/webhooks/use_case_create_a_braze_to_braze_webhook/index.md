@@ -118,6 +118,6 @@ When a user reaches this webhook step in the first Canvas, Braze triggers the se
 - Updates to the user profile incur [Data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points) that count toward your overall consumption, while triggering another message through the messaging endpoints does not.
 - To target [Anonymous users](https://www.braze.com/docs/user_guide/data/unification/user_data/user_profile_lifecycle#anonymous-user-profiles), use `braze_id` instead of `external_id` in the request body of your webhook.
 - You can save your Braze-to-Braze webhook as a [webhook template](https://www.braze.com/docs/user_guide/messaging/templates/webhook_templates) for reuse.
-- You can check the [Message Activity Log](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/message_activity_log) to view and troubleshoot webhook failures.
+- You can check [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) to view and troubleshoot webhook failures.
 
 

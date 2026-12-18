@@ -26,3 +26,33 @@ Retail businesses may often find themselves needing to remind customers of incom
 ### Customer resources
 
 You can use Canvases to educate customers on resources. For example, for airline businesses, you can create a Canvas that primes customers who have booked for travel in three days by scheduling a weekly email with their flight information and related airport FAQ.
+
+## Anniversary and date-based recurring campaigns
+
+You can send annual messages on a user's birthday, subscription anniversary, or any other date stored as a custom attribute. The core pattern combines a daily scheduled Canvas with a date-based entry audience filter that matches only users whose event date falls on today.
+
+### Birthday campaigns
+
+To send an annual birthday message using the standard `dob` field:
+
+1. Set the entry schedule to **Scheduled Delivery** with a **Daily** recurring schedule.
+2. In the entry audience, add the **Birthday** filter and set the comparison to `is today`.
+3. Under **Entry Controls**, select **Allow users to re-enter Canvas** so users can receive the Canvas annually.
+4. Keep the Canvas maximum duration short—a few hours or days—so users exit before the next scheduled run.
+
+Because the Birthday filter evaluates only the month and day of a user's birth date (not the year), each user enters once per year on their birthday. Users with a February 29 birthday are included in March 1 segments in non-leap years.
+
+For more information on how the Birthday filter evaluates, see [Birthday](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#birthday) in Segmentation filters.
+
+### Custom date anniversary campaigns
+
+For a date stored in a Time custom attribute—such as a subscription start date or first purchase date—use the **Day of Recurring Event** filter:
+
+1. Set the entry schedule to **Scheduled Delivery** with a **Daily** recurring schedule.
+2. In the entry audience, add the **Day of Recurring Event** filter, select your Time custom attribute, and set the comparison to `is today`.
+3. Under **Entry Controls**, select **Allow users to re-enter Canvas** so users can receive the Canvas annually.
+4. Keep the Canvas maximum duration short so users exit before the next scheduled run.
+
+The Day of Recurring Event filter uses the month and day derived from the stored timestamp, ignoring the year. By default, it uses your company time zone to evaluate "today." When you enable local time zone delivery on the Canvas, it uses each user's local time zone instead, so users enter at the equivalent local time on their anniversary date.
+
+For more information, see [Day of Recurring Event](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters#day-of-recurring-event) and [Segmentation filter semantics](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filter_semantics).

@@ -17,46 +17,6 @@ A conversational playbook is a task you want an agent to complete. Each playbook
 
 After you create playbooks, see [Settings](#settings) for brand guidelines and channel behavior. Use [Preview a conversation](#preview-a-conversation), [Create simulations](#create-simulations), and [Review conversation history](#review-conversation-history) to test the experience and review tool calls.
 
-## Set up the web chat widget
-
-To show the Conversational Agent chat widget on your site, complete the following steps in the Braze Web SDK.
-
-### Step 1: Set up SDK authentication
-
-Enable [SDK authentication](https://www.braze.com/docs/developer_guide/sdk_integration/authentication) for your web app.
-
-### Step 2: Install the Web SDK
-
-Install either of the following:
-
-| Option | Details |
-| --- | --- |
-| npm | Install the latest [`@braze/web-sdk`](https://www.npmjs.com/package/@braze/web-sdk) package. |
-| CDN | Load the conversational build: `https://js.appboycdn.com/web-sdk/latest/braze.conversational.min.js` |
-{: .reset-td-br-1 .reset-td-br-2 aria-label="Web SDK install options" }
-
-### Step 3: Initialize with user-supplied JavaScript enabled
-
-In your `initialize` call, set `allowUserSuppliedJavascript: true`:
-
-```javascript
-braze.initialize("{YOUR_API_KEY}", {
-  baseUrl: "{YOUR_SDK_ENDPOINT}",
-  allowUserSuppliedJavascript: true
-});
-```
-
-Replace `{YOUR_API_KEY}` with your Web SDK API key and `{YOUR_SDK_ENDPOINT}` with your SDK endpoint.
-
-### Step 4: Enable the chat widget
-
-Before you open a session, call `braze.automaticallyManageChat()`:
-
-```javascript
-braze.automaticallyManageChat();
-braze.openSession();
-```
-
 ## Create a conversational playbook
 
 Use a conversational playbook to define a task, choose channels and an audience, and tell the agent what to do in each step.
@@ -79,9 +39,11 @@ Playbooks aren't tied to a Canvas. A subscription group or web app can have seve
 
 
 
-When you test SMS, RCS, or WhatsApp messages and more than one user profile has the same phone number, include every profile with that number in the segment. The inbound message is attributed to one of those profiles, and the playbook is available only when that profile is in the segment.
-
 For SMS, RCS, and WhatsApp, some inbound message triggers can block the agent. On the [Settings](#settings) page, review the triggers that may block agents for each subscription group.
+
+On SMS, RCS, and WhatsApp, the agent replies to users who message a subscription group the playbook is enabled for, even if they aren't subscribed to that group. Braze still checks that the user's phone number can receive messages. If a user sends an SMS or RCS [opt-out keyword](https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing), their open conversation ends. To keep specific users from reaching the agent, exclude them from the playbook's segments.
+
+The **Details** step shows the agent's brand guideline and handoff guidance. To edit these details, go to [Settings](#settings).
 
 ### Step 2: Write playbook steps
 
@@ -89,17 +51,23 @@ Add the steps the agent should take to complete the playbook. A playbook can hav
 
 For steps with a single goal, write the instruction in one to three short sentences. Keep the rules clear, and end with an explicit question or confirmation so the agent knows how to phrase its next response to the user.
 
+To reorder instructions, drag the instruction block. With a keyboard, you can select the instruction block, press **Space** or **Enter**, then use the arrow keys to reorder.
+
+#### Create instructions with Operator
+
+If you have access to [BrazeAI Operator](https://www.braze.com/docs/user_guide/brazeai/operator), it can draft the instructions for a new playbook. On the **Instructions** step, select **Create with Operator** and describe what the playbook should handle. Operator drafts the instructions, suggests the tools each one needs, and flags scenarios you might have missed. To write them yourself, select **Write instructions manually**.
+
+To change existing instructions with Operator, select **Edit with Operator**.
+
 #### Make a step conditional
 
 Use a conditional step when only some users should get an instruction. For example, give users who set `skin_type` to `dry` a different product recommendation step than other users.
 
 To add one, select **Add conditional instruction**. Under **If**, choose the playbook attribute, the comparison, and the value. Then write the instruction. The agent follows the step only while the condition is true. Otherwise, it skips the step and continues with the next one.
 
-![Two playbook steps. Step 1 asks for the user's skin type and saves it with the Set skin_type tool. Step 2 is marked Conditional, with an If rule where the playbook attribute skin_type is dry, and a Then instruction that recommends a cleanser for dry skin.](https://www.braze.com/docs/assets/img/conversational_agents/conditional_step.png?8d66d8f64087da4a84918d6ae0b3d95b){: width="1628" height="1322" style="max-width:80%;height:auto;"}
-
 Keep the following in mind:
 
-- A condition checks a [playbook attribute](#set-a-playbook-attribute) set in an earlier step. String and boolean attributes are supported, with the comparison **is**.
+- A condition checks a [playbook attribute](#save-a-playbook-attribute) set in an earlier step. String and boolean attributes are supported, with the comparison **is**.
 - Each conditional step has one condition.
 - Conditional steps count toward the 10-step limit.
 - If a condition compares against an allowed value of a playbook attribute, you can't remove that allowed value until you change the condition.
@@ -108,7 +76,7 @@ Keep the following in mind:
 
 Steps can include tools the agent uses while it works. In the **Instructions** of a step, tools are inserted by entering `/` and appear as tags in the instruction. A step can reference up to 10 tools.
 
-![The instruction text box in a playbook step, with the slash menu open to insert a tool.](https://www.braze.com/docs/assets/img/conversational_agents/add_tools.png?a46ee28b57fe62457dfc01a8ace261e6){: width="1424" height="936" style="max-width:80%;height:auto;"}
+The menu groups tools under **Look up**, **Save and record**, and **Take action**. To find a tool, use **Search tools**. **Use playbook attribute** and **Use webhook response** are unavailable until the playbook saves a playbook attribute or calls a webhook.
 
 ### Step 4: Launch the playbook
 
@@ -128,14 +96,14 @@ You can add any of these tools to a step:
 | Tool | Description |
 | --- | --- |
 | [Search knowledge sources](#search-knowledge-sources) | Query a [catalog](https://www.braze.com/docs/user_guide/data/activation/catalogs) through a knowledge source. |
-| [Set playbook attribute](#set-a-playbook-attribute) | Store a value that is scoped to this playbook. |
-| [Get playbook attribute](#get-a-playbook-attribute) | Retrieve a playbook attribute set in an earlier step. |
+| [Save playbook attribute](#save-a-playbook-attribute) | Store a value that is scoped to this playbook. |
+| [Use playbook attribute](#use-a-playbook-attribute) | Retrieve a playbook attribute set in an earlier step. |
 | [Log custom event](#log-a-custom-event) | Log a Braze [custom event](https://www.braze.com/docs/user_guide/data/activation/events/custom_events). |
-| [Set custom attribute](#set-a-custom-attribute) | Set a [custom attribute](https://www.braze.com/docs/user_guide/data/activation/attributes/custom_attributes) on the user. |
-| [Get custom attribute](#get-a-custom-attribute) | Retrieve a custom attribute from the user. |
-| [Get user attribute](#get-a-user-attribute) | Retrieve a standard user profile field. |
+| [Save custom attribute](#save-a-custom-attribute) | Set a [custom attribute](https://www.braze.com/docs/user_guide/data/activation/attributes/custom_attributes) on the user. |
+| [Use custom attribute](#use-a-custom-attribute) | Retrieve a custom attribute from the user. |
+| [Use user attribute](#use-a-user-attribute) | Retrieve a standard user profile field. |
 | [Call webhook](#call-a-webhook) | Send an HTTP request to an external endpoint. |
-| [Get webhook response](#get-a-webhook-response) | Retrieve a field extracted from a previous webhook response. |
+| [Use webhook response](#use-a-webhook-response) | Retrieve a field extracted from a previous webhook response. |
 | [Route to support](#route-to-support) | Hand the conversation to a human support agent. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Supported tools" }
 
@@ -151,16 +119,16 @@ First, create the knowledge source on the [Knowledge sources](https://www.braze.
 
 When you create a new tool, enter a name and description, then select a knowledge source. After you select a knowledge source, choose which fields the agent can access.
 
-### Set a playbook attribute
+### Save a playbook attribute
 
 Use this tool to set an attribute the agent can reuse later in the same playbook. Playbook attributes are scoped to the playbook they are set in. Use them as custom event properties, custom attribute values, and webhook parameters.
 
 When you create the attribute, you can optionally add **Allowed values**:
 
 - Leave allowed values empty to let the agent set any value of that type based on the conversation.
-- Add allowed values to limit the agent to a subset you define. Use this when later tools (such as **Call webhook**, **Log custom event**, or **Set custom attribute**) should reuse a controlled value instead of an open-ended agent choice.
+- Add allowed values to limit the agent to a subset you define. Use this when later tools (such as **Call webhook**, **Log custom event**, or **Save custom attribute**) should reuse a controlled value instead of an open-ended agent choice.
 
-In **Instruction**, enter `/` and select **Set playbook attribute**. Select an existing playbook attribute, or select **Create new attribute**.
+In **Instruction**, enter `/` and select **Save playbook attribute**. Select an existing playbook attribute, or select **Create new attribute**.
 
 When you create a new attribute, enter a name and description, then select the type. After you select the type, optionally add allowed values. Each allowed value needs a value of up to 100 characters and a description of up to 250 characters. Values must be unique, and an attribute can have up to 250 allowed values.
 
@@ -168,10 +136,10 @@ With allowed values, the agent chooses one of your values even when the user wor
 
 To save a controlled value to a user profile, use two tools in the same step:
 
-1. Use **Set playbook attribute** to set the attribute after the user confirms their answer.
-2. Use **Set custom attribute**, and select **Playbook attribute** as the source for the custom attribute value.
+1. Use **Save playbook attribute** to set the attribute after the user confirms their answer.
+2. Use **Save custom attribute**, and select **Playbook attribute** as the source for the custom attribute value.
 
-### Get a playbook attribute
+### Use a playbook attribute
 
 Use this tool to retrieve the value of a playbook attribute set in an earlier step.
 
@@ -194,9 +162,9 @@ Select **Required** if the tool should fail when the property value is blank.
 
 To send a user into a Canvas, log a custom event that the Canvas uses as an [entry property](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/context_and_event_properties).
 
-### Set a custom attribute
+### Save a custom attribute
 
-Use this tool to set a custom attribute on the user. In the instruction text box, enter `/` and select **Set custom attribute**. Select an existing set custom attribute tool, or select **Create new custom attribute tool**.
+Use this tool to set a custom attribute on the user. In the instruction text box, enter `/` and select **Save custom attribute**. Select an existing custom attribute tool, or select **Create new custom attribute tool**.
 
 When you create a new tool, enter a name and description, then select the custom attribute the tool should set. A custom attribute can use one of the following sources:
 
@@ -213,13 +181,13 @@ Custom attributes are set asynchronously. If the agent reads a custom attribute 
 
 
 
-### Get a custom attribute
+### Use a custom attribute
 
 Use this tool to retrieve a custom attribute.
 
-### Get a user attribute
+### Use a user attribute
 
-Use this tool to retrieve a standard user profile field. In the instruction text box, enter a forward-slash (`/`) and select **Get user attribute**. Choose one of the following fields:
+Use this tool to retrieve a standard user profile field. In the instruction text box, enter a forward-slash (`/`) and select **Use user attribute**. Choose one of the following fields:
 
 - **External ID**
 - **Braze ID**
@@ -276,9 +244,9 @@ Next, set the request body. Leave the body empty, or enter a string that can inc
 
 You can also set headers using variables. For credentials, create [Connected Content credentials](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/connected_content/making_an_api_call#authentication-types) in the dashboard and reference them in this tool.
 
-Webhook responses can be large, so you can extract only the fields the playbook needs. Create response fields with a [JMESPath](https://jmespath.org/tutorial.html) expression that points to a value in the response body. The response body must be valid JSON for those fields to extract successfully. Reference those fields later with the [Get webhook response](#get-a-webhook-response) tool.
+Webhook responses can be large, so you can extract only the fields the playbook needs. Create response fields with a [JMESPath](https://jmespath.org/tutorial.html) expression that points to a value in the response body. The response body must be valid JSON for those fields to extract successfully. Reference those fields later with the [Use webhook response](#use-a-webhook-response) tool.
 
-### Get a webhook response
+### Use a webhook response
 
 Use this tool to reference a webhook response field extracted from a previous **Call webhook** step.
 
@@ -320,8 +288,6 @@ The agent can hand a conversation to a human support agent in Zendesk. The suppo
 
 In **Handoff guidance**, describe when the agent should hand off in plain language, up to 1,000 characters. For example, "Hand off when the user asks for a human or is clearly frustrated." The agent uses these rules in every playbook.
 
-![The Conversational settings page with Brand guidelines, Conversation history retention set to 180 days, and Handoff guidance that lists when the agent should hand off to a human, such as when the user asks for a person or has a billing dispute.](https://www.braze.com/docs/assets/img/conversational_agents/settings_handoff_retention.png?e714d4bd22066171d5f647a0ddef92da){: width="1522" height="874" style="max-width:80%;height:auto;"}
-
 If you leave this field blank, the agent hands off only at steps that use the [Route to support](#route-to-support) tool.
 
 ### Conversation history retention
@@ -353,14 +319,54 @@ Triggers that may take priority include:
 - Canvas action path
 - Canvas exit
 
+## Set up the web chat widget
+
+To show the Conversational Agent chat widget on your site, complete the following steps in the Braze Web SDK.
+
+### Step 1: Set up SDK authentication
+
+Enable [SDK authentication](https://www.braze.com/docs/developer_guide/sdk_integration/authentication) for your web app.
+
+### Step 2: Install the Web SDK
+
+Install either of the following:
+
+| Option | Details |
+| --- | --- |
+| npm | Install the latest [`@braze/web-sdk`](https://www.npmjs.com/package/@braze/web-sdk) package. |
+| CDN | Load the conversational build: `https://js.appboycdn.com/web-sdk/latest/braze.conversational.min.js` |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Web SDK install options" }
+
+### Step 3: Initialize with user-supplied JavaScript enabled
+
+In your `initialize` call, set `allowUserSuppliedJavascript: true`:
+
+```javascript
+braze.initialize("{YOUR_API_KEY}", {
+  baseUrl: "{YOUR_SDK_ENDPOINT}",
+  allowUserSuppliedJavascript: true
+});
+```
+
+Replace `{YOUR_API_KEY}` with your Web SDK API key and `{YOUR_SDK_ENDPOINT}` with your SDK endpoint.
+
+### Step 4: Enable the chat widget
+
+Before you open a session, call `braze.automaticallyManageChat()`:
+
+```javascript
+braze.automaticallyManageChat();
+braze.openSession();
+```
+
 ## Preview a conversation {#preview-a-conversation}
 
 There are two ways to preview:
 
-- When you edit a saved playbook, preview that playbook only. Preview is unavailable until you save a new playbook.
-- On the **Settings** page, preview the experience for a web app or subscription group. To test draft playbooks before you launch them, include them in **Playbooks to test**.
+- When you edit a saved playbook, preview that playbook only. Preview is unavailable until you save a new playbook. Choose which of the playbook's channels to preview. SMS and WhatsApp previews show as a phone message thread.
+- On the **Settings** page, preview the experience for a web app or subscription group. To test draft playbooks before you launch them, set **Playbooks to test** to **Active and draft playbooks**.
 
-In both cases, preview as a specific user.
+In both cases, preview as a specific user. To see the tools the agent used for each reply, select **What the agent did**.
 
 **Note:**
 
@@ -426,13 +432,10 @@ The agent sees these messages too, so it has context when a user replies to a ca
 
 When a user sends an image or PDF, the transcript shows `[Image]` or `[PDF]` followed by the agent's description of it.
 
-![The Conversation history page, showing a user conversation and the agent's tool calls.](https://www.braze.com/docs/assets/img/conversational_agents/conversation_history.png?80246489bc9e5eaa5887aff7183bdcbc){: width="717" height="1452" style="max-width:60%;height:auto;"}
-
 ## Example
 
 Flash & Thread, a fictional clothing retail brand, might use this two-step shopping playbook. 
 
 - **Step 1:** Asks the user what product category they're shopping for.
-- **Step 2:** Uses the **Set playbook attribute** tool to capture a **product_category** attribute as a string. This attribute records the product category the user says they're shopping for today from **Step 1**.
+- **Step 2:** Uses the **Save playbook attribute** tool to capture a **product_category** attribute as a string. This attribute records the product category the user says they're shopping for today from **Step 1**.
 
-![Two playbook steps for a shopping example. Step 1 asks for a product category. Step 2 sets the product_category playbook attribute and confirms the selection.](https://www.braze.com/docs/assets/img/conversational_agents/workflow_steps_example.png?9fe0099e609992a0e6fd8658fe6e1cbd){: width="1024" height="765" style="max-width:80%;height:auto;"}

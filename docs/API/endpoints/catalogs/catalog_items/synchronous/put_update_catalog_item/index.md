@@ -1,4 +1,4 @@
-<div id='api_wugwuaomlilo' class='api_div' data-search-keywords='replace catalog item'>
+<div id='api_growmtchwsmt' class='api_div' data-search-keywords='replace catalog item'>
 <h1 id="replace-catalog-item">Replace catalog item</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/catalogs/{catalog_name}/items/{item_id}</p>
@@ -8,7 +8,9 @@
   <p>Use this endpoint to replace an item in your catalog.</p>
 </blockquote>
 
-<p>If the <code class="language-plaintext highlighter-rouge">item_id</code> isn’t found, this endpoint will create the item in your catalog. This endpoint is synchronous.</p>
+<p>The stored item contains only the fields in the request.</p>
+
+<p>If the <code class="language-plaintext highlighter-rouge">item_id</code> isn’t found, this endpoint creates the item in your catalog. This endpoint is synchronous.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#b2871ed7-734e-4a37-b8f1-e11584e569f5">View in Postman</a></p>
 

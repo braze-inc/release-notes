@@ -111,7 +111,7 @@ This lets you personalize in-app messages, Content Cards, or push notifications 
 
 ## Troubleshooting
 
-Review Connected Content errors in the Braze dashboard under **Settings** > **Message Activity Log**.
+Review Connected Content failures in the Braze dashboard in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability).
 
 - **Connected Content returns empty**: Confirm `:save result` is set and that you're referencing the expected response fields.
 - **Attributes aren't showing in the Message step**:

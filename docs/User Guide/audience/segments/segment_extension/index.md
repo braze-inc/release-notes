@@ -60,11 +60,11 @@ Select between purchase, message engagement, eCommerce recommended event, or cus
 
 For recent message interaction data only, see [Calculated filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters#message-channel-interactions).
 
-#### Time period
+#### Time period {#time-period}
 
-For Segment Extensions, you can go back up to the past 730 days (2 years). When choosing your time period, you can specify a relative date range to select the past X number of days, a start date, an end date, or an exact date range (date A to date B).
+The time period is the window Braze uses to calculate which users qualify. For Segment Extensions, you can go back up to the past 730 days (2 years). When choosing your time period, you can specify a relative date range to select the past X number of days, a start date, an end date, or an exact date range (date A to date B).
 
-For windows longer than 730 days, use relative date filters in a standard [segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment/#time-based-filter-lookback-windows) (for example, **Last Custom Event** or **First Purchase**). [Calculated filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) share the same 730-day maximum as Segment Extensions, so they won't extend past that window either. Relative date filters can look back up to 100 years, but they don't support X-in-Y counts or event-property matching beyond the standard 30-day window.
+For windows longer than 730 days, use relative date filters in a standard [segment](https://www.braze.com/docs/user_guide/audience/segments/creating_a_segment/#time-based-filter-lookback-windows) (for example, **Last Custom Event** or **First Purchase**). [Calculated filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) share the same 730-day maximum as Segment Extensions, so they don't extend past that window either. Relative date filters can look back up to 100 years, but they don't support X-in-Y counts or event-property matching beyond the standard 30-day window.
 
 ![Segmentation criteria for users who performed a custom event more than 2 times in the date range of March 1st, 2025 through March 31st, 2025.](https://www.braze.com/docs/assets/img/segment/segment_extension1.png?b476a6cc8ad0600ed27851358a2dcba7)
 
@@ -80,7 +80,7 @@ To increase targeting precision, select the **Add Property Filters** checkbox. T
 
 ##### Property data types
 
-For string properties, you can enter multiple values at once. In the following example, this filter looks for users with a dog breed equal to any of six specific dog breeds.
+For string properties, you can enter multiple values at once. In the following example, this filter looks for users with a dog breed equal to any of six specific dog breeds. A simple extension accepts at most 10 property filters.
 
 ![Segmenting based on string properties.](https://www.braze.com/docs/assets/img/segment/property5.png?5f6073f62c0f34c7164252cf752ddda5)
 
@@ -126,7 +126,14 @@ While your Segment Extension is processing, you see a small animation next to th
 
 !["Segment Extensions" page with two active extensions.](https://www.braze.com/docs/assets/img/segment/segment_extension5.png?c4a554c833cf2ed8cd8528305211c52a)
 
-When a Segment Extension is processing, Braze will continue to use the version history of the default segment from before the processing began for audience segmentation purposes. Processing takes place each time a save or refresh occurs, and involves querying and updating user profiles—in other words, your default segment's membership does not update instantaneously. This means that unless a user's action is performed before the refresh begins processing, we can't guarantee that the user will be included in the Segment Extension once that particular refresh is complete. Conversely, users who were in the Segment Extension before the refresh that no longer meet the criteria will continue to match your default segment until the refresh process is complete and updates are applied.
+#### When membership updates {#when-membership-updates}
+
+Saving or refreshing an extension starts processing. Until processing finishes, segments, campaigns, and Canvases keep using the extension membership from before that refresh.
+
+- A user who first meets the criteria after processing starts isn't guaranteed to be in the extension when that refresh finishes.
+- A user who was in the extension and no longer meets the criteria stays in the extension until processing finishes and Braze applies the update.
+
+**Last Processed** shows when the most recent refresh completed.
 
 #### Segment Extension statuses
 
@@ -171,6 +178,10 @@ When using **Simple extension** Segment Extensions, you can select one custom ev
 
 No. Before you can archive a Segment Extension, you need to remove it from all active messaging.
 
+### Can I delete a Segment Extension?
+
+No. Select **Archive** from the row menu or the extension page. **Unarchive** returns it to the list. Archiving removes the extension from the active allotment and frees a slot. If the workspace is already at that allotment, unarchiving asks you to archive another extension first.
+
 ### Can I use arrays in Segment Extensions?
 
 Yes. To use arrays, append brackets (`[]`) to your property name. If your property is `location_code`,  you would enter `location_code[]`. 
@@ -179,7 +190,17 @@ Braze uses `[]` to traverse arrays and check if any item in the traversed array 
 
 ### How does Braze calculate the time period for a relative time period of "last __ days"?
 
-When Segment Extensions calculates the relative time period ("last X days"), the start time is set to midnight UTC. For example, for a Segment Extension that refreshes at 2024-09-16 21:00 UTC and specifies 10 days, the start time is set to 2024-09-06 00:00 UTC, not 2024-09-06 21:00 UTC. 
+The time period is the window Braze uses to calculate which users qualify. For incremental SQL, set **Time range** to **Relative**, **Start date**, **End date**, or **Date range**. **Relative** uses the **Days** field, from 1 to 730. See [Schema fields](https://www.braze.com/docs/user_guide/audience/segments/segment_extension/sql_segments#incremental-schema-fields).
+
+When Segment Extensions calculates the relative time period ("last X days"), the start time is set to midnight UTC. For example, for a Segment Extension that refreshes at 2024-09-16 21:00 UTC and specifies 10 days, the start time is set to 2024-09-06 00:00 UTC, not 2024-09-06 21:00 UTC.
 
 However, you can specify the time zones by using SQL segments to identify users who performed the custom event 10 days ago based on midnight in company time, or users who performed the event 10 days ago based on the current time.
+
+### How do I schedule a refresh?
+
+Select **Enable refresh**, then in **Refresh Interval Settings** select a **Refresh frequency** and a **Start time**. For **Weekly**, select the days under **Select days**. See [Selecting your refresh settings](#selecting-your-refresh-settings).
+
+### Why won't my incremental SQL save?
+
+Braze saves incremental SQL only when the query follows the [incremental save requirements](https://www.braze.com/docs/user_guide/audience/segments/segment_extension/sql_segments#incremental-sql-save-requirements), including `$date()`, `user_id`, a `COUNT()` aggregation in that column order, and a `$start_date` filter.
 

@@ -1,4 +1,4 @@
-<div id='api_rwfcxqymiuob' class='api_div' data-search-keywords='send canvas messages using api-triggered delivery'>
+<div id='api_xqpnnojiedae' class='api_div' data-search-keywords='send canvas messages using api-triggered delivery'>
 <h1 id="send-canvas-messages-using-api-triggered-delivery">Send Canvas messages using API-triggered delivery</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/canvas/trigger/send</p>
@@ -10,7 +10,7 @@
 
 <p>API-triggered delivery allows you to store message content in the Braze dashboard while dictating when a message is sent, and to whom using your API.</p>
 
-<p>Before you can send messages with this endpoint, you must have a <a href="/docs/api/identifier_types/#canvas-identifier">Canvas ID</a> (which is created when you build a Canvas).</p>
+<p>Before you can send messages with this endpoint, you must have a <a href="/docs/api/identifier_types/#canvas-identifier">Canvas ID</a> (which is created when you build a Canvas). This endpoint only triggers a Canvas that already exists. It doesn’t create a Canvas or update its steps or message content.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#c9a8a5fe-a101-4755-99f2-73aa8fc146fe">View in Postman</a></p>
 

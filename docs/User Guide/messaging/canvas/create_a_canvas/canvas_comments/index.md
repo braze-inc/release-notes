@@ -2,6 +2,8 @@
 
 > Comments in Canvases can be a great collaborative space for your marketing team to identify, discuss, and review the finer details for your Canvases. As you build out a Canvas, you can make and manage comments to identify these areas that may require additional feedback from your colleagues.
 
+Comments are available only for Canvases built with [Canvas Flow](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/launching_canvas_flow/). They aren't available in sandbox or free trial accounts.
+
 ## Benefits
 
 Some benefits of commenting in your Canvas include:

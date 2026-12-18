@@ -40,6 +40,14 @@ If you don't have Currents integrated and need every historical entry timestamp,
 
 For a specific Canvas step in the original workflow, use **CSV Export User Data** on the step's details page.
 
+## Canvas recipients
+
+The exported file includes the same user data fields that are included when you [export user data for a segment](https://www.braze.com/docs/user_guide/analytics/dashboards/home). In addition to those fields, the exported file contains the following Canvas-specific data for each user:
+
+- Name of the Canvas variant the user entered
+- API ID of the Canvas variant the user entered
+- Whether the user is in a Canvas control group
+
 ## Exporting data for a component (original workflow only)
 
 Canvas results can be exported on an individual component basis for the original Canvas workflow. To do this, select the specific component, then select the **User Data** dropdown in the **Canvas Step Details** page. 

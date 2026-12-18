@@ -70,7 +70,7 @@ This feature is available as of the following [SDK versions](https://www.braze.c
 **Note:**
 
 
-For iOS integrations, this page details the steps for the Braze Swift SDK. For sample usage in the legacy AppboyKit iOS SDK, reference [this file](https://github.com/Appboy/appboy-ios-sdk/blob/master/Example/Stopwatch/Sources/AppDelegate.m) and [this file](https://github.com/Appboy/appboy-ios-sdk/blob/master/Example/Stopwatch/Sources/Utils/SdkAuthDelegate.m).
+For iOS integrations, this page details the steps for the Braze Swift SDK.
 
 
 

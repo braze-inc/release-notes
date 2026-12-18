@@ -124,16 +124,19 @@ Additionally, your standard SQL query must adhere to the following rules:
 
 
 
+#### Schema fields {#incremental-schema-fields}
+
 All incremental refresh queries consist of two parts: a query, and schema details.
 
 1. In the editor, write a query that selects `user_id`s from your desired table.
-2. Add schema details by selecting an **Operator**, **Number of times**, and **Time period** from the fields at the top of the editor. The query checks whether the sum of the aggregate column meets the condition you set with those fields. This functions similarly to the workflow for creating classic Segment Extensions.<br><br>
+2. Add schema details by selecting an **Operator**, **Number of times**, **Time range**, and **Days** from the fields at the top of the editor. Braze checks whether the sum of the aggregate column meets the condition you set with those fields. This functions similarly to the workflow for creating classic Segment Extensions.<br><br>
    - **Operator:** Indicate if the event has happened more than, less than, or equal to a number of occurrences.<br>
    ![Operator field with "More than" selected.](https://www.braze.com/docs/assets/img_archive/sql_segments_operator.png?5ff7885636668959c79ebe7f7682cba8)<br><br>
    - **Number of times:** How many times you would like to evaluate the event in relation to the operator.<br>
    ![Number of times with "5" entered.](https://www.braze.com/docs/assets/img_archive/sql_segments_times.png?0f3dcd48b557caa18c8266e207e8e763)<br><br>
-   - **Time period:** Number of days from 1 to 730 in which you want to check instances of the event. This time period refers to past days relative to the current day. The following example shows querying for users that performed the event more than 5 times in the past 365 days.<br>
-   ![Time period field with "365" entered.](https://www.braze.com/docs/assets/img_archive/sql_segments_period.png?c8e6e4a52ba0af2a2b30897a2b9ac8a0)
+   - **Time range:** The kind of window to apply. For a window that counts back from the current day, select **Relative**. The other options are **Start date**, **End date**, and **Date range**.<br>
+   - **Days:** With **Time range** set to **Relative**, enter how many days Braze includes when it calculates who qualifies. Enter a value from 1 to 730. **Days** applies to the stored daily counts. It is separate from the SQL text. The following example shows querying for users that performed the event more than 5 times in the past 365 days.<br>
+   ![Days field with 365 entered.](https://www.braze.com/docs/assets/img_archive/sql_segments_period.png?c8e6e4a52ba0af2a2b30897a2b9ac8a0)
 
 In the following example, the resulting segment would contain users that performed the `favorited` event more than 3 times during the last 30 days, after a specified date.
 
@@ -148,7 +151,7 @@ Incremental refresh accounts for late events—events that arrive after the dail
 
 
 
-#### How incremental refresh tracks users over time
+#### How incremental refresh tracks users over time {#how-incremental-refresh-tracks-users-over-time}
 
 When you use incremental refresh, Braze stores daily counts for each user in an internal counts table so it can evaluate your segment over your full time period without re-querying all historical data each day.
 
@@ -160,13 +163,13 @@ When you use incremental refresh, Braze stores daily counts for each user in an 
 
 **Writing SQL that refreshes reliably:** When writing SQL for incremental refresh, avoid query patterns that could produce inconsistent results during partial refreshes. For example, windowed aggregations like `MAX(time)` that depend on data across `$start_date` boundaries may alter row state unexpectedly when only a subset of dates is recalculated. Structure your queries so each date's output depends only on events from that date, which maintains consistent results whether the query processes two days or 730 days of data.
 
-#### Additional rules
+#### Requirements to save incremental SQL {#incremental-sql-save-requirements}
 
-Additionally, your incremental refresh query must adhere to the following rules:
+Braze rejects the save when the incremental query misses any of these rules:
 
 - Write a single SQL statement. Do not include any semicolons.
 - Your incremental SQL segment can refer to only one event. Your dropdowns for date and count apply to that event.
-- Your SQL must include the `$date()` alias (for example, `$date(time)`), select `user_id` and a `COUNT()` aggregation, group by date and `user_id`, and filter with `$start_date` on your time column (for example, `time > $start_date`). Saving SQL without `$date()` or these fields returns an error.
+- Your SQL must include the `$date()` alias (for example, `$date(time)`), select `user_id` and a `COUNT()` aggregation, group by date and `user_id`, and filter with `$start_date` on your time column (for example, `time > $start_date`). The selected columns must be the date expression, `user_id`, and the aggregate, in that order. Saving SQL without `$date()`, `$start_date`, or these columns returns an error.
 - You cannot use `DECLARE` statements.
 
 
@@ -188,9 +191,9 @@ LIMIT 10
 
 Before saving, you can run a preview of your query. Query previews are automatically limited to 100 rows and will timeout after 60 seconds. The `user_id` column requirement does not apply when running a preview.
 
-For incremental SQL Segment Extensions, the preview will not include the additional criteria from your operator, number of times, and time period fields.
+For incremental SQL Segment Extensions, the preview does not include **Operator**, **Number of times**, **Time range**, or **Days**.
 
-### Step 4: Determine if you need to invert SQL
+### Step 4: Determine if you need to invert SQL {#step-4-determine-if-you-need-to-invert-sql}
 
 Next, determine if you need to invert SQL. While it's not possible to directly query for users with zero events, you can use **Invert SQL** to target these users.
 
@@ -215,6 +218,14 @@ Unless you're specifically aiming to target users with zero events, you won't ne
 ## Refreshing segment membership
 
 To refresh the segment membership of any Segment Extension created using SQL, open the Segment Extension and select **Refresh**.
+
+### How query results become membership {#how-query-results-become-membership}
+
+For a full refresh, membership is the set of `user_id` values the query returns. **Invert SQL** targets users the query does not return. Use it when you need users with zero matching events, as described in [Determine if you need to invert SQL](#step-4-determine-if-you-need-to-invert-sql).
+
+For an incremental refresh, Braze stores a daily count per user. Membership is based on whether the accumulated daily counts meet the **Operator**, **Number of times**, and **Days** (or the **Start date**, **End date**, or **Date range** you selected). The latest refresh recalculates two days of counts, and Braze evaluates membership against the full counts table. See [How incremental refresh tracks users over time](#how-incremental-refresh-tracks-users-over-time).
+
+Membership updates when processing finishes. Until then, segments, campaigns, and Canvases keep using the previous membership. See [When membership updates](https://www.braze.com/docs/user_guide/audience/segments/segment_extension#when-membership-updates).
 
 **Tip:**
 

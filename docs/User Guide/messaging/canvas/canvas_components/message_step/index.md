@@ -65,6 +65,16 @@ All users who enter the Message step advance to the next step when any one of th
 If an action-based Canvas is triggered by an inbound SMS message, you can reference SMS properties in the first step (Message step) or a Message step that is nested under an Action Paths step. For example, in the Message step, you could use `{{sms.${inbound_message_body}}}` or `{{sms.${inbound_media_urls}}}`.
 
 
+## Canvas variants and message step delivery
+
+The percentage label for each variant column in the Canvas builder—for example, "50%"—is the Canvas variant distribution, stored as the `send_percentage` on the variant. It controls what fraction of users who enter the Canvas are routed into that variant's journey.
+
+Canvas message steps do not have their own send percentage. All users who are assigned to a variant and reach a Message step receive the message, as long as they meet the step's delivery criteria (such as subscription status and [delivery validations](#delivery-validations)).
+
+For step-level A/B testing—routing a subset of users to different messages—use an [Experiment Paths](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/experiment_step) step. Each path in an Experiment Paths step has its own percentage that controls what fraction of users reaching that step go down each path.
+
+When a Canvas uses **Optimize with BrazeAI** (Intelligent Selection), Braze may adjust variant percentages over time to maximize conversions. The adjusted percentage is reflected in an `optimal_send_percentage` field on the variant, while the original percentage stays in `send_percentage`. For more information, see [Optimize Canvas variants with BrazeAI](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#optimize-canvas-variants-with-brazeai).
+
 ## Reference context properties
 
 

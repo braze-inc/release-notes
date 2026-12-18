@@ -5,7 +5,7 @@
 Attribute triggers are available for the following scenarios:
 
 - Subscription state updates.
-- Boolean, Number, string, or Time-type custom attribute values change to any value.
+- Boolean, Number, string, Time-type, or nested custom attribute values change to any value.
 - Boolean, Number, or string custom attribute values change to a specific value.
 
 **Important:**
@@ -65,7 +65,8 @@ Consider the next example use case with a tier update notification. You might wa
 **Important:**
 
 
-Attribute triggers are not currently available for array attributes.
+- Array custom attributes are not currently supported for the `Change Custom Attribute Value` trigger.
+- Nested custom attributes (object type) are supported with the `any new value` option only—the `specific value` option is not available. When specifying a path for a nested custom attribute trigger, the path cannot reference array fields within the object. For more information, see [Trigger nested custom attribute changes](https://www.braze.com/docs/user_guide/data/activation/attributes/nested_custom_attribute_support/#trigger-nested-custom-attribute-changes).
 
 
 
@@ -90,7 +91,7 @@ For example, target users when their rewards tier changes to the best tier. For 
 **Important:**
 
 
-- Attribute triggers for specific custom attribute values are not available for array and Time-type custom attributes.
+- Attribute triggers for specific custom attribute values are not available for array, Time-type, and nested (object-type) custom attributes.
 - The custom attribute values change trigger does not trigger when the custom attribute value is updated to null.  
 - The custom attribute values change trigger only triggers when the value of a custom attribute changes. If a custom attribute's current value is re-sent to Braze (e.g the value for the favorite color attribute is red, and you resend the value red to Braze), the custom attribute values change trigger does not occur.
 - The custom attribute values change trigger also applies for new users created. 

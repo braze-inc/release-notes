@@ -247,7 +247,7 @@ If later steps depend on this variable, plan for users who don't have it set. Fo
 **Note:**
 
 
-Context step aborts aren't recorded in the Message Activity Log, and the reason you pass to `abort_message` isn't shown.
+Context step aborts aren't recorded in Messaging Observability, and the reason you pass to `abort_message` isn't shown.
 
 
 

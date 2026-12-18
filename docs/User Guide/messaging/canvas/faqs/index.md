@@ -4,7 +4,15 @@
 
 ## Building and editing Canvas
 
-### How many steps I can include in a Canvas?
+### Can I create a Canvas using the API?
+
+No. Create the Canvas in the Braze dashboard. The [Send Canvas messages using API-triggered delivery](https://www.braze.com/docs/api/endpoints/messaging/send_messages/post_send_triggered_canvases) endpoint triggers a Canvas that already exists. To copy one you already built, see [Duplicate Canvases using the API](https://www.braze.com/docs/api/endpoints/messaging/duplicate_messages/post_duplicate_canvases).
+
+### Can I import a Canvas from a design tool such as Miro or Figma?
+
+No. Braze doesn't import Canvas designs from Miro, Figma, or other design tools. Use a [Canvas template](https://www.braze.com/docs/user_guide/messaging/templates/canvas_templates) or ask [Operator](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities#canvases) to draft a Canvas from a brief.
+
+### How many steps can I include in a Canvas?
 
 You can add up to 200 steps in a Canvas.
 
@@ -138,14 +146,14 @@ Canvas-specific factors also apply:
 - **Action-based or API-triggered entry:** Users only enter (and receive steps) after they perform the entry behavior, so realized sends trail the upfront estimate until those actions occur.
 - **Audience Paths:** Users are routed to the highest-priority branch they qualify for, so downstream branches may receive fewer users than a flat segment count suggests.
 - **Audience and send-time checks:** Full steps re-evaluate filters at send time unless you configure otherwise. Users who qualified when the Canvas was built may drop out before a message sends.
-- **Control groups:** Global or Canvas control groups withhold a share of entrants from messaging.
+- **Control groups:** Users in the [Global Control Group](https://www.braze.com/docs/user_guide/audience/global_control_group) are excluded from Canvas entry entirely—they don't appear in entry or send counts. Users assigned to a Canvas-specific control group do enter the Canvas and are counted as entries, but they don't receive variant messages.
 - **Quiet Hours and delays:** Messages can be held or rescheduled, shifting sends out of the reporting window you're viewing.
 - **Maximum entry or audience caps:** Entry or send caps stop additional users even when the underlying segment is larger.
 - **Reporting window:** The analytics range may not include every send you're comparing to the estimate.
 
 ### Why don't Estimated Audience and Canvas user counts match?
 
-**Estimated Audience** reflects who matches your segment and entry filters when the estimate runs. After that moment, delayed or action-based entries, re-eligibility, API triggers, or branch routing can increase how many profiles touch the journey compared with the snapshot. Users can also fall out when send-time filters fail, which lowers realized entries or sends. Compare timing, caps, and evaluation settings alongside [Why are sends lower than the estimated audience size?](#why-are-sends-lower-than-the-estimated-audience-size).
+**Estimated Audience** reflects who matches your segment and entry filters when the estimate runs. It does not subtract users in the [Global Control Group](https://www.braze.com/docs/user_guide/audience/global_control_group). Because Global Control Group users are excluded before Canvas entry, actual entry counts can be lower than the estimate when a Global Control Group is active. After that moment, delayed or action-based entries, re-eligibility, API triggers, or branch routing can increase how many profiles touch the journey compared with the snapshot. Users can also fall out when send-time filters fail, which lowers realized entries or sends. Compare timing, caps, and evaluation settings alongside [Why are sends lower than the estimated audience size?](#why-are-sends-lower-than-the-estimated-audience-size).
 
 ### Why is _Unique Recipients_ higher than the number of users I targeted?
 
@@ -292,6 +300,14 @@ To include or exclude users based on active Canvas participation, add [User Upda
 
 ## Segmentation
 
+### Why doesn't a segment appear in the Canvas segment picker?
+
+A segment may not appear in the Canvas entry audience or Audience Paths segment picker, or may appear disabled, for the following reasons:
+
+- **Archived segment:** Archived segments are excluded from search results. To use the segment again, go to **Audience** > **Segments**, use the **Status** filter to show archived segments, then select **Unarchive** from the segment's menu.
+- **Expired retargeting data:** A segment that filters on retargeting data from an archived campaign or Canvas appears in the picker but is disabled with the message "Uses expired interaction data, restore data to use." To re-enable the segment, edit it and remove any retargeting filters that reference the archived campaign or Canvas.
+- **Teams restriction:** If your workspace uses [Teams](https://www.braze.com/docs/user_guide/administer/global/user_management/teams), only segments assigned to teams you have access to are visible in the picker. Contact your workspace admin to confirm team assignments for the segment.
+
 ### What is the difference between "Has not entered Canvas variation" and "Is not in Canvas control group"?
 
 Refer to [Segmentation Filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters) for full filter definitions.
@@ -305,6 +321,19 @@ The user never entered a variation path of a specific Canvas. All users who aren
 The user entered the Canvas, but isn't in the control group and consequently received a variation. This only includes users who entered the Canvas.
 
 Note that variation assignment occurs at Canvas entry. If a user hasn't entered a Canvas, they aren't assigned any variant. In other words, they aren't in the control group or a variant.
+
+### How do I trigger a Canvas when a user enters or leaves a segment?
+
+Canvas does not have a dedicated "user enters segment" or "user leaves segment" trigger event. Use the following approaches instead.
+
+#### Entering a segment
+
+- **Scheduled Delivery:** Add your segment as the target audience and use [scheduled delivery](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#step-12-determine-your-canvas-entry-schedule). Users who match the segment at each scheduled run enter the Canvas.
+- **Action-Based Delivery:** If segment membership is based on a boolean, Number, string, or Time-type custom attribute change, use the [Change Custom Attribute Value](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/attribute_triggers#change-custom-attribute-value) trigger. Add your segment as the entry audience so only users who match both the trigger event and the segment enter the Canvas. Attribute triggers aren't available for [array attributes](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/attribute_triggers#any-new-value-option)—use scheduled delivery for those segments instead.
+
+#### Leaving a segment
+
+Add a segment or filter to your Canvas [exit criteria](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/exit_criteria#using-segments-and-filters). Braze evaluates exit criteria at step transitions, so users who match the criteria are marked to exit the Canvas.
 
 ## Original Canvas editor
 
