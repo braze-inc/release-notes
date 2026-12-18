@@ -32,7 +32,7 @@ If you delete a [Delay](https://www.braze.com/docs/user_guide/messaging/canvas/c
 
 Note that when you launch a Canvas initially, Braze enqueues the users for the Message step they're at, not all subsequent messages in the Canvas. If you make an edit to the Canvas after launch, some users may already be enqueued and may not pick up the changes. If you stop the Canvas, duplicate it, then change it and launch this new version, the Canvas re-evaluates all users again, not just users that have not already been enqueued.
 
-See [Post-launch edits and Experiment Paths](#post-launch-edits-and-experiment-paths) for how edits affect Experiment Paths, Winning Path, and Personalized Paths. See the [Best practices](#best-practices) section for specific editing use cases. In general, it's best practice to avoid editing live Canvases as there may be unexpected behavior.
+See [Post-launch edits and Experiment Paths](#post-launch-edits-and-experiment-paths) for how edits affect Experiment Paths and Winning Path. See the [Best practices](#best-practices) section for specific editing use cases. In general, it's best practice to avoid editing live Canvases as there may be unexpected behavior.
 
 **Expand for original Canvas editor details**
 
@@ -176,7 +176,7 @@ Use this table to see which edits are allowed after launch and how they affect E
 | Canvas control variant percentage | Decrease only | You can't increase the control variant percentage after launch. Decreasing control may redistribute users among variants. |
 | Turn on Winning Path | Yes | After the experiment starts, the conversion event and experiment window can't be changed. Turning **Winning Path** off abandons the experiment. |
 | Delete a step that an Experiment Path uses as its next step | Yes | Deleting that step abandons an in-progress Winning Path or Personalized Paths experiment. |
-| Personalized Paths | Existing steps only | Existing steps that use Personalized Paths keep routing users. Personalized Paths isn't available for new Experiment Path steps. |
+| Personalized Paths (retired) | Existing steps only | Personalized Paths has been retired. Existing steps keep routing users, but new Experiment Path steps can't use Personalized Paths. For per-recipient AI personalization in a recurring email program, see [Decisioning Studio Go](https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go). |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Post-launch edit types and Experiment Paths impact" }
 
 **Note:**
@@ -207,7 +207,7 @@ By creating or editing disconnected steps, you can make changes to these indepen
 
 ### Experiment Path step
 
-For how post-launch edits affect Experiment Paths, Winning Path, and Personalized Paths—including which edits abandon an in-progress experiment—see [Post-launch edits and Experiment Paths](#post-launch-edits-and-experiment-paths).
+For how post-launch edits affect Experiment Paths and Winning Path—including which edits abandon an in-progress experiment—see [Post-launch edits and Experiment Paths](#post-launch-edits-and-experiment-paths).
 
 ### Time delays
 

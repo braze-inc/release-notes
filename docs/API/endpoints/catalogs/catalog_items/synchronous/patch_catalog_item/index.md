@@ -1,4 +1,4 @@
-<div id='api_dxcqivdkafzl' class='api_div' data-search-keywords='edit catalog item'>
+<div id='api_wbyzkrsjeint' class='api_div' data-search-keywords='edit catalog item'>
 <h1 id="edit-catalog-item">Edit catalog item</h1>
 <div class="api_type"><div class="method patch ">patch</div>
 <p>/catalogs/{catalog_name}/items/{item_id}</p>
@@ -7,6 +7,8 @@
 <blockquote>
   <p>Use this endpoint to edit an existing item in your catalog.</p>
 </blockquote>
+
+<p>Include only the fields you want to change. Braze updates those fields and leaves the other fields on the item as they are.</p>
 
 <p><a href="https://documenter.getpostman.com/view/4689407/SVYrsdsG?version=latest#e35976ae-ff77-42b7-b691-a883c980d8c0">View in Postman</a></p>
 

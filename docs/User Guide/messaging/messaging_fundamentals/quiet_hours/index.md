@@ -27,12 +27,12 @@ Quiet hours apply in each user's local time zone.
 Quiet hours and Intelligent Timing operate independently. Enabling quiet hours does not require Intelligent Timing to be on, and the same is true in reverse. In general, we recommend choosing one or the other rather than using both together, unless there are policy, compliance, or other requirements that make quiet hours necessary alongside Intelligent Timing.
 
 - **Without Intelligent Timing:** Quiet hours act as a no-send window for your scheduled send time. If the scheduled time falls within quiet hours, the message is held and sent when the window closes.
-- **With Intelligent Timing:** Braze still calculates each user's optimal send time. If that time falls within quiet hours, the message is held and delivered at the nearest edge of the quiet window instead.
+- **With Intelligent Timing:** Braze still calculates each user's optimal send time. If that time falls within quiet hours, Braze uses the user's next-best time outside quiet hours, then the fallback time, and otherwise sends shortly after quiet hours end. Intelligent Timing also leaves a 35-minute margin before quiet hours start, so a short send window loses its last 35 minutes. In a window of 35 minutes or less, if queuing delays push messages into quiet hours, they are dropped. For details, see [Intelligent Timing](https://www.braze.com/docs/user_guide/brazeai/intelligence_suite/intelligent_timing#quiet-hours).
 
 **Note:**
 
 
-When Intelligent Timing is active for an action-based campaign, the quiet hours fallback controls (**Abort message** versus **Send at next available time**) may be hidden in the campaign builder. Intelligent Timing adjusts send times that fall inside quiet hours to the nearest edge of the quiet hours window. The abort fallback option is not available when Intelligent Timing is on.
+When Intelligent Timing is active for an action-based campaign, the quiet hours fallback controls (**Abort message** versus **Send at next available time**) may be hidden in the campaign builder. Intelligent Timing only schedules send times outside quiet hours, so there is no separate fallback to choose. The abort fallback option is not available when Intelligent Timing is on.
 
 
 

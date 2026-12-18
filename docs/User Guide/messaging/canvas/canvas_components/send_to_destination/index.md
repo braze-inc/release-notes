@@ -13,7 +13,13 @@ For a Canvas destination, users from the source Canvas must meet the destination
 - **Source:** Canvas 1, includes a Send to Destination step that sends users to Canvas 2
 - **Destination:** Canvas 2, with audience criteria to enter users who ordered an item
 
-This step allows users from Canvas 1 to be sent to Canvas 2. When users from Canvas 1 enter the Send to Destination step, they are evaluated against Canvas 2's audience criteria to determine if they're eligible to enter the Canvas. In this case, users who ordered an item can enter Canvas 2 and also continue their journey in Canvas 1. For users who haven't ordered an item, they continue their journey in Canvas 1 only.
+This step allows users from Canvas 1 to be sent to Canvas 2. When users from Canvas 1 enter the Send to Destination step, they're evaluated against Canvas 2's audience criteria to determine if they're eligible to enter the Canvas. In this case, users who ordered an item can enter Canvas 2 and also continue their journey in Canvas 1. For users who haven't ordered an item, they continue their journey in Canvas 1 only.
+
+### Destination Canvas eligibility
+
+In **Destination**, the dropdown lists only Canvases in the same workspace that are draft or active. Stopped, archived, and original editor Canvases aren't listed.
+
+You can launch the source Canvas while the destination is still a draft, but Braze doesn't send users to the destination until it's active. If the destination is deleted, archived, stopped, or still a draft when a user reaches the step, the user continues in the source Canvas and isn't sent to the destination. For more on stopped destinations, see [Edit Canvases after launch](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/change_your_canvas_after_launch#send-to-destination-step).
 
 ### Entry behavior
 
@@ -23,7 +29,9 @@ The Send to Destination step enters users into the destination Canvas as soon as
 
 Send to Destination also respects the destination Canvas [re-entry settings](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#selecting-entry-controls) under **Entry Controls**. If a user isn't eligible to re-enter the destination Canvas, they aren't sent to it and continue in the source Canvas.
 
-If the destination Canvas uses a scheduled entry schedule, the Send to Destination step bypasses that entry schedule. It also bypasses [**Limit entrance volume**](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#selecting-entry-controls) under **Entry Controls** on the destination Canvas when it's set to **Every time Canvas is schedule**. Users sent from this step don't wait for the next scheduled evaluation window—they're evaluated against the destination Canvas audience criteria and entered immediately when they reach the Send to Destination step.
+The destination Canvas audience criteria can use any segment or filter, including identifier filters such as **External User ID**.
+
+If the destination Canvas uses scheduled delivery, the Send to Destination step bypasses that schedule. It also bypasses [Limit entrance volume](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#selecting-entry-controls) under **Entry Controls** on the destination Canvas when the limit cadence is **Every time Canvas is scheduled**. Users sent from this step don't wait for the next scheduled evaluation window—they're evaluated against the destination Canvas audience criteria and entered immediately when they reach the Send to Destination step.
 
 If the destination Canvas uses action-based entry, the Send to Destination step bypasses the requirement for users to perform the configured entry action to enter that Canvas.
 
@@ -71,11 +79,17 @@ If the agent has a draft or stopped status, the step shows a warning that users 
 
 To see or change the agent, you need the "View Decisioning Studio Agent" permission in the workspace. If Decisioning Studio Go isn't available in the workspace, **Decisioning Studio agent** is unavailable, and the step links to [Decisioning Studio Go](https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go).
 
+## Accept only users from a Send to Destination step
+
+To have the destination Canvas accept only users sent from a Send to Destination step, set its [entry schedule](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas#step-12-determine-your-canvas-entry-schedule) to API-triggered and don't trigger it through the API. A Send to Destination step enters users into an API-triggered Canvas directly, without an API call.
+
+If anyone triggers the destination Canvas through the API, those users also enter.
+
 ## Frequently asked questions
 
 ### Can I set the destination to a draft Canvas?
 
-Yes. The destination Canvas can have a draft or idle status.
+Yes, but Braze doesn't send users to the destination until it's active. For more information, see [Destination Canvas eligibility](#destination-canvas-eligibility).
 
 ### Can I send users to a Decisioning Studio Go agent?
 
@@ -83,7 +97,7 @@ Yes. Select **Decisioning Studio agent** in **Destination type**, then select th
 
 ### Are context variables preserved?
 
-Yes, when the destination is another Canvas. The [context](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/sources/context_variables) of the source Canvas is passed to the destination Canvas. However, context variables must be invoked within the source Canvas to be passed to the destination Canvas.
+Yes, when the destination is another Canvas. The [context](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/sources/context_variables) of the source Canvas is passed to the destination Canvas. However, context variables must be invoked within the source Canvas to be passed to the destination Canvas. The step has no setting to choose which context variables pass, so you can't exclude individual variables.
 
 ### Can I use the Send to Destination step to connect Canvases instead of using API or User Update workarounds?
 

@@ -33,7 +33,7 @@ In the default configuration of this component, there are two default paths, **P
 
 You can add up to four paths by selecting **Add Path** and an optional control group by selecting **Add a Control Group**. Using the percentage boxes for each path, you can specify the percentage of the audience that should go to each path and the control group. The provided percentages must add up to 100% to proceed. If you want to quickly set all the available paths (and control) to the same percentage, select **Distribute Paths Evenly**.
 
-You can also choose whether users in the control group should continue down the Canvas or exit after the conversion tracking window for the **Control Group Behavior**. Users in a control group don't proceed down any experiment path and receive no messages from those paths, serving as a baseline for measuring the effectiveness of your paths. Optionally, you can add a description to explain to others what this experiment path intends to test or include additional information that might be helpful to note.
+You can also choose whether users in the control group should continue down the Canvas or exit for the **Control Group Behavior**. If you choose to continue, you can add downstream Canvas steps (such as Message steps, Delay steps, or webhooks) after the control path, just like any other path. If you select **Users exit the Canvas**, users exit the Canvas when they enter the control path. Optionally, you can add a description to explain to others what this experiment path intends to test or include additional information that might be helpful to note.
 
 For more information on control groups in different contexts, see [Terms to know](https://www.braze.com/docs/user_guide/get_started/terms_to_know).
 
@@ -53,7 +53,7 @@ To optimize your experiment, turn on [Winning Path](https://www.braze.com/docs/u
 **Note:**
 
 
-Personalized Paths isn't available for new Experiment Path steps. Existing steps that use Personalized Paths continue to run.
+Personalized Paths has been retired and is no longer available for new Experiment Path steps. Existing steps that use Personalized Paths continue to run. For per-recipient AI personalization in a recurring email program, see [Decisioning Studio Go](https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go).
 
 
 

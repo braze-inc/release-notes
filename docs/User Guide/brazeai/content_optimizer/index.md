@@ -144,6 +144,16 @@ The best fit for Content Optimizer is in daily recurring entry Canvases, as well
 - Marketers must manually insert Liquid tags for each component in the message composer where the defined content component variants should render.
 - If a user's send is delayed by delivery controls such as quiet hours, Intelligent Timing, rate limiting, or message prioritization, they can still receive a variant you deactivated after assignment. See [Edit a launched step](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/content_optimizer_step#edit-a-launched-step).
 
+## Frequently asked questions
+
+### Does Content Optimizer support multi-language sends? {#multi-language-sends}
+
+Yes. You can use the `{% translation %}` Liquid tag in a Content Optimizer step, along with other Liquid that resolves to a user's language, such as Liquid variables, Connected Content, catalogs, and Content Blocks. For more details, see [Locales in messages](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/localization/locales_in_messages).
+
+Content Optimizer doesn't optimize by language or locale. It selects the best-performing combination for your entire audience, so results reflect all of your languages together. For this reason, make each variant represent the same message angle in every language. For example, Variant 1 uses the same tone and call-to-action in every language your audience speaks, while Variant 2 takes a different approach.
+
+If you want to optimize each language separately, branch your Canvas with an Audience Path step filtered by language and add a Content Optimizer step to each branch. Because each branch needs its own active Content Optimizer step, this approach requires the Pro plan. Each branch also needs consistent daily send volume to learn effectively, so consider starting with your highest-volume languages.
+
 ## Next steps
 
 - Contact your Braze account manager if you need more than one active Content Optimizer step.

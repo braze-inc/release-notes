@@ -21,7 +21,7 @@ If a user doesn't have any relevant engagement data for Braze to calculate the o
 
 - Send recurring campaigns that aren't time sensitive
 - Automate campaigns with users from multiple time zones
-- When messaging your most engaged users (they'll have the most engagement data)
+- When messaging your most engaged users (those with the most engagement data)
 
 ## Using Intelligent Timing
 
@@ -56,9 +56,22 @@ Quiet hours has replaced the **Only send within specific hours** setting. Instea
 
 ![Quiet hours toggle turned on with start and end time set to block message delivery overnight](https://www.braze.com/docs/assets/img/intelligent_timing/quiet_hours.png?6b700a60f8173e86e13f197c95b06b93)
 
-When quiet hours are turned on, Braze won't send messages during the quiet period—even if that time matches a user's optimal send time. If a user's optimal time falls within the quiet window, the message is sent instead at the nearest edge of the window. The abort fallback option is not available when Intelligent Timing is on.
+When quiet hours are turned on, Braze won't send messages during the quiet period—even if that time matches a user's optimal send time. Intelligent Timing only picks send times outside quiet hours, in this order:
 
-For example, if quiet hours are set from 10 pm to 6 am and a user's optimal time is 5:30 am, Braze holds the message and delivers it at 6 am, the closest time outside the quiet window.
+1. Braze ranks each user's engagement times from strongest to weakest and uses the first one that falls outside quiet hours.
+2. If none of the user's times fall outside quiet hours, Braze uses your [fallback time](#campaign-fallback), as long as it also falls outside quiet hours.
+3. If neither applies, the message sends shortly after quiet hours end.
+
+To leave room for processing delays, Intelligent Timing treats quiet hours as starting 35 minutes early and ending about 5 minutes late. No message is scheduled in the last 35 minutes before quiet hours start. The abort fallback option is not available when Intelligent Timing is on. If processing delays still push a message into quiet hours, it isn't sent.
+
+For example, if quiet hours are set from 10 pm to 6 am, Intelligent Timing doesn't schedule messages between 9:25 pm and about 6:05 am. A user whose strongest engagement time is 5:30 am receives the message at their next-best time outside that window. If they have none, they receive it at the fallback time or, failing that, shortly after 6 am.
+
+**Important:**
+
+
+If you use quiet hours to leave only a short send window open, such as for a time-sensitive offer, keep the window well over 35 minutes long. The last 35 minutes of the window aren't used. In a window of 35 minutes or less, Braze schedules messages for the start of the window, but if queuing delays push messages into quiet hours, they are dropped. For messages that must go out within a short window, consider a scheduled send in users' local time instead.
+
+
 
 For more information, see [Quiet hours](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/quiet_hours).
 
@@ -107,7 +120,7 @@ When using Intelligent Timing, set the experiment duration so the optimized send
 
 Optionally, you can choose to limit the delivery window. This may be useful if your campaign pertains to a specific event, sale, or promotion, but is generally not recommended when using Intelligent Timing. For more information, refer to [Considerations](#considerations).
 
-Quiet hours act as a no-send window. Intelligent Timing still determines each user's optimal send time, but if that time falls within quiet hours, Braze delays the message until the next available time outside the quiet hours period.
+Quiet hours act as a no-send window. Intelligent Timing still determines each user's optimal send time, but if that time falls within quiet hours, Braze picks the user's next-best time outside quiet hours instead. For details, including the 35-minute margin before quiet hours start, see [Quiet hours](#quiet-hours).
 
 To configure quiet hours:
 
@@ -123,13 +136,13 @@ Choose a fallback time to use if a user's profile doesn't have any relevant even
 You can choose one of the following options:
 
 - **Most popular:** This is the most popular time your app is used among all users.
-- **Custom:** This is a custom fallback of your choice. The message will be delivered based on each individual user's local time zone.
+- **Custom:** This is a custom fallback of your choice. The message is delivered based on each individual user's local time zone.
 
 
 
-The most popular app time is determined by the average session start time for your workspace (in local time). This time is displayed in red on the preview chart.
+The most popular app time is the hour with the most session starts in your workspace (in users' local time) on the most recent completed day that falls on the same day of the week as the send date. This time is displayed in red on the preview chart.
 
-In the unlikely event that your app doesn't have enough session data to calculate when the app is most used (a completely new app with no data), the message will send at 5 pm in the user's local time zone. If the user's local time is unknown, it will send at 5 pm in your company time zone.
+In the unlikely event that your app doesn't have enough session data to calculate when the app is most used (a completely new app with no data), the message sends at 5 pm in the user's local time zone. If the user's local time is unknown, it sends at 5 pm in your company time zone.
 
 It's important to be aware of the limitations of using Intelligent Timing early in a user's lifecycle when limited data is available. It can still be valuable, as even users with few recorded sessions can offer insights into their behavior. However, Braze can more effectively calculate the optimal send time later in a user's lifecycle.
 
@@ -137,9 +150,10 @@ It's important to be aware of the limitations of using Intelligent Timing early 
 
 
 
-Use the custom fallback time to choose a different time to send the message. Similar to the most popular app time, the message will send at the fallback time in the user's local time zone. If the user's local time zone is unknown, it will send in your company time zone.
+Use the custom fallback time to choose a different time to send the message. Similar to the most popular app time, the message sends at the fallback time in the user's local time zone. If the user's local time zone is unknown, it sends in your company time zone.
 
-For campaigns with a custom fallback time specified, if you launch the campaign within 24 hours of the send date, users whose optimal times have already passed will receive the campaign at the custom fallback time. If the custom fallback time has already passed in their time zone, the message will send immediately.
+For campaigns with a custom fallback time specified, if you launch the campaign within 24 hours of the send date, users whose optimal times have already passed receive the campaign at the custom fallback time. If the custom fallback time has already passed in their time zone, the message sends immediately.
+
 
 
 
@@ -173,13 +187,13 @@ Messages will be sent to users who entered the step that day at their optimal lo
 Choose a fallback time for the message to send to users in your audience who don't have any relevant engagement data for Braze to calculate an optimal send time. You can choose one of the following options:
 
 - **Most popular:** This is the most popular time your app is used among all users.
-- **Custom:** This is a custom fallback of your choice. The message will be delivered based on each individual user's local time zone.
+- **Custom:** This is a custom fallback of your choice. The message is delivered based on each individual user's local time zone.
 
 
 
-The most popular app time is determined by the average session start time for your workspace (in local time). This time is displayed in red on the preview chart.
+The most popular app time is the hour with the most session starts in your workspace (in users' local time) on the most recent completed day that falls on the same day of the week as the send date. This time is displayed in red on the preview chart.
 
-In the unlikely event that your app doesn't have enough session data to calculate when the app is most used (a completely new app with no data), the message will send at 5 pm in the user's local time zone. If the user's local time is unknown, it will send at 5 pm in your company time zone.
+In the unlikely event that your app doesn't have enough session data to calculate when the app is most used (a completely new app with no data), the message sends at 5 pm in the user's local time zone. If the user's local time is unknown, it sends at 5 pm in your company time zone.
 
 It's important to be aware of the limitations of using Intelligent Timing early in a user's lifecycle when limited data is available. It can still be valuable, as even users with few recorded sessions can offer insights into their behavior. However, Braze can more effectively calculate the optimal send time later in a user's lifecycle.
 
@@ -187,9 +201,10 @@ It's important to be aware of the limitations of using Intelligent Timing early 
 
 
 
-Use the custom fallback time to choose a different time to send the message. Similar to the most popular app time, the message will send at the fallback time in the user's local time zone. If the user's local time zone is unknown, it will send in your company time zone.
+Use the custom fallback time to choose a different time to send the message. Similar to the most popular app time, the message sends at the fallback time in the user's local time zone. If the user's local time zone is unknown, it sends in your company time zone.
 
-For campaigns with a custom fallback time specified, if you launch the campaign within 24 hours of the send date, users whose optimal times have already passed will receive the campaign at the custom fallback time. If the custom fallback time has already passed in their time zone, the message will send immediately.
+For campaigns with a custom fallback time specified, if you launch the campaign within 24 hours of the send date, users whose optimal times have already passed receive the campaign at the custom fallback time. If the custom fallback time has already passed in their time zone, the message sends immediately.
+
 
 
 
@@ -325,7 +340,7 @@ When quiet hours are on, that also changes when Braze runs the first segmentatio
 
 #### What happens if the optimal time for a user is within the quiet hours? 
 
-If the determined optimal time falls within quiet hours, Braze finds the nearest edge of the quiet hours and schedules the message for the next allowable hour before or after quiet hours. The message is enqueued to send at the closest boundary of quiet hours relative to the optimal time.
+If the determined optimal time falls within quiet hours, Braze uses the user's next-best engagement time outside quiet hours. If there isn't one, it uses the fallback time if that falls outside quiet hours, and otherwise sends shortly after quiet hours end. Intelligent Timing also leaves a 35-minute margin before quiet hours start. For details, see [Quiet hours](#quiet-hours).
 
 #### Can I use Intelligent Timing and rate-limiting?
 
@@ -341,7 +356,11 @@ This can cause segments to shift and change, often leading to some users falling
 
 #### How is the most popular app time determined?
 
-The most popular app time is determined by the average session start time for the workspace (in local time). This metric can be found in the dashboard when previewing times for a campaign, shown in red.
+The most popular app time is the hour with the most session starts in your workspace (in users' local time) on the most recent completed day that falls on the same day of the week as the send date. This metric can be found in the dashboard when previewing times for a campaign, shown in red.
+
+#### Does Intelligent Timing account for daylight saving time?
+
+Yes. On days when a user's time zone changes clocks, Intelligent Timing sends at the chosen local time using the correct offset for that moment of the day.
 
 #### Does Intelligent Timing account for machine opens?
 

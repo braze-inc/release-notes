@@ -104,7 +104,7 @@ The agent interprets the inputs and context, reasons over them, and generates a 
 - **The agent has no memory across runs:** Each run is independent and doesn't carry over anything from previous runs.
 - **The agent sees only what you pass in:** If a value isn't passed through one of the inputs in [What goes in](#what-goes-in), the agent doesn't receive it. See [What data agents receive](https://www.braze.com/docs/user_guide/brazeai/agents/reference#what-data-agents-receive).
 - **Plan for each run to take up to 20 seconds:** Braze waits up to 20 seconds by default for each response from the model. Agents that search catalogs or knowledge sources can go back and forth with the model several times in one run, and each exchange has its own 20-second limit. If any exchange times out, the whole run fails and isn't retried. The agent returns `null` or your configured fallback value for Canvas Step Agents.
-- **Each agent has a daily invocation limit of 250,000 by default and up to 1,000,000:** If you're interested in increasing the limit higher than 1,000,000, contact your customer success manager.
+- **Each agent has a daily invocation limit of 250,000 by default and up to 10,000,000:** If you're interested in increasing the limit higher than 10,000,000, contact your customer success manager.
 
 For more information about time and volume limits, see [Limitations](#limitations).
 
@@ -121,7 +121,7 @@ Each invocation returns one output in the [Outputs](https://www.braze.com/docs/u
 
 The following limitations apply:
 
-- Each agent has a default daily invocation limit of 250,000 runs, which can be increased up to a maximum of 1,000,000 runs per day. Contact your customer success manager if you're interested in increasing this limit.
+- Each agent has a default daily invocation limit of 250,000 runs, which can be increased up to a maximum of 10,000,000 runs per day. Contact your customer success manager if you're interested in increasing this limit.
 - Agent Console shows a **Daily action credit cost limit** for each agent—the estimated maximum credits per day based on your model's per-invocation credit ratio and the daily invocation limit. See [Daily invocation and credit limits](https://www.braze.com/docs/user_guide/brazeai/agents/reference#daily-invocation-and-credit-limits).
 - By default, Braze waits up to 20 seconds for each response from the model. Agents that search catalogs or knowledge sources can make several requests in one run, and each has its own 20-second limit. If any request times out, the whole run fails and isn't retried, and the agent returns a `null` response where it is used.
     - If your agents consistently time out, contact your Braze account manager to increase this limit.

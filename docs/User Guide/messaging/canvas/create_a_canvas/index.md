@@ -168,6 +168,8 @@ Entry controls determine if users are allowed to re-enter a Canvas. You can also
 
 For example, if you have a scheduled Canvas and select **Limit entrance volume** and set the **Maximum entries** field to 500,000 users with **Every time Canvas is scheduled** as the limit cadence, then the Canvas only sends to 500,000 users per scheduled send. For API-triggered and action-based Canvases, an hourly entrance volume limit is applied every UTC hour.
 
+For scheduled Canvases, when the eligible audience exceeds **Maximum entries**, Braze selects a subset of eligible users effectively at random. Braze does not prioritize users by recency, engagement, or other profile attributes, so each eligible user has an approximately equal chance of being selected. For action-based and API-triggered Canvases, users enter as they meet the trigger criteria until the entrance volume limit is reached.
+
 ![The "Entry Controls" page displaying checkboxes for "Allow users to re-enter Canvas" and "Limit entrance volume".](https://www.braze.com/docs/assets/img_archive/entry_controls.png?9e0f62e25c3f814fcf77aeb6facd8e9f)
 
 **Tip:**
@@ -307,6 +309,10 @@ As you add more steps, you can change the zoom level to focus on details or view
 
 The maximum duration is the longest possible time a user can take to complete the Canvas. Braze calculates it by adding the delays and trigger windows along the longest path. For example, a Delay step of 3 days followed by a Message step has a maximum duration of 3 days.
 
+Reaching the maximum duration does not automatically remove users who are still waiting in a Delay or Action Paths step. Users pending in those steps continue to advance and receive subsequent steps when their delay period ends. The maximum duration is an informational metric shown in the Canvas editor footer; Braze does not use it to cut off in-flight user journeys.
+
+Braze also uses the maximum duration to calculate the **Final conversion deadline**. Braze adds the user-defined conversion window to the maximum duration to determine how long after Canvas entry conversions are tracked. For more information, see [Conversion events](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/conversion_events).
+
 #### Edit a step
 
 Select any component to edit it. For example, select a [Delay](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/delay_step) step to change the delay to a specific day such as March 1. On that day, users move to the next step.
@@ -356,6 +362,7 @@ To edit a Canvas after launch, see [Editing Canvases after launch](https://www.b
 
 ## Next steps
 
+- [Canvas FAQ](https://www.braze.com/docs/user_guide/messaging/canvas/faqs)
 - [Canvas analytics](https://www.braze.com/docs/user_guide/analytics/reports/canvas_analytics)
 - [Editing Canvases after launch](https://www.braze.com/docs/post-launch_edits)
 - [Canvas components](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components)

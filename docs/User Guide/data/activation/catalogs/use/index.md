@@ -208,7 +208,7 @@ With templating, you can render a different catalog item for each user based on 
 
 ### Uploading a CSV
 
-You can upload a CSV of new catalog items to add or catalog items to update. To delete a list of items, you can upload a CSV of item IDs to delete them.
+You can upload a CSV to add items, update existing items, or delete items by `id`. For how each option treats existing rows, missing columns, and blank cells, see [Update a catalog from a CSV](https://www.braze.com/docs/user_guide/data/activation/catalogs/create#update-a-catalog-from-a-csv).
 
 ### Using Liquid
 

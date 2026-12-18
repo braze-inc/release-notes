@@ -67,6 +67,14 @@ Braze recommends conducting a trial run with a small or test audience before imp
 
 ## Considerations
 
+### How rows map to Canvas entries
+
+Each qualifying row in your source table generates one Canvas entry for the identified user. If the same user appears in multiple qualifying rows (for example, rows with different `UPDATED_AT` timestamps), they receive one Canvas entry per qualifying row. Because `UPDATED_AT` determines which rows CDI picks up, the same row can be re-processed if its timestamp falls at the sync boundary—which generates an additional Canvas entry. To avoid unintended duplicate entries, use monotonically increasing `UPDATED_AT` values and avoid updating your source table during an active sync run. For more information, see [Cloud Data Ingestion best practices](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/best_practices).
+
+### Triggering timing
+
+Braze processes Canvas entries row by row as the sync runs—users begin entering the Canvas during the sync, not after it completes. The time between a row being processed and a user entering the Canvas depends on the volume of data and your current rate limit usage. For large sync runs or when you are close to the `/canvas/trigger/send` rate limit, expect entries to continue for some time after the CDI sync log shows the run as complete.
+
 CDI Canvas triggers utilize your REST API rate limit for `/canvas/trigger/send`. If you're using this endpoint simultaneously with CDI Canvas triggers and your REST API integration, expect the combined usage to count towards your rate limit.
 
 Each sync run enters users into its respective destination Canvas at a maximum rate of approximately 3.75 million users per hour. Be prepared for longer source-to-Canvas entry times when:

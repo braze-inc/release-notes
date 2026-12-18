@@ -36,6 +36,6 @@ Data storage for catalogs is limited based on the size of the catalog items, whi
 
 For the free version of catalogs, the amount of storage allowed is up to 500&nbsp;MB. You can have unlimited items as long as the storage space does not exceed 500&nbsp;MB.
 
-For Catalogs Pro, the storage size options are: 5&nbsp;GB, 10&nbsp;GB, 15&nbsp;GB, or 50&nbsp;GB. Note that the free version's storage (500&nbsp;MB) is included in each of these plans.
+Catalogs Pro adds storage in increments of 5&nbsp;GB, up to 60&nbsp;GB, on top of the free 500&nbsp;MB. Each CSV file can be up to 100&nbsp;MB on the free version and up to 2&nbsp;GB on Catalogs Pro. For how CSV updates, adds, and deletes change existing items, see [Update a catalog from a CSV](https://www.braze.com/docs/user_guide/data/activation/catalogs/create#update-a-catalog-from-a-csv).
 
 If you need to upgrade your catalog storage, contact your Braze account manager. For plan details and entitlement notes, see [Catalog storage](https://www.braze.com/docs/user_guide/data/activation/catalogs/create#tiers).

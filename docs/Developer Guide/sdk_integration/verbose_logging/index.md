@@ -75,7 +75,7 @@ For full details, see [Android SDK logging](https://www.braze.com/docs/developer
 
 
 
-Set the log level to `.debug` on your `Braze.Configuration` object during initialization.
+Set the log level to `.verbose` on your `Braze.Configuration` object during initialization. At `.debug`, the SDK logs only a one-line summary of each HTTP request. HTTP headers and bodies appear only at `.verbose`.
 
 
 
@@ -84,7 +84,7 @@ let configuration = Braze.Configuration(
   apiKey: "<BRAZE_API_KEY>",
   endpoint: "<BRAZE_ENDPOINT>"
 )
-configuration.logger.level = .debug
+configuration.logger.level = .verbose
 let braze = Braze(configuration: configuration)
 ```
 
@@ -92,13 +92,13 @@ let braze = Braze(configuration: configuration)
 ```objc
 BRZConfiguration *configuration = [[BRZConfiguration alloc] initWithApiKey:@"<BRAZE_API_KEY>"
                                                                   endpoint:@"<BRAZE_ENDPOINT>"];
-[configuration.logger setLevel:BRZLoggerLevelDebug];
+[configuration.logger setLevel:BRZLoggerLevelVerbose];
 Braze *braze = [[Braze alloc] initWithConfiguration:configuration];
 ```
 
 
 
-The `.debug` level is the most verbose and is recommended for troubleshooting. For full details, see [Swift SDK logging](https://www.braze.com/docs/developer_guide/sdk_integration#swift_log-levels).
+The `.verbose` level is the most detailed and is recommended for troubleshooting. Logs can include your API key, so set `configuration.logger.redactSecrets = true` before you share them. For full details, see [Swift SDK logging](https://www.braze.com/docs/developer_guide/sdk_integration#swift_log-levels).
 
 
 

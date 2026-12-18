@@ -79,7 +79,7 @@ When many users enter an Agent step at once, Braze queues invocations according 
 
 ### Daily invocation and credit limits
 
-Each agent has a daily invocation limit of 250,000 by default, up to 1,000,000 per day. If you're interested in increasing the limit higher than 1,000,000, contact your customer success manager. Every invocation counts toward this limit, including Agent Console previews and Test Canvas runs that use **Simulate response**.
+Each agent has a daily invocation limit of 250,000 by default, up to 10,000,000 per day. If you're interested in increasing the limit higher than 10,000,000, contact your customer success manager. Every invocation counts toward this limit, including Agent Console previews and Test Canvas runs that use **Simulate response**.
 
 In Agent Console, the **Daily action credit cost limit** estimates the maximum credits an agent can consume per day. Braze multiplies your workspace's per-invocation credit ratio for the selected model by the daily invocation limit.
 

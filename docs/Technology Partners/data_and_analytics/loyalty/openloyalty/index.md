@@ -163,6 +163,6 @@ This process uses Braze Webhooks to send a `PATCH` request to the Open Loyalty M
 When the Data Transformation is active, data appears in Braze as a custom event. Verify this by creating a campaign with a **Perform Custom Event** trigger and checking if your defined event (for example, `Loyalty Event Triggered`) is available.
 
 ### Verify Outbound Webhooks
-Check the Message Activity Log in Braze to ensure the webhook returned a `200 OK` status.
+Check [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) in Braze for **Webhook failed** events. A webhook that returns a `2xx` status, such as `200 OK`, is counted as sent.
 * **401 Error**: Check your Open Loyalty API Token.
 * **404 Error**: The user ID in Braze does not exist in Open Loyalty.

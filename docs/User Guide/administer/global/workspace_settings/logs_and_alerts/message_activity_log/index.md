@@ -18,11 +18,8 @@ In addition to this article, we also recommend checking out our [Quality Assuran
 You can filter by the following content logged in the **Message Activity Log**:
 
 - Push notification errors
-- Aborted templated in-app message errors
-- Webhook errors
 - Mail errors
 - API message records
-- Connected Content errors
 - REST API connected audience errors
 - User aliasing errors
 - A/B testing errors
@@ -37,14 +34,22 @@ You can filter by the following content logged in the **Message Activity Log**:
 
 These messages can come from our own system, your apps or platforms, or our third-party partners. This can result in an infinite number of messages that can appear in this log.
 
+## Events in Messaging Observability
+
+The following events are reported in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability) instead of the **Message Activity Log**. To troubleshoot these events for a campaign or Canvas, open Messaging Observability and filter the **Event log** by event or user ID.
+
+| Event | Where to find it in Messaging Observability |
+| --- | --- |
+| Liquid `abort_message` calls and other aborted messages | [Liquid abort](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures) failure, or the matching [suppression](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#suppressions) for other abort reasons |
+| Webhook errors | [Webhook failed](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures) failure |
+| Connected Content errors | [Connected Content failed](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures) failure |
+| SMS rejection, SMS delivery failure, and WhatsApp failure errors | [Failures](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures) |
+| Missing or invalid push credentials | [Push credentials invalid](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability#failures) failure |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="Events in Messaging Observability" }
+
 ## Understanding log messages
 
 To determine what your messages mean, pay attention to the wording of each message and the columns that correspond with it, as it can help you troubleshoot using context clues.
-
-For example, **Aborted Message Error** entries can occur for many reasons, not only [Liquid abort messages](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/aborting_messages). Read the **Message** column for the specific reason:
-
-- If the send was aborted by a Liquid `abort_message` tag, the **Message** column shows the exact Liquid snippet that was called, for example `{% abort_message('Module count is less than or equal to 1') %} called`.
-- For other abort reasons, the **Message** column explains why the send was aborted.
 
 ### API campaign payloads
 
@@ -61,14 +66,13 @@ The following messages listed are for example purposes and may not exactly match
 | Soft Bounce | The email address same@example.com soft bounced. | The email address was valid and the email message reached the recipient's mail server, but was rejected for a "temporary" issue. <br><br>Common soft bounce reasons include: {::nomarkdown} <ul> <li> The mailbox was full (the user is over their quota) </li> <li> The server was down </li> <li> The message was too large for the recipient’s inbox </li>  </ul> {:/} If an email has received a soft bounce, we usually retry within a 72 hour period, but the number of retry attempts varies from receiver to receiver. |
 | Hard Bounce | The email account that you tried to reach does not exist. Try double-checking the recipient's email address for typos or unnecessary spaces. | Your message never reached this person's inbox because there was no inbox to reach. If you want to dig further in, messages like this can sometimes have links in the **View Details** column that allow you to view the intended recipient's profile.|
 | Block | Spam message is rejected because of anti-spam policy. | Your message got categorized as spam. This mail error is logged for a user if we’ve received an event from the ESP indicating the email was dropped. It might just be for that intended recipient, but if you're seeing this message a lot, you might want to re-evaluate your send habits or the content of your message. Also, think back—did you [warm up your IP](https://www.braze.com/docs/user_guide/channels/email/email_setup/ip_warming)? If not, contact Braze for advice on getting this going.|
-| Aborted Message Error | `{% abort_message('Module count is less than or equal to 1') %} called` | When a send is aborted by a Liquid `abort_message` tag, the **Message** column shows the exact Liquid snippet that was called. Other **Aborted Message Error** entries can have different messages that describe the abort reason. |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Common messages" }
 
 ### Why isn't my message listed here?
 
 The messages in the Message Activity Log can come from a variety of sources: Braze, your apps or platforms, or our third-party partners. This means there is an infinite number of messages that could possibly appear in this log—as you can imagine, we can't list them all!
 
-`abort_message` calls in Context and Agent steps aren't logged here, because those steps don't send a message. To check whether a context variable was set, use the step's _Not Updated_ metric or [Preview user paths](https://www.braze.com/docs/user_guide/messaging/canvas/testing_canvases/preview_user_paths).
+Some events, such as Liquid aborts, webhook failures, and Connected Content failures, are reported in Messaging Observability instead. For the full list, see [Events in Messaging Observability](#events-in-messaging-observability).
 
 For example, some potential "Block" messages, in addition to the one listed in the preceding table, could be:
 
@@ -85,17 +89,9 @@ Errors from the last 60 hours are available in the Message Activity Logs. Logs t
 
 The number of saved logs is influenced by several conditions. For example, if a scheduled campaign is sent to thousands of users, we would potentially see a sample of the errors in the Message Activity Log instead of all errors. The following is an overview of conditions affecting how many logs are saved:
 - Up to 20 error logs of the same error type are saved for the same campaign or Canvas step within one fixed clock hour for the following error types:
-    - Connected Content errors
-    - Abort Message errors
-    - Webhook errors
-    - SMS Rejection errors
-    - SMS Delivery Failure errors
-    - WhatsApp Failure errors
     - A/B Testing errors
 - Up to 20 push notification error logs of the same error type are saved for the same campaign or Canvas step and app combination for the following error types:
-    - Invalid Push Credential
     - Invalid Push Token
-    - No Push Credential
     - Token Errors
     - Quota Exceeded
     - Retries Timed Out
@@ -125,4 +121,4 @@ The **Message Activity Log** shows test logs for these messaging channels:
 
 Test send logs are not available for the following channels: email, Content Cards, in-app messages, and push.
 
-Test send logs are prefixed with "[TEST SEND]", but it's not guaranteed that all test send logs have the prefix (for example, Connected Content errors don't have the prefix).
+Test send logs are prefixed with "[TEST SEND]", but it's not guaranteed that all test send logs have the prefix.

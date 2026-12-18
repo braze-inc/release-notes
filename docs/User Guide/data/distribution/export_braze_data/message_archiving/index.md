@@ -8,6 +8,8 @@ Message archiving is available as an add-on feature. To get started with message
 
 When this feature is turned on, Braze writes a gzipped JSON file for each message sent to a user through your selected channels (email, SMS/MMS, push, or in-app message). Braze writes these files to your default data export destination. This includes all campaign types for each channel, such as transactional email campaigns sent through the [Transactional Email API](https://www.braze.com/docs/user_guide/channels/transactional_email/create_a_transactional_email).
 
+Message archiving only captures messages sent after you turn it on. It does not backfill or archive messages that were sent before you enabled this feature.
+
 This file will contain the fields defined under [File references](#file-references) and reflect the final templated messages sent to the user. Any templated values defined in your campaign (for example, `{{${first_name}}}`) will show the final value that the user received based on their profile information. This allows you to retain a copy of the message sent to satisfy compliance, audit, or customer support requirements.
 
 If you set up credentials for multiple cloud storage providers, message archiving only exports to the one marked as the default data export destination. If you don't set an explicit default and an AWS S3 bucket is connected, message archiving uploads to that bucket.

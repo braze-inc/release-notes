@@ -28,7 +28,7 @@ After a small-scale test (for example, an [Experiment Paths](https://www.braze.c
 
 Before you scale, consider the following:
 
-- Raise the agent's daily invocation limit in Agent Console so it can handle your full audience volume. The default is 250,000; you can increase it up to 1,000,000 (or higher with your customer success manager). See [Daily invocation and credit limits](https://www.braze.com/docs/user_guide/brazeai/agents/reference#daily-invocation-and-credit-limits).
+- Raise the agent's daily invocation limit in Agent Console so it can handle your full audience volume. The default is 250,000; you can increase it up to 10,000,000 (or higher with your customer success manager). See [Daily invocation and credit limits](https://www.braze.com/docs/user_guide/brazeai/agents/reference#daily-invocation-and-credit-limits).
 - Review the **Daily action credit cost limit** estimate and confirm your workspace has enough credits for full-scale sends.
 - Remove or reconfigure the experiment so that all of the target audience enters the Agent step (or promote the winning variant to the main path).
 

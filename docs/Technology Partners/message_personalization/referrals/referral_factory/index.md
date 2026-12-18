@@ -162,7 +162,7 @@ When the Canvas runs, the lead is qualified in Referral Factory and your campaig
 | A user isn't in Braze | Check that the person's group (leads or referrers) is selected in the **People** step and that **Sending to Braze** is on. New users can take a minute to appear. |
 | An event or attribute is missing from a Braze list | New custom events and attributes can take a few minutes to appear. In Referral Factory, select **Reload Braze fields** to refresh the attribute list. |
 | Existing users aren't updated | The campaign is set to **Do nothing** for users who already exist in Braze. Change the **People** step to **Update if exists**. |
-| The Canvas webhook doesn't qualify leads | Check the error in **Settings** > **Message Activity Log**. A `401` error means the Referral Factory API key is wrong, a `403` error means the plan has no API access, and a `404` error usually means the URL is wrong or the user isn't a lead in that campaign. If you edited a live Canvas, select **Update Canvas** so your changes are used. |
+| The Canvas webhook doesn't qualify leads | Check the **Webhook failed** event in [Messaging Observability](https://www.braze.com/docs/user_guide/analytics/dashboards/dashboard_builder/messaging_observability). A `401` error means the Referral Factory API key is wrong, a `403` error means the plan has no API access, and a `404` error usually means the URL is wrong or the user isn't a lead in that campaign. If you edited a live Canvas, select **Update Canvas** so your changes are used. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Troubleshooting" }
 
 For more help, see the [Referral Factory Braze help guides](https://referral-factory.com/help/integrations/braze/how-it-works) or contact Referral Factory support.
