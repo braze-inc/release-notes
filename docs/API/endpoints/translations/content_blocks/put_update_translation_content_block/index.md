@@ -1,4 +1,4 @@
-<div id='api_vcpkhzjqasao' class='api_div' data-search-keywords='update translation in a content block'>
+<div id='api_awmxkuzszcwg' class='api_div' data-search-keywords='update translation in a content block'>
 <h1 id="update-translation-in-a-content-block">Update translation in a Content Block</h1>
 <div class="api_type"><div class="method put ">put</div>
 <p>/content_blocks/translations</p>

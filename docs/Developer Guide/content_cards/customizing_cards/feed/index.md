@@ -27,7 +27,7 @@ Calling `closeSession()` will not immediately end the session. Instead, it will 
 
 By default, a session starts when you call `Braze.init(configuration:)`. This occurs when the `UIApplicationWillEnterForegroundNotification` notification is triggered, meaning the app has entered the foreground.
 
-If your app goes to the background, `UIApplicationDidEnterBackgroundNotification` is triggered. The app does not remain in an active session while in the background. When your app returns to the foreground, the SDK compares the time elapsed since the session started against the session timeout (unless you [change the default session timeout](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=swift#change-session-timeout)). If the time since the session started exceeds the timeout period, a new session begins.
+If your app goes to the background, `UIApplicationDidEnterBackgroundNotification` is triggered. The app does not remain in an active session while in the background. When your app returns to the foreground, the SDK compares the time elapsed since the session started against the session timeout (unless you [change the default session timeout](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=swift#change-session-timeout)). If the time since the session started exceeds the timeout period, a new session begins. A new session also begins if the device clock moves earlier than the session start time.
 
 
 

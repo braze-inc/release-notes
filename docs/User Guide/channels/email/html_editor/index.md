@@ -62,7 +62,17 @@ Braze offers two editing experiences when creating an email campaign: our [drag-
 
 ![Choosing between the drag-and-drop editor, HTML editor, or templates for your email editing experience.](https://www.braze.com/docs/assets/img_archive/choose_email_creation.png?aca7b8d0e033a4a868923644f3297a4b){: style="max-width:75%" }
 
-Then, you can either select an existing [email template](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/email_template), [upload a template](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/html_email_template) from a file (HTML editor only), or use a blank template.
+Then, you can either select an existing [email template](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/email_template), upload an HTML file (HTML editor only), or use a blank template.
+
+### Upload an HTML file
+
+To start from an existing HTML file, select **Upload file** on the quick-start screen. The file must be a ZIP archive that contains:
+
+- One HTML file (the email body)
+- Up to 50 `.jpg`, `.jpeg`, `.gif`, or `.png` files. Every file of these types in the ZIP counts toward the limit, whether or not the HTML references them. Other image types are not uploaded.
+- A total compressed size under 5&nbsp;MB
+
+After the upload finishes, review the file details in the dialog, then select **Build message** to open the HTML editor with your content. For ZIP requirements and troubleshooting, see [Upload an HTML email template](https://www.braze.com/docs/user_guide/messaging/templates/email_templates/html_email_template).
 
 If you use the HTML editor and need background colors to stay consistent in the Gmail mobile app when the device is in dark mode, see [Gmail mobile app and Dark Mode background colors](#gmail-dark-mode).
 
@@ -238,7 +248,7 @@ Avoid using the following keys:
 
 ##### Adding email extras
 
-Email extras allows you to send additional data back to other email service providers. This is only applicable for advanced use cases, so you should only use email extras if your company already has this set up.
+Email extras are key-value pairs that Braze passes as metadata to your email service provider (ESP), separate from the email message itself. Unlike email headers, which appear in the email's message envelope and are visible to email clients, email extras are not part of the email message and are not visible to recipients—they are only accessible through your ESP's reporting tools. Email extra values are not published to Currents or Snowflake. This is applicable only for advanced use cases, so you should use email extras only if your company already has this set up.
 
 To add email extras, go to the **Sending Info** and select **Add New Extra**.
 
@@ -249,7 +259,7 @@ The total key-value pairs added should not exceed 1 KB. Otherwise, the messages 
 
 
 
-Email extra values are not published to Currents or Snowflake. If you're looking to send additional metadata or dynamic values to Currents or Snowflake, use [`message_extras`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters/message_extras) instead.
+If you're looking to send additional metadata or dynamic values to Currents or Snowflake, use [`message_extras`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/advanced_filters/message_extras) instead.
 
 ### Step 3.2: Preview and test your message {#step-3b-preview-and-test-your-message}
 

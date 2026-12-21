@@ -834,7 +834,7 @@ AppDelegate.braze?.user.setCustomAttribute(key: "your_attribute_key", value: "yo
 
 
 ```objc
-[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" stringValue:"your_attribute_value"];
+[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" stringValue:@"your_attribute_value"];
 ```
 
 
@@ -852,7 +852,7 @@ AppDelegate.braze?.user.setCustomAttribute(key: "your_attribute_key", value: you
 
 
 ```objc
-[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" andIntegerValue:yourIntegerValue];
+[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" intValue:yourIntegerValue];
 ```
 
 
@@ -870,7 +870,7 @@ AppDelegate.braze?.user.setCustomAttribute(key: "your_attribute_key", value: you
 
 
 ```objc
-[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" andDoubleValue:yourDoubleValue];
+[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" doubleValue:yourDoubleValue];
 ```
 
 
@@ -882,13 +882,13 @@ To set a custom attribute with a `boolean` value:
 
 
 ```swift
-AppDelegate.braze?.user.setCustomAttribute("your_attribute_key", value: yourBoolValue)
+AppDelegate.braze?.user.setCustomAttribute(key: "your_attribute_key", value: yourBoolValue)
 ```
 
 
 
 ```objc
-[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" andBOOLValue:yourBOOLValue];
+[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" boolValue:yourBoolValue];
 ```
 
 
@@ -900,13 +900,13 @@ To set a custom attribute with a `date` value:
 
 
 ```swift
-AppDelegate.braze?.user.setCustomAttribute("your_attribute_key", dateValue:yourDateValue)
+AppDelegate.braze?.user.setCustomAttribute(key: "your_attribute_key", value: yourDateValue)
 ```
 
 
 
 ```objc
-[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" andDateValue:yourDateValue];
+[AppDelegate.braze.user setCustomAttributeWithKey:@"your_attribute_key" dateValue:yourDateValue];
 ```
 
 
@@ -921,11 +921,11 @@ To set a custom attribute with an `array` value:
 
 ```swift
 // Setting a custom attribute with an array value
-AppDelegate.braze?.user.setCustomAttributeArray(key: "array_name", array: ["value1",  "value2"])
+AppDelegate.braze?.user.setCustomAttribute(key: "array_name", array: ["value1", "value2"])
 // Adding to a custom attribute with an array value
-AppDelegate.braze?.user.addToCustomAttributeArray(key: "array_name", value: "value3")
+AppDelegate.braze?.user.addToCustomAttributeStringArray(key: "array_name", value: "value3")
 // Removing a value from an array type custom attribute
-AppDelegate.braze?.user.removeFromCustomAttributeArray(key: "array_name", value: "value2")
+AppDelegate.braze?.user.removeFromCustomAttributeStringArray(key: "array_name", value: "value2")
 ```
 
 
@@ -934,9 +934,9 @@ AppDelegate.braze?.user.removeFromCustomAttributeArray(key: "array_name", value:
 // Setting a custom attribute with an array value
 [AppDelegate.braze.user setCustomAttributeArrayWithKey:@"array_name" array:@[@"value1",  @"value2"]];
 // Adding to a custom attribute with an array value
-[AppDelegate.braze.user addToCustomAttributeArrayWithKey:@"array_name" value:@"value3"];
+[AppDelegate.braze.user addToCustomAttributeStringArrayWithKey:@"array_name" value:@"value3"];
 // Removing a value from an array type custom attribute
-[AppDelegate.braze.user removeFromCustomAttributeArrayWithKey:@"array_name" value:@"value2"];
+[AppDelegate.braze.user removeFromCustomAttributeStringArrayWithKey:@"array_name" value:@"value2"];
 // Removing an entire array and key
 [AppDelegate.braze.user setCustomAttributeArrayWithKey:@"array_name" array:nil];
 ```
@@ -1012,7 +1012,7 @@ NSDictionary *favoriteBook = @{
   @"publishing_date": @"1937"
 };
 
-[AppDelegate.braze.user setCustomAttributeWithKey:@"favorite_book" dictionary:favoriteBook];
+[AppDelegate.braze.user setNestedCustomAttributeDictionaryWithKey:@"favorite_book" value:favoriteBook];
 ```
 
 

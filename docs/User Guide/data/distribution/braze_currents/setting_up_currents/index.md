@@ -143,12 +143,13 @@ Test Currents connectors are free versions of our existing connectors that can b
 
 - Up to 10 Test Currents connectors per workspace.
 - An aggregate maximum of 1,500 events per fixed 24-hour period, resetting at midnight UTC. On the **Currents** page, you can track your current sending volume against this limit. Braze updates this total hourly.
+- A lifetime of 30 days. Braze automatically deletes each Test Currents connector 30 days after it was created, the same as if you deleted it from the dashboard.
 
 Braze checks Test Currents usage against this limit once per hour. If a large burst of events arrives between two hourly checks, your Test Currents connectors can export more than 1,500 events in that period before the limit takes effect.
 
 After an hourly check finds that your Test Currents connectors have reached the sending limit, Braze disables the connector and drops events that are created while the limit is reached. Event syncing resumes after the limit resets at midnight UTC.
 
-To upgrade your Test Currents connector, edit the integration in the dashboard and select **Upgrade Test Integration**.
+To upgrade your Test Currents connector to a standard, paid connector, edit the integration in the dashboard and select **Upgrade Test Integration**. To keep a Test Currents connector longer than 30 days, upgrade it before it's deleted. The 30-day automatic deletion applies only to Test Currents connectors. Braze never automatically deletes standard, paid connectors.
 
 ## Updating Currents
 

@@ -388,7 +388,7 @@ To create an interactive push notification, you must set a custom view in your d
 2. On the **Compose** tab, toggle on **Notification Buttons**. 
 3. Enter a custom iOS category in the **iOS Notification Category** field. 
 4. In the `.plist` of your Notification Content Extension Target, set the `UNNotificationExtensionCategory` attribute to your custom iOS category. The value given here must match what is set in the Braze dashboard under **iOS Notification Category**. 
-5. Set the `UNNotificationExtensionInteractionEnabled` key to `true` to enable user interactions in a push notification.
+5. Set the `UNNotificationExtensionUserInteractionEnabled` key to `true` to enable user interactions in a push notification.
 
 ![The notification button options found in the push message composer settings.](https://www.braze.com/docs/assets/img/push_implementation_guide/push16.png?be40aad198215645c3ef4ac2553267f4){: style="max-width:75%;border:0;margin-top:10px"}
 ![A plist showing NSExtension with UNNotificationExtensionCategory set to "your_custom_category", UNNotificationExtensionDefaultContentHidden set to 1, and UNNotificationExtensionInitialContentSizeRatio set to 1.](https://www.braze.com/docs/assets/img/push_implementation_guide/push17.png?42f5ff77b6402aade26b936b5c78dbc7){: style="max-width:75%;border:0;margin-top:10px"}
@@ -424,7 +424,7 @@ func didReceive(_ notification: UNNotification) {
   let userInfo = notification.request.content.userInfo
      
   guard let value = userInfo["YOUR-KEY-VALUE-PAIR"] as? String,
-        let otherValue = userInfo["YOUR-OTHER-KEY-VALUE-PAIR"] as? String,
+        let otherValue = userInfo["YOUR-OTHER-KEY-VALUE-PAIR"] as? String
   else { fatalError("Key-Value Pairs are incorrect.")}
  
   ...
@@ -493,8 +493,10 @@ Each action button is uniquely identified. The code checks if your response iden
 func didReceive(_ response: UNNotificationResponse, completionHandler completion: @escaping (UNNotificationContentExtensionResponseOption) -> Void) {
   if response.actionIdentifier == "YOUR-REGISTER-IDENTIFIER" {
     // do something
+    completion(.dismiss)
   } else {
     // do something else
+    completion(.doNotDismiss)
   }
 }
 ```

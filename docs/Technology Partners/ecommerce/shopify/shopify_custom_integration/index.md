@@ -321,7 +321,9 @@ export async function loader(args) {
 }
 ```
 
-### Step 5: Add tracking for Product Viewed and Cart Updated events
+### Step 5: Add tracking for eCommerce events
+
+This step adds the `ecommerce.product_viewed`, `ecommerce.cart_updated`, `ecommerce.product_searched`, and `ecommerce.category_viewed` events. The last two are [purchase intent events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events#event-schemas) and are available once they're enabled for your workspace. The examples follow the Hydrogen skeleton template; if your storefront's queries differ, adjust the field paths.
 
 #### Product Viewed events
 
@@ -621,6 +623,172 @@ function CartLineUpdateButton({children, lines}) {
   );
 }
 ```
+
+#### Product Searched events
+
+1. Add `sku` to the product fragment in `app/lib/search.jsx`, inside `selectedOrFirstAvailableVariant`:
+
+```diff
+   selectedOrFirstAvailableVariant(
+     selectedOptions: []
+     ignoreUnknownOptions: true
+     caseInsensitiveMatch: true
+   ) {
+     id
++    sku
+     image {
+       url
+       altText
+       width
+       height
+     }
+     price {
+       amount
+       currencyCode
+     }
+```
+
+{: start="2"}
+2. Add these functions to your `Tracking.jsx` file. `listedProduct` is shared with [Category Viewed events](#category-viewed-events).
+
+```java
+function listedProduct(product, storefrontUrl) {
+  const variant = product.selectedOrFirstAvailableVariant;
+  return {
+    product_id: product.id.substring(product.id.lastIndexOf('/') + 1),
+    product_name: product.title,
+    variant_id: variant.id.substring(variant.id.lastIndexOf('/') + 1),
+    image_url: variant.image?.url,
+    product_url: `${storefrontUrl}/products/${product.handle}`,
+    price: Number(variant.price.amount),
+    metadata: {
+      sku: variant.sku
+    }
+  }
+}
+
+export function trackProductSearched(query, products, storefrontUrl) {
+  const eventData = {
+    query: query,
+    results_count: products.length,
+    products: products.slice(0, 20).map((product) => listedProduct(product, storefrontUrl)),
+    currency: products[0]?.selectedOrFirstAvailableVariant.price.currencyCode,
+    source: storefrontUrl,
+  }
+  braze.logCustomEvent(
+    "ecommerce.product_searched",
+    eventData
+  )
+}
+```
+
+{: start="3"}
+3. To call the function once per submitted search, add a `useEffect` hook to the search route component in `app/routes/search.jsx`. The hook depends on `term` only, so loading another page of results or revalidating the loader doesn't log the search again.
+
+```java
+import { trackProductSearched } from '~/tracking';
+import { useEffect } from 'react';
+
+export default function SearchPage() {
+  // @type {LoaderReturnData}
+  const {term, result, storefrontUrl} = useLoaderData();
+
+  // Add useEffect hook for tracking product_searched event
+  useEffect(() => {
+    if (term) {
+      trackProductSearched(term, result.items.products.nodes, storefrontUrl)
+    }
+  }, [term])
+
+  return (...)
+}
+```
+
+{: start="4"}
+4. Add `storefrontUrl` to the search route's loader, as in [Product Viewed events](#product-viewed-events): `storefrontUrl: context.env.PUBLIC_STORE_DOMAIN`.
+
+#### Category Viewed events
+
+1. Add the variant fields to `PRODUCT_ITEM_FRAGMENT` in `app/routes/collections.$handle.jsx`. The skeleton's collection query doesn't return a variant, and the event needs one.
+
+```diff
+   fragment ProductItem on Product {
+     id
+     handle
+     title
+     featuredImage {
+       id
+       altText
+       url
+       width
+       height
+     }
+     priceRange {
+       minVariantPrice {
+         ...MoneyProductItem
+       }
+       maxVariantPrice {
+         ...MoneyProductItem
+       }
+     }
++    selectedOrFirstAvailableVariant {
++      id
++      sku
++      image {
++        url
++      }
++      price {
++        amount
++        currencyCode
++      }
++    }
+   }
+```
+
+{: start="2"}
+2. Add this function to your `Tracking.jsx` file. It uses the `listedProduct` helper from [Product Searched events](#product-searched-events).
+
+```java
+export function trackCategoryViewed(collection, storefrontUrl) {
+  const products = collection.products.nodes;
+  const eventData = {
+    category_id: collection.id.substring(collection.id.lastIndexOf('/') + 1),
+    category_name: collection.title,
+    products: products.slice(0, 20).map((product) => listedProduct(product, storefrontUrl)),
+    currency: products[0]?.selectedOrFirstAvailableVariant.price.currencyCode,
+    source: storefrontUrl,
+  }
+  braze.logCustomEvent(
+    "ecommerce.category_viewed",
+    eventData
+  )
+}
+```
+
+{: start="3"}
+3. To call the function whenever a shopper views a collection page, add a `useEffect` hook to the Collection component in `app/routes/collections.$handle.jsx`:
+
+```java
+import { trackCategoryViewed } from '~/tracking';
+import { useEffect } from 'react';
+
+export default function Collection() {
+  // @type {LoaderReturnData}
+  const {collection, storefrontUrl} = useLoaderData();
+
+  // Add useEffect hook for tracking category_viewed event
+  useEffect(() => {
+    trackCategoryViewed(collection, storefrontUrl)
+  }, [collection.id])
+
+  return (...)
+}
+```
+
+{: start="4"}
+4. Add `storefrontUrl` to the collection route's loader, as in [Product Viewed events](#product-viewed-events).
+
+Shopify has no wishlist event. To send `ecommerce.wishlist_updated`, log it from your wishlist component the same way.
 
 ## Install the Braze Shopify integration
 

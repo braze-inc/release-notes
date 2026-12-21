@@ -22,7 +22,11 @@ The **Commerce** tab on each user profile includes the following modules:
 | [**Order Activity**](#order-activity) | Calculated revenue and order metrics |
 | [**Active Cart**](#active-cart) | The latest cart from `ecommerce.cart_updated` events |
 | [**Recently Viewed Products**](#recently-viewed-products) | Product variants from `ecommerce.product_viewed` events |
+| [**Wishlist**](#wishlist) | Products from `ecommerce.wishlist_updated` events |
+| [**Subscriptions**](#subscriptions) | Subscriptions that haven't ended, from subscription events |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Commerce tab modules" }
+
+When an anonymous user is identified, the eCommerce data on their profile (recently viewed products, wishlist, subscriptions, and search and category history) carries over to the identified profile and combines with what is already there. Maintaining this data doesn't consume [data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points).
 
 ### Order Activity {#order-activity}
 
@@ -52,23 +56,59 @@ When Braze receives an `ecommerce.product_viewed` event, that product is stored 
 
 Each entry stores only the product ID, variant ID, SKU (when the event's `metadata.sku` has one), view times, view count, and whether the variant was purchased. Product names, images, URLs, and prices come from your catalog when the list is used in a message, so they always reflect your current catalog. On the user profile, **Recently Viewed Products** shows the product name and image from your catalogs, and shows only the IDs for products that aren't in any catalog.
 
-Each product variant is its own entry. For example, the same product in two colors creates two entries. The list keeps the 10 most recently viewed variants. Entries older than 30 days aren't shown. Maintaining the list doesn't consume [data points](https://www.braze.com/docs/user_guide/data/infrastructure/data_points).
+Each product variant is its own entry. For example, the same product in two colors creates two entries. The list keeps the 10 most recently viewed variants. Entries older than 30 days aren't shown.
 
-When an `ecommerce.order_placed` event includes a product that is on the list, Braze marks that entry as purchased. When an anonymous user is identified, their recently viewed list carries over to the identified profile and combines with any entries already there.
+When an `ecommerce.order_placed` event includes a product that is on the list, Braze marks that entry as purchased.
 
 Use the list for near-term messaging such as browse abandonment, cart reminders, order confirmations, and homepage banners. For segmentation and audience building on `ecommerce.product_viewed`, use [Calculated Attributes](https://www.braze.com/docs/user_guide/data/activation/attributes/calculated_attributes) or [Calculated Filters](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) instead—those recompute on a daily schedule. **Recently Viewed Products** updates as events arrive and is meant for messaging in the same session or soon after.
 
 To personalize messages from the list, use the [`recently_viewed_products`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag) Liquid tag or a [dynamic product block](https://www.braze.com/docs/user_guide/messaging/design_and_edit/product_blocks/#products-from) set to **Recently viewed**.
 
+### Wishlist {#wishlist}
+
+When Braze receives an `ecommerce.wishlist_updated` event, it adds or removes that event's products in the user profile's **Wishlist** section, based on the event's `action`. Braze keeps one wishlist per user, so products sent with different `wishlist_id` values share the same list.
+
+Each product variant is its own entry, shown with its price and when it was added. The wishlist keeps up to 25 products; when a user adds more, the earliest-added product is removed. Entries don't expire, and placing an order doesn't remove a product. A product stays until Braze receives an `ecommerce.wishlist_updated` event with the `action` set to `remove`. Braze applies adds and removes in the order they happened, even when events arrive late.
+
+Use the wishlist for wishlist reminders and gift guides. To personalize messages from it, use the [`purchase_intent`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#purchase-intent-tag) Liquid tag or a [dynamic product block](https://www.braze.com/docs/user_guide/messaging/design_and_edit/product_blocks/#products-from) set to **Wishlist**.
+
+### Subscriptions {#subscriptions}
+
+When Braze receives a valid subscription event, it updates that subscription in **Subscriptions** on the user profile. The module lists each subscription that hasn't ended, with its status, next charge date, and last event. Subscription charges don't count toward **Order Activity** unless you also send an `ecommerce.order_placed` event for each charge. For the events, fields, and limits, see [Subscription events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events).
+
+To personalize messages from subscriptions, use the [`ecommerce_subscriptions`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags#ecommerce-subscriptions-tag) Liquid tag. To segment on them, use the **Active subscriptions**, **Next subscription charge date**, and **Last subscription cancelled at** filters.
+
+## Search and category history {#recent-searches-and-category-views}
+
+When Braze receives `ecommerce.product_searched` and `ecommerce.category_viewed` events, it stores the user's most recent search, their most recent category view, and up to 25 recently searched products and 25 recently viewed categories on the user profile. Braze keeps the first five products from each search. This history isn't shown in the dashboard.
+
+Searched products and viewed categories older than 30 days are left out. If the same search or category view repeats within a few minutes, Braze records the event but doesn't update the history.
+
+Use this history for search follow-ups and category recommendations. To personalize messages from it, use the [`purchase_intent`](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#purchase-intent-tag) Liquid tag. To segment on it, use the **Last search term** and **Last viewed category** filters, which match the most recent search or category view regardless of its age.
+
 ## eCommerce orchestration
 
 ### Segmentation
 
-Braze provides three ways to segment users based on eCommerce data:
+Braze provides four ways to segment users based on eCommerce data:
 
-- **eCommerce filters:** Use the **eCommerce** category in the segmenter, which contains filters powered by eCommerce recommended events (such as **Last Order Placed**, **Total Revenue**, and **Average Order Value**). For a complete list of available filters, see [Segment filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
+- **eCommerce filters:** Use the **eCommerce** category in the segmenter, which contains filters powered by eCommerce recommended events (such as **Last Order Placed**, **Total Revenue**, **Last search term**, **Last viewed category**, and **Active subscriptions**). For a complete list of available filters, see [Segment filters](https://www.braze.com/docs/user_guide/audience/segments/segmentation_filters).
 - **Custom event filters:** Because eCommerce events behave like custom events, all existing custom event filters work immediately. For example, you can filter by "Has performed custom event `ecommerce.order_placed` more than X times" or "First performed custom event `ecommerce.order_placed`".
 - **Segment Extensions:** For segmenting off nested event properties including the nested products array or the metadata objects properties, use [Segment Extensions](https://www.braze.com/docs/user_guide/audience/segments/segment_extension) with nested event property filtering. This lets you build audiences like "users who purchased product SKU-123 in the last 90 days" or combine criteria across different properties of the same order.
+- **Calculated Filters:** To target users by a product on their wishlist, build a [Calculated Filter](https://www.braze.com/docs/user_guide/audience/segments/calculated_filters) on **Wishlist updated** where the `action` is `add` and the product is `products.product_id`, such as users who added product X to their wishlist in the last 30 days. The filter also matches users who have since removed the product. To count searches or categories viewed, build [Calculated Attributes](https://www.braze.com/docs/user_guide/data/activation/attributes/calculated_attributes) on these events, such as **Count** on `ecommerce.product_searched` or **Distinct count** of `category_id` on `ecommerce.category_viewed`.
+
+
+
+
+
+**Important:**
+
+
+ is currently in early access. Contact your Braze account manager if you're interested in participating in the early access.
+
+
+
+
 
 If you need to filter on custom properties that aren't part of the documented event schema, nest them under `metadata` when you log the event (for example, `metadata.color` instead of `color`). Custom top-level properties you send through the API or SDK aren't valid for extension property filters—even if those properties appear in your event data. Using a non-allowlisted top-level property prevents the extension from saving or unarchiving.
 
@@ -84,6 +124,8 @@ Segment Extensions for eCommerce recommended events are a paid feature and in ea
 You can use performed custom event triggers with eCommerce events throughout Braze, just like with other custom events. For abandoned cart flows, use the **Update Cart** trigger to properly capture cart updates.
 
 Additionally, Braze offers a dedicated **Place Order** trigger, which lets you start journeys or take actions when a user places an order. For more information, see [Action-based delivery](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery).
+
+Braze also offers dedicated triggers for the purchase intent events: **Search for product** fires when a user submits a search, **View category** fires when a user views a category page, and **Update wishlist** fires when a user adds or removes a wishlist product.
 
 #### Property filters
 
@@ -150,8 +192,10 @@ eCommerce events support [Liquid personalization](https://www.braze.com/docs/use
 | Approach | What it does |
 | --- | --- |
 | Event properties | Reference event properties directly in messaging. To pull catalog fields such as images or live pricing, join your catalog with the event using `product_id` or `variant_id` as the linking identifier. |
-| `{% shopping_cart %}` | Loops through a user's current cart contents for abandoned cart reminders, checkout nudges, or order confirmations. See the [shopping cart tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#shopping-cart-tag). |
-| `{% recently_viewed_products %}` | Loops through the user's [**Recently Viewed Products**](#recently-viewed-products) for browse abandonment and similar messaging. See the [recently viewed products tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag). |
+| `{% shopping_cart %}` | Loops through a user's current cart contents for abandoned cart reminders, checkout nudges, or order confirmations. For more information, see the [shopping cart tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#shopping-cart-tag). |
+| `{% recently_viewed_products %}` | Loops through the user's [**Recently Viewed Products**](#recently-viewed-products) for browse abandonment and similar messaging. For more information, see the [recently viewed products tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#recently-viewed-products-tag). |
+| `{% purchase_intent %}` | Loops through the user's [**Wishlist**](#wishlist) and [recent searches and category views](#recent-searches-and-category-views) for wishlist reminders and search follow-ups. For more information, see the [purchase intent tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#purchase-intent-tag). |
+| `{% ecommerce_subscriptions %}` | Loops through the user's [**Subscriptions**](#subscriptions) for upcoming-charge reminders and win-back messages. For more information, see the [subscriptions tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags#ecommerce-subscriptions-tag). |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="eCommerce Liquid personalization approaches" }
 
 #### Related articles

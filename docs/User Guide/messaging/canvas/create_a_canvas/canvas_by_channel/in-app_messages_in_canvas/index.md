@@ -20,7 +20,7 @@ To add an in-app message to your Canvas, do the following:
 
 ## Triggered in-app messages
 
-You can select a trigger for your in-app messages to be triggered on session start, or by custom events and purchases.
+You can select a trigger for your in-app messages to be triggered on session start, or by custom events and purchases. Canvas in-app message steps don't support **Interact With Campaign** as a trigger. To chain messages after a push open or another campaign interaction, use an in-app message [campaign](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery#interact-with-campaign-in-app-messages) or multiple Message steps with Delay steps in this Canvas.
 
 After any delays pass and the audience options are checked, in-app messages are set to live when a user reaches the Message step. If a user starts a session and performs the trigger event for the in-app message, the user will see the in-app message. 
 

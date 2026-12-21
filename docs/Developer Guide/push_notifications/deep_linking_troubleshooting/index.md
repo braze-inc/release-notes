@@ -262,6 +262,7 @@ Test the Branch link outside of Braze to isolate the issue:
 | `Opening '<URL>': - channel: notification` | SDK is processing a link from a push notification |
 | `Opening '<URL>': - channel: inAppMessage` | SDK is processing a link from an in-app message |
 | `Opening '<URL>': - channel: contentCard` | SDK is processing a link from a Content Card |
+| `Opening '<URL>': - channel: banner` | SDK is processing a link from a Banner |
 | `useWebView: true` | SDK opens the URL in the in-app WebView |
 | `isUniversalLink: true` | SDK identified the URL as a universal link |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Use verbose logging" }

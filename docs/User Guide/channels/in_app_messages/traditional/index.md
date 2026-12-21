@@ -297,7 +297,11 @@ In-app message campaigns support the following action triggers:
 
 - Start a session in the app or website
 - Make a purchase
+- Place an order (any order; basic property filters only)
 - Perform a custom event logged through the SDK
+- Interact with a campaign by opening a push notification (any campaign or a specific campaign)
+
+**Interact With Campaign** on an in-app message campaign doesn't cover viewing or clicking another in-app message. For push-then-in-app-message setup and other sequencing patterns, see [Interact With Campaign for in-app messages](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery#interact-with-campaign-in-app-messages).
 
 For server-triggered and local messages, see [Trigger in-app messages](https://www.braze.com/docs/developer_guide/in_app_messages/triggering_messages?tab=web).
 

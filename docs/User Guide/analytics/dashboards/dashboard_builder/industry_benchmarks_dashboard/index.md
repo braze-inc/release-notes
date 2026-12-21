@@ -4,7 +4,14 @@
 
 Use the **Industry Benchmarks** dashboard to compare your email, push, Content Card, and SMS performance to industry peers and to identify channels and regions where there are opportunities to optimize.
 
-To view the **Industry Benchmarks** dashboard, go to **Analytics** > **Dashboard Builder**, then select **Industry Benchmarks**. If the dashboard has no data, select **Run Dashboard** to generate the latest results. Use the filters at the top of the dashboard to refine results by industry vertical or timeframe.
+To view this dashboard, go to **Analytics** > **Dashboard Builder**, then select **Industry Benchmarks**. If the dashboard has no data, select **Run Dashboard** to generate the latest results. Use the filters at the top of the dashboard to refine results by industry vertical or timeframe.
+
+**Important:**
+
+
+The **Industry Benchmarks** dashboard isn't available to HIPAA customers. Braze excludes these customers from industry benchmark aggregations for product and compliance reasons.
+
+
 
 ## About the dashboard
 

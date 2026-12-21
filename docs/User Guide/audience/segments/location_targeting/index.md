@@ -2,6 +2,8 @@
 
 > This article covers how to set up location targeting so you can segment users by their most recent location.
 
+The `Most Recent Location` filter targets users based on where they last opened your app—it reflects stored location data, not real-time position. To use this filter, your app must have location tracking enabled through the Braze SDK. For SDK setup steps and details on when location data is updated, see [Location tracking](https://www.braze.com/docs/user_guide/audience/locations_and_geofences/location_tracking/).
+
 ## Step 1: Create your segment
 
 Navigate to the **Segments** page, under **Audience**, to view all of your current user segments. On this page, you can create and name new segments. To get started, select **Create Segment** and give your segment a name.
@@ -38,6 +40,16 @@ For polygonal regions, you can more specifically designate which areas you wish 
 
 
 
+
+## Targeting multiple locations
+
+To include users whose most recent location falls within any of several separate areas—such as multiple store locations or cities—add multiple `Most Recent Location` filters and connect them with **OR** logic. Each filter can be an independent circle or polygon. For example, to reach users whose last session occurred in either New York or Los Angeles, add one `Most Recent Location` filter for each city and select **OR** between them.
+
+## Geofences and location-based triggers
+
+Braze geofences trigger messaging in real time when users enter or exit a defined circular area. For a static audience based on last known location, use the `Most Recent Location` segment filter. For information on geofences and how to set them up, see [Create geofences](https://www.braze.com/docs/user_guide/audience/locations_and_geofences/creating_geofences/).
+
+For a comparison of geofences and location tracking, see [Location tracking](https://www.braze.com/docs/user_guide/audience/locations_and_geofences/location_tracking/).
 
 ## Partnership support for beacon and geofence
 

@@ -80,7 +80,7 @@ To display the message, call [`showInAppMessage(message)`](https://js.appboycdn.
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You'll also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
 
 ## Conditionally displaying in-app messages for Android
 
@@ -182,7 +182,7 @@ Return an `InAppMessageOperation` with `DISPLAY_NOW` to display the message, or 
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You'll also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
 
 ## Conditionally displaying in-app messages for Swift
 
@@ -206,7 +206,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, BrazeInAppMessageUIDelegate 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // 1. Braze configuration with your SDK API key and endpoint
-        let configuration = Braze.Configuration(apiKey: "YOUR_API_ENDPOINT", endpoint: "YOUR_API_KEY")
+        let configuration = Braze.Configuration(apiKey: "YOUR_API_KEY", endpoint: "YOUR_API_ENDPOINT")
         configuration.logger.level = .debug
 
         // 2. Initialize Braze SDK instance
