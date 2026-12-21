@@ -381,7 +381,15 @@ Show variant B
 
 ## eCommerce shopping cart tag {#shopping-cart-tag}
 
-The `shopping_cart` tag accesses a user's cart contents in eCommerce [abandoned cart](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases?tab=abandoned%20cart#abandoned-cart) and [abandoned checkout](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases?tab=abandoned%20checkout#abandoned-checkout) eCommerce Canvas use cases. Replace `CART_ID` with the actual cart ID value, such as `{{context.${cart_id}}}`.
+The `shopping_cart` tag accesses a user's cart contents. Use it in Canvas eCommerce flows (such as [abandoned cart](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases?tab=abandoned%20cart#abandoned-cart) and [abandoned checkout](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases?tab=abandoned%20checkout#abandoned-checkout)) and in action-based campaigns triggered by the `ecommerce.cart_updated` event.
+
+Replace `CART_ID` with the cart ID value. The source of that value depends on where you use the tag:
+
+| Messaging type | CART_ID source | Example |
+| --- | --- | --- |
+| Canvas | Canvas context variable | `{{context.${cart_id}}}` |
+| Action-based campaign triggered by `ecommerce.cart_updated` | Trigger event property | `{{event_properties.${cart_id}}}` |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="CART_ID source by messaging type"}
 
 
 ```liquid
@@ -476,6 +484,157 @@ Pick up where you left off:
 {% for product in recently_viewed_products.products %}
   <a href="{{ product.product_url }}">{{ product.product_name }}</a>
 {% endfor %}
+{% endif %}
+```
+
+
+## eCommerce purchase intent tag {#purchase-intent-tag}
+
+The `purchase_intent` tag assigns three lists from a user's browsing: the products on their [**Wishlist**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#wishlist), the products that appeared in their [recent searches, and the categories they recently viewed](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recent-searches-and-category-views). Each list is ordered with the most recent first. Use it for wishlist reminders, search follow-ups, and category recommendations.
+
+The tag doesn't require a catalog. Wishlist product details come from the `ecommerce.wishlist_updated` event. Searched products carry only their IDs, so to show their names, images, or prices, look them up with the [`catalog_items`](https://www.braze.com/docs/user_guide/data/activation/catalogs/using_catalogs/) tag using `product_id` or `variant_id`.
+
+
+```liquid
+{% purchase_intent :limit 4 %}
+```
+
+
+### Options
+
+You can add the following option to the `purchase_intent` tag:
+
+| Option | Description |
+| --- | --- |
+| `:limit N` | Maximum number of entries to return in each list. Without it, each list returns up to `25`. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="purchase_intent tag options" }
+
+### Lists
+
+The tag assigns the following lists:
+
+| List | Description |
+| --- | --- |
+| `purchase_intent.recently_wishlisted_products` | Products on the user's wishlist, most recently added first. The first entry is the product added most recently. |
+| `purchase_intent.recently_searched_products` | Products that appeared in the user's searches in the last 30 days, most recently searched first. |
+| `purchase_intent.recently_viewed_categories` | Categories the user viewed in the last 30 days, most recently viewed first. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="purchase_intent tag lists" }
+
+Adding a product that is already on the wishlist doesn't change its position. The wishlist has no time limit. Searches and category views older than 30 days are left out.
+
+### Entry fields
+
+| List | Fields |
+| --- | --- |
+| `recently_wishlisted_products` | `product_id`, `variant_id`, `sku`, `product_name`, `image_url`, `product_url`, `price`, `currency`, `wishlist_id`, `wishlist_name`, `added_at` |
+| `recently_searched_products` | `product_id`, `variant_id`, `sku`, `query`, `search_count`, `first_searched_at`, `last_searched_at` |
+| `recently_viewed_categories` | `category_id`, `category_name`, `category_path`, `view_count`, `first_viewed_at`, `last_viewed_at` |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="purchase_intent entry fields" }
+
+The tag returns empty lists when the user has no data, so check a list's `size` before you render content from it.
+
+### Example: Wishlist reminder email
+
+
+```liquid
+{% purchase_intent :limit 3 %}
+{% if purchase_intent.recently_wishlisted_products.size > 0 %}
+<p>Still on your list:</p>
+{% for item in purchase_intent.recently_wishlisted_products %}
+  <a href="{{ item.product_url }}">
+    <img src="{{ item.image_url }}" alt="{{ item.product_name }}">
+    {{ item.product_name }}
+    {{ item.price }}
+  </a>
+{% endfor %}
+{% else %}
+{% abort_message('no wishlist products') %}
+{% endif %}
+```
+
+
+### Example: Search follow-up
+
+
+```liquid
+{% purchase_intent :limit 1 %}
+{% assign last_search = purchase_intent.recently_searched_products.first %}
+{% if last_search %}
+Still looking for "{{ last_search.query }}"?
+{% else %}
+{% abort_message('no recent searches') %}
+{% endif %}
+```
+
+
+### Example: Category recommendation
+
+
+```liquid
+{% purchase_intent :limit 1 %}
+{% assign category = purchase_intent.recently_viewed_categories.first %}
+{% if category %}
+New in {{ category.category_name }} this week.
+{% endif %}
+```
+
+
+## eCommerce subscriptions tag {#ecommerce-subscriptions-tag}
+
+The `ecommerce_subscriptions` tag gives you the user's subscriptions from [subscription events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events). Use it for upcoming-charge reminders, plan-change confirmations, and win-back messages.
+
+
+```liquid
+{% ecommerce_subscriptions :limit 3 %}
+```
+
+
+### Options
+
+| Option | Description |
+| --- | --- |
+| `:limit N` | Maximum number of subscriptions to return in each list. Without it, each list returns up to 10. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="ecommerce_subscriptions tag options" }
+
+### Variables
+
+| Variable | Description |
+| --- | --- |
+| `ecommerce_subscriptions.subscriptions` | Subscriptions that haven't ended (active, paused, or pending, each with its `status`), soonest next charge first. |
+| `ecommerce_subscriptions.cancelled_subscriptions` | Subscriptions that ended in the last 30 days, most recent first. |
+| `ecommerce_subscriptions.active_subscription_count` | The number of active subscriptions. |
+| `ecommerce_subscriptions.next_subscription_charge_date` | The earliest next charge date across the active subscriptions. |
+| `ecommerce_subscriptions.last_subscription_cancelled_at` | When the user's most recent subscription ended. |
+{: .reset-td-br-1 .reset-td-br-2 aria-label="ecommerce_subscriptions tag variables" }
+
+For the fields on each subscription, see [Subscriptions on the user profile](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events#subscriptions-on-the-user-profile). A user with no subscriptions gets empty lists, a count of `0`, and no dates, so check `ecommerce_subscriptions.subscriptions.size` before you render content.
+
+### Example: Upcoming charge reminder
+
+
+```liquid
+{% ecommerce_subscriptions :limit 1 %}
+{% assign next = ecommerce_subscriptions.subscriptions.first %}
+{% if next and next.status == 'active' %}
+Your {{ next.plan_name }} renews on {{ next.next_charge_date | date: "%B %-d" }} for {{ next.total_value }} {{ next.currency }}.
+<a href="{{ next.manage_url }}">Manage your subscription</a>
+{% else %}
+{% abort_message('no active subscription') %}
+{% endif %}
+```
+
+
+### Example: Win back a cancelled subscription
+
+
+```liquid
+{% ecommerce_subscriptions :limit 1 %}
+{% if ecommerce_subscriptions.active_subscription_count == 0 %}
+{% for subscription in ecommerce_subscriptions.cancelled_subscriptions %}
+We miss you. Restart your {{ subscription.plan_name }} subscription anytime.
+{% endfor %}
+{% else %}
+{% abort_message('has an active subscription') %}
 {% endif %}
 ```
 

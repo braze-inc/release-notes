@@ -17,7 +17,7 @@ In general, your email won’t work with Inbox Vision if your email content reli
 
 You can resolve this by adding default values or any values to the Liquid in your email message before you run Inbox Vision. When you finish testing in Inbox Vision, the original email message appears. If no values are provided, the test may fail to render the previews successfully.
 
-Your company has a limit on how many emails you can preview with Inbox Vision. You can monitor this in the **Email Previews** tab of Inbox Vision.
+Your company has a monthly email preview allowance for Inbox Vision. By default, standard accounts receive 750 email preview tests per month; free trial accounts receive 5. The allowance resets at the start of each calendar month. You can monitor current usage in the **Email Previews** tab of Inbox Vision.
 
 Include a subject line and a valid sending domain to view previews. Be mindful of desktop versus mobile rendering differences. Use the previews to confirm the email appears as intended.
 
@@ -180,7 +180,7 @@ We suggest running Inbox Vision when the email message is production-ready or cl
 
 Running Inbox Vision every time you make a single edit or change can quickly consume previews. We suggest making all the necessary changes to the email first, and then running Inbox Vision to preview how all your changes can affect the rendering of your email across environments.
 
-Braze runs tests through actual email clients and works to ensure renderings are accurate. Braze defaults to the top 20 previews based on general industry and expert data, which covers the majority of where your users are engaging with your emails. If your data analysis points to other, more popular previews, you can define a default set of previews every time you run Inbox Vision. 
+Braze runs tests through actual email clients and works to ensure renderings are accurate. Braze defaults to the top 20 previews based on general industry and expert data, which covers the majority of where your users are engaging with your emails. The default set includes major mobile clients (iPhone and Android, with both native mail app and Outlook app variants, in light and dark mode), desktop clients (Apple Mail, Microsoft 365 on Windows and macOS, and Outlook 2016, 2019, and 2021), and web clients (Gmail, Outlook.com, and Yahoo Mail). If your data analysis points to other, more popular previews, you can define a default set of previews every time you run Inbox Vision. 
 
 If you consistently see an issue with a client, open a [support ticket](https://www.braze.com/docs/user_guide/administer/personal/braze_support).
 

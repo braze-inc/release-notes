@@ -65,14 +65,14 @@ Braze.getInstance(context).logPurchase(
 
 
 ```swift
-AppDelegate.braze?.logPurchase(productID: "product_id", currency: "USD", price: price)
+AppDelegate.braze?.logPurchase(productId: "product_id", currency: "USD", price: price)
 ```
 
 
 
 
 ```objc
-[AppDelegate.braze logPurchase:"product_id"
+[AppDelegate.braze logPurchase:@"product_id"
                       currency:@"USD"
                          price:price];
 ```
@@ -127,7 +127,7 @@ AppboyBinding.LogPurchase("product_id", "currencyCode", price(decimal));
 **Warning:**
 
 
-`productID` can only have a maximum of 255 characters. Additionally, if the product identifier is empty, the purchase will not be logged to Braze.
+`productId` can only have a maximum of 255 characters. Additionally, if the product identifier is empty, the purchase will not be logged to Braze.
 
 
 
@@ -191,7 +191,7 @@ Braze.getInstance(context).logPurchase(..., purchaseProperties)
 
 ```swift
 let purchaseProperties = ["key": "value"]
-AppDelegate.braze?.logPurchase(productID: "product_id", currency: "USD", price: price, properties: purchaseProperties)
+AppDelegate.braze?.logPurchase(productId: "product_id", currency: "USD", price: price, properties: purchaseProperties)
 ```
 
 
@@ -207,6 +207,8 @@ NSDictionary *purchaseProperties = @{@"key": @"value"};
 
 
 
+
+Swift purchase properties can also be arrays and nested objects.
 
 
 

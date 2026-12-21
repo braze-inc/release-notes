@@ -204,6 +204,8 @@ Select **View** for a specific agent call to see the input, output, and user ID.
 
 For Canvas step agents, logs include a **Fallback Output** section that shows any fallback output that was used when the invocation errored out.
 
+A company admin can set a retention period to automatically remove user information from older logs. For more information, see [Can I limit how long agent logs keep user information?](https://www.braze.com/docs/user_guide/brazeai/agents/faq#agent-log-retention).
+
 ### Use Currents
 
 You can also use these Currents events to access the Kafka record schemas:

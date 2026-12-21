@@ -70,6 +70,10 @@ To prevent this, during your campaign setup, select **Re-evaluate campaign eligi
 
 In-app messages do not use an *Opens* metric. Braze logs *Impressions* when the message becomes visible on screen and *Clicks* when users interact with the message body or buttons. If a multichannel export or report includes in-app message rows, compare *Impressions* and *Clicks* instead of email-style opens. For definitions, see [In-app message reporting](https://www.braze.com/docs/user_guide/channels/in_app_messages/reporting).
 
+## Can I use the Interact With Campaign trigger to show a sequence of in-app messages?
+
+No. On an in-app message campaign, **Interact With Campaign** covers only opening a push notification. You can't trigger an in-app message campaign from a view or click on another in-app message with that option. Use a push-then-in-app-message trigger, an SDK custom event between messages, or multiple Canvas Message steps instead. For details, see [Interact With Campaign for in-app messages](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery#interact-with-campaign-in-app-messages).
+
 ## Can multiple in-app messages display in the same session?
 
 Yes, but only one in-app message can display per occurrence of a [trigger event](https://www.braze.com/docs/user_guide/channels/in_app_messages/traditional#choose-a-trigger). If multiple in-app message campaigns share the same trigger (for example, session start), only the highest-priority message displays each time that trigger occurs. For session start triggers, this means only one message can display per session, and the next opportunity to show another eligible message is the next session.

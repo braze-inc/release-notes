@@ -155,4 +155,17 @@ In each of that user's log entries, Braze replaces or clears:
 
 Braze also removes the user ID, so searching **Logs** for that user no longer returns those entries. Your agent's instructions don't change.
 
-The log entries themselves remain, so agent invocation counts and credit usage still include them. Logs exported before the deletion remain unchanged.
+The log entries themselves remain, so invocation counts and token totals still include them. Logs exported before the deletion remain unchanged.
+
+### Can I limit how long agent logs keep user information? {#agent-log-retention}
+
+Yes. A company admin can turn on **Agent Console log retention** in **Settings** > **Admin Settings** > **AI Settings**. This setting is off by default, so **Logs** keep user information until you delete the user.
+
+When this setting is on, Braze redacts user information from log entries older than the number you set in **Days to keep user information**, from 1 to 365 days. Braze checks once a day and clears the same content as [user deletion](#agent-logs-user-deletion). The setting applies to every workspace in your company.
+
+The details panel of a redacted log entry shows **User information was removed from this log.** Note the following details:
+
+- Invocation counts and token totals don't change.
+- Agentic Standards logs aren't affected.
+- Redacted information can't be restored, even if you lengthen the period or turn the setting off.
+- Copies outside **Logs**, such as Currents events and logs you've exported, keep their own retention.

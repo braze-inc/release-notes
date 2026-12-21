@@ -212,7 +212,7 @@ Before you publish, make sure:
 - All required page fields (like URL path and title) are complete
 - If your workspace uses the [approval workflow for landing pages](https://www.braze.com/docs/user_guide/messaging/governance/approvals), a user with the "Approve Landing Pages" permission has approved your saved draft
 
-When you're ready, select **Publish Landing Page**.
+When you're ready, select **Publish Landing Page**. After publishing, changes take about a minute to appear on the live URL. This applies to both initial publishes and updates to an already-published page.
 
 **Note:**
 

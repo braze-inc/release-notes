@@ -2,7 +2,7 @@
 
 > This page covers how to use the visual mapper to sync a table or view from your data warehouse to Braze without writing SQL or restructuring your data.
 
-The visual mapper is available for attribute, custom event, and Canvas trigger syncs on all Cloud Data Ingestion data warehouse sources. For other sync types, see [Choose a data definition option](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/table_setup#choose-a-data-definition-option).
+The visual mapper is available for attribute, custom event, Canvas trigger, purchase event, and catalog syncs on all Cloud Data Ingestion data warehouse sources. For other sync types, see [Choose a data definition option](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/table_setup#choose-a-data-definition-option).
 
 With the visual mapper, you can sync an existing table or view from your data warehouse without writing SQL or restructuring your data upstream. Instead of creating a Braze-specific table with `EXTERNAL_ID`, `UPDATED_AT`, and `PAYLOAD` columns, you map your existing table's columns to Braze fields directly in the dashboard.
 
@@ -31,24 +31,44 @@ Braze runs only read-only queries against your data and does not modify your und
 4. Select a **Data Type**.
 5. Select **Next: Data definition**.
 
-### Step 2: Map your source schema
+### Step 2: Load your source table
 
 1. On the **Data definition** step, select **Visual**.
 2. Enter the table or view name as it appears in your data warehouse.
-3. Select **Map source schema**. Braze reads the schema of your table or view and lists every column with its detected data type so you can map it to a Braze field.
+3. Select **Load table**. Braze reads the schema of your table or view and lists every column with its detected data type so you can map it to a Braze field.
+
+**Note:**
+
+
+If your table has a `PAYLOAD` column, the mapper doesn't appear. Braze previews your `PAYLOAD` values and imports them without column mapping. For requirements, see [Set up the `PAYLOAD` column](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/table_setup#set-up-the-payload-column).
+
+
 
 ### Step 3: Review your mappings
 
-The **Review mapping** section tracks two required mappings. Your sync can't be created until both are complete:
+The **Review mapping** section tracks the mappings your sync requires. You can't create your sync until each one is complete. Every sync type requires:
 
-- Map one column to a Braze-accepted user identifier: `external_id`, `braze_id`, `email`, `phone`, or a user alias. Identifier options appear under **Identifiers** in the destination field dropdown.
-- Map one column to `updated_at`. Braze uses this timestamp for change tracking, where each sync run imports rows where `updated_at` is later than the last synced value.
+- **Identifier**. For user data syncs, map one column to `external_id`, `braze_id`, `email`, `phone`, or a user alias. Canvas trigger syncs accept `external_id` or a user alias only. For catalog syncs, map one column to `id`, the catalog item identifier. Identifier options appear under **Identifiers** in the destination field dropdown.
+- **Change tracker**. Map one column to `updated_at`. Braze uses this timestamp for change tracking, where each sync run imports rows where `updated_at` is later than the last synced value.
+
+What your remaining columns map to depends on the sync type:
+
+| Sync type | Columns map to | Also required | Also available |
+| --- | --- | --- | --- |
+| User attributes | Default and custom attributes | None | Your workspace's existing attributes |
+| Custom events | Event properties | An event name column, which you set before mapping | `time`, and the existing properties on the Braze custom event you select |
+| Canvas triggers | Canvas context variables | A destination Canvas, which you select on the **Configurations** step | The existing context variables on that Canvas |
+| Purchase events | Purchase properties | `product_id`, `currency`, and `price`, listed under **Required default fields** | `quantity`, `time`, and `app_id`, listed under **Default fields** |
+| Catalogs | Catalog fields | None | `deleted`, listed under **Default fields**, and the catalog's existing fields |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Mapping destinations by sync type" }
+
+If you don't map `time` on a purchase event or custom event sync, Braze uses the `updated_at` value as the event time.
 
 For each remaining column, you can:
 
-- **Keep the default mapping.** Each column maps to a Braze field of the same name. If the field doesn't exist in your workspace yet, it's marked **New attribute** and is created during the sync's first run.
-- **Map to an existing field.** Search the destination field dropdown to map a column to an existing default or custom attribute in your workspace.
-- **Map to a new field.** Type directly in the destination field dropdown to map a column to a new custom attribute.
+- **Keep the default mapping.** Each column maps to a Braze field of the same name. If the field doesn't exist yet, the mapper marks it as new and Braze creates it when the sync runs. **Mapping status** names what it creates: **New attribute**, **New event property**, **New context variable**, **New catalog field**, or **Purchase property**.
+- **Map to an existing field.** Search the destination field dropdown to map a column to a field that already exists in Braze.
+- **Map to a new field.** Type directly in the destination field dropdown to name a new field for Braze to create.
 - **Exclude the column.** Clear the **Import** checkbox to leave a column out of the sync.
 
 **Tip:**
@@ -64,6 +84,19 @@ Before creating a new attribute, search the destination dropdown for an existing
 Fields whose data type doesn't match your column's detected type show a **Type mismatch** warning. You can still proceed, but mismatched values may fail to sync as row errors. You can view row errors in a sync's run details.
 
 
+
+#### Purchase event properties
+
+Purchase event syncs don't look up the properties that already exist on a product. The mapper treats every other column as a purchase property, and the name you map becomes that property's name. Because `product_id` comes from each row, the property names you map apply to every product in the sync.
+
+#### Catalog syncs
+
+On the **Configurations** step, choose how the sync targets a catalog:
+
+- **Use existing catalog** updates a catalog you've already created and follows its current schema.
+- **Create new catalog** creates the catalog as part of the sync, and you set the data type for each field you import.
+
+Either way, Braze creates any new catalog fields in your mappings when you save the sync, in both the create and edit flows. You don't need to add fields in the catalog dashboard first.
 
 ### Step 4: Preview and validate
 

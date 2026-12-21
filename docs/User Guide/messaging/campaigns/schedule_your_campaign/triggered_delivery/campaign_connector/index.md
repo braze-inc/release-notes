@@ -29,7 +29,7 @@ This feature allows you to target users who complete the following interactions 
 **Important:**
 
 
-Campaign Connector triggers cannot be used to trigger in-app message campaigns. In-app messages can only be triggered by SDK events, such as custom events or session start. For more information, see [Create an in-app message](https://www.braze.com/docs/user_guide/channels/in_app_messages/traditional).
+You can't use the full Campaign Connector interaction list to trigger an in-app message campaign. In-app message campaigns only support a limited **Interact With Campaign** option: opening a push notification from any campaign or a specific campaign. For that setup and other ways to sequence in-app messages, see [Interact With Campaign for in-app messages](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery#interact-with-campaign-in-app-messages).
 
 
 

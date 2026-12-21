@@ -4,7 +4,7 @@
 
 Set a volume or percentage threshold for user entries or messages sent, and Braze notifies you by email or webhook if that threshold is crossed. You can create up to two alerts for the same Canvas—for example, one alert for user entries and another for messages sent.
 
-For default alerts across every Canvas in a workspace, see [Workspace Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/workspace_canvas_alerts).
+For default alerts across every Canvas in a workspace, see [Workspace alerts](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/workspace_alerts).
 
 Not sure where to start? [Operator](https://www.braze.com/docs/user_guide/brazeai/operator/capabilities) can walk you through how to set up a custom Canvas alert.
 
@@ -142,7 +142,7 @@ Because of this, custom Canvas alerts can't reliably detect a missed send for a 
 ## Considerations
 
 - **Alert limit:** You can create up to two custom alerts per Canvas. Deactivated alerts count toward this limit, so delete an alert to make room for a new one.
-- **Workspace alerts:** [Workspace Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/workspace_canvas_alerts) don't count toward the limit. Braze doesn't enforce a separate limit on the number of custom alerts for a workspace or business unit.
+- **Workspace alerts:** [Workspace alerts](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/workspace_alerts) don't count toward the limit. Braze doesn't enforce a separate limit on the number of custom alerts for a workspace or business unit.
 - **Notification limits:** Each alert supports up to 50 email recipients and up to five webhook headers.
 - **Draft Canvases:** You can set up a custom alert for a Canvas that's still in draft, but the alert won't start checking against your rules until the Canvas launches.
 - **Percentage baseline:** Percentage rules need seven complete prior same-window days after the Canvas launches. Until those windows exist, or when the baseline average is zero (no activity in those prior windows), percentage rules don't trigger a notification.

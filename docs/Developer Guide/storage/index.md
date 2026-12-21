@@ -44,7 +44,6 @@ By default, Braze collects the following device-level properties to allow device
 - Push Authorization Status
 - Push Display Options
 - Push Enabled
-- Device Resolution
 - Device Time Zone
 
 **Note:**

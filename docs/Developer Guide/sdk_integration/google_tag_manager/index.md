@@ -865,14 +865,14 @@ final class BrazeGTMTagManager : NSObject, TAGCustomFunction {
       AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: customAttributeValue)
     } else if let customAttributeValue = customAttributeValue as? Date {
       AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: customAttributeValue)
+    } else if let number = customAttributeValue as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() {
+      AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: number.boolValue)
     } else if let customAttributeValue = customAttributeValue as? Double {
-      AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: customAttributeValue)
-    } else if let customAttributeValue = customAttributeValue as? Bool {
       AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: customAttributeValue)
     } else if let customAttributeValue = customAttributeValue as? Int {
       AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, value: customAttributeValue)
     } else if let customAttibuteValue = customAttributeValue as? [String] {
-      AppDelegate.braze?.user.setCustomAttributeArray(key: customAttributeKey, array: customAttibuteValue)
+      AppDelegate.braze?.user.setCustomAttribute(key: customAttributeKey, array: customAttibuteValue)
     }
   }
   
@@ -900,7 +900,7 @@ And add the following code to your `BrazeGTMTagManager.m` file:
 ```obj-c
 #import <Foundation/Foundation.h>
 #import "BrazeGTMTagManager.h"
-#import "BrazeKit"
+@import BrazeKit;
 #import "AppDelegate.h"
 
 static NSString *const ActionTypeKey = @"actionType";
@@ -955,8 +955,8 @@ static NSString *const ChangeUserExternalUserId = @"externalUserId";
   id customAttributeValue = parameters[CustomAttributeValueKey];
   
   if ([customAttributeValue isKindOfClass:[NSString class]]) {
-    [AppDelegate.braze logCustomEvent:customAttributeKey
-                           properties:parameters];
+    [AppDelegate.braze.user setCustomAttributeWithKey:customAttributeKey
+                                          stringValue:customAttributeValue];
   } else if ([customAttributeValue isKindOfClass:[NSDate class]]) {
     [AppDelegate.braze.user setCustomAttributeWithKey:customAttributeKey
                                             dateValue:customAttributeValue];

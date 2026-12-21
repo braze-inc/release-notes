@@ -34,7 +34,7 @@ Calling `closeSession()` will not immediately end the session. Instead, it will 
 
 By default, a session starts when you call `Braze.init(configuration:)`. This occurs when the `UIApplicationWillEnterForegroundNotification` notification is triggered, meaning the app has entered the foreground.
 
-If your app goes to the background, `UIApplicationDidEnterBackgroundNotification` is triggered. The app does not remain in an active session while in the background. When your app returns to the foreground, the SDK compares the time elapsed since the session started against the session timeout (unless you [change the default session timeout](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=swift#change-session-timeout)). If the time since the session started exceeds the timeout period, a new session begins.
+If your app goes to the background, `UIApplicationDidEnterBackgroundNotification` is triggered. The app does not remain in an active session while in the background. When your app returns to the foreground, the SDK compares the time elapsed since the session started against the session timeout (unless you [change the default session timeout](https://www.braze.com/docs/developer_guide/analytics/tracking_sessions?tab=swift#change-session-timeout)). If the time since the session started exceeds the timeout period, a new session begins. A new session also begins if the device clock moves earlier than the session start time.
 
 
 
@@ -238,7 +238,7 @@ By default, the session timeout is set to `10` seconds. To change this, open you
 
 
 
-By default, the session timeout is set to `10` seconds. To change this, set `sessionTimeout` in the `configuration` object that's passed to [`init(configuration)`](https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/configuration-swift.class). It can be set to any integer greater than or equal to `1`.
+By default, the session timeout is set to `10` seconds. To change this, set `sessionTimeout` in the `configuration` object that's passed to [`init(configuration)`](https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/configuration-swift.class). It can be set to any value greater than or equal to `0`.
 
 
 
@@ -292,6 +292,7 @@ A user profile can have 0 sessions if the user was created outside the SDK:
 
 - **Created by REST API:** If a user is created through the [`/users/track`](https://www.braze.com/docs/api/endpoints/user_data/post_user_track) endpoint with an `app_id` in the request, the profile appears associated with that app but has no session data because the SDK was never initialized for that user.
 - **Created by CSV import:** If a user is imported through [CSV](https://www.braze.com/docs/user_guide/audience/manage_audience/import_users/csv_import) without values for first or last session fields, the profile exists with 0 sessions.
+
 ### Some users are not logging sessions
 
 Because sessions are tracked only after the SDK is initialized, users who don't trigger SDK initialization don't log any sessions. This typically happens when your app uses conditional logic before initializing the SDK, such as delaying initialization behind a login flow, consent prompt, or feature flag. For implementation guidance, see [Delayed initialization](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift#step-2-set-up-delayed-initialization-optional). In these cases, any user who doesn't satisfy the condition never starts a session.

@@ -4,11 +4,13 @@
 
 ## eCommerce recommended events
 
-[eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) cover six steps in the purchase journey: `product_viewed`, `cart_updated`, `checkout_started`, `order_placed`, `order_cancelled`, and `order_refunded`. When you successfully send these events, Braze validates the data and makes it available to a growing set of platform features.
+[eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) cover the steps in the purchase journey: `product_viewed`, `cart_updated`, `checkout_started`, `order_placed`, `order_cancelled`, and `order_refunded`. Purchase intent events cover activity before the cart: `product_searched`, `category_viewed`, and `wishlist_updated`. When you successfully send these events, Braze validates the data and makes it available to a growing set of platform features.
 
 These features include Canvas templates for abandoned browse, abandoned cart, abandoned checkout, and order confirmation flows; eCommerce reporting; and calculated user profile fields for _Total Revenue_, _Total Orders_, and _Total Refunds_. You can also build segments using nested product property filtering through [Segment Extensions](https://www.braze.com/docs/user_guide/audience/segments/segment_extension), personalize abandoned cart messages with the `{% shopping_cart %}` Liquid tag, and feed BrazeAI<sup>TM</sup> capabilities like [Predictive Events](https://www.braze.com/docs/user_guide/brazeai/predictive_suite/predictive_events), [Predictive Churn](https://www.braze.com/docs/user_guide/brazeai/predictive_suite/predictive_churn), and [item recommendations](https://www.braze.com/docs/user_guide/brazeai/item_recommendations), along with other capabilities. 
 
 Because these events follow a defined schema, each supported feature can read the structured data without custom property mapping or per-feature configuration on your end.
+
+Seven more eCommerce recommended events cover the lifecycle of recurring subscriptions. For their schemas and how they update user profiles, see [Subscription events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events).
 
 
 
@@ -61,31 +63,108 @@ eCommerce events work everywhere other custom events do: triggers and filters fo
 
 You can also reference eCommerce events by name anywhere the platform supports custom events. For example, you can trigger an action-based campaign with `ecommerce.product_viewed` events, build a segment filtering on `ecommerce.checkout_started` events, or export `ecommerce.order_placed` events through Currents.
 
+#### Where to send each event from
+
+| Events | SDK method (if used) | Typical source |
+| --- | --- | --- |
+| `ecommerce.product_viewed`, `ecommerce.cart_updated`, `ecommerce.checkout_started`, `ecommerce.order_placed` | SDK eCommerce event APIs where available | Your app or site, as the user acts |
+| `ecommerce.product_searched`, `ecommerce.category_viewed`, `ecommerce.wishlist_updated` | `logCustomEvent` | Your app or site, as the user acts |
+| `ecommerce.order_cancelled`, `ecommerce.order_refunded` | `logCustomEvent` (no typed SDK API; prefer REST API) | Your server through the REST API, because they rely on server-side logic such as your refund flow |
+| [Subscription events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events) (`ecommerce.subscription_*`) | `logCustomEvent` | Your subscription platform or server through the REST API |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Where to send each eCommerce event from" }
+
+For platform-specific implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
+
 #### Event naming
 
-Event names are exact, case-sensitive, and dot-delimited. Always use the canonical format. If an event name does not exactly match one of the six canonical names, Braze treats it as a standard custom event and no eCommerce post-processing occurs.
+Event names are exact, case-sensitive, and dot-delimited. Always use the canonical format. If an event name does not exactly match one of the canonical names, Braze treats it as a standard custom event and no eCommerce post-processing occurs.
 
 You cannot customize or rename events. 
 
 - **Correct:** `ecommerce.order_placed`
 - **Incorrect:** `order.placed`, `eCommerce_order_placed`, `Order_Placed`
 
+The `ecommerce.` prefix is reserved for recommended events. Do not use it for your own custom event names, because Braze validates any event with a recommended event name against that event's schema. If you already send an event with a recommended event name and a different payload, contact your Braze account team before you change your integration.
+
+If you already send your own custom events for searches, category views, or wishlist changes, keep sending them while you add the purchase intent events. After the recommended events appear on a test user's profile, move your campaigns, Canvases, and segments to them.
+
 #### Event schemas 
 
-The six eCommerce recommended events map to stages of the purchase journey. Fire each event at the moment the user completes the corresponding action.
-
-![Diagram of user journey through all six eCommerce recommended events: product_viewed, cart_updated, checkout_started, order_placed, order_cancelled, and order_refunded.](https://www.braze.com/docs/assets/img/shopify/event_schemas.png?ad53659088afcd6e738bcbf81ca67f9b)
+The eCommerce recommended events map to stages of the purchase journey. Fire each event at the moment the user completes the corresponding action.
 
 **Tip:**
 
 
-The examples in the following tabs show the REST API payload for each event.
+The examples in the following tabs show the REST API payload for each event. For client-side implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
 
 
 
-For client-side logging, `ecommerce.product_viewed`, `ecommerce.cart_updated`, `ecommerce.checkout_started`, and `ecommerce.order_placed` use SDK eCommerce event APIs where available, while `ecommerce.order_cancelled` and `ecommerce.order_refunded` use `logCustomEvent`. 
 
-Refund and cancellation events are typically sent from your server through the Braze REST API because they tend to rely on server-side logic completion, such as your refund flow. For platform-specific implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
+
+
+Trigger when a user submits a search on your site or app. Send one event per submitted search, not one per keystroke.
+
+When Braze receives this event, it updates the user's [recent searches](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recent-searches-and-category-views) on the user profile.
+
+#### Client-side implementation
+
+Use `logCustomEvent`. For platform-specific implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
+
+#### Event properties
+
+| Property         | Type    | Required | Description                                                                                      |
+|------------------|---------|----------|--------------------------------------------------------------------------------------------------|
+| `query`          | String  | Yes      | The search text the user submitted.                                                              |
+| `results_count`  | Integer | No       | Number of results returned. Must be 0 or more.                                                   |
+| `products`       | Array   | No       | Products shown in the results. See product properties sub-table. If empty or left out, no products are recorded for the search. |
+| `currency`       | String  | No       | Three-letter ISO 4217 code for the product prices (for example, `USD`). |
+| `source`         | String  | Yes      | Source the event originates from (for example, `web`, `ios`, or `android`). |
+| `metadata`       | Object  | No       | Flexible key-value pairs.                                                                        |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Event properties" }
+
+#### Product properties (`products[]`)
+
+| Property       | Data type | Required | Description                                   |
+|----------------|-----------|----------|-----------------------------------------------|
+| `product_id`   | String    | Yes      | Unique product identifier.                    |
+| `product_name` | String    | Yes      | Product display name.                         |
+| `variant_id`   | String    | Yes      | Variant identifier.                           |
+| `image_url`    | String    | No       | Product image URL.                            |
+| `product_url`  | String    | No       | URL to the product page.                      |
+| `quantity`     | Integer   | No       | Number of units. Must be 0 or more.           |
+| `price`        | Float     | Yes      | Variant unit price. Must be 0 or more.        |
+| `metadata`     | Object    | No       | Flexible key-value pairs. Send a SKU as `metadata.sku`. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Product properties (products[])" }
+
+#### REST API example
+
+```json
+{
+  "events": [
+    {
+      "external_id": "user_98765",
+      "name": "ecommerce.product_searched",
+      "time": "2026-04-28T14:05:42Z",
+      "properties": {
+        "query": "running shoes",
+        "results_count": 48,
+        "products": [
+          {
+            "product_id": "SKU-RUN-4821",
+            "product_name": "Ultraboost Running Shoe",
+            "variant_id": "UB-BLK-11",
+            "image_url": "https://cdn.example.com/shoes/ub-blk-11.jpg",
+            "product_url": "https://www.example.com/products/ultraboost-running-shoe?variant=UB-BLK-11",
+            "price": 189.99
+          }
+        ],
+        "currency": "USD",
+        "source": "web"
+      }
+    }
+  ]
+}
+```
 
 
 
@@ -139,6 +218,133 @@ Use SDK eCommerce event APIs where available. For platform-specific implementati
           "category": "Running Shoes",
           "brand": "Shoe Brand"
         }
+      }
+    }
+  ]
+}
+```
+
+
+
+
+Trigger when a user views a category or collection page.
+
+When Braze receives this event, it updates the user's [recent category views](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recent-searches-and-category-views) on the user profile.
+
+#### Client-side implementation
+
+Use `logCustomEvent`. For platform-specific implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
+
+#### Event properties
+
+| Property         | Type    | Required | Description                                                                                      |
+|------------------|---------|----------|--------------------------------------------------------------------------------------------------|
+| `category_id`    | String  | Yes      | Unique category identifier.                                                                      |
+| `category_name`  | String  | No       | Category display name.                                                                           |
+| `category_path`  | String  | No       | The category's place in your hierarchy (for example, `Shoes > Running`).                         |
+| `products`       | Array   | No       | Products shown on the category page. See product properties sub-table.                           |
+| `currency`       | String  | No       | Three-letter ISO 4217 code for the product prices (for example, `USD`). |
+| `source`         | String  | Yes      | Source the event originates from (for example, `web`, `ios`, or `android`). |
+| `metadata`       | Object  | No       | Flexible key-value pairs.                                                                        |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Event properties" }
+
+#### Product properties (`products[]`)
+
+| Property       | Data type | Required | Description                                   |
+|----------------|-----------|----------|-----------------------------------------------|
+| `product_id`   | String    | Yes      | Unique product identifier.                    |
+| `product_name` | String    | Yes      | Product display name.                         |
+| `variant_id`   | String    | Yes      | Variant identifier.                           |
+| `image_url`    | String    | No       | Product image URL.                            |
+| `product_url`  | String    | No       | URL to the product page.                      |
+| `quantity`     | Integer   | No       | Number of units. Must be 0 or more.           |
+| `price`        | Float     | Yes      | Variant unit price. Must be 0 or more.        |
+| `metadata`     | Object    | No       | Flexible key-value pairs. Send a SKU as `metadata.sku`. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Product properties (products[])" }
+
+#### REST API example
+
+```json
+{
+  "events": [
+    {
+      "external_id": "user_98765",
+      "name": "ecommerce.category_viewed",
+      "time": "2026-04-28T14:12:03Z",
+      "properties": {
+        "category_id": "cat_running",
+        "category_name": "Running",
+        "category_path": "Shoes > Running",
+        "source": "web"
+      }
+    }
+  ]
+}
+```
+
+
+
+
+Trigger when a user adds products to a wishlist or removes them. Send only the products that changed, with the `action` set to `add` or `remove`.
+
+When Braze receives this event, it updates the [**Wishlist**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#wishlist) on the user profile.
+
+#### Client-side implementation
+
+Use `logCustomEvent`. For platform-specific implementation examples, see [Log eCommerce events through the Braze SDK](https://www.braze.com/docs/developer_guide/analytics/logging_ecommerce_events).
+
+#### Event properties
+
+| Property         | Type    | Required | Description                                                                                      |
+|------------------|---------|----------|--------------------------------------------------------------------------------------------------|
+| `action`         | String  | Yes      | `add` or `remove`.                                                                               |
+| `products`       | Array   | Yes      | Products added or removed. Must include at least one product. See product properties sub-table.  |
+| `wishlist_id`    | String  | No       | Wishlist identifier. Braze keeps one wishlist per user, so `wishlist_id` and `wishlist_name` are stored as labels only. |
+| `wishlist_name`  | String  | No       | Wishlist display name.                                                                           |
+| `currency`       | String  | No       | Three-letter ISO 4217 code for the product prices (for example, `USD`). |
+| `source`         | String  | Yes      | Source the event originates from (for example, `web`, `ios`, or `android`). |
+| `metadata`       | Object  | No       | Flexible key-value pairs.                                                                        |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Event properties" }
+
+#### Product properties (`products[]`)
+
+| Property       | Data type | Required | Description                                   |
+|----------------|-----------|----------|-----------------------------------------------|
+| `product_id`   | String    | Yes      | Unique product identifier.                    |
+| `product_name` | String    | Yes      | Product display name.                         |
+| `variant_id`   | String    | Yes      | Variant identifier.                           |
+| `image_url`    | String    | No       | Product image URL.                            |
+| `product_url`  | String    | No       | URL to the product page.                      |
+| `quantity`     | Integer   | No       | Number of units. Must be 0 or more.           |
+| `price`        | Float     | Yes      | Variant unit price. Must be 0 or more.        |
+| `metadata`     | Object    | No       | Flexible key-value pairs. Send a SKU as `metadata.sku`. |
+{: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Product properties (products[])" }
+
+#### REST API example
+
+```json
+{
+  "events": [
+    {
+      "external_id": "user_98765",
+      "name": "ecommerce.wishlist_updated",
+      "time": "2026-04-28T14:22:11Z",
+      "properties": {
+        "action": "add",
+        "wishlist_id": "wl_default",
+        "wishlist_name": "Favorites",
+        "products": [
+          {
+            "product_id": "SKU-RUN-4821",
+            "product_name": "Ultraboost Running Shoe",
+            "variant_id": "UB-BLK-11",
+            "image_url": "https://cdn.example.com/shoes/ub-blk-11.jpg",
+            "product_url": "https://www.example.com/products/ultraboost-running-shoe?variant=UB-BLK-11",
+            "price": 189.99
+          }
+        ],
+        "currency": "USD",
+        "source": "web"
       }
     }
   ]
@@ -669,6 +875,9 @@ The following table summarizes what Braze automatically does for each event when
 | `ecommerce.cart_updated`     | Creates or updates the carts mapping object on the user profile (full cart payloads, or incremental cart updates with optional `action`: `add`, `remove`, or `replace`). The cart expires after 30 days without an update. Braze keeps the 1,000 most recently updated carts per user profile.|
 | `ecommerce.product_viewed`   | Updates [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products) on the user profile. Available for segmentation, triggering, messaging personalization, and BrazeAI<sup>TM</sup> features (like item recommendations).|
 | `ecommerce.checkout_started` | No user profile changes. Available for segmentation and triggering (for example, abandoned checkout flows).        |
+| `ecommerce.product_searched` | Updates the user's [recent searches](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recent-searches-and-category-views) on the user profile. |
+| `ecommerce.category_viewed`  | Updates the user's [recent category views](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recent-searches-and-category-views) on the user profile. |
+| `ecommerce.wishlist_updated` | Adds products to or removes products from the [**Wishlist**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#wishlist) on the user profile. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="eCommerce event post-processing" }
 
 **Important:**

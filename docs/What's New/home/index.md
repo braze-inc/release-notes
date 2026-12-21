@@ -502,7 +502,7 @@ Dashboard users can open **Community** and select **Sign in to Braze Bonfire Com
 
 **Area:** Orchestration
 
-[Custom Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/custom_canvas_alerts) are generally available, and [workspace Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/workspace_canvas_alerts#notifications) are in early access. Both can post a notification to Slack with an incoming webhook URL. The channel is set when you create the webhook in Slack. You can enable email, Slack, a webhook, or any combination.
+[Custom Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/custom_canvas_alerts) are generally available, and [workspace Canvas alerts](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/workspace_alerts#notifications) are in early access. Both can post a notification to Slack with an incoming webhook URL. The channel is set when you create the webhook in Slack. You can enable email, Slack, a webhook, or any combination.
 
 ### Suspend dormant accounts
 
@@ -523,7 +523,7 @@ Under [Dashboard IP allowlisting](https://www.braze.com/docs/user_guide/administ
 **Area:** Orchestration
 **Status:** Early access
 
-[Workspace Canvas alerts](https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/workspace_canvas_alerts#notifications) set default alerts for every Canvas in a workspace. Braze provisions alerts for user entries, message sends, and archived Canvases. Each alert starts off. When you turn one on, it covers active Canvases and new Canvases unless a Canvas opts out. Notify recipients by email, webhook, or a Slack incoming webhook. Contact your Braze account manager to participate in the early access.
+[Workspace Canvas alerts](https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/workspace_alerts#notifications) set default alerts for every Canvas in a workspace. Braze provisions alerts for user entries, message sends, and archived Canvases. Each alert starts off. When you turn one on, it covers active Canvases and new Canvases unless a Canvas opts out. Notify recipients by email, webhook, or a Slack incoming webhook. Contact your Braze account manager to participate in the early access.
 
 ### Workspace quiet hours
 

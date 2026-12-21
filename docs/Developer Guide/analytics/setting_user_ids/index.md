@@ -91,7 +91,7 @@ AppDelegate.braze?.user.getId { userId in
   print("User ID:", userId ?? "anonymous")
 }
 
-// Async/await (iOS 13.0+, tvOS 13.0+, watchOS 6.0+, macOS 10.15+)
+// Async/await (iOS 15.0+, tvOS 15.0+, watchOS 9.0+, macOS 12.0+)
 let userId = await AppDelegate.braze?.user.getId()
 ```
 
@@ -218,13 +218,13 @@ Braze.getInstance(context).currentUser?.addAlias(ALIAS_NAME, ALIAS_LABEL)
 
 
 ```swift
-Appboy.sharedInstance()?.user.addAlias(ALIAS_NAME, ALIAS_LABEL)
+AppDelegate.braze?.user.add(alias: ALIAS_NAME, label: ALIAS_LABEL)
 ```
 
 
 
 ```objc
- [[Appboy sharedInstance].user addAlias:ALIAS_NAME withLabel:ALIAS_LABEL];
+[AppDelegate.braze.user addAlias:ALIAS_NAME label:ALIAS_LABEL];
 ```
 
 

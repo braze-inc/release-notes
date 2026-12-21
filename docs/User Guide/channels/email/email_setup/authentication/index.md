@@ -2,13 +2,6 @@
 
 > Email authentication is a collection of techniques that equip your emails with verifiable information about its origin.<br><br>Proper authentication is crucial for internet service providers (ISPs) to recognize you as a sender of desirable emails and deliver your mail immediately. Without authentication, your outreach is presumed to be fraudulent.
 
-**Note:**
-
-
-No special coordination with Braze is required for **BIMI** (Brand Indicators for Message Identification). Required DNS records and certificates are managed on your side.
-
-
-
 ## Methods of authentication
 
 ### Sender Policy Framework (SPF) {#spf}
@@ -101,3 +94,31 @@ Third-party checkers (for example, [MXToolbox](https://mxtoolbox.com/dmarc.aspx)
 For bounces and inbox placement after you check DMARC, see [How do I troubleshoot email deliverability issues?](https://www.braze.com/docs/user_guide/channels/email/faq/#how-do-i-troubleshoot-email-deliverability-issues).
 
 
+
+### Brand Indicators for Message Identification (BIMI) {#bimi}
+
+[Brand Indicators for Message Identification (BIMI)](https://bimigroup.org/) is an email standard that lets organizations display their brand logo in the sender field of supported email clients, such as Gmail and Apple Mail. No special coordination with Braze is required—DNS records and certificates are managed entirely on your side.
+
+#### Prerequisites
+
+Before setting up BIMI, confirm the following are in place for your sending domain:
+
+- SPF and DKIM configured (see [Sender Policy Framework](#spf) and [Domain Keys Identified Mail](#dkim))
+- DMARC with a policy of `p=quarantine` or `p=reject` (see [DMARC](#dmarc))—a `p=none` policy does not meet BIMI requirements
+
+#### How to set up BIMI
+
+BIMI is configured through DNS and does not require any changes in Braze.
+
+1. Create your logo as an SVG file in Tiny Portable/Secure (Tiny PS) format. Standard SVG files are not accepted by most email clients.
+2. Host the SVG at a publicly accessible HTTPS URL.
+3. Publish a DNS TXT record at `default._bimi.<your-sending-domain>` with the following value:
+   ```
+   v=BIMI1; l=https://example.com/logo.svg;
+   ```
+4. If the email clients you are targeting require a Verified Mark Certificate (VMC)—for example, Gmail—obtain a VMC from an authorized Certificate Authority and include its URL in the `a=` field:
+   ```
+   v=BIMI1; l=https://example.com/logo.svg; a=https://example.com/vmc.pem
+   ```
+
+For more information, see the [BIMI Group](https://bimigroup.org/).

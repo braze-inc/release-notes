@@ -201,9 +201,14 @@ If a user clicks the unsubscribe link twice (for example, if they unsubscribed, 
 
 ### Can I add a "view this email in a browser" link to my emails?
 
-No. Braze does not offer this functionality. This is because a growing majority of email is opened on mobile devices and in modern email clients, which render images and content without issues.
+Braze does not automatically generate a web-hosted version of your email. This is because a growing majority of email is opened on mobile devices and in modern email clients, which render images and content without issues.
 
-**Workaround:** To achieve this same result, you can host the content of your email on an external landing page (such as your website), which can then be linked to from the email campaign you are building using the **Link** tool when editing the email body.
+To add a "view in browser" link, host the email content separately and link to it from your email using the **Link** tool when editing the email body. You have two options:
+
+- Host the content on your own website or a third-party page, then link to its URL from your email.
+- Create a [Braze landing page](https://www.braze.com/docs/user_guide/messaging/landing_pages) with content that mirrors your email, then link to its published URL. The [Pro tier](https://www.braze.com/docs/user_guide/messaging/landing_pages#plan-tiers) adds Liquid personalization, which lets you tailor the page content for each recipient.
+
+In both cases, you manage the page content separately from your email and keep it in sync manually.
 
 ### Does Braze automatically turn plain text URLs or "www." text into links?
 
@@ -430,6 +435,8 @@ Instead, use widely supported formats such as PNG or JPEG so images render relia
 Embedded videos are not natively supported by many popular email clients such as Gmail, Outlook, and Yahoo. As a result, embedded video elements may not display as intended or may not appear at all. Additionally, embedding video directly in an email can significantly increase the email size, which increases the chance that the message may be marked as spam.
 
 Instead, you can create a GIF or static image that resembles a video in a video player, then link that image to your video. When users click the image, they are directed to the video hosted on your website or a video platform. Braze also supports integration with [Playable](https://www.braze.com/docs/partners/message_personalization/dynamic_content/visual_and_interactive_content/playable/), which provides optimized video content that autoplays in supported email clients.
+
+If you're using the drag-and-drop email editor, the [Video block](https://www.braze.com/docs/user_guide/messaging/design_and_edit/editor_blocks/?sdktab=email#email_video) automatically generates a thumbnail image with a play button that links to your video. Only YouTube and Vimeo are supported.
 
 ### Can Liquid variables assigned in one part of the message composer be used in another?
 

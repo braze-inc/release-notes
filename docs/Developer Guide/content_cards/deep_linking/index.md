@@ -303,7 +303,7 @@ Alternatively, if you wish to edit your `Info.plist` file directly, you can foll
 
 ### Step 2: Add a scheme allowlist
 
-You must declare the URL schemes you wish to pass to `canOpenURL(_:)` by adding the `LSApplicationQueriesSchemes` key to your app's Info.plist file. Attempting to call schemes outside this allowlist will cause the system to record an error in the device's logs, and the deep link will not open. An example of this error will look like this:
+If your app calls `canOpenURL(_:)`, you must declare the URL schemes you wish to pass to it by adding the `LSApplicationQueriesSchemes` key to your app's Info.plist file. Attempting to call schemes outside this allowlist causes the system to record an error in the device's logs, and the deep link doesn't open. An example of this error looks like this:
 
 ```
 <Warning>: -canOpenURL: failed for URL: "yourapp://deeplink" – error: "This app is not allowed to query for scheme yourapp"
@@ -411,8 +411,6 @@ To add a domain as an exception of the ATS, add following to your app's `Info.pl
 ```html
 <key>NSAppTransportSecurity</key>
 <dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
     <key>NSExceptionDomains</key>
     <dict>
         <key>example.com</key>
@@ -487,9 +485,9 @@ To take users from your app into the iOS settings:
 
 ```swift
 func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-  guard let path = URLContexts.first?.url.path else { return }
-  if (path == "settings") {
-    UIApplication.shared.openURL(URL(string:UIApplication.openSettingsURLString)!)
+  guard let host = URLContexts.first?.url.host else { return }
+  if (host == "settings") {
+    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!, options: [:], completionHandler: nil)
   }
 }
 ```
@@ -499,10 +497,10 @@ func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)
 
 ```objc
 - (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)URLContexts {
-  NSString *path  = [URLContexts.allObjects.firstObject.URL path];
-  if ([path isEqualToString:@"settings"]) {
+  NSString *host = [URLContexts.allObjects.firstObject.URL host];
+  if ([host isEqualToString:@"settings"]) {
     NSURL *settingsURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];
-    [[UIApplication sharedApplication] openURL:settingsURL];
+    [[UIApplication sharedApplication] openURL:settingsURL options:@{} completionHandler:nil];
   }
 }
 ```

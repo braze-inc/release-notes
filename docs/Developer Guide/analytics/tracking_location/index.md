@@ -294,8 +294,8 @@ AppDelegate.braze?.user.setLastKnownLocation(latitude:latitude,
 ```objc
 [AppDelegate.braze.user setLastKnownLocationWithLatitude:latitude
                                                longitude:longitude
-                                      horizontalAccuracy:horizontalAccuracy
                                                 altitude:altitude
+                                      horizontalAccuracy:horizontalAccuracy
                                         verticalAccuracy:verticalAccuracy];
 
 ```

@@ -1405,9 +1405,9 @@ You can use the `payloadTypes` parameter to specify whether you'd like to subscr
 
 ```swift
 // This subscription is maintained through a Braze cancellable, which will observe for changes until the subscription is cancelled.
-// You must keep a strong reference to the cancellable to keep the subscription active.
-// The subscription is canceled either when the cancellable is deinitialized or when you call its `.cancel()` method.
-let cancellable = AppDelegate.braze?.notifications.subscribeToUpdates(payloadTypes: [.open, .received]) { payload in
+// Store the cancellable in a property of a long-lived object, such as your app delegate. A local variable is released immediately and ends the subscription.
+// The subscription ends when the cancellable is deinitialized or when you call its `.cancel()` method.
+cancellable = AppDelegate.braze?.notifications.subscribeToUpdates(payloadTypes: [.opened, .received]) { payload in
   print("Braze processed notification with title '\(payload.title)' and body '\(payload.body)'")
 }
 ```

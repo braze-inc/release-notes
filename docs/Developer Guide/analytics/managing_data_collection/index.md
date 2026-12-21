@@ -570,7 +570,7 @@ To disable data-tracking activity on the Swift SDK, set the [`enabled`](https://
 
 You can use the [`wipeData()`](https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/wipedata()) method to fully clear locally-stored SDK data on a user's device.
 
-For Braze Swift versions 7.0.0 and later, the SDK and the `wipeData()` method randomly generates a UUID for their device ID. However, if your `useUUIDAsDeviceId` is set to `false` _or_ you're using Swift SDK version 5.7.0 or earlier, you'll also need to make a post request to [`/users/delete`](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete) since your Identifier for Vendors (IDFV) will automatically be used as that user's device ID.
+The SDK and the `wipeData()` method randomly generate a UUID for the device ID.
 
 If you use manual push integration, and your app calls `wipeData()` and later re-enables the SDK in the same app run, call `registerForRemoteNotifications()` again so Braze can receive a refreshed device token. For more information, see [setting up push notifications](https://www.braze.com/docs/developer_guide/push_notifications?sdktab=swift).
 
@@ -774,9 +774,7 @@ AppDelegate.braze?.liveActivities.unregisterPushToStart(types: ["ActivityType1",
 
 ## IDFV collection
 
-In previous versions of the Braze iOS SDK, the IDFV (Identifier for Vendor) field was automatically collected as the user's device ID. Beginning in Swift SDK `v5.7.0`, the IDFV field was optionally disabled, and instead, Braze would set a random UUID as the device ID. Starting in Swift SDK `v7.0.0`, the IDFV field will not be collected by default, and a UUID will be set as the device ID instead.
-
-The `useUUIDAsDeviceId` feature configures the [Swift SDK](https://github.com/braze-inc/braze-swift-sdk) to set the device ID as a UUID. Traditionally, the iOS SDK would assign the device ID equal to the Apple-generated IDFV value. With this feature enabled by default on your iOS app, all new users created through the SDK would be assigned a device ID equal to a UUID.
+The Swift SDK sets the device ID to a randomly generated UUID. It does not use the IDFV (Identifier for Vendor) as the device ID.
 
 If you still want to collect IDFV separately, you can use [`set(identifierforvendor:)`](https://braze-inc.github.io/braze-swift-sdk/documentation/brazekit/braze/set(identifierforvendor:)).
 
@@ -818,31 +816,25 @@ let deviceId = await AppDelegate.braze?.getDeviceId()
 
 ### Considerations
 
-#### SDK Version
+#### Existing users
 
-In Swift SDK `v7.0.0+`, when `useUUIDAsDeviceId` is enabled (default), all new users created will be assigned a random device ID. All previously existing users will maintain their same device ID value, which may have been IDFV.
+Existing devices keep a device ID that was previously saved from the IDFV until you clear the SDK's local data, for example by calling `wipeData()`. Braze does not overwrite existing user data. New devices, and devices where you call `wipeData()`, get a new random UUID.
 
-When this feature is not enabled, devices will continue to be assigned IDFV upon creation.
+#### Downstream
 
-#### Downstream 
+**Technology partners**: Partners that derive the IDFV from the Braze device ID no longer have access to it for new devices. If your partner integration needs the IDFV, collect it with `set(identifierForVendor:)` and send it to the partner separately.
 
-**Technology partners**: When this feature is enabled, any technology partners that derive the IDFV value from the Braze device ID will no longer have access to this data. If the IDFV value derived from the device is needed for your partner integration, we recommend that you set this feature to `false`.
-
-**Currents**: `useUUIDAsDeviceId` set to true means the device ID sent in Currents will no longer equal the IDFV value.
+**Currents**: For new devices, the device ID sent in Currents does not equal the IDFV.
 
 ### Frequently asked questions
 
-#### Will this change impact my existing users in Braze?
+#### Can I still use the IDFV as the device ID?
 
-No. When enabled, this feature will not overwrite any user data in Braze. New UUID device IDs will only be created for new devices or when `wipedata()` is called.
-
-#### Can I turn this feature off after turning it on?
-
-Yes, this feature can be toggled on and off at your discretion. Previously stored device IDs will never be overwritten.
+No. The device ID is always a random UUID.
 
 #### Can I still capture the IDFV value through Braze elsewhere?
 
-Yes, you can still optionally collect the IDFV through the Swift SDK (collection is disabled by default). 
+Yes. Call `set(identifierForVendor:)` to send the IDFV to Braze. This collection is disabled by default.
 
 
 

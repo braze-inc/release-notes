@@ -6,6 +6,11 @@
 
 The Shopify integration uses [eCommerce recommended events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/) to capture key shopping behaviors. For implementation examples and marketing strategies using these events, refer to [eCommerce use cases](https://www.braze.com/docs/user_guide/messaging/canvas/ideas_and_strategies/ecommerce_use_cases/).
 
+Shopify doesn't provide a webhook or web pixel event for wishlist changes, so the integration can't send `ecommerce.wishlist_updated` for you. If your store has a wishlist, you can log the event yourself with the Braze SDK. See [Custom data tracking setup](https://www.braze.com/docs/partners/ecommerce/shopify/shopify_standard_integration/#advanced-custom-data-tracking-setup).
+
+To send Shopify subscription contract changes to Braze, use [Shopify subscription events with Shopify Flow](https://www.braze.com/docs/partners/ecommerce/shopify/shopify_flow_subscription_events/). The Shopify integration doesn't send [subscription events](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/subscription_events) on its own.
+
+
 
 
 
@@ -50,6 +55,33 @@ The Shopify integration uses [eCommerce recommended events](https://www.braze.co
 
 ```json
 {
+    "name": "ecommerce.product_searched",
+    "properties": {
+        "query": "running shoes",
+        "results_count": 48,
+        "products": [
+            {
+                "product_id": "8266836345064",
+                "product_name": "Trail Runner",
+                "variant_id": "44610569208040",
+                "image_url": "www.image-url.com",
+                "product_url": "mystorefront.myshopify.com/products/trail-runner",
+                "price": 120,
+                "metadata": {
+                    "sku": "sku"
+                }
+            }
+        ],
+        "currency": "USD",
+        "source": "mystorefront.myshopify.com"
+    }
+}
+```
+
+
+
+```json
+{
     "name": "ecommerce.product_viewed",
     "properties": {
         "product_id": "12345",
@@ -70,6 +102,34 @@ The Shopify integration uses [eCommerce recommended events](https://www.braze.co
     }
 }
 ```
+
+
+
+```json
+{
+    "name": "ecommerce.category_viewed",
+    "properties": {
+        "category_id": "288210518248",
+        "category_name": "Running",
+        "products": [
+            {
+                "product_id": "8266836345064",
+                "product_name": "Trail Runner",
+                "variant_id": "44610569208040",
+                "image_url": "www.image-url.com",
+                "product_url": "mystorefront.myshopify.com/products/trail-runner",
+                "price": 120,
+                "metadata": {
+                    "sku": "sku"
+                }
+            }
+        ],
+        "currency": "USD",
+        "source": "mystorefront.myshopify.com"
+    }
+}
+```
+
 
 
 ```json
@@ -446,6 +506,35 @@ Braze relies on Shopify to provide required event properties (such as `cart_id` 
 
 
 
+**Event**: `ecommerce.product_searched`<br>
+**Type**: Recommended event<br>
+**Triggered**: When a customer submits a search on your storefront<br>
+**Data source**: Braze SDKs<br>
+**Use Case**: Search follow-up
+
+Braze sends the first 20 products from the search results. A search with no results still sends the event, with `results_count` of `0` and an empty `products` array. Braze excludes products missing a name, ID, or price, but still counts them in `results_count`.
+
+
+| Variable | Liquid templating |
+| --- | --- |
+| `query`            | `{{event_properties.${query}}}`                     |
+| `results_count`    | `{{event_properties.${results_count}}}`             |
+| `product_id`       | `{{event_properties.${products}[0].product_id}}`   |
+| `product_name`     | `{{event_properties.${products}[0].product_name}}` |
+| `variant_id`       | `{{event_properties.${products}[0].variant_id}}`   |
+| `image_url`        | `{{event_properties.${products}[0].image_url}}`    |
+| `product_url`      | `{{event_properties.${products}[0].product_url}}`  |
+| `price`            | `{{event_properties.${products}[0].price}}`        |
+| `sku`              | `{{event_properties.${products}[0].metadata.sku}}` |
+| `currency`         | `{{event_properties.${currency}}}`                  |
+| `source`           | `{{event_properties.${source}}}`                    |
+{: .reset-br-td-1 .reset-br-td-2 aria-label="Tracked Shopify events" }
+
+
+To personalize from the user's search history rather than one event, use the [`purchase_intent` Liquid tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#purchase-intent-tag).
+
+
+
 **Event**: `ecommerce.product_viewed`<br>
 **Type**: Recommended event<br>
 **Triggered**: When a customer views a product page<br>
@@ -468,6 +557,35 @@ Braze relies on Shopify to provide required event properties (such as `cart_id` 
 | `type`             | `event_properties.${type}`          |
 {: .reset-br-td-1 .reset-br-td-2 aria-label="Tracked Shopify events" }
 
+
+
+
+**Event**: `ecommerce.category_viewed`<br>
+**Type**: Recommended event<br>
+**Triggered**: When a customer views a collection page<br>
+**Data source**: Braze SDKs<br>
+**Use Case**: Category recommendations
+
+Braze sends the Shopify collection as the category and the first 20 products on the page: `category_id` is the collection's ID and `category_name` is its title, left out when the collection has none. Braze doesn't send `category_path`.
+
+
+| Variable | Liquid templating |
+| --- | --- |
+| `category_id`      | `{{event_properties.${category_id}}}`               |
+| `category_name`    | `{{event_properties.${category_name}}}`             |
+| `product_id`       | `{{event_properties.${products}[0].product_id}}`   |
+| `product_name`     | `{{event_properties.${products}[0].product_name}}` |
+| `variant_id`       | `{{event_properties.${products}[0].variant_id}}`   |
+| `image_url`        | `{{event_properties.${products}[0].image_url}}`    |
+| `product_url`      | `{{event_properties.${products}[0].product_url}}`  |
+| `price`            | `{{event_properties.${products}[0].price}}`        |
+| `sku`              | `{{event_properties.${products}[0].metadata.sku}}` |
+| `currency`         | `{{event_properties.${currency}}}`                  |
+| `source`           | `{{event_properties.${source}}}`                    |
+{: .reset-br-td-1 .reset-br-td-2 aria-label="Tracked Shopify events" }
+
+
+To personalize from the user's recently viewed categories rather than one event, use the [`purchase_intent` Liquid tag](https://www.braze.com/docs/user_guide/messaging/design_and_edit/personalize/liquid/supported_personalization_tags/#purchase-intent-tag).
 
 
 

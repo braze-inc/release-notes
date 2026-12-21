@@ -10,7 +10,9 @@ Before creating a new CDI integration for [catalogs](https://www.braze.com/docs/
 - Create a catalog in the [Braze dashboard](https://www.braze.com/docs/user_guide/data/activation/catalogs/create) or during CDI setup.
 - Create a catalog using the [Create catalog endpoint](https://www.braze.com/docs/api/endpoints/catalogs/catalog_management/synchronous/post_create_catalog)
 
-Any changes to the catalog schema (for example, adding new fields or changing field type) must be made through the catalog dashboard before updated data is synced through CDI. Braze recommends making these updates when the sync is paused or not scheduled to run to avoid conflicts between your data warehouse data and the schema in Braze.
+If your source table uses a `PAYLOAD` column, you must make any changes to the catalog schema (for example, adding new fields or changing field type) through the catalog dashboard before you sync updated data through CDI. Braze recommends making these updates when the sync is paused or not scheduled to run, to avoid conflicts between your data warehouse data and the schema in Braze.
+
+If you map your columns with the visual mapper instead, Braze creates new catalog fields for you when you save the sync. For more information, see [Visual mapper](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/visual_mapper).
 
 ## Step 2: Set up the catalog sync {#step-2-set-up-the-catalog-sync}
 
@@ -30,9 +32,10 @@ The setup for a catalog sync closely follows the process for user data syncs on 
 
 Whichever source you use, the following applies:
 
-- Select the **Catalogs** sync type when creating the sync.
+- Select the **Catalog** data type when creating the sync.
 - Enter a **Sync name** to identify the sync.
 - For **Catalog to update**, select **Use existing catalog** and then the catalog, or select **Create new catalog** and enter the **Catalog name**.
+- On the **Data definition** step, select a sync mode. **Visual** lets you map your table's columns to catalog fields in the dashboard, or sync a table that has a `PAYLOAD` column. **SQL** lets you write a query against your source.
 - If you already have credentials from an existing sync, you can reuse them, but make sure to extend access to the catalog source table.
 
 ### Required columns
@@ -40,7 +43,7 @@ Whichever source you use, the following applies:
 | Column | Required? | Description |
 | --- | --- | --- |
 | `ID` | Yes | The ID of the catalog item to create or update. |
-| `PAYLOAD` | Yes | A JSON string of the fields to sync to the catalog item in Braze. |
+| `PAYLOAD` | Optional | A JSON string of the fields to sync to the catalog item in Braze. If your table doesn't have a `PAYLOAD` column, map your columns to catalog fields with the [visual mapper](https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/visual_mapper) instead. |
 | `DELETED` | Optional | When set to `true`, the corresponding catalog item is removed from the catalog. |
 | `UPDATED_AT` | Data warehouse sources only | The time this row was updated or added. File storage sources don't support `UPDATED_AT` columns. |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 aria-label="Required catalog columns" }

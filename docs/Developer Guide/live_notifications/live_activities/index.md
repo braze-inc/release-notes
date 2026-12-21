@@ -62,9 +62,9 @@ sequenceDiagram
 
 ## Implementing a Live Activity
 
-### Prerequisites
+## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You'll also need to complete the following:
+Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You also need to complete the following:
 
 - Ensure that your project is targeting iOS 16.1 or later.
 - Add the `Push Notification` entitlement under **Signing & Capabilities** in your Xcode project.
@@ -204,7 +204,7 @@ class LiveActivityManager {
   func registerActivityType() {
     // This method returns a Swift background task.
     // You may keep a reference to this task if you need to cancel it wherever appropriate, or ignore the return value if you wish.
-    let pushToStartObserver: Task = Self.braze?.liveActivities.registerPushToStart(
+    let pushToStartObserver: Task<Void, Never>? = AppDelegate.braze?.liveActivities.registerPushToStart(
       forType: Activity<SportsActivityAttributes>.self,
       name: "SportsActivityAttributes"
     )
@@ -244,7 +244,7 @@ class LiveActivityManager {
   @available(iOS 16.2, *)
   func createActivity() {
     let activityAttributes = SportsActivityAttributes(gameName: "Superb Owl", gameNumber: "Game 1")
-    let contentState = SportsActivityAttributes.ContentState(teamOneScore: "0", teamTwoScore: "0")
+    let contentState = SportsActivityAttributes.ContentState(teamOneScore: 0, teamTwoScore: 0)
     let activityContent = ActivityContent(state: contentState, staleDate: nil)
     if let activity = try? Activity.request(attributes: activityAttributes,
                                             content: activityContent,
@@ -253,7 +253,7 @@ class LiveActivityManager {
       // Register your Live Activity with Braze using the pushTokenTag.
       // This method returns a Swift background task.
       // You may keep a reference to this task if you need to cancel it wherever appropriate, or ignore the return value if you wish.
-      let liveActivityObserver: Task = AppDelegate.braze?.liveActivities.launchActivity(pushTokenTag: "sports-game-2024-03-15",
+      let liveActivityObserver: Task<Void, Never>? = AppDelegate.braze?.liveActivities.launchActivity(pushTokenTag: "sports-game-2024-03-15",
                                                                                         activity: activity)
     }
   }
@@ -533,7 +533,7 @@ func handleStateUpdate(_ event: Braze.LiveActivities.UpdateEvent) {
 - `.activityType(ActivityType)`: Type-level errors for push-to-start registration failures.
 - `.activityInstance(ActivityInstance)`: Instance-level errors for a running activity.
 
-Use the `isTransient` flag to determine whether a retry is appropriate. The SDK automatically retries transient failures.
+The `isTransient` flag indicates whether a failure is likely recoverable. The SDK automatically retries transient failures, so use the flag for diagnostics only.
 
 #### Type-scoped errors
 

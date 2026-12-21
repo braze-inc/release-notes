@@ -50,7 +50,18 @@ When triggering a campaign or Canvas through a WhatsApp inbound message, the tri
 
 **Place Order** and **Update Cart** accept property filters, so a trigger fires only for the orders or carts you want. Basic filters match a top-level property such as `total_value`; nested filters look inside the `products` array, so `products[].metadata.category` matches when any product qualifies. For details, see [Property filters](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events#property-filters).
 
-In-app message campaigns support a smaller set of triggers: **Make Purchase**, **Place Order**, **Start Session**, **Perform Custom Event**, and **Interact With Campaign**. On an in-app message, **Place Order** applies to any order and supports basic property filters only. It can't target a specific product or filter on nested properties. For in-app message campaigns, **Interact With Campaign** only covers opening a push from any campaign or a specific campaign. It doesn't include the following campaign interaction list.
+In-app message campaigns support a smaller set of triggers: **Make Purchase**, **Place Order**, **Start Session**, **Perform Custom Event**, and **Interact With Campaign**. On an in-app message, **Place Order** applies to any order and supports basic property filters only. It can't target a specific product or filter on nested properties.
+
+#### Interact With Campaign for in-app messages {#interact-with-campaign-in-app-messages}
+
+For in-app message campaigns, **Interact With Campaign** only covers opening a push notification from any campaign or a specific campaign. It doesn't include the broader campaign interaction list that follows (for example, viewing or clicking an in-app message, opening email, or receiving SMS). You can't use **Interact With Campaign** to start one in-app message campaign from a view or click on another in-app message.
+
+To show a sequence of in-app messages, use one of these patterns instead:
+
+- Push then in-app message: On the in-app message campaign, select **Interact With Campaign**, then choose opening a push from the preceding push campaign (any campaign or a specific campaign).
+- Custom event between messages: Have the first experience log an SDK custom event, then trigger the next in-app message campaign with **Perform Custom Event**.
+- Canvas journey: Add multiple [in-app message Message steps](https://www.braze.com/docs/user_guide/messaging/canvas/create_a_canvas/canvas_by_channel/in-app_messages_in_canvas) with [Delay](https://www.braze.com/docs/user_guide/messaging/canvas/canvas_components/delay_step) steps between them. Users typically need a new session to receive each Canvas in-app message.
+- Follow-up on another channel after an in-app message: Use [Campaign Connector](https://www.braze.com/docs/user_guide/messaging/campaigns/schedule_your_campaign/triggered_delivery/campaign_connector) with the full **Interact With Campaign** interactions (such as **View in-app message** or **Click in-app message**) to trigger email, push, or other campaigns that aren't in-app messages.
 
 For non-in-app-message campaigns, when you select **Interact With Campaign**, **Interact With Step**, or **Interact with Landing Page**, choose the interaction to trigger on. Each of these triggers offers its own interactions, and the interactions available to you depend on your enabled channels.
 

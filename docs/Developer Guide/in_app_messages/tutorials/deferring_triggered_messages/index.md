@@ -99,7 +99,7 @@ To show a message instead of deferring it, call [`showInAppMessage(message)`](ht
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You'll also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
 
 ## Deferring and restoring triggered messages for Android
 
@@ -262,7 +262,7 @@ To display the previously-deferred message, call `showDeferredMessage(true)` fro
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You'll also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
 
 ## Deferring and restoring triggered messages for Swift
 
@@ -293,7 +293,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BrazeInAppMessageUIDelega
         AppDelegate.shared = self
 
         // 1. Braze configuration with your SDK API key and endpoint
-        let configuration = Braze.Configuration(apiKey: "a1fc095b-ae3d-40f4-bb33-3fb5176562c0", endpoint: "sondheim.braze.com")
+        let configuration = Braze.Configuration(apiKey: "YOUR_API_KEY", endpoint: "YOUR_API_ENDPOINT")
         configuration.logger.level = .debug
 
         // 2. Initialize Braze SDK instance
@@ -390,14 +390,14 @@ lines-AppDelegate.swift=43-46
 
 #### 5. Create a method to show deferred messages
 
-Create a method that calls `showDeferredMessage(true)` to display the next deferred message in the stack. When called, `showMessage` is set to `true`, making the delegate return `.now`.
+Create a method that calls `showDeferredMessage(showMessage: true)` to display the next deferred message in the stack. When called, `showMessage` is set to `true`, making the delegate return `.now`.
 
 !!step
 lines-ContentView.swift=1-14
 
-#### 5. Trigger the method from your UI
+#### 6. Trigger the method from your UI
 
-To display the previously-deferred message, call `showDeferredMessage(true)` from your UI, such as a button or tap.
+To display the previously-deferred message, call `showDeferredMessage(showMessage: true)` from your UI, such as a button or tap.
 
 
 

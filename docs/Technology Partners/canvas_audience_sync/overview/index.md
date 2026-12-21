@@ -6,6 +6,13 @@
 
 All Braze customers immediately have access to Audience Sync to Google and Facebook, but customers on Action Credits can access all Audience Sync partners. To unlock additional Audience Sync destinations for customers not on Action Credits, purchase Audience Sync Pro. Contact your Braze account manager for more details.
 
+**Tip:**
+
+
+For guidance on configuring Audience Sync Canvases to minimize unnecessary Action Credit consumption, see [Audience Sync best practices and Action Credit consumption](https://www.braze.com/docs/partners/canvas_audience_sync/best_practices).
+
+
+
 ## Use cases
 
 - Targeting high-value users using owned and paid channels to drive incremental purchases or engagement.
@@ -102,6 +109,8 @@ Braze doesn't receive confirmation from partners that individual users have been
 Braze does not automatically refresh audiences between Canvas runs. An audience is updated only when users actively pass through an Audience Sync step during a Canvas run.
 
 On each run, Braze processes only the users who enter the Audience Sync step in that run. Users who already belong to the audience but don't pass through the step again are unaffected. For example, a weekly recurring Canvas adds only the users who enter during that week's run—it does not re-sync the entire audience.
+
+When a user passes through an Audience Sync step again, Braze sends them to the partner again, even if they're already in the audience. If you're on Action Credits, each of these syncs counts toward your credit usage. To avoid repeat syncs, see [Audience Sync best practices and Action Credit consumption](https://www.braze.com/docs/partners/canvas_audience_sync/best_practices).
 
 To remove users from an audience (for example, users who have unsubscribed or no longer meet your targeting criteria), configure a separate Audience Sync step with the **Remove from Audience** action. You can place this step earlier in the Canvas journey to route ineligible users into a removal step before they reach the add step.
 

@@ -1286,6 +1286,14 @@ Multi-line text field for survey-style flows. If you don't see this block, conta
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Table" }
 
 
+### Product
+
+Displays products from a catalog selection without custom Liquid code. Choose a catalog and a selection, then configure which product fields to show.
+
+In Banners, the Product block is static only and requires a catalog selection. It shows up to 12 products, and you can show or hide each product's image, title, price, and button. If a product is missing a value for any field that's visible, Braze skips that product.
+
+For more information about catalog requirements and configuration options, see [Drag-and-drop product blocks](https://www.braze.com/docs/user_guide/messaging/design_and_edit/product_blocks).
+
 <!-- Saved row is not yet released. Uncomment when available.
 ### Saved row
 

@@ -51,4 +51,4 @@ For more information, see [Improve email deliverability](https://www.braze.com/d
 
 ## BIMI
 
-For BIMI (Brand Indicators for Message Identification), see [Email authentication](https://www.braze.com/docs/user_guide/channels/email/email_setup/authentication).
+For BIMI (Brand Indicators for Message Identification), see [Email authentication](https://www.braze.com/docs/user_guide/channels/email/email_setup/authentication/#bimi).

@@ -951,16 +951,16 @@ func inAppMessage(
 
     switch message {
     case .modal(let modal):
-      button = modal.buttons[idInt]
+      button = modal.buttons.first { $0.id == idInt }
 
     case .modalImage(let modalImage):
-      button = modalImage.buttons[idInt]
+      button = modalImage.buttons.first { $0.id == idInt }
 
     case .full(let full):
-      button = full.buttons[idInt]
+      button = full.buttons.first { $0.id == idInt }
 
     case .fullImage(let fullImage):
-      button = fullImage.buttons[idInt]
+      button = fullImage.buttons.first { $0.id == idInt }
 
     default:
       break
@@ -986,10 +986,12 @@ func inAppMessage(
   NSInteger buttonInt = [buttonId integerValue];
 
   if (message.type == BRZInAppMessageRawTypeFull || message.type == BRZInAppMessageRawTypeModal) {
-    BRZInAppMessageRawButton *button = message.buttons[buttonInt];
-    NSLog(@"%ld", (long)button.identifier);
-    NSLog(@"%@", button.text);
-    NSLog(@"%ld", (long)button.clickAction);
+    for (BRZInAppMessageRawButton *button in message.buttons) {
+      if (button.identifier != buttonInt) { continue; }
+      NSLog(@"%ld", (long)button.identifier);
+      NSLog(@"%@", button.text);
+      NSLog(@"%ld", (long)button.clickAction);
+    }
   }
   return YES;
 }
@@ -1160,7 +1162,6 @@ Configure `BrazeInAppMessageUI.DisplayChoice` to return one of the following val
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `.now`                              | The message will be displayed immediately. This is the default value.                                                       |
 | `.reenqueue`                        | The message will be not be displayed and will be placed back on the top of the stack.                                       |
-| `.later`                            | The message will be not be displayed and will be placed back on the top of the stack. (Deprecated, please use `.reenqueue`) |
 | `.discard`                          | The message will be discarded and will not be displayed.                                                                    |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Customizing display timing" }
 

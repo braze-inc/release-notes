@@ -29,7 +29,7 @@ You can choose from pre-built rulesets covering common marketing needs or create
 
 Before evaluation, Braze expands Content Blocks into their content. Each block's text is labeled with the block's name, and Agentic Standards also get a list of the blocks each field uses, including nested blocks and any block that failed to expand. This means rules can reference a block by name (for example, "the footer uses Legal_Disclaimer").
 
-Liquid isn't rendered against a specific user. Agentic Standards evaluate the Liquid as written, and they check for syntax errors, unrecognized variables, and conditionals that have no `{% else %}` fallback. Connected Content calls aren't made during evaluation.
+Liquid isn't rendered against a specific user. Agentic Standards evaluate the Liquid as written, and they check for syntax errors, unrecognized variables, and conditionals that have no `{% else %}` fallback. Connected Content isn't called to fill in content. Links and tracking rulesets still request each Connected Content URL to check that it responds. For details, see [Link checks](#link-checks).
 
 ### Canvas steps that don't send messages
 
@@ -51,6 +51,19 @@ When evaluating a User Update or Context step, Agentic Standards also use a refe
 ### Image sizes
 
 Agentic Standards get each image's original size in pixels, as uploaded, so rules about image dimensions can pass or fail. For example, "Push images are 600 x 300&nbsp;px." For an animated GIF, the size is the frame size. For an SVG, it's the size the file declares. If an SVG declares no size, rules about its dimensions show on the **Warning** tab.
+
+### Link checks
+
+Links and tracking rulesets check that the links in a message work. During an evaluation, Braze sends a `GET` request to each static link and Connected Content URL in the message, without downloading the content of pages that load successfully. The ruleset gets each link's status code, redirects, and content type.
+
+- Braze checks the status and redirects only, without reading the page. A rule that a link's destination matches the message is judged from the URL and where it redirects.
+- Braze checks up to 50 links per evaluation run, shared across all the standards evaluated together, and requests each link once. It follows up to 3 redirects per link, and each request times out after 5&nbsp;seconds. Links past the limit are reported as unchecked.
+- These links aren't checked: links built with Liquid, image and stylesheet URLs, webhook endpoints, app deep links, and private or internal addresses.
+- Connected Content URLs are requested with `GET`, without the tag's method, headers, or credentials. If an endpoint answers with an authentication or method error, such as `401` or `405`, it's treated as reachable rather than broken.
+- Some sites turn away automated requests, for example with a `403` or `429`, even when the page works in a browser. Rules about those links show on the **Warning** tab instead of failing.
+- Braze requests every static link, so a static link that changes something when it's opened, such as a single-use coupon, is used by the check. Build these links with Liquid so they aren't requested.
+
+Only Links and tracking rulesets get link check results. Put rules about working links in a Links and tracking ruleset, because other rulesets can't verify them.
 
 ## Create an Agentic Standard
 
@@ -94,7 +107,7 @@ When you select **Add ruleset**, these categories appear:
 - **Campaign setup:** Validates naming conventions, tags, and conversion tracking.
 - **Audience and targeting:** Checks segments, exclusions, and audience size.
 - **Content and copy:** Defines requirements for text quality, character limits, and message completeness.
-- **Links and tracking:** Verifies URLs, CTAs, deep links, and UTM parameters.
+- **Links and tracking:** Verifies URLs, CTAs, deep links, and UTM parameters, and checks that links work. For details, see [Link checks](#link-checks).
 - **Personalization and dynamic content:** Defines checks for Liquid logic and fallback values.
 - **Compliance and deliverability:** Defines requirements for legal obligations and sending safeguards.
 - **Custom rules:** Select **Create custom ruleset** to define unique requirements that don't fit cleanly into any of the pre-configured categories.
@@ -167,7 +180,7 @@ Select **Add ruleset** and choose a step type to see the following categories:
 
 - **Message and Content Optimizer steps**
     - **Content and copy:** Defines requirements for text quality, character limits, and message completeness.
-    - **Links and tracking:** Verifies URLs, CTAs, deep links, and UTM parameters.
+    - **Links and tracking:** Verifies URLs, CTAs, deep links, and UTM parameters, and checks that links work. For details, see [Link checks](#link-checks).
     - **Personalization and dynamic content:** Defines checks for Liquid logic and fallback values.
     - **Compliance and deliverability:** Defines requirements for legal obligations and sending safeguards.
 - **Audience Paths**
@@ -317,13 +330,13 @@ For details, see [Plan tiers](#plan-tiers).
 
 ## Limitations
 
-Agentic Standards evaluate the configuration and content of your campaign or Canvas as they're saved in Braze. Agentic Standards don't send messages, render them for individual users, or visit external pages. 
+Agentic Standards evaluate the configuration and content of your campaign or Canvas as they're saved in Braze. Agentic Standards don't send messages, render them for individual users, or read external pages. 
 
 Keep the following limitations in mind when you write rules, and keep your existing manual checks for these areas.
 
 - **No test sends or per-user previews:** Agentic Standards can't send test messages, preview a message as a specific user, or render previews for many users at once. Rules that depend on what a particular user receives aren't supported. Use [test sends](https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/sending_test_messages) and previews for those checks.
-- **Liquid and Connected Content aren't rendered:** Agentic Standards evaluate Liquid as it's written, not as it renders for a user, and they don't make Connected Content calls. For details, see [Content Blocks and Liquid](#content-blocks-and-liquid).
-- **Links aren't followed:** Agentic Standards can check that links are present and correctly formatted, such as URLs, deep links, and UTM parameters. They don't open them. They can't detect broken links, such as links that return a `404` error, or confirm that a link's destination matches what the message says.
+- **Liquid and Connected Content aren't rendered:** Agentic Standards evaluate Liquid as it's written, not as it renders for a user, and they don't use Connected Content responses. For details, see [Content Blocks and Liquid](#content-blocks-and-liquid).
+- **Link checks don't read pages:** Links and tracking rulesets can detect broken links, such as links that return a `404` error. They judge whether a destination matches the message from its URL and redirects only, without reading the page. Links built with Liquid aren't checked. For details, see [Link checks](#link-checks).
 - **No user or segment lookups:** Agentic Standards can't look up individual user profiles or check whether a specific user is in a segment. They can only evaluate the targeting settings on the campaign or Canvas itself.
 - **Canvas step coverage:** Step rulesets run only on Message, Content Optimizer, Audience Paths, Decision Split, User Update, Experiment Paths, and Context steps. Other step types can't be evaluated.
 - **Image limit:** Agentic Standards can see the contents of up to 32 unique images per campaign, or per Message step in a Canvas. An image used in more than one variant counts once. This includes images added by Content Blocks and the email footer, with footer images counted last. Because there's also a total size budget, a campaign or Canvas with many large images may have fewer images checked. Images whose URL is built with Liquid aren't checked. Rules about how an image looks apply only to the images within this limit.

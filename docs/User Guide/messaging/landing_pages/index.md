@@ -111,6 +111,18 @@ When the page isn't sent through a Braze channel (such as through a website or a
 
 When you use the `landing_page_url` Liquid tag to share the page, form submissions are automatically tied to the existing user profile. You can then reference the user attributes submitted on the landing page through Liquid for subsequent templating.
 
+### Why is the Publish Landing Page button disabled?
+
+The **Publish Landing Page** button is disabled in the following situations:
+
+- Your account is on a free trial. Publishing is unavailable during free trials. Contact your account manager or customer success manager to get started.
+- Your workspace has reached its published landing page limit. See [Plan tiers](#plan-tiers) for the limit for your plan.
+- You don't have the "Publish Landing Pages" [permission](https://www.braze.com/docs/user_guide/administer/global/user_management/permissions#list-of-permissions).
+- Required page fields—including the page name and URL path—are incomplete.
+- Your page has blocking errors in the drag-and-drop editor.
+
+If the editor is in read-only mode, you may have only the "View Landing Pages" permission but not "Edit Landing Page Drafts". Ask your Braze admin for help.
+
 ### Why do I see an "Added App" security event when I open Landing Pages?
 
 When you first go to **Messaging** > **Landing Pages** in a workspace, Braze automatically creates a hidden app to support landing page functionality. That also creates an "Added App" security event in your [security event report](https://www.braze.com/docs/user_guide/administer/global/admin_settings/security_settings#security-event-report) for the developer who first opened the page. The app is created once per workspace and remains hidden from the dashboard.

@@ -83,7 +83,7 @@ To display the message, call [`showInAppMessage(message)`](https://js.appboycdn.
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You'll also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Android Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=android). You also need to [enable in-app messages for Android](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=android#android_enabling-in-app-messages).
 
 ## Customizing message styling using key-value pairs for Android
 
@@ -230,7 +230,7 @@ Implement [`IInAppMessageViewFactory`](https://braze-inc.github.io/braze-android
 
 ## Prerequisites
 
-Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You'll also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
+Before you can use this feature, you'll need to [integrate the Swift Braze SDK](https://www.braze.com/docs/developer_guide/sdk_integration?sdktab=swift). You also need to [enable in-app messages for Swift](https://www.braze.com/docs/developer_guide/in_app_messages?sdktab=swift#swift_enabling-in-app-messages).
 
 ## Customizing message styling using key-value pairs for Swift
 
@@ -268,7 +268,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BrazeInAppMessageUIDelega
     // Set up Braze In-App Message UI and delegate
     let inAppMessageUI = BrazeInAppMessageUI()
     inAppMessageUI.delegate = self
-    brazeInstance.inAppMessagePresenter = inAppMessageUI
+    braze.inAppMessagePresenter = inAppMessageUI
 
     return true
   }
@@ -286,10 +286,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, BrazeInAppMessageUIDelega
         attributes?.imageSize = CGSize(width: 65, height: 65)
         attributes?.cornerRadius = 20
         attributes?.imageCornerRadius = 10
-        if #available(iOS 13.0, *) {
-          attributes?.cornerCurve = .continuous
-          attributes?.imageCornerCurve = .continuous
-        }
+        attributes?.cornerCurve = .continuous
+        attributes?.imageCornerCurve = .continuous
 
         context.attributes?.slideup = attributes
       }

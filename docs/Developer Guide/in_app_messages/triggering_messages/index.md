@@ -258,7 +258,7 @@ BRZConfiguration *configuration =
                                     endpoint:@"<BRAZE_ENDPOINT>"];
 // Sets the minimum trigger time interval to 5 seconds
 configuration.triggerMinimumTimeInterval = 5;
-Braze *braze = [BrazePlugin initBraze:configuration];
+Braze *braze = [[Braze alloc] initWithConfiguration:configuration];
 AppDelegate.braze = braze;
 ```
 
@@ -359,8 +359,8 @@ Implement the following function and call it within the [`application(_:didRecei
 ```swift
 func handleExtras(userInfo: [AnyHashable : Any]) {
   print("A push was received")
-  if userInfo != nil && (userInfo["IS_SERVER_EVENT"] as? String) != nil && (userInfo["CAMPAIGN_NAME"] as? String) != nil {
-    AppDelegate.braze?.logCustomEvent("IAM Trigger", properties: ["campaign_name": userInfo["CAMPAIGN_NAME"]])
+  if (userInfo["IS_SERVER_EVENT"] as? String) != nil, let campaignName = userInfo["CAMPAIGN_NAME"] as? String {
+    AppDelegate.braze?.logCustomEvent(name: "IAM Trigger", properties: ["campaign_name": campaignName])
   }
 }
 ```
@@ -380,12 +380,12 @@ func handleExtras(userInfo: [AnyHashable : Any]) {
 
 
 
-When the silent push is received, an SDK recorded event "in-app message trigger" will be logged against the user profile. 
+When the silent push is received, an SDK recorded event "IAM Trigger" is logged against the user profile. 
 
 **Important:**
 
 
-Due to a push message being used to record an SDK logged custom event, Braze will need to store a push token for each user to enable this solution. For iOS users, Braze will only store a token from the point that a user has been served the OS's push prompt. Before this, the user will not be reachable using push, and the preceding solution will not be possible.
+Due to a push message being used to record an SDK logged custom event, Braze needs to store a push token for each user to enable this solution. For iOS users, Braze only stores a token from the point that a user has been served the OS's push prompt. Before this, the user is not reachable using push, and the preceding solution is not possible.
 
 
 

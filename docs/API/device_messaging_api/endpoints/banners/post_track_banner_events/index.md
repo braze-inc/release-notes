@@ -1,4 +1,4 @@
-<div id='api_tmshdttgkclt' class='api_div' data-search-keywords='track banner analytics events external_user_id app_id app_version events id event_type timestamp events_processed message errors type index'>
+<div id='api_lcwoezflmdrj' class='api_div' data-search-keywords='track banner analytics events external_user_id app_id app_version events id event_type timestamp events_processed message errors type index'>
 <h1 id="track-banner-analytics-events">Track Banner analytics events</h1>
 <div class="api_type"><div class="method post ">post</div>
 <p>/v1/device-messaging/banners/track</p>

@@ -5,7 +5,7 @@
 **Important:**
 
 
-The drag-and-drop product block feature is in early access and is currently only available for email. Contact your Braze account manager if you're interested in participating in the early access.
+Drag-and-drop product blocks are in early access for email. Static product blocks are also available for Banners. Dynamic product blocks are available for email in Canvas only. Contact your Braze account manager if you're interested in participating in the early access.
 
 
 
@@ -23,8 +23,8 @@ The drag-and-drop product block feature is in early access and is currently only
 
 | Product block | Purpose | Use cases | Availability |
 | --- | --- | --- | --- |
-| Dynamic | Personalize your messaging with a showcase of products based on customer interactions by using [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and catalogs. Choose products from the Canvas trigger event or from the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products). | {::nomarkdown}<ul><li>Abandoned browse</li><li>Abandoned cart</li><li>Abandoned checkout</li><li>Order confirmations</li><li>Other Canvas journeys with recently viewed products</li></ul>{:/} | Available in Canvas only. |
-| Static | Personalize products using data stored in a Braze catalog. You must use a [catalog selection](https://www.braze.com/docs/user_guide/data/activation/catalogs/selections) to specify which products to include. | Perfect for showcasing new product launches or category-specific offerings.| |
+| Dynamic | Personalize your messaging with a showcase of products based on customer interactions by using [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and catalogs. Choose products from the Canvas trigger event or from the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products). | {::nomarkdown}<ul><li>Abandoned browse</li><li>Abandoned cart</li><li>Abandoned checkout</li><li>Order confirmations</li><li>Other Canvas journeys with recently viewed products</li></ul>{:/} | Available for email in Canvas only. |
+| Static | Personalize products using data stored in a Braze catalog. You must use a [catalog selection](https://www.braze.com/docs/user_guide/data/activation/catalogs/selections) to specify which products to include. | Perfect for showcasing new product launches or category-specific offerings.| Available for email and Banners. |
 {: .reset-td-br-1 .reset-td-br-2 .reset-td-br-3 .reset-td-br-4 aria-label="Types of drag-and-drop product blocks" }
 
 ## Product block content configuration
@@ -43,8 +43,9 @@ In **Products from**, choose how the dynamic block selects products:
 
 | Option | Description |
 | --- | --- |
-| **Trigger event** | Existing behavior. Products come from the eCommerce event that triggered the Canvas, such as a product view, cart update, checkout, or order. |
+| **Trigger event** | Products come from the eCommerce event that triggered the Canvas, such as a product view, cart update, checkout, order, search, or category view. For `ecommerce.product_searched` and `ecommerce.category_viewed`, the block shows the first 24 products in the event's `products` array. |
 | **Recently viewed** | Products come from the user's [**Recently Viewed Products**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#recently-viewed-products). This source works with any Canvas trigger, not only eCommerce events. |
+| **Wishlist** | Products come from the user's [**Wishlist**](https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events/#wishlist). Works with any Canvas trigger, not only eCommerce events. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Dynamic product block Products from options" }
 
 When **Products from** is **Recently viewed**:
@@ -55,10 +56,22 @@ When **Products from** is **Recently viewed**:
 - Quantity isn't shown for this source.
 - **Preview as a User** doesn't show a user's recently viewed products. With a random or existing user, the block is empty. To check the layout, choose **Custom user** and set **Number of items to render**, which fills the block with sample items from the selected catalog. To see a user's actual recently viewed products, send a test.
 
+When **Products from** is **Wishlist**:
+
+- The block shows up to 25 products on the user's wishlist, most recently added first.
+- You must select a catalog. Title, image, URL, and price come from the matched catalog item. Each product is matched by variant ID, then SKU, then product ID. When the product isn't in the catalog, or its catalog item is missing a field, the block uses the value sent with the wishlist event.
+- Each variant is its own product. The title shows the variant, for example `Linen Shirt - Red`.
+- Quantity isn't shown for this source.
+- **Preview as a User** shows the selected user's wishlist. **Custom user** sample items don't fill a **Wishlist** block. To see products, preview as a user who has products on their wishlist, or send a test.
+
+**Recently viewed** shows only products that are in the catalog. **Wishlist** falls back to the product details sent with the event when a product or field isn't in the catalog.
+
+If the user has no products for the selected source, the block renders empty and the message still sends. To skip the message instead, add an HTML block before the product block with a check such as `{% purchase_intent %}{% if purchase_intent.recently_wishlisted_products.size == 0 %}{% abort_message('no wishlist products') %}{% endif %}` for **Wishlist**, or the matching check on `recently_viewed_products.products` for **Recently viewed**.
+
 **Note:**
 
 
-Dynamic product blocks, including **Recently viewed**, are available for email. Support for other channels isn't documented yet.
+Dynamic product blocks, including **Recently viewed**, are available for email. Dynamic product blocks aren't available for Banners.
 
 
 
@@ -67,9 +80,10 @@ Dynamic product blocks, including **Recently viewed**, are available for email. 
 | Variant image | Catalogs | 
 | Product title | Catalogs | 
 | Button for product URL | Catalogs |
-| Price | eCommerce recommended event property for **Trigger event**; catalog item for **Recently viewed** |
+| Price | eCommerce recommended event property for **Trigger event**; catalog item for **Recently viewed** and **Wishlist** |
 | Quantity | eCommerce recommended event property for **Trigger event** only |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Dynamic product block" }
+
 
 ![Product fields for a dynamic product block, which are divided into catalog data and event data](https://www.braze.com/docs/assets/img/product_blocks/dynamic_fields.png?cfbc61d1d35ead8d1103cf60b656c82c){: style="max-width:50%;"}
 
@@ -93,7 +107,7 @@ Use layout options to customize how your products display within your product bl
 | --- | --- |
 | Product orientation | Choose how the image and product fields within the block are oriented. |
 | Alignment | Adjust the alignment of the text fields and button within the block. |
-| Max products per row | Display up to three products per row, up to 12 products total for static product blocks, and up to 24 products total for dynamic product blocks. |
+| Max products per row | In email, display up to three products per row, up to 12 products total for static product blocks, and up to 24 products total for dynamic product blocks. In Banners, the number of products per row depends on the block width and the minimum card width, and you can show up to 12 products total. |
 | Product spacing | Set the spacing between products. |
 {: .reset-td-br-1 .reset-td-br-2 aria-label="Layout options" }
 
@@ -146,16 +160,16 @@ If you aren't using Shopify, you can contact your account manager to turn on fie
 
 ## Creating product blocks
 
-This guide will walk you through the steps to create, test, and ensure the functionality of a dynamic or static product block using our email drag-and-drop editor.
+Follow these steps to create and test a dynamic or static product block in the drag-and-drop editor.
 
-### Step 1: Create an email campaign or email Canvas step
+### Step 1: Create a campaign or Canvas step
 
 #### Dynamic product block
 
 **Note:**
 
 
-Dynamic product blocks require [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and can only be used within Canvas. For **Trigger event**, use a Canvas that receives the relevant eCommerce event. For **Recently viewed**, you can use any Canvas trigger after `ecommerce.product_viewed` events are flowing. For Braze Shopify users, these events are automatically included as part of the integration. For non-Shopify users, you need to work with your developers to pass these events into Braze and ensure that the primary product identifier within the events is added as the catalog item ID.
+Dynamic product blocks require [eCommerce recommended events](https://www.braze.com/docs/ecommerce_events) and can only be used within Canvas. For **Trigger event**, use a Canvas that receives the relevant eCommerce event, including `ecommerce.product_searched` and `ecommerce.category_viewed`. For **Recently viewed**, use any Canvas trigger after `ecommerce.product_viewed` events are flowing. For **Wishlist**, use any Canvas trigger after `ecommerce.wishlist_updated` events are flowing. For Braze Shopify users, these events are automatically included as part of the integration, except `ecommerce.wishlist_updated`. For non-Shopify users, you need to work with your developers to pass these events into Braze and ensure that the primary product identifier within the events is added as the catalog item ID.
 
 
 
@@ -169,7 +183,7 @@ For detailed instructions on creating your eCommerce Canvases, refer to [eCommer
 
 #### Static product block
 
-Create a drag-and-drop email campaign, action-based Canvas, or template that has a drag-and-drop email Message step.
+Create a drag-and-drop email campaign, action-based Canvas, or template that has a drag-and-drop email Message step. You can also create a Banner campaign that uses the drag-and-drop editor.
 
 ### Step 2: Add a product block
 
@@ -179,14 +193,17 @@ Create a drag-and-drop email campaign, action-based Canvas, or template that has
 Within the message step, create an email or modify the existing template using the drag-and-drop email composer.
 Drag a product block into your email message.
 Confirm the dynamic block type is selected.
-In **Products from**, choose **Trigger event** or **Recently viewed**.
-Select the product catalog you want to use for personalization. For **Trigger event**, make sure it aligns with the products from the inbound events you are targeting. For **Recently viewed**, a catalog is required.
+In **Products from**, choose **Trigger event**, **Recently viewed**, or **Wishlist**.
+Select the product catalog you want to use for personalization. For **Trigger event**, make sure it aligns with the products from the inbound events you are targeting. For **Recently viewed** and **Wishlist**, a catalog is required.
 
 
 
 
-Drag a product block into your email message and select the static block type. 
+Drag a product block into your email or Banner. Then, select **Static content** as the **Block type**.
+
 Select the catalog you want to use for your product block. You must select a catalog selection to specify which products display in your product block.
+
+For Banners, the catalog dropdown lists only catalogs that have **Product blocks** turned on. Before you select a catalog, go to the catalog's **Settings** tab, turn on the **Product blocks** toggle, and map the product fields. For details, see [Mapping to catalog fields](#mapping-to-catalog-fields).
 
 
 
@@ -195,15 +212,30 @@ Select the catalog you want to use for your product block. You must select a cat
 
 ### Step 3: Configure product fields
 
-Select which [product fields](#product-fields) should be shown in the product block. Select **Apply Settings** after each change to see updates in the editor. 
+Select which [product fields](#product-fields) should be shown in the product block.
+
+
+
+
+Select **Apply settings** after each change to see updates in the editor.
 
 You can also customize the text before your Liquid tags. For example, you can prepend a dollar sign ($) for an item's price or update the term for quantity to "amount" or another preferred label.
 
 ![Product block with a dollar side prepended to the item's price.](https://www.braze.com/docs/assets/img/product_blocks/liquid.png?fb02d64e230d7b3fc5bfe4fda3988964){: style="max-width:45%;"}
 
+
+
+
+The editor updates as you make changes, so there is no **Apply settings** button. You can't edit Liquid or the price prefix in a Banner product block. The price prefix is always a dollar sign ($).
+
+If a product is missing a value for any field you show, Braze skips that product.
+
+
+
+
 ### Step 4: Configure layout settings
 
-Change the [layout options](#layout-options) to update how products display within your product block, and make sure to select **Apply settings** after each change.
+Change the [layout options](#layout-options) to update how products display within your product block. In email, select **Apply settings** after each change. In Banners, the editor updates as you make changes.
 
 ### Step 5: Preview and test your message
 
@@ -222,6 +254,13 @@ Change the [layout options](#layout-options) to update how products display with
 A preview will generate within the drag-and-drop composer when you apply changes to your product block. 
 
 ![Email drag-and-drop composer showing a generate product block with different item tiles.](https://www.braze.com/docs/assets/img/product_blocks/static_block_preview.png?f92ab5f7ecdf75629ff6380788c988e6)
+
+**Note:**
+
+
+In Banners, the canvas doesn't preview products from a catalog selection whose filters contain Liquid. To see these products, use **Preview & Test**.
+
+
 
 
 
